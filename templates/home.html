@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href, member_photo %}
+{% from "_macros.html" import icon, book_href %}
 {# Home (owner's change list, Dec 2026): six sections only, in this order: 360 hero with the why text and Call/Book,
    Introducing Dr. Nikhil, Common dental problems, Google reviews, the map band, the footer.
    editorial rebuild (Dec 2026): full-bleed hero with the title bottom-left, a quiet intro under it, a black-and-white
@@ -44,18 +44,28 @@
   </div>
 </section>
 
-{# Introducing Dr. Nikhil: a large band, the text block centred in the left half and Dr. Nikhil's own photo (the same
-   photo as before the restyle, in black and white) filling the right half. #}
+{# Introducing Dr. Nikhil (owner, Dec 2026): an editorial split. Left, on the site grid: heading, name, credentials,
+   the founder copy, a verified Google review that names him (its `pull`, word for word) and the two links. Right: the
+   real clinic photo (never stock) with a slow scale-in. Phones: photo first, then the text. #}
 {% set nj = site.doctors[0] %}
-<section class="aband aband--dark aband--doctor" aria-labelledby="founder-h">
-  <!-- TODO owner: a new photo of Dr. Nikhil at work. One-line swap: content/media.yaml doctor-dr-nikhil-jain-card (see NEXT-STEPS 0b). -->
-  <div class="aband__photo">{{ member_photo(nj) }}</div>
-  <div class="aband__text" data-reveal>
+{% set fq = reviews.featured | selectattr("name", "equalto", "Anand Kothari") | list %}
+<section class="afounder" aria-labelledby="founder-h">
+  <div class="afounder__text" data-reveal>
     <h2 id="founder-h" class="ah2">{{ home.founder.heading }}</h2>
-    <p class="aband__name">{{ nj.name | upper }}</p>
-    <p class="aband__cred">{{ nj.degrees }} · {{ nj.role }} · ITI Scholar (London)</p>
-    {% for para in home.founder.text %}<p>{{ para }}</p>{% endfor %}
-    <p class="alinks"><a class="alink" href="{{ doctor_path(nj) }}">About the founder</a></p>
+    <p class="afounder__name">{{ nj.name }}</p>
+    <p class="afounder__cred"><span>{{ nj.degrees }}</span> · <span>{{ nj.role }}</span> · <span>ITI Scholar (London)</span></p>
+    {% for para in home.founder.text %}<p class="afounder__p">{{ para }}</p>{% endfor %}
+    {% if fq %}{% set r = fq[0] %}{% set sp = r.name.split() %}
+    <figure class="afounder__quote">
+      <blockquote><p>“{{ r.pull }}”</p></blockquote>
+      <figcaption>{{ sp[0] | capitalize }}{% if sp | length > 1 %} {{ sp[-1][0] | upper }}.{% endif %}, Google review</figcaption>
+    </figure>
+    {% endif %}
+    <p class="alinks"><a class="alink" href="{{ doctor_path(nj) }}">About the founder</a><a class="alink" href="/our-doctors/">Meet our doctors</a></p>
+  </div>
+  <div class="afounder__photo" data-reveal>
+    <!-- TODO owner: a photo of Dr. Nikhil at work for this band. One-line swap: content/media.yaml a-home-founder (+ -m). Until then: a real treatment-room photo. -->
+    {{ picture("a-home-founder", "(min-width: 768px) 50vw, 100vw", mobile="a-home-founder-m") }}
   </div>
 </section>
 

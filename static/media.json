@@ -1993,6 +1993,32 @@
     1
    ],
    "src": "src-assets/stock/editorial/straight-smile.jpg"
+  },
+  "a-home-founder": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    720,
+    1080
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
+  },
+  "a-home-founder-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
   }
  },
  "videos": {

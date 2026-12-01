@@ -188,6 +188,9 @@ images:
   - {name: a-rel-crowns, kind: stock, src: src-assets/stock/editorial/crowns.jpg, ratio: [1, 1], focus: [0.5, 0.5], widths: [400, 720], alt: "Ceramic crowns on a dark surface"}
   - {name: a-rel-dentures, kind: stock, src: src-assets/stock/editorial/prosthesis-hands.jpg, ratio: [1, 1], focus: [0.55, 0.45], widths: [400, 720], alt: "Hands showing a denture on a model of the jaw"}
   - {name: a-rel-missing, kind: stock, src: src-assets/stock/editorial/straight-smile.jpg, ratio: [1, 1], focus: [0.5, 0.5], widths: [400, 720], alt: "A close view of a smile with one tooth missing"}
+  # home founder band (Dec 2026): the same real clinic photo as the stand-in card (never stock), framed on the chair and arm
+  - {name: a-home-founder, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg, ratio: [1, 1], focus: [0.5, 0.62], zoom: 1.08, widths: [720, 1080], alt: "A treatment room at Arha Dental Care, Peddar Road"}
+  - {name: a-home-founder-m, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg, ratio: [4, 3], focus: [0.5, 0.64], zoom: 1.3, widths: [480, 800], alt: "A treatment room at Arha Dental Care, Peddar Road"}
 videos:
   # Home: first treatment card, click-to-play, muted. Arha's own footage (IMG_2303, walk-through filmed in the clinic):
   # 31-39.4 s = treatment chair and unit, then the wall screen showing a digital dental scan; 4:3 band (16 Nov: every card
