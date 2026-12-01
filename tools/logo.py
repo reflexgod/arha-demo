@@ -108,10 +108,32 @@ def header_lockup(fill, title="Arha Dental Care"):
             f'<title>{title}</title><g fill="{fill}">{body}</g></svg>\n')
 
 
-LOGO_ALIGN = "left"
+def header_lockup_justified(fill, title="Arha Dental Care"):
+    """Header lockup (owner polish, Dec 2026): DENTAL CARE centred under ARHA and tracked out so both lines share the
+    same left and right edges. Glyphs, sizes and the line gap are the PDF's own; only the spacing between the
+    second line's letters grows (the same amount in every gap, the word space included)."""
+    drawings = [d for d in doc[0].get_drawings() if d.get("fill")]
+    top = min(d["rect"].y0 for d in drawings)
+    in2 = [d["rect"].y0 > top + word_box.height * .5 for d in drawings]
+    l1 = [d["rect"] for d, two in zip(drawings, in2) if not two]
+    left, right = min(r.x0 for r in l1), max(r.x1 for r in l1)
+    two = sorted([(d["rect"], pth) for d, (pth, _), t in zip(drawings, word, in2) if t], key=lambda x: x[0].x0)
+    span = two[-1][0].x1 - two[0][0].x0
+    extra = (right - left - span) / (len(two) - 1)
+    body = "".join(f'<path d="{pth}"/>' for (pth, _), t in zip(word, in2) if not t)
+    for i, (r, pth) in enumerate(two):
+        dx = (left - two[0][0].x0) + i * extra
+        body += f'<g transform="translate({fmt(dx)} 0)"><path d="{pth}"/></g>'
+    # the paths are in artwork coordinates relative to the wordmark's bbox: crop the viewBox to line 1's width
+    x0 = left - word_box.x0
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{fmt(x0)} 0 {fmt(right - left)} {fmt(word_box.height)}" role="img" aria-label="{title}">'
+            f'<title>{title}</title><g fill="{fill}">{body}</g></svg>\n')
+
+
+LOGO_ALIGN = "justify"
 BRAND = ROOT / "static" / "brand"  # the v5 site's logo files
 for _name, _fill in (("logo-header-light.svg", PAPER), ("logo-header-dark.svg", CHARCOAL)):
-    (BRAND / _name).write_text(header_lockup(_fill), encoding="utf-8")
+    (BRAND / _name).write_text((header_lockup_justified if LOGO_ALIGN == "justify" else header_lockup)(_fill), encoding="utf-8")
     print("wrote", BRAND / _name)
 if "--header-only" in sys.argv:  # the seal below needs the v4 D-DIN font file, which is no longer in the repo
     sys.exit(0)

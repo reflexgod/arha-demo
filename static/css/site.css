@@ -3270,3 +3270,112 @@ body.ed { --sans: var(--a-body); --label: var(--a-body); --serif: var(--a-body);
 .aband--doctor .aband__photo .member__photo { aspect-ratio: auto; height: 100%; }
 .ed .tform button[type=submit], .ed .tform .btn { background: var(--a-dark); border-color: var(--a-dark); color: #FFFFFF; border-radius: 0; font: 500 14px/1 var(--a-body); letter-spacing: 1.5px; }
 .ed .tform button[type=submit]:hover, .ed .tform .btn:hover { background: transparent; color: var(--a-ink); }
+
+/* ==== header polish (owner, Dec 2026): the cream header, same items and layout, refined ====
+   Type scale for the whole header: 13px / 500 / caps / 1.4px tracking (top strip, address, menu, buttons alike). */
+:root { --h-type: 500 13px/1 var(--a-body); --h-track: 1.4px; --h-row: 88px; --h-menu: 50px; --h-slim: 40px; }
+
+/* (3) top strip: one size, weight and case; icons 13px and optically centred; equal gaps */
+.ubar { background: var(--a-dark); color: #FAFAF4; border: 0; }
+.ubar__in { display: flex; align-items: center; justify-content: space-between; min-height: 38px; max-width: 1440px; margin: 0 auto;
+  padding: 0 var(--a-pad); box-sizing: border-box; }
+.ubar__links { gap: 0 32px; }
+.ubar a, .ubar button, .ubar span, .ubar__status { font: var(--h-type) !important; letter-spacing: var(--h-track) !important;
+  text-transform: uppercase !important; color: #FAFAF4 !important; }
+.ubar__links a, .ubar__links button { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 0; }
+.ubar .ico, .ubar svg { flex: none; width: 13px; height: 13px; color: var(--a-gold-l); transform: translateY(-.5px); }
+.ubar__links a:hover, .ubar__links button:hover { color: #FFFFFF !important; text-decoration: underline; text-underline-offset: 4px; }
+.ubar__status { display: inline-flex; align-items: center; gap: 9px; }
+.ubar__status i { width: 7px; height: 7px; }
+
+/* the header: sticky with a negative top, so once it sticks the top of row 1 slides under the screen edge and only a
+   slim bar is left; the logo shrinks and row 1 re-centres with transforms only, so nothing below it moves (CLS 0) */
+.ahdr { top: calc(-1 * var(--h-slim)); background: var(--a-bg); box-shadow: none; transition: box-shadow .35s ease; }
+.ahdr.is-away { transform: none; }
+.ahdr.is-stuck { box-shadow: 0 1px 0 var(--a-line), 0 8px 24px rgba(26, 26, 26, .06); }
+.ahdr__in { display: grid; grid-template-columns: auto 1fr; align-items: center; height: var(--h-row); column-gap: 40px; max-width: 1440px;
+  margin: 0 auto; padding: 0 var(--a-pad); box-sizing: border-box; }
+.ahdr__in > * { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.ahdr.is-stuck .ahdr__in > * { transform: translateY(calc(var(--h-slim) / 2)); }
+
+/* (1) the logo: the real vector lockup (DENTAL CARE tracked to ARHA's width), 52px tall, centred on row 1 */
+.ahdr__logo { display: block; align-self: center; line-height: 0; }
+.ahdr__logo .logo__word { display: block; width: auto; height: 52px; transform-origin: left center; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+
+.ahdr.is-stuck .ahdr__logo .logo__word { transform: scale(.72); }
+
+/* (5) address in the menu's type, pin centred on the cap height; (4) buttons: one height, one tracking, quiet hovers */
+.ahdr__right { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.ahdr__addr { display: inline-flex; align-items: center; gap: 8px; margin-right: 20px; padding: 0; color: var(--a-ink); text-decoration: none;
+  font: var(--h-type); letter-spacing: var(--h-track); text-transform: uppercase; background: linear-gradient(currentColor, currentColor) no-repeat 21px 100% / 0 1px;
+  padding-bottom: 5px; padding-top: 6px; transition: background-size .35s ease; }
+.ahdr__addr .ico { flex: none; width: 13px; height: 13px; color: var(--a-gold); transform: translateY(-.5px); }
+.ahdr__addr:hover { text-decoration: none; background-size: calc(100% - 21px) 1px; }
+.ahdr__btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 42px; min-height: 0; padding: 0 22px;
+  border: 1px solid var(--a-ink); color: var(--a-ink); background: transparent; text-decoration: none; white-space: nowrap;
+  font: var(--h-type); letter-spacing: var(--h-track); text-transform: uppercase; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+.ahdr__btn .ico { flex: none; width: 14px; height: 14px; transform: translateY(-1px); }
+.ahdr__btn--book { background: var(--a-ink); color: #FAFAF4; }
+.ahdr__btn--book:hover { background: #3A3936; border-color: #3A3936; color: #FFFFFF; }
+.ahdr__btn:not(.ahdr__btn--book):hover { background: var(--a-tone); color: var(--a-ink); }
+.ahdr__btn:focus-visible, .ahdr__addr:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 3px; }
+
+/* (2) the menu row on the header's grid: same max width and side padding; the hairline runs the content width; the
+   six items spread across it, so the first starts on the logo's left edge and the last ends on the buttons' right edge */
+.ahdr > .anav { display: block; max-width: 1440px; margin: 0 auto; padding: 0 var(--a-pad); box-sizing: border-box; border-top: 0; }
+.ahdr .mnav__list { justify-content: space-between; gap: 0; height: var(--h-menu); border-top: 1px solid var(--a-line); }
+.ahdr .anav .mnav__top { min-height: var(--h-menu); font: var(--h-type); letter-spacing: var(--h-track); }
+.ahdr .mnav__top::after { bottom: 15px; height: 1px; }
+.ahdr .mnav__item--group .mnav__top::after { right: 17px; }
+.ahdr .mnav__chev { width: 9px; height: 6px; margin-top: -1px; }
+
+/* (7) dropdowns: cream panel, thin border, soft shadow; the current page is underlined */
+.ahdr .mnav__panel { top: calc(100% - 1px); left: 0; min-width: 270px; padding: 12px 0; background: var(--a-bg); border: 1px solid var(--a-line);
+  box-shadow: 0 16px 40px rgba(26, 26, 26, .08); transform: translate3d(0, 6px, 0); }
+.ahdr .mnav__item.is-open > .mnav__panel { transform: translate3d(0, 0, 0); }
+.ahdr .mnav__item:last-child .mnav__panel { left: auto; right: 0; }
+.ahdr .anav .mnav__link { padding: 11px 26px; font: 400 16px/1.35 var(--a-body); letter-spacing: .4px; background-position: 26px calc(100% - 7px); }
+.ahdr .mnav__link:hover, .ahdr .mnav__link:focus-visible { background-size: calc(100% - 52px) 1px; }
+.ahdr .mnav__link[aria-current="page"] { background-size: calc(100% - 52px) 1px; text-decoration: none; }
+
+/* the hero fills the screen under the full header (row 1 + menu row) */
+:root { --a-hdr: calc(var(--h-row) + var(--h-menu)); }
+
+@media (max-width: 1279px) {
+  .ahdr__addr { margin-right: 8px; letter-spacing: 1px; }
+  .ahdr__btn { padding: 0 16px; letter-spacing: 1px; }
+  .ahdr .anav .mnav__top { letter-spacing: 1px; }
+}
+@media (max-width: 1099px) {
+  .ahdr__addr { font-size: 12px; letter-spacing: .6px; }
+  .ahdr__btn { font-size: 12px; padding: 0 14px; }
+  .ahdr__in { column-gap: 24px; }
+  .ahdr .anav .mnav__top { font-size: 12px; letter-spacing: .8px; }
+}
+
+/* phones and tablets: logo left, a clean booking button, the menu button right; the bar stays put (no shrink) */
+@media (max-width: 991px) {
+  :root { --h-row: 72px; --h-slim: 0px; --a-hdr: var(--h-row); }
+  .ahdr { top: 0; }
+  .ahdr > .anav, .ahdr__addr, .ahdr__btn:not(.ahdr__btn--book) { display: none; }
+  .ahdr__in { grid-template-columns: auto 1fr auto; height: var(--h-row); column-gap: 12px; }
+  .ahdr__logo { grid-column: 1; justify-self: start; }
+  .ahdr__logo .logo__word { height: 40px; }
+  .ahdr.is-stuck .ahdr__logo .logo__word { transform: none; }
+  .ahdr__right { display: flex; grid-column: 2; justify-self: end; }
+  .ahdr__btn--book { height: 40px; padding: 0 16px; font-size: 12px; letter-spacing: 1.2px; }
+  .ahdr .aburger { display: grid; grid-column: 3; margin-right: -10px; }
+  .ubar__links { gap: 0 24px; }
+}
+@media (max-width: 599px) { .ahero { height: calc(100svh - var(--a-ubar) - var(--a-hdr)); } }
+@media (max-width: 359px) { .ahdr__logo .logo__word { height: 34px; } .ahdr__btn--book { padding: 0 12px; letter-spacing: .8px; } }
+@media (prefers-reduced-motion: reduce) { .ahdr__in > *, .ahdr__logo .logo__word { transition: none; } }
+@media (max-width: 991px) { .ubar__links a, .ubar__links button { min-height: 44px; } }
+/* the lockup at its own proportions (an older rule fixed the link's width and nudged it 6px up) */
+.ahdr__logo { width: auto; transform: none; }
+.ahdr__logo .logo__word { max-width: none; }
+.ahdr > .anav { width: 100%; justify-self: stretch; }
+@media (max-width: 991px) { .ahdr__btn--book { padding: 0 12px; letter-spacing: .8px; } }
+@media (max-width: 399px) { .ahdr__in { column-gap: 10px; } .ahdr__logo .logo__word { height: 34px; } .ahdr__btn--book { height: 38px; padding: 0 10px; font-size: 11px; letter-spacing: .6px; } }
+@media (max-width: 339px) { .ahdr__in { padding: 0 16px; } .ahdr__logo .logo__word { height: 30px; } .ahdr__btn--book { padding: 0 8px; } }
+@media (max-width: 1279px) { .ubar__status { display: none; } }
