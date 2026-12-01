@@ -694,3 +694,10 @@ Hidden on public pages; open a page with ?review=1 to see them in place.
 
 ## Map (1 Dec 2026)
 - The map pin and schema geo now use the Doctor House building on OpenStreetMap (18.97211, 72.80920, Gopalrao Deshmukh Marg, opposite Jaslok Hospital). The old value (18.9647, 72.8089) was about 800 m south. Please confirm it matches the Google Business Profile pin.
+
+## Editorial redesign, stage 1 (1 Dec 2026)
+- Home "Introducing Dr. Nikhil" band uses Arha's own treatment room in black and white (`a-home-doctor`). A black-and-white photo of Dr. Nikhil at work would replace it (one-line swap in content/media.yaml).
+- Dental implants page: the italic pull quote is Kanan Shah's Google review excerpt, word for word (google-reviews.json `pull`), shown as "Kanan S., Google review". No quote from Dr. Nikhil exists in the repo; send one if he'd like his own line there.
+- Treatments page "What to expect at your first visit" uses the first-visit steps from /for-patients/ (still to confirm: steps, usual first-appointment length, what to bring).
+- Footer line "Dr. Nikhil V. Jain's practice on Peddar Road" (tagline above the logo): confirm or send a preferred line.
+- Instagram URL still needed for the footer icon.

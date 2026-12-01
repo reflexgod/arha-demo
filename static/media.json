@@ -1689,6 +1689,310 @@
     5
    ],
    "src": "assets/img/arha-dental-care-reception-wide-1080.jpg"
+  },
+  "a-home-hero": {
+   "kind": "real",
+   "alt": "Reception and waiting area at Arha Dental Care, Peddar Road",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg"
+  },
+  "a-home-hero-m": {
+   "kind": "real",
+   "alt": "Reception and waiting area at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg"
+  },
+  "a-home-doctor": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "a-home-doctor-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "a-tx-hero": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
+  },
+  "a-tx-hero-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
+  },
+  "a-tx-visit": {
+   "kind": "real",
+   "alt": "The consultation desk at Arha Dental Care",
+   "widths": [
+    640,
+    1080
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-consultation-desk-1080.jpg"
+  },
+  "a-grp-general": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care with the dental chair and the planning desk",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
+  },
+  "a-grp-cosmetic": {
+   "kind": "stock",
+   "alt": "Porcelain veneers resting on a soft grey fabric",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/editorial/veneers-fabric.jpg"
+  },
+  "a-grp-implants": {
+   "kind": "stock",
+   "alt": "A crown on an implant post against a black background",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/editorial/implant-crown.jpg"
+  },
+  "a-imp-hero": {
+   "kind": "stock",
+   "alt": "A ceramic crown seated on a model of the jaw",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "src-assets/stock/editorial/implant-hero.jpg"
+  },
+  "a-imp-hero-m": {
+   "kind": "stock",
+   "alt": "A ceramic crown seated on a model of the jaw",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/editorial/implant-hero.jpg"
+  },
+  "a-imp-band": {
+   "kind": "stock",
+   "alt": "Ceramic crowns on a model of the jaw in low light",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "src-assets/stock/editorial/zirconia.jpg"
+  },
+  "a-imp-band-m": {
+   "kind": "stock",
+   "alt": "Ceramic crowns on a model of the jaw in low light",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/editorial/zirconia.jpg"
+  },
+  "a-imp-step-plan": {
+   "kind": "real",
+   "alt": "The planning desk in a treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    720
+   ],
+   "ratio": [
+    2,
+    3
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-04-1920.jpg"
+  },
+  "a-imp-step-place": {
+   "kind": "stock",
+   "alt": "A teaching model showing an implant in the jaw beside natural teeth",
+   "widths": [
+    480,
+    720
+   ],
+   "ratio": [
+    2,
+    3
+   ],
+   "src": "src-assets/stock/editorial/implant-model.jpg"
+  },
+  "a-imp-step-heal": {
+   "kind": "stock",
+   "alt": "A close view of the chewing surfaces of back teeth",
+   "widths": [
+    480,
+    720
+   ],
+   "ratio": [
+    2,
+    3
+   ],
+   "src": "src-assets/stock/editorial/crowns-soft.jpg"
+  },
+  "a-imp-step-final": {
+   "kind": "stock",
+   "alt": "Gloved hands finishing a crown with a fine handpiece",
+   "widths": [
+    480,
+    720
+   ],
+   "ratio": [
+    2,
+    3
+   ],
+   "src": "src-assets/stock/editorial/lab-grind.jpg"
+  },
+  "a-imp-what": {
+   "kind": "stock",
+   "alt": "A teaching model showing the implant, the connector and the crown",
+   "widths": [
+    640,
+    1080
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/editorial/implant-models.jpg"
+  },
+  "a-imp-care": {
+   "kind": "stock",
+   "alt": "Toothbrushes in a jar",
+   "widths": [
+    640,
+    1080
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/v5/blog-implant-aftercare.jpg"
+  },
+  "a-rel-crowns": {
+   "kind": "stock",
+   "alt": "Ceramic crowns on a dark surface",
+   "widths": [
+    400,
+    720
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/editorial/crowns.jpg"
+  },
+  "a-rel-dentures": {
+   "kind": "stock",
+   "alt": "Hands showing a denture on a model of the jaw",
+   "widths": [
+    400,
+    720
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/editorial/prosthesis-hands.jpg"
+  },
+  "a-rel-missing": {
+   "kind": "stock",
+   "alt": "A close view of a smile with one tooth missing",
+   "widths": [
+    400,
+    720
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/editorial/straight-smile.jpg"
   }
  },
  "videos": {

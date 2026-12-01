@@ -1,47 +1,105 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, book_href %}
-{% block body_class %}page-hub{% endblock %}
+{# Treatments index, editorial (Dec 2026): full-bleed hero (Arha's own treatment room), a quiet intro, the three groups as
+   three-up image cards with their treatment links, a dark "first visit" split (the approved first-visit steps from
+   content/for-patients.yaml), a greyscale 3x2 grid of common problems, the FAQ accordion and a calm CTA band. #}
+{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tx-hero-m-480.avif 480w, /static/img/a-tx-hero-m-800.avif 800w" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tx-hero-960.avif 960w, /static/img/a-tx-hero-1440.avif 1440w, /static/img/a-tx-hero-1920.avif 1920w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
+{% block body_class %}page-hub ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="hubhead hubhead--dark phead">
-  <div class="wrap">
-    <h1>{{ h.h1 }}</h1>
-    {% for p in h.intro %}<p>{{ p | tbc }}</p>{% endfor %}
-    <div class="btns">
-      <a class="btn btn--light" href="{{ book_href() }}" data-event="booking_click">Book a consultation {{ icon("right") }}</a>
-      <a class="btn btn--light" href="{{ tel(site.phone) }}">Call us now {{ icon("right") }}</a>
+{% set grp_img = {"general-dentistry": "a-grp-general", "cosmetic-dentistry": "a-grp-cosmetic", "dental-implants": "a-grp-implants"} %}
+<section class="ahero" aria-labelledby="hero-h">
+  <div class="ahero__img">{{ picture("a-tx-hero", "100vw", eager=True, mobile="a-tx-hero-m") }}</div>
+  <div class="ahero__text">
+    <h1 id="hero-h" class="ahero__h">{{ h.h1 }}</h1>
+    <p class="ahero__p">Every treatment starts with a consultation and a plan you can read before anything begins.</p>
+    <p class="alinks"><a class="alink" href="{{ book_href() }}" data-event="booking_click">Book a consultation</a></p>
+  </div>
+</section>
+{% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
+
+<section class="aintro" aria-labelledby="intro-h">
+  <div class="awrap aintro__grid aintro__grid--solo">
+    <div data-reveal>
+      <h2 id="intro-h" class="ah2">Treatments at Arha</h2>
+      {% for p in h.intro %}<p>{{ p | tbc }}</p>{% endfor %}
+      <p class="alinks"><a class="alink alink--ink" href="/understanding-your-treatment/">Understanding your treatment</a><a class="alink alink--ink" href="/childrens-dentistry/">Pediatric dentistry</a></p>
     </div>
   </div>
 </section>
 
-<section class="tgroups" aria-label="All treatments">
-  <div class="wrap tgroups__grid">
-    {% for g in nav.treatment_groups %}
-    <div class="tgroup" id="{{ g.id }}" data-reveal>
-      <h2 class="h4">{{ g.heading }}</h2>
-      <ul>
-        {% for slug in g.slugs %}{% set tr = nav.treatments | selectattr("slug", "equalto", slug) | first %}
-        <li><a href="{{ tr.href }}">{{ tr.label }} {{ icon("right") }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-    {% endfor %}
+<section class="acards" aria-label="All treatments">
+  <div class="awrap">
+    <ul class="acards__list">
+      {% for g in nav.treatment_groups %}
+      <li class="acard" id="{{ g.id }}" data-reveal>
+        <div class="acard__img">{{ picture(grp_img[g.id], "(min-width: 992px) 30vw, 100vw", alt="") }}</div>
+        <h2 class="ah3">{{ g.heading }}</h2>
+        <ul class="acard__links">
+          {% for slug in g.slugs %}{% set tr = nav.treatments | selectattr("slug", "equalto", slug) | first %}
+          <li><a href="{{ tr.href }}">{{ tr.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
-  <div class="wrap tgroups__more"><a class="tlink" href="/understanding-your-treatment/">Understanding your treatment: process, aftercare and things to consider {{ icon("right") }}</a></div>
 </section>
 
-<section class="faqband" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 id="faq-h">{{ h.faq_heading }}</h2>
-    <div class="faqband__list">
+{% set np = fp.new_patients %}
+<section class="asplit" aria-labelledby="visit-h">
+  <div class="asplit__text" data-reveal>
+    <h2 id="visit-h" class="ah2">What to expect at your first visit</h2>
+    <p class="asplit__lead">{{ np.lead }}</p>
+    <dl class="asplit__list">
+      {% for st in np.steps %}<div><dt>{{ st.h }}</dt><dd>{{ st.p }}</dd></div>{% endfor %}
+    </dl>
+    <!-- TODO owner: confirm the first-visit steps, the usual length of a first appointment and anything else to bring (content/for-patients.yaml). -->
+    <p class="alinks"><a class="alink" href="/for-patients/#new-patients">Patient information</a></p>
+  </div>
+  <div class="asplit__img">{{ picture("a-tx-visit", "(min-width: 992px) 50vw, 100vw") }}</div>
+</section>
+
+<section class="agrid" aria-labelledby="probs-h">
+  <div class="awrap">
+    <div class="agrid__head" data-reveal>
+      <h2 id="probs-h" class="ah2">{{ home.problems.heading }}</h2>
+      <p>{{ home.problems.intro }}</p>
+    </div>
+    <ul class="agrid__list">
+      {% for tl in home.problems.tiles %}{% set tr = nav.treatments | selectattr("slug", "equalto", tl.slug) | first %}
+      <li data-reveal>
+        <a class="atile" href="{{ tr.href }}">
+          <span class="atile__img">{{ picture(tl.image, "(min-width: 992px) 30vw, (min-width: 600px) 45vw, 100vw", alt="") }}</span>
+          <h3 class="atile__h">{{ tl.heading }}</h3>
+          <span class="atile__p">{{ tl.text }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="afaq" aria-labelledby="faq-h">
+  <div class="awrap afaq__in">
+    <h2 id="faq-h" class="ah2" data-reveal>{{ h.faq_heading }}</h2>
+    <div class="afaq__list" data-reveal>
       {% for qa in h.faqs %}
-      <details class="acc">
-        <summary><h3 class="h4">{{ qa.q }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
-        <div class="acc__body"><p>{{ qa.a | tbc }}</p></div>
+      <details class="afaq__item">
+        <summary><h3 class="afaq__q">{{ qa.q }}</h3><span class="afaq__ico" aria-hidden="true"></span></summary>
+        <div class="afaq__a"><p>{{ qa.a | tbc }}</p></div>
       </details>
       {% endfor %}
     </div>
   </div>
 </section>
 
-{% include "_visit.html" %}
+<section class="acta" aria-labelledby="cta-h">
+  <div class="awrap acta__in" data-reveal>
+    <h2 id="cta-h" class="ah2">Not sure which treatment you need?</h2>
+    <p>You don't need to know before you come. Book a consultation and we'll talk you through the options.</p>
+    <p class="alinks"><a class="alink" href="{{ book_href() }}" data-event="booking_click">Book a consultation</a><a class="alink" href="{{ tel(site.phone) }}" data-event="call_click">Call {{ site.phone_display }}</a></p>
+  </div>
+</section>
 {% endblock %}

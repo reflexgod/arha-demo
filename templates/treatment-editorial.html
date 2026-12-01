@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href %}
+{# Treatment page, editorial (Dec 2026): full-bleed hero with the title bottom-left; a quiet intro with a pull quote (a real
+   Google review, word for word); a full-bleed photo band with the benefits; two image + text pairs; the steps over
+   full-height photo columns (no numbering); a greyscale "see all" strip; the FAQ accordion; a calm dark CTA band.
+   All copy is the approved treatment copy (content/treatments/<slug>.yaml); `t.editorial` only arranges it. #}
+{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/{{ t.editorial.hero }}-m-480.avif 480w, /static/img/{{ t.editorial.hero }}-m-800.avif 800w" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/{{ t.editorial.hero }}-960.avif 960w, /static/img/{{ t.editorial.hero }}-1440.avif 1440w, /static/img/{{ t.editorial.hero }}-1920.avif 1920w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
+{% block body_class %}page-treatment ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
+{% block main %}
+{% set a = t.editorial %}
+{% set sec = {} %}{% for s in t.sections %}{% if s.label not in sec %}{% set _ = sec.update({s.label: s}) %}{% endif %}{% endfor %}
+<section class="ahero" aria-labelledby="hero-h">
+  <div class="ahero__img">{{ picture(a.hero, "100vw", eager=True, mobile=a.hero ~ "-m") }}</div>
+  <div class="ahero__text">
+    <h1 id="hero-h" class="ahero__h">{{ t.h1 }}</h1>
+    <p class="ahero__p">{{ a.hero_line }}</p>
+    <p class="alinks"><a class="alink" href="{{ book_href(t.slug) }}" data-event="booking_click">Book a consultation</a></p>
+  </div>
+</section>
+{% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
+
+{# quiet intro + pull quote #}
+{% set qr = (reviews.featured | selectattr("name", "equalto", a.get("quote_review", "")) | list) if reviews else [] %}
+<section class="aintro" aria-labelledby="intro-h">
+  <div class="awrap aintro__grid{% if not qr %} aintro__grid--solo{% endif %}">
+    <div data-reveal>
+      <h2 id="intro-h" class="ah2">{{ a.intro_h2 }}</h2>
+      <p>{{ t.answer | tbc }}</p>
+      <p>{{ t.statement_p | tbc }}</p>
+    </div>
+    {% if qr %}{% set r = qr[0] %}{% set sp = r.name.split() %}
+    <figure class="aquote" data-reveal>
+      <blockquote><p>“{{ r.pull }}”</p></blockquote>
+      <figcaption>{{ sp[0] | capitalize }}{% if sp | length > 1 %} {{ sp[-1][0] | upper }}.{% endif %}, Google review</figcaption>
+    </figure>
+    {% endif %}
+  </div>
+</section>
+
+{# full-bleed photo band: why we recommend implants #}
+{% set b = sec[a.band.section] %}
+<section class="aband aband--photo" aria-labelledby="band-h">
+  <div class="aband__img">{{ picture(a.band.image, "100vw", mobile=a.band.image ~ "-m") }}</div>
+  <div class="aband__text" data-reveal>
+    <h2 id="band-h" class="ah2">{{ b.heading }}</h2>
+    <div class="aband__body">{{ b.body | tbc }}</div>
+  </div>
+</section>
+
+{# image + text pairs #}
+<section class="apairs" aria-label="About dental implants">
+  <div class="awrap apairs__grid">
+    {% for pr in a.pairs %}{% set s = sec[pr.section] %}
+    <article class="apair" data-reveal>
+      <div class="apair__img">{{ picture(pr.image, "(min-width: 992px) 46vw, 100vw") }}</div>
+      <div class="apair__box">
+        <h2 class="ah3">{{ s.heading }}</h2>
+        {{ s.body | tbc }}
+        <p class="alinks"><a class="alink alink--ink" href="{{ pr.link.href }}">{{ pr.link.label }}</a></p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+{# steps over full-height photo columns (no numbering) #}
+<section class="asteps" aria-labelledby="steps-h">
+  <div class="awrap asteps__head" data-reveal>
+    <h2 id="steps-h" class="ah2">{{ a.steps_h2 }}</h2>
+    <p>{{ a.steps_intro | tbc }}</p>
+  </div>
+  <ul class="asteps__list asteps__list--{{ a.steps | length }}">
+    {% for st in a.steps %}
+    <li class="astep" data-reveal>
+      <div class="astep__img">{{ picture(st.image, "(min-width: 992px) 25vw, 100vw") }}</div>
+      <div class="astep__text">
+        <h3 class="ah3">{{ st.heading }}</h3>
+        <p>{{ st.text }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{# greyscale "see all" strip #}
+<section class="agrid agrid--strip" aria-labelledby="rel-h">
+  <div class="awrap">
+    <div class="agrid__head" data-reveal>
+      <h2 id="rel-h" class="ah2">Related treatments</h2>
+      <p>Implants are often planned together with these treatments.</p>
+    </div>
+    <ul class="agrid__list agrid__list--3">
+      {% for rl in a.related %}{% set tr = nav.treatments | selectattr("slug", "equalto", rl.slug) | first %}
+      <li data-reveal>
+        <a class="atile atile--sq" href="{{ tr.href }}">
+          <span class="atile__img">{{ picture(rl.image, "(min-width: 992px) 30vw, 100vw", alt="") }}</span>
+          <h3 class="atile__h">{{ tr.label }}</h3>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="agrid__more" data-reveal><a class="alink alink--ink" href="/treatments/">See all treatments</a></p>
+  </div>
+</section>
+
+{# FAQ accordion #}
+{% set base_faqs = [] %}{% for s in t.sections if s.get("faqs") %}{% for qa in s.faqs %}{% set _ = base_faqs.append(qa) %}{% endfor %}{% endfor %}
+<section class="afaq" aria-labelledby="faq-h">
+  <div class="awrap afaq__in">
+    <h2 id="faq-h" class="ah2" data-reveal>{{ a.faq_h2 }}</h2>
+    <div class="afaq__list" data-reveal>
+      {% for qa in a.get("faqs_before", []) + base_faqs + a.get("faqs_after", []) %}
+      <details class="afaq__item">
+        <summary><h3 class="afaq__q">{{ qa.q }}</h3><span class="afaq__ico" aria-hidden="true"></span></summary>
+        <div class="afaq__a">{% if qa.a.startswith("<") %}{{ qa.a | tbc }}{% else %}<p>{{ qa.a | tbc }}</p>{% endif %}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# investment, in three quiet columns #}
+<section class="aglance" aria-labelledby="glance-h">
+  <div class="awrap">
+    <h2 id="glance-h" class="ah3" data-reveal>Investment</h2>
+    <dl class="aglance__list" data-reveal>
+      <div><dt>Time</dt><dd>{{ t.glance.time | tbc }}</dd></div>
+      <div><dt>Price</dt><dd>{{ t.glance.fee | tbc }}</dd></div>
+      <div><dt>Payment options</dt><dd>{{ t.glance.payment | tbc }}</dd></div>
+    </dl>
+    <p class="alinks" data-reveal><a class="alink alink--ink" href="/for-patients/#fee-guide">See the fee guide</a></p>
+  </div>
+</section>
+
+{# calm dark CTA band #}
+<section class="acta" aria-labelledby="cta-h">
+  <div class="awrap acta__in" data-reveal>
+    <h2 id="cta-h" class="ah2">{{ t.cta.heading }}</h2>
+    <p>{{ t.cta.text }}</p>
+    <p class="alinks"><a class="alink" href="{{ book_href(t.slug) }}" data-event="booking_click">Book a consultation</a><a class="alink" href="{{ tel(site.phone) }}" data-event="call_click">Call {{ site.phone_display }}</a></p>
+  </div>
+</section>
+{% endblock %}

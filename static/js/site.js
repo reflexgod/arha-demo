@@ -266,7 +266,7 @@
   (function () {
     var bar = null, mq = window.matchMedia ? matchMedia("(min-width: 992px)") : null;
     var lastY = window.scrollY, ticking = false;
-    function pick() { if (bar) bar.classList.remove("is-stuck", "is-away"); bar = $(mq && mq.matches ? ".navstrip" : ".hdr"); }
+    function pick() { if (bar) bar.classList.remove("is-stuck", "is-away"); bar = $(".ahdr"); }
     function update() {
       ticking = false; if (!bar) return;
       var prev = bar.previousElementSibling, top = prev ? prev.getBoundingClientRect().bottom + window.scrollY : 0;  // where the bar sits before it sticks
@@ -341,7 +341,7 @@
   var callbar = $("[data-callbar]");
   if (callbar) {
     // also hidden over [data-callbar-hide] blocks (the trip planner has its own buttons at the bottom of the screen)
-    var first = $("[data-callbar-first]") || $("#main > section"), foot = $(".ftr"), seen = [];
+    var first = $("[data-callbar-first]") || $("#main > section"), foot = $(".aftr"), seen = [];
     var watched = [first, foot].concat($$("[data-callbar-hide]")).filter(Boolean);
     if (!("IntersectionObserver" in window) || !first) callbar.classList.add("is-shown");
     else {
@@ -552,14 +552,14 @@
       fab.classList.toggle("is-docked", !!(callBar && callBar.classList.contains("is-shown")));
       if (!show && isOpen) setOpen(false);
     };
-    var heroEl = $("[data-callbar-first]") || $("#main > section"), ftrEl = $(".ftr");
+    var heroEl = $("[data-callbar-first]") || $("#main > section"), ftrEl = $(".aftr");
     if ("IntersectionObserver" in window) {
       if (heroEl) new IntersectionObserver(function (en) {
         // past the hero = its bottom has gone above the top of the screen
         pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; syncFab();
       }).observe(heroEl); else pastHero = true;
       // hidden over the footer and over the dark "Get ready to smile" map band (keeps the map label clear)
-      var covers = $$(".ftr, .loc--dark"), hits = new Map();
+      var covers = $$(".aftr, .loc--dark, .aband--dark"), hits = new Map();
       if (covers.length) {
         var co = new IntersectionObserver(function (en) {
           en.forEach(function (x) { hits.set(x.target, x.isIntersecting); });

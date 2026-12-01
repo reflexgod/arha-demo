@@ -12,10 +12,10 @@
 {# reason (optional): pre-fills the booking message, e.g. the floating "free Invisalign consult" button (site.js) #}
 {% macro book_href(treatment="", reason="") %}/contact/{% if treatment or reason %}?{% endif %}{% if treatment %}treatment={{ treatment }}{% endif %}{% if treatment and reason %}&amp;{% endif %}{% if reason %}reason={{ reason }}{% endif %}#book{% endmacro %}
 
-{% macro logo(cls="logo", href="/") %}
+{% macro logo(cls="logo", href="/", tone="light") %}
 {# Wordmark only (owner's change list, Dec 2026: no seal). Left-aligned lockup from tools/logo.py --header-only. #}
 <a class="{{ cls }}" href="{{ href }}">
-  <img class="logo__word" src="/static/brand/logo-header-light.svg" width="1791" height="586" alt="{{ site.name }}">
+  <img class="logo__word" src="/static/brand/logo-header-{{ tone }}.svg" width="1791" height="586" alt="{{ site.name }}">
 </a>
 {% endmacro %}
 

@@ -8,6 +8,8 @@ why:
   lead: >-
     Arha Dental Care is Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by Dr. Nikhil V. Jain,
     prosthodontist and implantologist and an ITI Scholar (London). Every option is explained clearly, so you can decide at your own pace.
+  # editorial hero (Dec 2026): the one line under the title, from the lead above.
+  hero_line: "Every option is explained clearly, so you can decide at your own pace."
   # Each point is a confirmed fact. {rating}, {count} and {hours} are filled from the data files by the template.
   points:
     - "A prosthodontist, the specialist in restoring and replacing teeth, plans every implant, crown and full-mouth treatment."

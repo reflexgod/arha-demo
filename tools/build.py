@@ -384,7 +384,7 @@ def more_pages():
     fp = load("for-patients.yaml")
     pages = [
         {"path": "/treatments/", "template": "hub.html", "title": hub["title"], "description": hub["description"],
-         "crumbs": [("Home", "/"), ("Explore treatments", "/treatments/")], "h": hub, "og_image": "/static/img/hub-implants-1080.jpg",
+         "crumbs": [("Home", "/"), ("Explore treatments", "/treatments/")], "h": hub, "fp": fp, "home": load("home.yaml"), "og_image": "/static/img/hub-implants-1080.jpg",
          "schema_fn": lambda p: [org_node(), breadcrumb_node(p["crumbs"]), faq_node(p["h"]["faqs"])]},
         {"path": "/for-patients/", "template": "for_patients.html", "title": fp["title"], "description": fp["description"],
          "crumbs": [("Home", "/"), ("For patients", "/for-patients/")], "fp": fp, "og_image": f"/static/img/{fp['hero']}-1080.jpg",
