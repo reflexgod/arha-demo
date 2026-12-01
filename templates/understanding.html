@@ -2,11 +2,15 @@
 {% from "_macros.html" import icon, book_href %}
 {% block body_class %}page-understand{% endblock %}
 {% block main %}
-<section class="phead">
-  <div class="wrap">
-    <h1>{{ x.h1 }}</h1>
-    <p>{{ x.intro }}</p>
-    <ul class="chips">{% for tr in x.treatments %}<li><a class="pill" href="#{{ tr.id }}">{{ tr.heading }}</a></li>{% endfor %}</ul>
+<section class="undhero" aria-labelledby="und-h">
+  <div class="undhero__band">
+    <div class="wrap">
+      <h1 id="und-h">{{ x.h1 }}</h1>
+    </div>
+  </div>
+  <div class="wrap undhero__intro">
+    <p class="undhero__lead" data-reveal>{{ x.intro }}</p>
+    <ul class="chips" data-reveal>{% for tr in x.treatments %}<li><a class="pill" href="#{{ tr.id }}">{{ tr.heading }}</a></li>{% endfor %}</ul>
   </div>
 </section>
 {# Polish round (Dec 2026): one calm accordion per treatment (the reference's layout), first one open. The chips above jump

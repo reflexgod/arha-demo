@@ -127,6 +127,10 @@ images:
   - {name: tx-touch, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg, ratio: [4, 5], focus: [0.62, 0.5], widths: [640, 960], alt: "Reception at Arha Dental Care, with the Arha logo on the marble wall"}
   - {name: tx-band, kind: real, src: assets/img/arha-dental-care-reception-desk-1080.jpg, ratio: [4, 3], focus: [0.5, 0.5], widths: [640, 960], alt: "The reception desk at Arha Dental Care, Peddar Road"}
   - {name: home-services, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg, ratio: [4, 5], focus: [0.55, 0.5], widths: [480, 720, 960], alt: "A treatment room at Arha Dental Care, Peddar Road, with the dental chair beside the planning desk"}
+  # Pediatric page rows (fidelity pass, 1 Dec 2026): licensed stock of models, never shown as Arha's patients; no clinic equipment in frame.
+  - {name: kids-row-first, kind: stock, src: src-assets/stock/v5/ed-cta-kids.jpg, ratio: [4, 5], focus: [0.5, 0.45], widths: [480, 720, 960], alt: "A mother hugging her smiling young daughter outdoors"}
+  - {name: kids-row-ortho, kind: stock, src: src-assets/stock/v5/in-kids-card.jpg, ratio: [4, 5], focus: [0.5, 0.45], widths: [480, 720, 960], alt: "A boy smiling and pointing to the gap where a baby tooth was"}
+  - {name: kids-row-tips, kind: stock, src: src-assets/stock/v5/in-cta-kids.jpg, ratio: [4, 5], focus: [0.5, 0.42], widths: [480, 720, 960], alt: "A little girl with curly hair laughing"}
 videos:
   # Home: first treatment card, click-to-play, muted. Arha's own footage (IMG_2303, walk-through filmed in the clinic):
   # 31-39.4 s = treatment chair and unit, then the wall screen showing a digital dental scan; 4:3 band (16 Nov: every card

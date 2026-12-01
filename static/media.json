@@ -1253,6 +1253,48 @@
     5
    ],
    "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
+  },
+  "kids-row-first": {
+   "kind": "stock",
+   "alt": "A mother hugging her smiling young daughter outdoors",
+   "widths": [
+    480,
+    720,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/v5/ed-cta-kids.jpg"
+  },
+  "kids-row-ortho": {
+   "kind": "stock",
+   "alt": "A boy smiling and pointing to the gap where a baby tooth was",
+   "widths": [
+    480,
+    720,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/v5/in-kids-card.jpg"
+  },
+  "kids-row-tips": {
+   "kind": "stock",
+   "alt": "A little girl with curly hair laughing",
+   "widths": [
+    480,
+    720,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/v5/in-cta-kids.jpg"
   }
  },
  "videos": {

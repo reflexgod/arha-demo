@@ -575,6 +575,20 @@
   openHash(); window.addEventListener("hashchange", openHash);
 
   /* ---------------------------------------------------------- before/after drag slider (case pages) */
+  /* case close-ups: one BEFORE/AFTER pair at a time, arrows step through them (without JS every pair shows) */
+  $$("[data-pairs]").forEach(function (sec) {
+    var pairs = $$("[data-pair]", sec), n = $("[data-pair-n]", sec), i = 0;
+    if (pairs.length < 2) return;
+    sec.classList.add("is-paged");
+    var show = function (k) {
+      i = (k + pairs.length) % pairs.length;
+      pairs.forEach(function (p, j) { p.hidden = j !== i; p.classList.toggle("is-on", j === i); });
+      if (n) n.textContent = i + 1;
+    };
+    $("[data-pair-prev]", sec).addEventListener("click", function () { show(i - 1); });
+    $("[data-pair-next]", sec).addEventListener("click", function () { show(i + 1); });
+    show(0);
+  });
   $$("[data-ba]").forEach(function (box) {
     var r = $(".baslider__range", box);
     var set = function () { box.style.setProperty("--pos", r.value + "%"); };

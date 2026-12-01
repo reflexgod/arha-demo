@@ -2,13 +2,13 @@
 {% from "_macros.html" import icon, book_href %}
 {% block body_class %}page-hub{% endblock %}
 {% block main %}
-<section class="hubhead phead">
+<section class="hubhead hubhead--dark phead">
   <div class="wrap">
     <h1>{{ h.h1 }}</h1>
     {% for p in h.intro %}<p>{{ p | tbc }}</p>{% endfor %}
     <div class="btns">
-      <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book a consultation {{ icon("right") }}</a>
-      <a class="btn" href="{{ tel(site.phone) }}">Call us now {{ icon("right") }}</a>
+      <a class="btn btn--light" href="{{ book_href() }}" data-event="booking_click">Book a consultation {{ icon("right") }}</a>
+      <a class="btn btn--light" href="{{ tel(site.phone) }}">Call us now {{ icon("right") }}</a>
     </div>
   </div>
 </section>

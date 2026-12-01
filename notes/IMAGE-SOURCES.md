@@ -18,7 +18,7 @@ not graded. Files: AVIF + WebP + JPEG at each listed width, served with content-
 **Checks:** no stock file is used by two slots (the generator fails if one is). Every face and head was checked in frame
 at 1440, 768 and 390 px (`tools/qa/crops.py` contact sheets, by eye).
 
-## Stock (39)
+## Stock (42)
 
 | Slot | Photographer | Source | Licence | Alt text |
 |---|---|---|---|---|
@@ -61,8 +61,11 @@ at 1440, 768 and 390 px (`tools/qa/crops.py` contact sheets, by eye).
 | `prob-fillings` | Ozkan Guner | https://unsplash.com/photos/close-up-of-a-persons-mouth-lQNl2Vdn0fs | Unsplash License | Back teeth with old silver (amalgam) fillings |
 | `prob-gums` | Ozkan Guner | https://unsplash.com/photos/a-persons-mouth-with-teeth-bPlnHzLw_Mw | Unsplash License | A dentist checking red, inflamed gums with a probe |
 | `prob-crowns` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-snowman-j-9ThYuNIHM | Unsplash License | Metal-ceramic crowns on a dental model, with dark edges at the gum line |
+| `kids-row-first` | Abhi Sathvik | https://unsplash.com/photos/a-mother-and-daughter-share-a-loving-embrace-rHbqGCFvzEY | Unsplash License | A mother hugging her smiling young daughter outdoors |
+| `kids-row-ortho` | setengah limasore | https://unsplash.com/photos/a-boy-shows-off-his-missing-tooth-DNKGiUUoVkc | Unsplash License | A boy smiling and pointing to the gap where a baby tooth was |
+| `kids-row-tips` | Mohammed Nabeel | https://unsplash.com/photos/a-little-girl-with-a-smile-on-her-face-fThGa5d1Ri0 | Unsplash License | A little girl with curly hair laughing |
 
-## Arha's own photos and video (34)
+## Arha's own photos and video (54)
 
 | Slot | Source file | Origin | Rights |
 |---|---|---|---|
@@ -97,9 +100,74 @@ at 1440, 768 and 390 px (`tools/qa/crops.py` contact sheets, by eye).
 | `tech-desk` | `assets/img/arha-dental-care-consultation-desk-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `tech-steriliser` | `assets/img/arha-dental-care-steriliser-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `tech-instruments` | `assets/img/arha-dental-care-equipment-counter-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
-| `tech-scan` | `assets/img/arha-dental-care-scan-screen-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `standin-dr-nikhil-jain-card` | `assets/img/arha-dental-care-sign-board-phone-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `standin-dr-vasant-jain-card` | `assets/img/arha-dental-care-sign-board-phone-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `standin-dr-nikhil-jain-portrait` | `assets/img/arha-dental-care-sign-board-phone-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `standin-dr-vasant-jain-portrait` | `assets/img/arha-dental-care-sign-board-phone-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `work-implants` | `assets/img/arha-dental-care-operatory-chair-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `work-smile` | `assets/img/arha-dental-care-scan-screen-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `work-fmr` | `assets/img/arha-dental-care-consultation-desk-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-intro` | `assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-xray` | `assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-planning` | `assets/img/dental-operatory-arha-dental-care-peddar-road-04-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-screen` | `assets/img/arha-dental-care-scan-screen-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-room` | `assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-daylight` | `assets/img/arha-dental-care-chair-window-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-unit` | `assets/img/arha-dental-care-delivery-unit-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-steriliser` | `assets/img/arha-dental-care-steriliser-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-sterile-room` | `assets/img/autoclave-pantry-equipment-arha-dental-care-mumbai-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-instruments` | `assets/img/dental-dentistry-equipment-arha-dental-care-mumbai-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-lounge` | `assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-touch` | `assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tx-band` | `assets/img/arha-dental-care-reception-desk-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `home-services` | `assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `home-film` | `src-assets/IMG_2303.MOV` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `practice-tour` | `src-assets/IMG_2303.MOV` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+
+## Replaced on 1 Dec 2026 (owner follow-up; compared with 4d4cb13)
+
+| Slot | Before | Now | Alt text now |
+|---|---|---|---|
+| `home-card-fmr` | Leo_Visions, https://unsplash.com/photos/a-woman-in-a-shawl-is-talking-to-another-woman-uPxjncijudM | Christian Buehner, https://unsplash.com/photos/smiling-man-with-glasses-and-beard-portrait-DItYlc26zVI | A smiling man with curly hair, a beard and round glasses |
+| `home-card-kids` | setengah limasore, https://unsplash.com/photos/a-boy-shows-off-his-missing-tooth-DNKGiUUoVkc | azra melek, https://www.pexels.com/photo/40706578/ | A young girl grinning with her hands on her head |
+| `hero-implants` | Ashwini Chaudhary(Monty), https://unsplash.com/photos/smiling-woman-in-white-button-up-shirt-FKKh90ufXfo | Moe Magners, https://www.pexels.com/photo/5335295/ | A smiling older woman with white hair against a light grey studio backdrop |
+| `hero-fmr` | The Unmistakables, https://unsplash.com/photos/a-man-and-a-woman-sitting-on-a-couch-KT-msulBvtg | BOOM 💥 Photography, https://www.pexels.com/photo/12644998/ | A smiling older woman with short grey hair in a teal top |
+| `hero-rct` | SoyBreno, https://unsplash.com/photos/a-woman-getting-her-teeth-checked-by-a-dentist-z8BIWPwV3zo | Dennis Kemmerling, https://www.pexels.com/photo/31863054/ | A relaxed, smiling woman with long dark hair |
+| `hero-kids` | Yogendra Singh, https://unsplash.com/photos/woman-in-blue-long-sleeve-shirt-carrying-girl-in-blue-denim-jacket--ByDh99Sfww | RDNE Stock project, https://www.pexels.com/photo/6182755/ | A young girl with a bob haircut and a gap-toothed smile |
+| `cta-implants` | Faraz Ghori, https://unsplash.com/photos/a-man-with-a-mustache-and-a-white-shirt-ZrdfMqs9tJ4 | `src-assets/dental-implant-equipment-arha-dental-care-mumbai.jpeg` | The panoramic X-ray unit at Arha Dental Care |
+| `cta-fmr` | Massimo Zanardi Landi, https://unsplash.com/photos/a-man-smiling-for-the-camera-UB3W9g-bJLM | `assets/img/arha-dental-care-reception-desk-1080.jpg` | The reception desk at Arha Dental Care, Peddar Road |
+| `cta-rct` | Mahir Velani, https://unsplash.com/photos/a-man-wearing-glasses-and-a-plaid-shirt-cZxNs7ZS1O0 | `assets/img/arha-dental-care-operatory-laptop-1080.jpg` | A treatment room at Arha Dental Care |
+| `cta-kids` | LJ, https://unsplash.com/photos/smiling-girl-standing-near-wall-jhu22nvxxCw | Anna Shvets, https://www.pexels.com/photo/3905793/ | A young boy with fair hair grinning |
+| `hero-dentures` | Anil Sharma, https://unsplash.com/photos/a-woman-in-a-yellow-shirt-and-a-pink-and-white-checkered-sari-tmyF9jQ6Ff0 | Alex Green, https://www.pexels.com/photo/6625732/ | A smiling woman in her sixties with fair wavy hair, on a pale backdrop |
+| `hero-missing-teeth` | Wilfred Sequeira, https://unsplash.com/photos/close-up-photo-of-man-in-white-shirt-smiling-while-taking-photo-tXNjCm4bN8Y | Samuel Yongbo Kwon, https://unsplash.com/photos/a-man-with-a-beard-and-a-blue-shirt-uHwT183HKSw | A smiling man with a short beard in a denim shirt |
+| `hero-teeth-whitening` | Othman El Marzak, https://unsplash.com/photos/a-close-up-of-a-person-with-a-smile-on-their-face-P4VXFXKyOQM | bishenova, https://www.pexels.com/photo/35696288/ | A young woman with long dark hair and a bright smile |
+| `hero-smile-design` | Arnab De, https://unsplash.com/photos/a-smiling-woman-sitting-at-a-table-with-a-laptop-s7PbPYb5w7k | Jean-Paul Wright, https://www.pexels.com/photo/8069910/ | A young woman with long fair hair smiling |
+| `hero-gum-care` | SoyBreno, https://unsplash.com/photos/a-woman-getting-her-teeth-brushed-by-a-dentist-7n50uixCBV8 | Marcus Aurelius, https://www.pexels.com/photo/9788575/ | A young woman brushing her teeth |
+| `hero-aligners` | Harold Hisona, https://unsplash.com/photos/woman-adjusting-clear-dental-aligners-on-teeth-uTUsnv_UCSQ | nrd, https://unsplash.com/photos/person-laughing-in-blue-shirt-y3kC_7Qhmjk | A young adult with a wide, open smile |
+| `cta-dentures` | Ajay Thakur, https://unsplash.com/photos/a-man-with-a-red-turban-is-posing-for-a-picture-eoMCmOmW0SI | PodMatch, https://unsplash.com/photos/a-smiling-man-poses-for-the-camera-sNuQ3EhnfYQ | A smiling man in a dark short-sleeved shirt against a white wall |
+| `cta-missing-teeth` | Yogendra Singh, https://unsplash.com/photos/man-in-black-suit-jacket-smiling-HrpYHchKb5Y | Anna Tarazevich, https://www.pexels.com/photo/4928703/ | A woman with her hair tied back, laughing, in a black T-shirt |
+| `cta-teeth-whitening` | manish_ jadhav_photography05, https://unsplash.com/photos/woman-wearing-traditional-nose-ring-VHTZ4x8TmKE | Carlos Gil, https://unsplash.com/photos/a-man-with-his-arms-crossed-smiling-S4CXgCbs9BE | A smiling bearded man in a white T-shirt |
+| `cta-smile-design` | Pargat Dhillon, https://unsplash.com/photos/woman-in-black-leather-jacket-smiling-DmGzwwuLPG8 | Derick McKinney, https://unsplash.com/photos/man-in-gray-polo-shirt-smiling-QuwQYDBI6sI | A young man with fair hair smiling broadly |
+| `cta-gum-care` | Athul Krishna, https://unsplash.com/photos/a-woman-wearing-glasses-is-smiling-and-holding-a-cell-phone-WWa5JkR6HaU | Wenny Chen, https://unsplash.com/photos/a-woman-holding-a-toothbrush-in-her-right-hand-u7qidb2tNDA | A young woman with fair hair holding a toothbrush, smiling |
+| `cta-aligners` | Matthew Tkocz, https://unsplash.com/photos/person-holding-bubbles-q697-Akhwkc | Elena Golubeva, https://unsplash.com/photos/young-man-in-a-peach-polo-shirt-smiling-CEwGm-PCgOM | A young man in a pink polo shirt smiling |
+| `cta-emergency` | Naim Ahmed, https://unsplash.com/photos/man-wearing-blue-and-yellow-floral-scarf-tD6fOGWessk | `assets/img/arha-dental-care-planning-room-1080.jpg` | The consultation room at Arha Dental Care |
+| `hub-implants` | Kashish Jain, https://unsplash.com/photos/a-person-pointing-at-another-man--sxso1V_8-o | Lucas Calloch, https://unsplash.com/photos/a-man-with-a-beard-smiling-at-the-camera-jhIAP6Le4OY | A smiling man with a short beard in a white T-shirt |
+| `hub-restorative` | Ranjana Rajput, https://unsplash.com/photos/a-man-and-a-woman-sitting-next-to-each-other-EMKM2qkIzRg | Kaboompics.com, https://www.pexels.com/photo/8107620/ | A smiling woman with curly dark hair and thin-framed glasses |
+| `hub-cosmetic` | Pranav Kumar Jain, https://unsplash.com/photos/selective-focus-photography-of-smiling-woman-wearing-red-shirt-afve0fsW7Fw | Ionela Mat, https://unsplash.com/photos/a-woman-posing-for-a-picture-in-a-white-shirt-mXFcQsECFWw | A smiling young woman resting her chin on her hand |
+| `hub-children` | Nilanka Kariyawasam, https://unsplash.com/photos/a-family-posing-for-a-picture-AKk37Avu6o8 | Jessica Pope, https://www.pexels.com/photo/20759603/ | A young boy in a blue shirt grinning |
+| `hero-childrens-orthodontics` | Nehal Patel, https://unsplash.com/photos/boy-in-black-and-white-striped-shirt-aho7nVdauuc | Bruno Curly, https://www.pexels.com/photo/12743818/ | A girl of about ten with long brown hair smiling |
+| `cta-childrens-orthodontics` | Ozkan Guner, https://unsplash.com/photos/close-up-of-a-persons-mouth-YKqYvUYzw0w | KoolShooters, https://www.pexels.com/photo/7330622/ | A girl with long dark hair laughing |
+| `blog-implant-timeline` | Sai Nigham, https://unsplash.com/photos/a-boy-and-man-smile-together-for-a-photo-Wpjdzp6IYRk | George Dagerotip, https://unsplash.com/photos/a-person-smiling-for-the-camera-pTHEQXiz0Ks | A woman with a dark bob haircut and a wide smile |
+| `blog-implant-vs-bridge` | Calvin christian, https://unsplash.com/photos/man-with-hand-on-womens-shoulder-Xcg9mkJRwpU | Kaboompics.com, https://www.pexels.com/photo/8558897/ | A smiling woman in her sixties with auburn hair and round glasses |
+| `blog-implant-aftercare` | Rupinder Singh, https://unsplash.com/photos/a-woman-sitting-at-a-table-looking-at-her-cell-phone-Wkp0U_iHF5g | DIEGO SÁNCHEZ, https://unsplash.com/photos/woman-in-white-satin-halter-top-0ZyDJJyzH14 | A smiling woman with sleek dark hair on a grey studio backdrop |
+| `blog-implants-right-for-me` | rajat sarki, https://unsplash.com/photos/man-in-blue-dress-shirt-and-woman-in-yellow-and-green-sari-dress-77ooeCGz8J4 | Tima Miroshnichenko, https://www.pexels.com/photo/8727477/ | Close portrait of a smiling older woman with short fair hair |
+| `blog-root-canal` | Pratik Mohapatra, https://unsplash.com/photos/a-person-smiling-for-the-camera-0OIdQOWiFww | Maxwell Araujo, https://www.pexels.com/photo/23285900/ | A smiling woman with dark hair pulled back, on a light grey backdrop |
+| `blog-child-first-visit` | Vivek Kumar, https://unsplash.com/photos/woman-and-child-laughing-on-sofa-a-_1PPjnbUg | cottonbro studio, https://www.pexels.com/photo/4709845/ | A young girl laughing, showing a gap where a baby tooth was |
+| `blog-implant-cost` | Abrar Mohd, https://unsplash.com/photos/couple-reading-a-book-together-on-a-couch-6UUIsN2hIGA | cottonbro studio, https://www.pexels.com/photo/7225159/ | A smiling older woman in a cream roll-neck jumper, in soft window light |
+
+New slots: `fp-kids` (Andrea Piacquadio, https://www.pexels.com/photo/5067133/); `fp-smile` (`assets/img/arha-dental-care-planning-room-1080.jpg`); `home-360` (`assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg`); `prob-chipped` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-persons-mouth-MwVyhJ-HraA); `prob-yellow` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-persons-mouth-X7smMpe1CDE); `prob-gaps` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-persons-mouth-enO4DQOQu7k); `prob-fillings` (Ozkan Guner, https://unsplash.com/photos/close-up-of-a-persons-mouth-lQNl2Vdn0fs); `prob-gums` (Ozkan Guner, https://unsplash.com/photos/a-persons-mouth-with-teeth-bPlnHzLw_Mw); `prob-crowns` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-snowman-j-9ThYuNIHM); `tech-xray` (`assets/img/arha-dental-care-xray-room-1080.jpg`); `tech-chair` (`assets/img/arha-dental-care-chair-window-1080.jpg`); `tech-desk` (`assets/img/arha-dental-care-consultation-desk-1080.jpg`); `tech-steriliser` (`assets/img/arha-dental-care-steriliser-1080.jpg`); `tech-instruments` (`assets/img/arha-dental-care-equipment-counter-1080.jpg`); `standin-dr-nikhil-jain-card` (`assets/img/arha-dental-care-sign-board-phone-1920.jpg`); `standin-dr-vasant-jain-card` (`assets/img/arha-dental-care-sign-board-phone-1920.jpg`); `standin-dr-nikhil-jain-portrait` (`assets/img/arha-dental-care-sign-board-phone-1920.jpg`); `standin-dr-vasant-jain-portrait` (`assets/img/arha-dental-care-sign-board-phone-1920.jpg`); `work-implants` (`assets/img/arha-dental-care-operatory-chair-1080.jpg`); `work-smile` (`assets/img/arha-dental-care-scan-screen-1080.jpg`); `work-fmr` (`assets/img/arha-dental-care-consultation-desk-1080.jpg`); `tx-intro` (`assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg`); `tx-xray` (`assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg`); `tx-planning` (`assets/img/dental-operatory-arha-dental-care-peddar-road-04-1920.jpg`); `tx-screen` (`assets/img/arha-dental-care-scan-screen-1080.jpg`); `tx-room` (`assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg`); `tx-daylight` (`assets/img/arha-dental-care-chair-window-1080.jpg`); `tx-unit` (`assets/img/arha-dental-care-delivery-unit-1080.jpg`); `tx-steriliser` (`assets/img/arha-dental-care-steriliser-1080.jpg`); `tx-sterile-room` (`assets/img/autoclave-pantry-equipment-arha-dental-care-mumbai-1920.jpg`); `tx-instruments` (`assets/img/dental-dentistry-equipment-arha-dental-care-mumbai-1920.jpg`); `tx-lounge` (`assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg`); `tx-touch` (`assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg`); `tx-band` (`assets/img/arha-dental-care-reception-desk-1080.jpg`); `home-services` (`assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg`); `kids-row-first` (Abhi Sathvik, https://unsplash.com/photos/a-mother-and-daughter-share-a-loving-embrace-rHbqGCFvzEY); `kids-row-ortho` (setengah limasore, https://unsplash.com/photos/a-boy-shows-off-his-missing-tooth-DNKGiUUoVkc); `kids-row-tips` (Mohammed Nabeel, https://unsplash.com/photos/a-little-girl-with-a-smile-on-her-face-fThGa5d1Ri0).
+
+No slot kept its photo with a new crop.
 
 ## Replaced on 1 Dec 2026 (owner change list (Dec 2026); compared with bec15ec)
 

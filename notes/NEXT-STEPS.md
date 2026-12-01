@@ -4,6 +4,19 @@ Updated 1 Dec 2026 (owner's change list, section 00); first written 13 Nov 2026 
 Preview: https://arha-v5.pages.dev (Cloudflare Pages builds `python tools/build.py` -> `dist/` on every push to `v5`;
 noindexed).
 
+## 00000. 1 Dec 2026: owner review fixes + reference-fidelity pass, committed locally on v5, NOT pushed (wait for "ship")
+- Review fixes (3b01707): no gold W ornaments or logo tiles; doctor cards show the 107 sign cropped to each doctor's
+  name, profile heroes the whole sign (TODO: real portraits); compact map card in the Visit panel; plain uppercase labels;
+  blog meta under titles; affiliations hidden; gallery without an orphan; calm Our work page.
+- Fidelity pass: Technology = sticky group titles + large 4:3 clinic-photo cards, "Get in touch" form card, photo CTA band,
+  "Why it matters" list. Home = "Services we provide" list + photo, dark "New patients" band. Reviews = one featured review
+  (site.yaml reviews_spotlight) above the cards. Location = dark "Get ready to smile" split band with a dark static map.
+  Case template = Patient + story beside a tall face slider, stacked close-up pair with arrows, black "more" band with
+  greyscale thumbs (render with ARHA_CASES_DEMO=1). Understanding = rounded hero band. Pediatric = rounded hero, statement,
+  three alternating rows (licensed stock of models, never presented as patients). Treatments = dark navy intro band.
+- Side-by-sides: review/polish-dec/fidelity/. Lighthouse home mobile: 96-99 perf across runs (median 97-98, earlier
+  build 99 on the same machine), a11y 100, BP 100, CLS 0. SEO 69 = the preview's noindex.
+
 ## 0000. 1 Dec 2026: grouped main menu (owner: "very cluttered"), committed locally on v5, NOT pushed
 - **6 top-level items** (`main` in content/nav.yaml): About (About the founder, Our doctors, The practice, Gallery) ·
   Explore treatments (All treatments, Pediatric dentistry, Understanding your treatment) · Technology & innovation ·
