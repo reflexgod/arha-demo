@@ -1,30 +1,35 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon %}
-{% block body_class %}page-blog{% endblock %}
+{% from "_macros.html" import icon, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-h-blog") }}{% endblock %}
+{% block body_class %}page-blog ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
+{# Blog index, editorial look (stage 2, Dec 2026). Same content and order: heading, intro, Filter by topic (same
+   data-filter buttons, site.js), every article card (image, title, topic, minutes, excerpt, Read more), visit band. #}
 {% block main %}
-<section class="bloghead">
-  <div class="wrap">
-    <h1>{{ blog.h1 }}</h1>
-    <p>{{ blog.intro }}</p>
-  </div>
+{% call ed_hero("a-h-blog", blog.h1) %}{% endcall %}
+<section class="aintro" aria-label="Introduction">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap"><p class="estatement" data-reveal>{{ blog.intro }}</p></div>
 </section>
-<section class="blogidx" aria-label="Articles">
-  <div class="wrap blogidx__in">
-    <div class="blogidx__filter" role="group" aria-label="Filter articles by topic">
-      <p class="blogidx__filterlab">Filter by topic</p>
+<section class="eblog" aria-label="Articles">
+  <div class="awrap">
+    <div class="eblog__filter" role="group" aria-label="Filter articles by topic">
+      <p class="eblog__lab">Filter by topic</p>
       <ul>
-        <li><button class="chip is-on" type="button" aria-pressed="true" data-filter="">All articles</button></li>
-        {% for c in blog.categories %}<li><button class="chip" type="button" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button></li>{% endfor %}
+        <li><button class="efilter is-on" type="button" aria-pressed="true" data-filter="">All articles</button></li>
+        {% for c in blog.categories %}<li><button class="efilter" type="button" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button></li>{% endfor %}
       </ul>
     </div>
-    <div class="blogidx__cards">
+    <div class="eblog__cards">
       {% for b in posts %}
-      <article class="postcard" data-cat="{{ b.category }}" data-reveal>
-        <a class="postcard__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 1200px) 400px, (min-width: 768px) 45vw, 100vw", alt="") }}</a>
-        <h2 class="postcard__h"><a href="{{ b.path }}">{{ b.h1 }}</a></h2>
-        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
-        <p class="postcard__ex">{{ b.excerpt }}</p>
-        <a class="btn btn--sm" href="{{ b.path }}">Read more<span class="sr-only">: {{ b.h1 }}</span></a>
+      <article class="epost postcard" data-cat="{{ b.category }}" data-reveal>
+        <a class="epost__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 1200px) 420px, (min-width: 768px) 45vw, 100vw", alt="") }}</a>
+        <p class="epost__meta"><span>{{ b.category }}</span> · <span>{{ b.minutes }} min read</span></p>
+        <h2 class="ah3"><a href="{{ b.path }}">{{ b.h1 }}</a></h2>
+        <p class="epost__ex">{{ b.excerpt }}</p>
+        <p class="alinks"><a class="alink alink--ink" href="{{ b.path }}">Read more<span class="sr-only">: {{ b.h1 }}</span></a></p>
       </article>
       {% endfor %}
     </div>

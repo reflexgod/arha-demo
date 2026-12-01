@@ -3861,3 +3861,82 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .ework__img picture, .epost__img picture { display: block; height: 100%; }
 /* greyscale also for article images (cards and the post page), as for treatment/problem and case grids */
 .epost__img img, .epostpg__img img { filter: grayscale(1) contrast(1.04); }
+
+/* ---- stage 2, group 11: blog, posts, patient info & fees, referrals, 404 (Dec 2026) */
+/* blog index: filter as underlined caps buttons, cards in three columns */
+.eblog { padding: 0 0 var(--a-sec); }
+.eblog__filter { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 32px; margin: 0 0 48px; padding: 0 0 24px; border-bottom: 1px solid var(--a-line); }
+.ed .eblog__lab { margin: 0; font: 700 14px/1.3 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+.eblog__filter ul { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 0; list-style: none; }
+.efilter { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: rgba(26, 26, 26, .62);
+  font: 500 13px/1 var(--a-body); letter-spacing: 1.6px; text-transform: uppercase;
+  background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 calc(50% + 12px); background-size: 0 1px; transition: background-size .35s ease, color .3s ease; }
+.efilter:hover, .efilter.is-on { color: var(--a-ink); background-size: 100% 1px; }
+.efilter:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 3px; }
+.eblog__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 40px; }
+.eblog__cards .epost[hidden] { display: none; }
+.ed .epost__ex { margin: 0 0 14px; font-size: 17px; line-height: 1.55; }
+.ed .epost .ah3 a { color: inherit; text-decoration: none; }
+@media (max-width: 991px) { .eblog__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .eblog__cards { grid-template-columns: 1fr; gap: 48px; } }
+
+/* blog post: one reading column under a wide image */
+.epostpg { position: relative; padding: calc(var(--a-sec) * .6 + 24px) 0 var(--a-sec); }
+.epostpg > .crumbs { position: absolute; top: 24px; left: 0; right: 0; }
+.epostpg__img { margin: 0 0 56px; aspect-ratio: 2 / 1; overflow: hidden; }
+.epostpg__img picture, .epostpg__img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--a-grade); }
+.epostpg__in { max-width: 760px; margin: 0 auto; }
+.ed .epostpg__h { margin: 0 0 20px; font: 700 36px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; }
+.ed .epostpg__lead { margin: 0 0 20px; font-size: 22px; line-height: 1.5; }
+.epostpg__by { margin: 20px 0 40px; padding: 18px 0; border-top: 1px solid var(--a-line); border-bottom: 1px solid var(--a-line); }
+.ed .epostpg__by p { margin: 0 0 4px; font-size: 15px; line-height: 1.5; }
+.ed .epostpg a:not(.alink) { color: var(--a-ink); text-decoration: underline; text-underline-offset: 4px; }
+.ed .epostpg__body p, .ed .epostpg__body li { font-size: 18px; line-height: 1.7; }
+.ed .epostpg__body h2 { margin: 48px 0 16px; font: 700 22px/1.25 var(--a-head); letter-spacing: 1.8px; text-transform: uppercase; }
+.ed .epostpg__body h3 { margin: 32px 0 12px; font: 700 17px/1.3 var(--a-head); letter-spacing: 1.4px; text-transform: uppercase; }
+.ed .epostpg__body ul, .ed .epostpg__body ol { padding-left: 22px; }
+.ed .epostpg__body table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 16px 0 24px; }
+.ed .epostpg__body th, .ed .epostpg__body td { padding: 10px 8px; border-bottom: 1px solid var(--a-line); text-align: left; vertical-align: top; }
+.epostpg__faq { margin-top: 56px; }
+.ed .epostpg__note { margin-top: 48px; padding: 20px 24px; background: var(--a-tone); font-size: 16px; line-height: 1.55; }
+.erelt { padding: var(--a-sec) 0 0; }
+.erelt .arel__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.erelt__h { margin: 0 0 10px; font: inherit; }
+@media (max-width: 767px) { .ed .epostpg__h { font-size: 26px; letter-spacing: 1.4px; } .ed .epostpg__lead { font-size: 19px; } .epostpg__img { margin-bottom: 36px; aspect-ratio: 3 / 2; } .erelt .arel__list { grid-template-columns: 1fr; } }
+
+/* patient info & fees */
+.enp { padding-bottom: var(--a-sec); }
+.enp__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 72px; margin-top: 56px; align-items: start; }
+.enp__steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--a-line); }
+.enp__steps li { padding: 24px 0; border-bottom: 1px solid var(--a-line); }
+.ed .enp__steps p { margin: 0; font-size: 17px; line-height: 1.6; }
+.enp__bring { padding: 32px; background: var(--a-tone); }
+.ed .enp__lab { margin: 0 0 16px; font: 700 14px/1.3 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+.ed .enp__note { font-size: 16px; line-height: 1.55; }
+.epay__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; }
+.epay__col { scroll-margin-top: 120px; }
+.efees { padding: var(--a-sec) 0; scroll-margin-top: 100px; }
+.ed .efees__intro { max-width: 760px; font-size: 19px; line-height: 1.55; margin-bottom: 48px; }
+.efees__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.efees__list { border-top: 1px solid var(--a-line); }
+.efees__row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--a-line); }
+.ed .efees__row h4 { margin: 0; font: 400 17px/1.4 var(--a-body); letter-spacing: .2px; text-transform: none; }
+.ed .efees__row p { margin: 0; font-size: 15px; white-space: nowrap; color: rgba(26, 26, 26, .7); }
+.efpctas { padding: 0 0 var(--a-sec); }
+.efpctas__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 991px) { .efees__groups, .efpctas__grid { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .enp__grid, .epay__grid { grid-template-columns: 1fr; gap: 40px; } .enp__bring { padding: 24px; } }
+
+/* referrals: intro paragraphs, the form on a tone band (same form markup) */
+.ed .eref__intro p:not(.estatement) { max-width: 820px; font-size: 18px; line-height: 1.6; }
+.ed .eref__intro a { color: var(--a-ink); text-decoration: underline; text-underline-offset: 4px; }
+.ed .eref fieldset { margin: 0 0 28px; padding: 0; border: 0; }
+.ed .eref legend { margin: 0 0 16px; padding: 0 0 10px; width: 100%; border-bottom: 1px solid var(--a-line); font: 700 15px/1.3 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+
+/* 404 */
+.ed .ejump--big { margin: 0; gap: 18px 40px; }
+.ed .ejump--big .alink { font-size: 14px; }
+.erelt__img { margin-bottom: 18px; }
+.ed .erelt__h { margin: 0 0 10px; font: 700 20px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; }
+.ed .erelt__h a { color: var(--a-ink); text-decoration: none; }
+.ed .epost__meta, .ed .epost__meta * { color: #8C6D3A; }  /* 4.6:1 on cream (the light gold was 3.3:1) */
