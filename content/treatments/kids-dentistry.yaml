@@ -1,12 +1,12 @@
 slug: kids-dentistry
-nav_label: Children's dentistry
+nav_label: Pediatric dentistry
 # Owner's change list (Dec 2026): its own page in the main menu, laid out as first visit / orthodontic check /
 # home care / FAQ (templates/children.html). /treatments/kids-dentistry/ redirects here (content/redirects.txt).
 path: /childrens-dentistry/
 template: children.html
 title: "Kids Dentist in South Mumbai | Arha Dental Care"
 description: "Children's dentistry on Peddar Road, Mumbai: first visits, check-ups, cleaning and protecting young teeth, with calm, unhurried appointments."
-h1: "Children's dentistry on Peddar Road"
+h1: "Pediatric dentistry on Peddar Road"
 answer: >-
   Children should see a dentist when their first tooth appears, or by their first birthday. At Arha, children's visits
   are short and calm: we check the teeth, keep them clean and show you how to protect them at home.

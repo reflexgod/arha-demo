@@ -4,6 +4,51 @@ Updated 1 Dec 2026 (owner's change list, section 00); first written 13 Nov 2026 
 Preview: https://arha-v5.pages.dev (Cloudflare Pages builds `python tools/build.py` -> `dist/` on every push to `v5`;
 noindexed).
 
+## 000. 1 Dec 2026: polish round (motion, reviews, floating button, map, menu fit, Technology page), committed locally on v5, NOT pushed
+Do not push until Viraaj says "ship". Owner items: notes/TO-CONFIRM.md, "Polish round" section. Motion notes: notes/motion.md.
+- **Floating button:** the two side tabs and the call bar's "Book a consult" are gone. There is one 56px navy round button
+  (calendar icon, gold) at the bottom right (52px on phones, above the docked call bar). It appears after the hero (fade and
+  rise) and hides over the footer and while the cookie banner is open. Tapping it opens a small panel with the two consults
+  (reasons pre-filled), and the icon turns into an ×. It closes on outside click, Esc, focus leaving or a second tap.
+  `aria-expanded` and `aria-controls` are set. Markup: `.fab` in base.html. Script: "floating consult" in site.js.
+- **Top bar:** WhatsApp chat removed (Call us now, Arrange a call back, Email, Clinic tour (360°), Open now).
+- **Labels:** "Explore treatments" (menu, drawer, breadcrumbs) and "Pediatric dentistry" (menu, H1, nav label). URLs unchanged.
+- **Menu fit:** all 10 items on one line, evenly spread, 1200-1920+ (15px, 16px from 1600). It wraps to two lines at 992-1199,
+  with no clipping or horizontal scroll at any width, including 1920 at 125% zoom. The underline draws in from the left.
+  On desktop the menu bar is sticky: it gets a shadow, slides away when scrolling down and comes back when scrolling up.
+  On phones the navy header does the same.
+- **Google reviews** (home + /reviews/): uppercase letter-spaced heading, then 5.0 ★ | 33 Google reviews with a small G.
+  Cards are 3 across, 2 on tablet, and a swipe row on phones. Each card has an exact pull quote, first name + initial,
+  stars and "Google review". "Read more" opens a dialog with the full text. On desktop the home row drifts one card
+  every 6 s (paused on hover/focus, off with reduced motion). The page ends with an outlined "Read all reviews on Google".
+  The /reviews/ page shows every review as a grid. Removed: the W mark, the one-at-a-time view and prev/PAUSE/next.
+- **Location:** the address leads, with a 16:10 map card beside it (max 420px). The map is a local SVG preview (Peddar
+  Road, Haji Ali, Kemps Corner, Jaslok Hospital, the Arha pin), and "Show map" loads Google only on tap. Inner pages have a
+  slim 220px strip in the same style. All H2s are now navy (the blue-grey looked washed out).
+- **Technology & innovation:** rebuilt as a calm hero (crumbs, tagline, Call + Book), an intro statement, then three groups
+  (Diagnosis & planning / Treatment / Comfort, cleanliness & care). Each item is an H3, one line and a clinic photo,
+  alternating left and right. After the first group comes a dark CTA band. Then the comfort list, five "Why it matters to
+  you" blocks and a closing CTA band. Only equipment seen in Arha's photos.
+- **Understanding your treatment:** one accordion per treatment (the first one open). The chips jump to a treatment and open it.
+- **Pediatric dentistry:** the home-care tips are calm rows beside a sticky heading (previously a 3 + 2 card grid).
+- **Our work case pages:** a before/after drag slider (mouse, touch, arrow keys; the range input is labelled) whenever
+  both photos exist. Without JS, the two photos sit side by side. Fixed: the slider had 0 width inside the `.ba` grid.
+- **Motion:** reveals are 20px / 0.75s ease-out, staggered 90ms (max 450ms), once only. Images settle from a 1.06 zoom.
+  Photo tiles lift and zoom 1.05 on hover. Button arrows ease. The first block's text eases in on load (visible from the
+  first frame). Everything is off with prefers-reduced-motion.
+- **Fixes:** the for-patients overlay cards now align at 1024 (two-line heading/text slots at 992-1279). The label font
+  (Barlow Condensed) is preloaded, which removed the home page layout shift (CLS 0.019 -> 0).
+- **QA (1 Dec):**
+  - shots.py at 1440/1024/768/390: no overflow, and the card-row audit is clean.
+  - Interaction checks: 46 of 47 pass. They cover the floating panel (mouse, keyboard, touch), sticky menu/header,
+    reviews (3 in view, swipe, Read more, drift, hover pause), map, reduced motion, and CLS < 0.01 on 4 pages at both widths.
+  - The one failure is the old slider harness, which binds its own listener. A separate test running the real site.js
+    on the slider passes drag (mouse at 1440, touch at 390) and arrow keys.
+  - Menu fit: OK at 1024/1200/1265/1280/1366/1440/1536/1905/1920 and at 1536 x 125%.
+  - Lighthouse mobile home, before -> after: 99/92/100 -> 99/100/100. SEO 69 is the noindex, as intended.
+  - Call-back form: Turnstile does not complete under automation, so the form still needs a manual test.
+  - Screenshots: review/polish-dec/compare/.
+
 ## 00. 1 Dec 2026: owner's change list (header, home, new pages), committed locally on v5, NOT pushed
 Do not push, merge or deploy until Viraaj says "ship". Open owner items: notes/TO-CONFIRM.md, top section.
 - **Header:** wordmark only (`tools/logo.py --header-only` writes `static/brand/logo-header-{light,dark}.svg`: the

@@ -47,9 +47,9 @@
 </section>
 
 <section class="kids kids--tips" aria-labelledby="tips-h">
-  <div class="wrap">
-    <h2 id="tips-h" data-reveal>{{ ch.tips.heading }}</h2>
-    <ul class="tips">
+  <div class="wrap kids__tipsgrid">
+    <h2 id="tips-h" class="kids__sticky" data-reveal>{{ ch.tips.heading }}</h2>
+    <ul class="tips tips--rows">
       {% for tp in ch.tips["items"] %}<li class="tip" data-reveal><h3 class="h4">{{ tp.h }}</h3><p>{{ tp.p }}</p></li>{% endfor %}
     </ul>
   </div>

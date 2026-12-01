@@ -46,6 +46,10 @@ MEDIA = json.loads((STATIC / "media.json").read_text(encoding="utf-8"))
 # Google reviews: content/google-reviews.json, copied word for word from the Google profile (rating, count, maps_cid_url,
 # featured[]). Shown on the homepage only, when site.yaml show_reviews is true. No review schema.
 REVIEWS = json.loads((CONTENT / "google-reviews.json").read_text(encoding="utf-8")) if (CONTENT / "google-reviews.json").exists() else {}
+# Review cards show a short pull quote: it must be an exact excerpt of that review's own text (never reworded).
+for _r in REVIEWS.get("featured", []):
+    if _r.get("pull") and _r["pull"] not in _r["text"]:
+        raise SystemExit(f"google-reviews.json: the pull quote for {_r['name']} is not an exact excerpt of the review")
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -305,7 +309,7 @@ def treatment_pages():
         t = yaml.safe_load(f.read_text(encoding="utf-8"))
         path = t.get("path") or f"/treatments/{t['slug']}/"
         crumbs = ([("Home", "/"), (t["nav_label"], path)] if t.get("path") else
-                  [("Home", "/"), ("Treatments", "/treatments/"), (t["nav_label"], path)])
+                  [("Home", "/"), ("Explore treatments", "/treatments/"), (t["nav_label"], path)])
         faqs = [qa for s in t["sections"] for qa in s.get("faqs", [])]
         proc = {"@type": "MedicalProcedure", "name": strip_tbc(t["h1"]), "url": SITE["domain"] + path,
                 "description": strip_tbc(t["answer"]), "procedureType": "https://schema.org/" + t["procedure"]["type"],
@@ -371,7 +375,7 @@ def more_pages():
     fp = load("for-patients.yaml")
     pages = [
         {"path": "/treatments/", "template": "hub.html", "title": hub["title"], "description": hub["description"],
-         "crumbs": [("Home", "/"), ("Treatments", "/treatments/")], "h": hub, "og_image": "/static/img/hub-implants-1080.jpg",
+         "crumbs": [("Home", "/"), ("Explore treatments", "/treatments/")], "h": hub, "og_image": "/static/img/hub-implants-1080.jpg",
          "schema_fn": lambda p: [org_node(), breadcrumb_node(p["crumbs"]), faq_node(p["h"]["faqs"])]},
         {"path": "/for-patients/", "template": "for_patients.html", "title": fp["title"], "description": fp["description"],
          "crumbs": [("Home", "/"), ("For patients", "/for-patients/")], "fp": fp, "og_image": f"/static/img/{fp['hero']}-1080.jpg",

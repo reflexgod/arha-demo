@@ -1,34 +1,59 @@
 # Technology & innovation page (/technology-and-innovation/). Only equipment that is documented in the repo
 # (tools/technology.py, content/for-patients.yaml) and visible in Arha's own photos. No brand or model names.
 # Everything else the clinic may have is listed for the owner in notes/TO-CONFIRM.md, never published unconfirmed.
+# Polish round (Dec 2026): calm hero, intro statement, three grouped sections (each item = H3 + one line + a real photo,
+# alternating left/right), a mid-page CTA band, the comfort list, "Why it matters to you" and a closing CTA band.
 title: "Dental Technology on Peddar Road | Arha Dental Care"
 description: "The equipment behind your treatment at Arha Dental Care, Peddar Road: in-house X-rays, planning on screen and separate steam sterilisation."
-h1: "Technology & innovation at Arha Dental Care"
-intro: >-
-  Good equipment makes treatment more precise and visits more comfortable. These are the rooms and equipment you will
-  see at Arha, and what each one means for you.
+h1: "Technology & innovation"
+tagline: "The equipment behind your care at Arha, and what each piece means for you."
 
-items:
-  - {image: tech-xray, heading: "Panoramic X-ray, in-house", text: "Routine X-rays of all your teeth and both jaws are taken here during your visit, with no trip to a separate imaging centre."}
-  - {image: tech-desk, heading: "Planning on screen", text: "Your X-rays and photographs are shown on a large screen at a desk, so you see what the dentist sees before anything is decided."}
-  - {image: tech-chair, heading: "Treatment rooms", text: "Fully adjustable chairs and overhead lights, so you lie back comfortably and the work area is well lit."}
-  - {image: tech-steriliser, heading: "Steam sterilisation", text: "Instruments are cleaned and sterilised in their own room, away from where you are treated."}
-  - {image: tech-instruments, heading: "Instrument care", text: "Handpieces are cleaned and oiled by an automatic unit after use, and distilled water is made on site for the equipment."}
+statement: "Good equipment makes treatment more precise and visits more comfortable."
+intro: >-
+  These are the rooms and the equipment you will see at Arha Dental Care on Peddar Road. We list only what is in the
+  practice today, with a photo taken in the clinic, and what each one means for you.
+
+groups:
+  - id: diagnosis
+    heading: "Diagnosis & planning"
+    items:
+      - {image: tech-xray, heading: "Panoramic X-ray, in-house", text: "Routine X-rays of all your teeth and both jaws are taken here during your visit, with no trip to a separate imaging centre."}
+      - {image: tech-desk, heading: "Planning on screen", text: "Your X-rays and photographs are shown on a large screen at a desk, so you see what the dentist sees before anything is decided."}
+  - id: treatment
+    heading: "Treatment"
+    items:
+      - {image: tech-chair, heading: "Treatment rooms", text: "Fully adjustable chairs and overhead lights, so you lie back comfortably and the work area is well lit."}
+  - id: care
+    heading: "Comfort, cleanliness & care"
+    items:
+      - {image: tech-steriliser, heading: "Steam sterilisation", text: "Instruments are cleaned and sterilised in their own room, away from where you are treated."}
+      - {image: tech-instruments, heading: "Instrument care", text: "Handpieces are cleaned and oiled by an automatic unit after use, and distilled water is made on site for the equipment."}
 # TODO owner: confirm or add equipment (e.g. 3D/CBCT X-ray, intraoral scanner, rotary root canal files, dental microscope,
-# steriliser class, laser). Each confirmed item = one line above with its own photo.
+# steriliser class, laser). Each confirmed item = one line in the right group with its own clinic photo.
+
+mid_cta:
+  heading: "See the practice and talk through your options"
+  text: "A first consultation is a conversation and an examination, with a plan you can read before anything begins."
 
 comfort:
-  heading: "For a comfortable visit, we offer"
+  heading: "For a comfortable visit, we offer:"
   # Facts already stated elsewhere on the site. The clinic's own list is a TODO (TO-CONFIRM.md).
   items:
-    - "A calm waiting lounge at reception."
-    - "Local anaesthetic for treatment, and time for each step."
-    - "Your X-rays and photographs explained on screen, at a desk."
-    - "A written estimate before any course of treatment begins."
-    - "[[TBC: the clinic's comfort offerings, e.g. headphones, blankets, sedation, refreshments]]"
+    - {name: "A calm waiting lounge", text: "A quiet place to sit at reception before your appointment."}
+    - {name: "Time for each step", text: "Local anaesthetic for treatment, and no rushing from one step to the next."}
+    - {name: "Your images, explained", text: "X-rays and photographs shown on screen at a desk, in plain words."}
+    - {name: "A written estimate", text: "You receive it before any course of treatment begins."}
+    - {name: "[[TBC: further comfort offerings]]", text: "[[TBC: the clinic's comfort offerings, e.g. headphones, blankets, sedation, refreshments]]"}
 
 why:
   heading: "Why it matters to you"
-  text:
-    - "X-rays taken on site mean fewer trips and a quicker answer. Seeing your own images on screen means you understand the plan before you agree to it."
-    - "Separate sterilisation and careful instrument care mean every visit starts with clean, checked equipment."
+  blocks:
+    - {h: "Comfort", p: "Adjustable chairs, good light and time for each step make longer visits easier."}
+    - {h: "Accuracy", p: "X-rays of all your teeth and both jaws give the plan a complete starting point."}
+    - {h: "Clear planning", p: "You see your own images on screen and understand the plan before you agree to it."}
+    - {h: "Confidence", p: "Separate sterilisation and careful instrument care mean every visit starts with clean, checked equipment."}
+    - {h: "Fewer trips", p: "Routine X-rays are taken here, so there is no separate visit to an imaging centre."}
+
+close_cta:
+  heading: "Come and see the practice for yourself"
+  text: "107, Doctor House, Peddar Road, opposite Jaslok Hospital."

@@ -1,44 +1,92 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, book_href %}
 {% block body_class %}page-tech{% endblock %}
+{# Technology & innovation (polish round, Dec 2026): calm hero, intro statement, grouped equipment (H2 per group; each item
+   an H3, one line and a real Arha photo, alternating left/right), mid CTA, comfort list, why it matters, closing CTA.
+   Only equipment documented in the repo / visible in Arha's own photos (content/technology.yaml). #}
 {% block main %}
-<section class="phead">
+<section class="phead phead--tech">
   <div class="wrap">
     <h1>{{ x.h1 }}</h1>
-    <p>{{ x.intro }}</p>
+    <p>{{ x.tagline }}</p>
+    <div class="btns">
+      <a class="btn" href="{{ tel(site.phone) }}" data-event="call_click">Call us now {{ icon("right") }}</a>
+      <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
+    </div>
   </div>
 </section>
 
-<section class="techlist" aria-label="Our equipment">
+<section class="tintro" aria-label="Introduction">
+  <div class="wrap tintro__grid">
+    <p class="tintro__statement" data-reveal>{{ x.statement }}</p>
+    <p class="tintro__text" data-reveal>{{ x.intro }}</p>
+  </div>
+</section>
+
+{% for g in x.groups %}
+<section class="tgroup2{% if loop.index is even %} tgroup2--alt{% endif %}" id="{{ g.id }}" aria-labelledby="{{ g.id }}-h">
   <div class="wrap">
-    <ul class="techlist__grid">
-      {% for it in x["items"] %}
-      <li class="techitem" data-reveal>
-        <div class="techitem__media">{{ picture(it.image, "(min-width: 992px) 30vw, (min-width: 600px) 45vw, 100vw") }}</div>
-        <h2 class="h4">{{ it.heading }}</h2>
-        <p>{{ it.text }}</p>
-      </li>
+    <h2 id="{{ g.id }}-h" class="tgroup2__h" data-reveal>{{ g.heading }}</h2>
+    <div class="tgroup2__rows">
+      {% for it in g["items"] %}
+      <div class="techrow{% if loop.index is even %} techrow--flip{% endif %}">
+        <div class="techrow__media" data-reveal>{{ picture(it.image, "(min-width: 992px) 44vw, 100vw") }}</div>
+        <div class="techrow__text" data-reveal>
+          <h3>{{ it.heading }}</h3>
+          <p>{{ it.text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% if loop.first %}
+<section class="cta-band cta-band--slim" aria-labelledby="midcta-h">
+  <div class="wrap cta-band__in" data-reveal>
+    <div>
+      <h2 id="midcta-h">{{ x.mid_cta.heading }}</h2>
+      <p>{{ x.mid_cta.text }}</p>
+    </div>
+    <div class="btns">
+      <!-- TODO owner: confirm the complimentary consult is a current offer (notes/TO-CONFIRM.md). -->
+      <a class="btn btn--sand" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult {{ icon("right") }}</a>
+      <a class="btn btn--light" href="{{ tel(site.phone) }}" data-event="call_click">Call us {{ icon("right") }}</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+<!-- TODO owner: confirm the full equipment list (content/technology.yaml, notes/TO-CONFIRM.md) -->
+
+<section class="comfort2" aria-labelledby="comfort-h">
+  <div class="wrap comfort2__grid">
+    <h2 id="comfort-h" data-reveal>{{ x.comfort.heading }}</h2>
+    <ul class="comfort2__list">
+      {% for c in x.comfort["items"] %}
+      {% if "[[TBC" in c.name %}<!-- TODO owner: the clinic's own comfort offerings (notes/TO-CONFIRM.md). -->{% endif %}
+      <li class="{% if '[[TBC' in c.name %}tbc-block{% endif %}" data-reveal><strong>{{ c.name | tbc }}</strong><span>{{ c.text | tbc }}</span></li>
       {% endfor %}
     </ul>
-    <!-- TODO owner: confirm the full equipment list (content/technology.yaml, notes/TO-CONFIRM.md) -->
   </div>
 </section>
 
-<section class="comfort" aria-labelledby="comfort-h">
-  <div class="wrap comfort__grid">
-    <div>
-      <h2 id="comfort-h" data-reveal>{{ x.comfort.heading }}</h2>
-      <ul class="ticks" data-reveal>
-        {% for c in x.comfort["items"] %}<li>{{ c | tbc }}</li>{% endfor %}
-      </ul>
-    </div>
-    <div>
-      <h2 data-reveal>{{ x.why.heading }}</h2>
-      {% for para in x.why.text %}<p data-reveal>{{ para }}</p>{% endfor %}
-      <a class="btn" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
-    </div>
+<section class="whyit" aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h" data-reveal>{{ x.why.heading }}</h2>
+    <ul class="whyit__row">
+      {% for b in x.why.blocks %}<li data-reveal><h3>{{ b.h }}</h3><p>{{ b.p }}</p></li>{% endfor %}
+    </ul>
   </div>
 </section>
 
-{% include "_visit.html" %}
+<section class="cta-band" aria-labelledby="closecta-h">
+  <div class="wrap" data-reveal>
+    <h2 id="closecta-h">{{ x.close_cta.heading }}</h2>
+    <p>{{ x.close_cta.text }}</p>
+    <div class="btns">
+      <a class="btn btn--sand" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
+      <a class="btn btn--light" href="{{ tel(site.phone) }}" data-event="call_click">Call us {{ icon("right") }}</a>
+    </div>
+  </div>
+</section>
 {% endblock %}

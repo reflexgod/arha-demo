@@ -21,6 +21,7 @@
 <link rel="icon" href="/static/brand/logo-icon-gold.svg" type="image/svg+xml">
 <link rel="preload" href="/static/fonts/libre-caslon-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/barlow-condensed-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 {% block preload %}{% endblock %}
 <link rel="stylesheet" href="/static/css/site.css?v={{ css_v }}">
 <script>document.documentElement.classList.add("js")</script>
@@ -44,6 +45,7 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-burger" viewBox="0 0 43 38"><path d="M4 9h35M4 19h35M4 29h35" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 14.5h2M13.5 14.5h2M8.5 17.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.6 3 3 0 0 1-3.6-3.2 3 3 0 0 1-3.6-3.6A3 3 0 0 1 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
@@ -53,7 +55,6 @@
     <ul class="ubar__links">
       <li><a href="{{ tel(site.phone) }}" data-event="call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
       <li><button type="button" data-callback>{{ icon("chat") }}<span class="ubar__long">Arrange a call back</span><span class="ubar__short">Call back</span></button></li>
-      <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">{{ icon("wa") }}<span class="ubar__long">WhatsApp chat</span><span class="ubar__short">WhatsApp</span></a></li>
       <li class="ubar__opt">{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<!-- TODO owner: clinic email (site.yaml email). Until then Email opens the enquiry form. --><a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
       <li class="ubar__opt"><a href="{{ tour_href }}">{{ icon("pin") }}Clinic tour (360°)</a></li>
     </ul>
@@ -93,7 +94,7 @@
     <li><a class="dr__a" href="/">Home</a></li>
     {% for l in nav.main %}
     {% if l.href == "/treatments/" %}
-    <li><button class="dr__a" type="button" aria-expanded="false" data-dr>Treatments {{ icon("chev") }}</button>
+    <li><button class="dr__a" type="button" aria-expanded="false" data-dr>{{ l.label }} {{ icon("chev") }}</button>
       <ul class="dr__sub">
         {% for t in nav.treatments %}<li><a href="{{ t.href }}">{{ t.label }}</a></li>{% endfor %}
         <li><a href="/treatments/">All treatments</a></li>
@@ -145,14 +146,22 @@
 <button class="cookie-reopen" type="button" aria-label="Cookie settings" data-cookie-reopen hidden><svg aria-hidden="true"><use href="#i-cookie"></use></svg></button>
 <a class="callfab" href="{{ tel(site.phone) }}" data-callbar>{{ icon("phone") }}Call us <span class="callfab__num">{{ site.phone_display }}</span></a>
 
-{# Floating consult buttons (owner's change list): right side only. Desktop/tablet = two tabs on the right edge, inside the
-   page margin; phones = one button that opens the two choices. Hidden over the footer and while the cookie banner is open. #}
+{# Floating consult button (polish round, Dec 2026): one round calendar button, bottom right. It appears once the first
+   section has scrolled away, hides over the footer and while the cookie banner is open, and opens a small panel with the
+   two consult choices (each pre-fills the booking form's reason). Phones: it sits above the docked call bar. #}
 <div class="fab" data-fab>
-  <button class="fab__toggle" type="button" aria-expanded="false" aria-controls="fab-list" data-fab-toggle>Book a consult</button>
-  <ul class="fab__list" id="fab-list">
-    <li><a class="fab__btn" href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click">Book a free Invisalign consult</a></li>
-    <li><a class="fab__btn" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult</a></li>
-  </ul>
+  <div class="fab__panel" id="fab-panel" role="group" aria-label="Book a consultation" hidden>
+    <p class="fab__title">Book a consultation</p>
+    <ul class="fab__list">
+      <li><a class="fab__opt" href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click"><span>Book a free Invisalign consult</span>{{ icon("right") }}</a></li>
+      <li><a class="fab__opt" href="{{ book_href('', 'complimentary') }}" data-event="booking_click"><span>Book a complimentary consult</span>{{ icon("right") }}</a></li>
+    </ul>
+    <!-- TODO owner: confirm both offers are current (notes/TO-CONFIRM.md). -->
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="fab-panel" aria-label="Book a consultation" data-fab-toggle>
+    <svg class="fab__i fab__i--cal" aria-hidden="true"><use href="#i-cal"></use></svg>
+    <svg class="fab__i fab__i--x" aria-hidden="true"><use href="#i-close"></use></svg>
+  </button>
 </div>
 
 <dialog class="cbk" id="callback" aria-labelledby="callback-h">

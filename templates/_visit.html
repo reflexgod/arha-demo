@@ -1,4 +1,4 @@
-{% from "_macros.html" import icon, book_href, landmark %}
+{% from "_macros.html" import icon, book_href, landmark, map_preview %}
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="visit__panel" data-reveal>
     <h3 id="visit-h">Visit our Peddar Road dental practice</h3>
@@ -62,9 +62,12 @@
     </details>
   </div>
 </section>
-{# Click-to-load map (owner's change list, Dec 2026): no Google script or iframe until the visitor asks for it #}
+{# Click-to-load map, slim strip (polish round, Dec 2026): a static SVG preview of Peddar Road until the visitor asks for
+   the Google map. No Google script or iframe loads before that. #}
 <div class="map" data-map-facade="{{ maps_embed() }}">
-  <div class="loc__ph" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"></use></svg></div>
-  <button class="btn map__show" type="button" data-map-load>Show map {{ icon("pin") }}<span class="sr-only"> (loads Google Maps)</span></button>
-  <a class="btn map__dir" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}</a>
+  {{ map_preview() }}
+  <div class="map__bar">
+    <button class="map__show" type="button" data-map-load>{{ icon("pin") }}Show map<span class="sr-only"> (loads Google Maps)</span></button>
+    <a class="btn btn--solid map__dir" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}<span class="sr-only"> (opens Google Maps)</span></a>
+  </div>
 </div>

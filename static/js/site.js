@@ -218,14 +218,37 @@
     if (document.readyState === "complete") setTimeout(watch, 300); else addEventListener("load", function () { setTimeout(watch, 300); });
   }
 
-  /* ---------------------------------------------------------- scroll-in reveals: soft fade-up, 30px, 0.7s, small stagger */
+  /* ---------------------------------------------------------- sticky menu bar (desktop) / navy header (phones): once the page
+     has scrolled past the header it gets a soft shadow; it slides away while scrolling down and back when scrolling up */
+  (function () {
+    var bar = null, mq = window.matchMedia ? matchMedia("(min-width: 992px)") : null;
+    var lastY = window.scrollY, ticking = false;
+    function pick() { if (bar) bar.classList.remove("is-stuck", "is-away"); bar = $(mq && mq.matches ? ".navstrip" : ".hdr"); }
+    function update() {
+      ticking = false; if (!bar) return;
+      var prev = bar.previousElementSibling, top = prev ? prev.getBoundingClientRect().bottom + window.scrollY : 0;  // where the bar sits before it sticks
+      var y = window.scrollY, stuck = y > top + 4;
+      var drawerOpen = !!$(".drawer.is-open");
+      bar.classList.toggle("is-stuck", stuck);
+      if (!stuck || drawerOpen || y < lastY - 4) bar.classList.remove("is-away");
+      else if (y > lastY + 6 && y > top + 320) bar.classList.add("is-away");
+      lastY = y;
+    }
+    pick();
+    if (mq && mq.addEventListener) mq.addEventListener("change", function () { pick(); update(); });
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    // keyboard users: tabbing into the hidden bar brings it back
+    document.addEventListener("focusin", function (e) { if (bar && bar.contains(e.target)) bar.classList.remove("is-away"); });
+  })();
+
+  /* ---------------------------------------------------------- scroll-in reveals: soft fade-up, 20px, 0.75s, small stagger */
   var rv = $$("[data-reveal]");
   if (rv.length && !reduceMotion && "IntersectionObserver" in window) {
     var rio = new IntersectionObserver(function (entries) {
       var n = 0;
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        en.target.style.setProperty("--rv-d", (n++ * 0.08) + "s");
+        en.target.style.setProperty("--rv-d", Math.min(n++ * 0.09, 0.45) + "s");
         en.target.classList.add("is-in"); rio.unobserve(en.target);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -287,47 +310,37 @@
     }
   }
 
-  /* ---------------------------------------------------------- reviews carousel (only rendered when switched on) */
-  $$("[data-carousel]").forEach(function (track) {
-    var items = $$(".review", track), i = 0, box = track.parentNode;
-    function clampCheck(item) {   /* clamp only when the full text is taller than 5 lines; never cut the words */
-      var txt = $(".review__text", item), btn = $(".review__more", item);
-      if (!txt || !btn || item.classList.contains("is-open")) return;
-      item.classList.add("is-clamped");
-      var over = txt.scrollHeight > txt.clientHeight + 2;
-      if (!over) item.classList.remove("is-clamped");
-      btn.hidden = !over;
-    }
-    function collapse(item) { var b = $(".review__more", item); item.classList.remove("is-open"); if (b) { b.setAttribute("aria-expanded", "false"); b.textContent = "Read more"; } }
-    items.forEach(function (item) {
-      var btn = $(".review__more", item);
-      if (btn) btn.addEventListener("click", function () {
-        var open = !item.classList.contains("is-open");
-        item.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false");
-        btn.textContent = open ? "Read less" : "Read more";
-        if (open && typeof setPaused === "function") setPaused(true);
+  /* ---------------------------------------------------------- Google reviews: Read more dialog + a slow drift on desktop */
+  $$(".reviews").forEach(function (box) {
+    var dlg = $(".rdlg", box);
+    if (dlg && dlg.showModal) {
+      $$("[data-review-open]", box).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var card = b.closest(".rcard");
+          $("[data-review-text]", dlg).innerHTML = $(".rcard__full", card).innerHTML;
+          $("[data-review-name]", dlg).textContent = $(".rcard__name", card).textContent;
+          dlg._opener = b; dlg.showModal(); $(".rdlg__close", dlg).focus();
+        });
       });
-    });
-    if (items[0]) clampCheck(items[0]);
-    window.addEventListener("resize", function () { clampCheck(items[i]); });
-    if (items.length < 2) return;
-    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var pauseBtn = $("[data-carousel-pause]", box), paused = still, hover = false;
-    function show(n) {
-      items[i].classList.remove("is-active"); items[i].hidden = true; collapse(items[i]);
-      i = (n + items.length) % items.length;
-      items[i].hidden = false; items[i].classList.add("is-active"); clampCheck(items[i]);
+      $("[data-dialog-close]", dlg).addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener("close", function () { if (dlg._opener) dlg._opener.focus(); });
     }
-    function setPaused(p) { paused = p; if (pauseBtn) { pauseBtn.setAttribute("aria-pressed", p ? "true" : "false"); pauseBtn.textContent = p ? "Play" : "Pause"; } }
-    setPaused(paused);
-    setInterval(function () { if (!paused && !hover) show(i + 1); }, 8000);
-    $("[data-carousel-prev]", box).addEventListener("click", function () { show(i - 1); });
-    $("[data-carousel-next]", box).addEventListener("click", function () { show(i + 1); });
-    if (pauseBtn) pauseBtn.addEventListener("click", function () { setPaused(!paused); });
-    box.addEventListener("mouseenter", function () { hover = true; });
-    box.addEventListener("mouseleave", function () { hover = false; });
-    box.addEventListener("focusin", function () { hover = true; });
-    box.addEventListener("focusout", function () { hover = false; });
+    // Drift: on wide screens with a mouse, the row eases one card along every 6 s and loops back at the end.
+    // Paused while hovered, focused, off screen or with a dialog open; never with reduced motion.
+    var row = $("[data-drift]", box);
+    if (!row || reduceMotion || !window.matchMedia) return;
+    var desk = matchMedia("(min-width: 992px) and (hover: hover)"), held = false, onScreen = false;
+    ["mouseenter", "focusin", "touchstart"].forEach(function (ev) { row.addEventListener(ev, function () { held = true; }, { passive: true }); });
+    ["mouseleave", "focusout"].forEach(function (ev) { row.addEventListener(ev, function () { held = false; }); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }, { threshold: .4 }).observe(row);
+    setInterval(function () {
+      if (!desk.matches || held || !onScreen || document.hidden || (dlg && dlg.open)) return;
+      var card = $(".rcard", row); if (!card) return;
+      var step = card.getBoundingClientRect().width + parseFloat(getComputedStyle($(".reviews__list", row)).columnGap || 0);
+      var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + step, behavior: "smooth" });
+    }, 6000);
   });
 
   /* ---------------------------------------------------------- forms */
@@ -472,29 +485,74 @@
     cbk.addEventListener("close", function () { if (cbk._opener && cbk._opener.offsetParent) cbk._opener.focus(); });
   }
 
-  /* ---------------------------------------------------------- floating consult buttons (right edge only) */
+  /* ---------------------------------------------------------- floating consult button: one round icon + a two-choice panel */
   var fab = $("[data-fab]");
   if (fab) {
-    var tog = $("[data-fab-toggle]", fab), cookieBox = $("#cookie"), callBar = $("[data-callbar]"), overFooter = false;
-    var closeFab = function () { fab.classList.remove("is-open"); tog.setAttribute("aria-expanded", "false"); };
-    tog.addEventListener("click", function () {
-      var open = !fab.classList.contains("is-open");
-      fab.classList.toggle("is-open", open); tog.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && fab.classList.contains("is-open")) { closeFab(); tog.focus(); } });
-    document.addEventListener("click", function (e) { if (!fab.contains(e.target)) closeFab(); });
-    var syncFab = function () {
-      fab.classList.toggle("is-hidden", overFooter || !!(cookieBox && !cookieBox.hidden));
-      fab.classList.toggle("is-raised", !!(callBar && callBar.classList.contains("is-shown")));
+    var tog = $("[data-fab-toggle]", fab), panel = $(".fab__panel", fab), cookieBox = $("#cookie"), callBar = $("[data-callbar]");
+    var pastHero = false, overFooter = false, isOpen = false;
+    var setOpen = function (open, focusBtn) {
+      isOpen = open; fab.classList.toggle("is-open", open);
+      tog.setAttribute("aria-expanded", open ? "true" : "false");
+      tog.setAttribute("aria-label", open ? "Close the booking options" : "Book a consultation");
+      if (open) { panel.hidden = false; requestAnimationFrame(function () { panel.classList.add("is-in"); }); }
+      else { panel.classList.remove("is-in"); setTimeout(function () { if (!isOpen) panel.hidden = true; }, 260); }
+      if (!open && focusBtn) tog.focus();
     };
-    var ftrEl = $(".ftr");
-    if (ftrEl && "IntersectionObserver" in window) new IntersectionObserver(function (en) { overFooter = en[0].isIntersecting; syncFab(); }).observe(ftrEl);
+    tog.addEventListener("click", function () { setOpen(!isOpen); if (isOpen) { var f = $(".fab__opt", panel); if (f) setTimeout(function () { f.focus(); }, 30); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) setOpen(false, true); });
+    document.addEventListener("click", function (e) { if (isOpen && !fab.contains(e.target)) setOpen(false); });
+    fab.addEventListener("focusout", function (e) { if (isOpen && e.relatedTarget && !fab.contains(e.relatedTarget)) setOpen(false); });
+    var syncFab = function () {
+      var cookieOpen = !!(cookieBox && !cookieBox.hidden);
+      var show = pastHero && !overFooter && !cookieOpen;
+      fab.classList.toggle("is-shown", show);
+      fab.classList.toggle("is-docked", !!(callBar && callBar.classList.contains("is-shown")));
+      if (!show && isOpen) setOpen(false);
+    };
+    var heroEl = $("[data-callbar-first]") || $("#main > section"), ftrEl = $(".ftr");
+    if ("IntersectionObserver" in window) {
+      if (heroEl) new IntersectionObserver(function (en) {
+        // past the hero = its bottom has gone above the top of the screen
+        pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; syncFab();
+      }).observe(heroEl); else pastHero = true;
+      if (ftrEl) new IntersectionObserver(function (en) { overFooter = en[0].isIntersecting; syncFab(); }).observe(ftrEl);
+    } else pastHero = true;
     if ("MutationObserver" in window) {
       if (cookieBox) new MutationObserver(syncFab).observe(cookieBox, { attributes: true, attributeFilter: ["hidden"] });
       if (callBar) new MutationObserver(syncFab).observe(callBar, { attributes: true, attributeFilter: ["class"] });
     }
     syncFab();
   }
+
+  /* ---------------------------------------------------------- accordions opened by a link to them (#id) */
+  var openHash = function () {
+    var id = location.hash.slice(1), d = id && document.getElementById(id);
+    if (d && d.tagName === "DETAILS") { d.open = true; }
+  };
+  openHash(); window.addEventListener("hashchange", openHash);
+
+  /* ---------------------------------------------------------- before/after drag slider (case pages) */
+  $$("[data-ba]").forEach(function (box) {
+    var r = $(".baslider__range", box);
+    var set = function () { box.style.setProperty("--pos", r.value + "%"); };
+    r.addEventListener("input", set); set();
+    // drag anywhere on the photo (mouse, pen or finger); the range input keeps the keyboard and screen-reader control
+    var drag = false;
+    var at = function (e) {
+      var b = box.getBoundingClientRect(), v = Math.round(((e.clientX - b.left) / b.width) * 100);
+      r.value = Math.max(0, Math.min(100, v)); set();
+    };
+    box.addEventListener("pointerdown", function (e) {
+      if (e.button > 0) return;
+      drag = true; box.classList.add("is-dragging"); at(e);
+      try { box.setPointerCapture(e.pointerId); } catch (x) {}
+      r.focus({ preventScroll: true }); e.preventDefault();
+    });
+    box.addEventListener("pointermove", function (e) { if (drag) at(e); });
+    var stop = function () { drag = false; box.classList.remove("is-dragging"); };
+    box.addEventListener("pointerup", stop); box.addEventListener("pointercancel", stop);
+    box.classList.add("is-ready");
+  });
 
   /* ---------------------------------------------------------- click-to-load map (no Google script until asked) */
   $$("[data-map-load]").forEach(function (b) {

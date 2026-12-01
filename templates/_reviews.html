@@ -1,38 +1,55 @@
 {#
-  Google reviews band (the reference's "community" band). Homepage only (see _visit.html), switched by site.yaml
-  show_reviews. Data: content/google-reviews.json, copied word for word from the clinic's Google Business Profile:
-  never edit, shorten or invent. Long reviews get a "Read more" toggle (CSS line clamp), never a cut.
-  The "when" field ("4 months ago", copied 13 Nov 2026) is kept in the JSON for our records only: it goes stale, so it is
-  not shown.
-  No AggregateRating / Review schema: self-serving review markup is ignored for local businesses and can draw a
-  manual action. Plain HTML only.
+  Google reviews (polish round, Dec 2026): a calm, editorial band. One heading, the rating on one line, then review
+  cards: 3 across on desktop, 2 on tablet, a swipeable scroll-snap row on phones. On the homepage the desktop row drifts
+  slowly (paused on hover/focus, off with reduced motion); the reviews page shows every card as a grid.
+  Data: content/google-reviews.json, copied word for word from the clinic's Google Business Profile: never edit or
+  invent. Each card shows `pull`, an exact excerpt of the review (the build fails if it is not), and "Read more" opens
+  the full text unchanged. Names are shown as first name + last initial.
+  No AggregateRating / Review schema (self-serving review markup for local businesses). Plain HTML only.
 #}
 {% from "_macros.html" import icon %}
 {% if site.show_reviews and reviews and reviews.featured %}
-<section class="reviews" aria-labelledby="reviews-h" aria-roledescription="carousel">
+{% set grid = reviews_layout is defined and reviews_layout == "grid" %}
+<section class="reviews{% if grid %} reviews--grid{% endif %}" aria-labelledby="reviews-h">
   <div class="wrap">
-    <img class="reviews__mark" src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="">
-    <h2 id="reviews-h"><em>{{ "%.1f" | format(reviews.rating) }}</em> on Google · {{ reviews.count }}&nbsp;reviews</h2>
-    <div class="reviews__track" data-carousel aria-live="polite">
-      {% for r in reviews.featured %}
-      <div class="review{% if loop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ loop.length }}"{% if not loop.first %} hidden{% endif %}>
-        <blockquote><p class="review__text" id="review-{{ loop.index }}">{{ r.text }}</p></blockquote>
-        <button class="review__more" type="button" aria-expanded="false" aria-controls="review-{{ loop.index }}" hidden>Read more</button>
-        <div class="review__by">
-          <cite>{{ r.name }}</cite>
-          <span class="review__meta"><span class="review__stars" aria-hidden="true">{{ "★" * r.stars }}</span><span class="sr-only">{{ r.stars }} out of 5 stars. </span>Google review</span>
-        </div>
-      </div>
-      {% endfor %}
+    <div class="reviews__head">
+      <h2 id="reviews-h" class="reviews__h" data-reveal>What our patients say</h2>
+      <p class="reviews__score" data-reveal>
+        <svg class="reviews__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+        <span class="reviews__num">{{ "%.1f" | format(reviews.rating) }}</span>
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="reviews__count">{{ reviews.count }} Google reviews</span>
+        <span class="sr-only">Rated {{ "%.1f" | format(reviews.rating) }} out of 5 on Google from {{ reviews.count }} reviews.</span>
+      </p>
     </div>
-    {% if reviews.featured | length > 1 %}
-    <div class="reviews__ctrl">
-      <button class="reviews__btn" type="button" data-carousel-prev aria-label="Previous review"><svg aria-hidden="true"><use href="#i-chev"></use></svg></button>
-      <button class="reviews__btn reviews__pause" type="button" data-carousel-pause aria-pressed="false">Pause</button>
-      <button class="reviews__btn reviews__next" type="button" data-carousel-next aria-label="Next review"><svg aria-hidden="true"><use href="#i-chev"></use></svg></button>
+    <div class="reviews__row"{% if not grid %} data-drift{% endif %} tabindex="0" role="region" aria-label="Google reviews{% if not grid %}, scroll sideways for more{% endif %}">
+      <ul class="reviews__list">
+        {% for r in reviews.featured %}{% set parts = r.name.split() %}{% set pull = r.pull or r.text %}
+        <li class="rcard" data-reveal>
+          <figure class="rcard__fig">
+            <blockquote class="rcard__q"><p>{{ pull }}</p></blockquote>
+            <figcaption class="rcard__by">
+              <cite class="rcard__name">{{ parts[0] | capitalize }}{% if parts | length > 1 %} {{ parts[-1][0] | upper }}.{% endif %}</cite>
+              <span class="rcard__meta"><span class="stars" aria-hidden="true">{{ "★" * r.stars }}</span><span class="sr-only">{{ r.stars }} out of 5 stars. </span>Google review</span>
+            </figcaption>
+          </figure>
+          {% if pull != r.text %}
+          <button class="rcard__more" type="button" aria-haspopup="dialog" data-review-open>Read more<span class="sr-only"> of {{ parts[0] | capitalize }}'s review</span></button>
+          <div class="rcard__full"><p>{{ r.text }}</p></div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
     </div>
-    {% endif %}
-    <a class="btn reviews__link" href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Read all reviews on Google<span class="sr-only"> (opens in a new tab)</span> {{ icon("arrow") }}</a>
+    <div class="reviews__foot" data-reveal>
+      <a class="btn reviews__link" href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Read all reviews on Google<span class="sr-only"> (opens in a new tab)</span> {{ icon("arrow") }}</a>
+    </div>
   </div>
+  <dialog class="rdlg" aria-labelledby="rdlg-name">
+    <button class="rdlg__close" type="button" aria-label="Close" data-dialog-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+    <div class="rdlg__stars"><span class="stars" aria-hidden="true">★★★★★</span> Google review</div>
+    <div class="rdlg__text" data-review-text></div>
+    <p class="rdlg__name" id="rdlg-name" data-review-name></p>
+  </dialog>
 </section>
 {% endif %}

@@ -2,6 +2,19 @@
 {% from "_macros.html" import icon, book_href %}
 {% block body_class %}page-case{% endblock %}
 {% macro frame(c, key, side, label, sizes) %}{% set slot = "case-" ~ c.slug ~ "-" ~ key ~ "-" ~ side %}<figure class="ba__fig">{% if has_image(slot) %}{{ picture(slot, sizes, alt=label ~ ", " ~ side) }}{% else %}<!-- TODO owner: {{ label }} {{ side }} photograph --><span class="ph-frame"><span>Photograph to follow</span></span>{% endif %}<figcaption>{{ side | capitalize }}</figcaption></figure>{% endmacro %}
+{# Before/after: a drag slider (like a curtain) when both photos exist; the plain pair otherwise. The range input carries
+   the keyboard and screen-reader control; without JS the two photos simply sit side by side. #}
+{% macro compare(c, key, label, sizes) %}{% set b = "case-" ~ c.slug ~ "-" ~ key ~ "-before" %}{% set a = "case-" ~ c.slug ~ "-" ~ key ~ "-after" %}
+{% if has_image(b) and has_image(a) %}
+<div class="baslider" data-ba style="--pos: 50%">
+  <div class="baslider__img baslider__before">{{ picture(b, sizes, alt=label ~ ", before") }}</div>
+  <div class="baslider__img baslider__after">{{ picture(a, sizes, alt=label ~ ", after") }}</div>
+  <span class="baslider__lab baslider__lab--b" aria-hidden="true">Before</span><span class="baslider__lab baslider__lab--a" aria-hidden="true">After</span>
+  <span class="baslider__handle" aria-hidden="true"></span>
+  <input class="baslider__range" type="range" min="0" max="100" value="50" aria-label="{{ label }}: drag to compare before and after">
+</div>
+{% else %}{{ frame(c, key, "before", label, sizes) }}{{ frame(c, key, "after", label, sizes) }}{% endif %}
+{% endmacro %}
 {% block main %}
 {% set c = case %}
 <section class="phead phead--case">
@@ -13,19 +26,17 @@
 <section class="case" aria-label="Before and after">
   <div class="wrap">
     <div class="ba ba--face">
-      {{ frame(c, "face", "before", "Full face", "(min-width: 992px) 40vw, 50vw") }}
-      {{ frame(c, "face", "after", "Full face", "(min-width: 992px) 40vw, 50vw") }}
+      {{ compare(c, "face", "Full face", "(min-width: 992px) 40vw, 50vw") }}
     </div>
     <div class="case__close">
       {% for cu in c.closeups %}
       <div class="ba ba--close">
         <h2 class="h4">{{ cu.label }}</h2>
-        {{ frame(c, "close" ~ loop.index, "before", cu.label, "(min-width: 992px) 20vw, 50vw") }}
-        {{ frame(c, "close" ~ loop.index, "after", cu.label, "(min-width: 992px) 20vw, 50vw") }}
+        {{ compare(c, "close" ~ loop.index, cu.label, "(min-width: 992px) 30vw, 100vw") }}
       </div>
       {% endfor %}
     </div>
-    <div class="case__story">
+    <div class="case__story" data-reveal>
       <h2>The story</h2>
       <p>{{ c.story | tbc }}</p>
       <p class="case__note">Shared with the patient's written consent. Every patient is different, and results vary.</p>
@@ -38,7 +49,7 @@
     <h2 id="more-h">See more transformations</h2>
     <ul class="work__grid">
       {% for o in cases %}
-      <li class="wcard"><a class="wcard__a" href="{{ o.path }}">{% if has_image("case-" ~ o.slug ~ "-face-after") %}<span class="wcard__media">{{ picture("case-" ~ o.slug ~ "-face-after", "(min-width: 992px) 30vw, 100vw", alt="") }}</span>{% else %}<span class="wcard__media ph-frame"><span>Photograph to follow</span></span>{% endif %}<h3 class="h4">{{ o.title | tbc }}</h3><span class="tlink">See the case {{ icon("right") }}</span></a></li>
+      <li class="wcard" data-reveal><a class="wcard__a" href="{{ o.path }}">{% if has_image("case-" ~ o.slug ~ "-face-after") %}<span class="wcard__media">{{ picture("case-" ~ o.slug ~ "-face-after", "(min-width: 992px) 30vw, 100vw", alt="") }}</span>{% else %}<span class="wcard__media ph-frame"><span>Photograph to follow</span></span>{% endif %}<h3 class="h4">{{ o.title | tbc }}</h3><span class="tlink">See the case {{ icon("right") }}</span></a></li>
       {% endfor %}
     </ul>
   </div>

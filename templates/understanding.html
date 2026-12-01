@@ -9,19 +9,25 @@
     <ul class="chips">{% for tr in x.treatments %}<li><a class="pill" href="#{{ tr.id }}">{{ tr.heading }}</a></li>{% endfor %}</ul>
   </div>
 </section>
-{% for tr in x.treatments %}
-<section class="und{% if loop.index is even %} und--alt{% endif %}" id="{{ tr.id }}" aria-labelledby="{{ tr.id }}-h">
-  <div class="wrap">
-    <h2 id="{{ tr.id }}-h" data-reveal>{{ tr.heading }}</h2>
-    <div class="und__grid" data-reveal>
-      <div><h3 class="h4">The process</h3><ul>{% for b in tr.process %}<li>{{ b }}</li>{% endfor %}</ul></div>
-      <div><h3 class="h4">Aftercare</h3><ul>{% for b in tr.aftercare %}<li>{{ b }}</li>{% endfor %}</ul></div>
-      <div><h3 class="h4">Things to consider</h3><ul>{% for b in tr.consider %}<li>{{ b }}</li>{% endfor %}</ul></div>
-    </div>
-    <a class="tlink" href="{{ tr.href }}">More about {{ tr.heading | lower }} {{ icon("right") }}</a>
+{# Polish round (Dec 2026): one calm accordion per treatment (the reference's layout), first one open. The chips above jump
+   to a treatment and open it. Content unchanged (content/understanding.yaml). #}
+<section class="und2" aria-label="Treatments explained">
+  <div class="wrap und2__wrap">
+    {% for tr in x.treatments %}
+    <details class="und2__item" id="{{ tr.id }}"{% if loop.first %} open{% endif %} data-reveal>
+      <summary><h2 id="{{ tr.id }}-h">{{ tr.heading }}</h2><span class="acc__ico" aria-hidden="true"></span></summary>
+      <div class="und2__body">
+        <div class="und__grid">
+          <div><h3 class="h4">The process</h3><ul>{% for b in tr.process %}<li>{{ b }}</li>{% endfor %}</ul></div>
+          <div><h3 class="h4">Aftercare</h3><ul>{% for b in tr.aftercare %}<li>{{ b }}</li>{% endfor %}</ul></div>
+          <div><h3 class="h4">Things to consider</h3><ul>{% for b in tr.consider %}<li>{{ b }}</li>{% endfor %}</ul></div>
+        </div>
+        <a class="tlink" href="{{ tr.href }}">More about {{ tr.heading | lower }} {{ icon("right") }}</a>
+      </div>
+    </details>
+    {% endfor %}
   </div>
 </section>
-{% endfor %}
 <section class="cta-band" aria-labelledby="und-cta-h">
   <div class="wrap">
     <h2 id="und-cta-h">Questions about your own treatment?</h2>
