@@ -11,17 +11,21 @@
 #}
 {% macro pic(slot, sizes, cls="") %}{{ picture(slot, sizes, cls=cls, mobile=slot ~ "-m") }}{% endmacro %}
 {% macro group(g, id) %}
+{# heading and intro full width on top, then the items as a 2-column grid of cards (photo first); an odd one out
+   (or a lone item) becomes a full-width image + text row so neither column is ever left empty #}
+{% set n = g["items"] | length %}
 <section class="t2group" id="{{ id }}" aria-labelledby="{{ id }}-h">
-  <div class="wrap t2grid">
-    <div class="t2group__side">
+  <div class="wrap t2wrap">
+    <div class="t2group__head">
       <h2 id="{{ id }}-h" data-reveal>{{ g.heading }}</h2>
       <p data-reveal>{{ g.text }}</p>
     </div>
     <ul class="t2cards">
       {% for it in g["items"] %}
-      <li class="t2card" data-reveal>
+      {% set wide = (n % 2 == 1 and loop.last) %}
+      <li class="t2card{{ ' t2card--wide' if wide }}" data-reveal>
+        <div class="t2card__media rv-mask">{{ pic(it.image, "(min-width: 1200px) 720px, (min-width: 992px) 58vw, 100vw" if wide else "(min-width: 1200px) 600px, (min-width: 768px) 48vw, 100vw") }}</div>
         <div class="t2card__text"><h3>{{ it.heading }}</h3><p>{{ it.text }}</p></div>
-        <div class="t2card__media rv-mask">{{ pic(it.image, "(min-width: 1200px) 640px, (min-width: 992px) 52vw, 100vw") }}</div>
       </li>
       {% endfor %}
     </ul>

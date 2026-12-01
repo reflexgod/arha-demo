@@ -2622,3 +2622,31 @@ html:not(.js) .baslider__range { display: none; }
 .page-intl2 .presult__btns .btn { min-height: 0; padding: 6px 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: var(--ink);
   font: 600 .8rem/1.4 var(--label); letter-spacing: .16em; text-transform: uppercase; box-shadow: none; }
 .page-intl2 .presult__btns .btn .ico { display: none; }
+/* Technology v2, round 2 (owner): heading + intro full width, then a filled 2-column card grid, photo first;
+   an odd last item is a wide image + text row. Intro block balanced beside a shorter photo. */
+.t2wrap { max-width: 1240px; }
+.t2group__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 88px; align-items: end; padding-bottom: 48px; margin-bottom: 56px; border-bottom: 1px solid var(--t2-line); }
+.t2group__head p { max-width: 32em; margin: 0; color: var(--t2-muted); }
+.page-tech2 .t2cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.page-tech2 .t2card { display: flex; flex-direction: column; }
+.page-tech2 .t2card__text { padding: 30px 36px 36px; }
+.page-tech2 .t2card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+.page-tech2 .t2card--wide .t2card__media { height: 100%; }
+.page-tech2 .t2card--wide .t2card__text { padding: 48px 56px; }
+.t2intro__grid { align-items: center; }
+.t2intro__media { aspect-ratio: 1 / 1; margin: 56px 0; }
+.t2intro__text { padding-top: 56px; padding-bottom: 56px; }
+.t2intro__text .btn { margin-top: 32px; }
+@media (max-width: 991px) {
+  .t2group__head { grid-template-columns: 1fr; gap: 16px; padding-bottom: 32px; margin-bottom: 36px; }
+  .page-tech2 .t2card--wide { grid-template-columns: 1fr 1fr; }
+  .page-tech2 .t2card--wide .t2card__text { padding: 32px; }
+}
+@media (max-width: 767px) {
+  .page-tech2 .t2cards { grid-template-columns: 1fr; gap: 24px; }
+  .page-tech2 .t2card--wide { display: flex; flex-direction: column; }
+  .page-tech2 .t2card--wide .t2card__media { height: auto; }
+  .page-tech2 .t2card__text, .page-tech2 .t2card--wide .t2card__text { padding: 24px 24px 26px; }
+  .t2intro__media { aspect-ratio: 4 / 5; margin: 40px 0 0; }
+  .t2intro__text { padding: 36px 0 56px; }
+}
