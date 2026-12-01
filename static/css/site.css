@@ -3940,3 +3940,4 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .ed .erelt__h { margin: 0 0 10px; font: 700 20px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; }
 .ed .erelt__h a { color: var(--a-ink); text-decoration: none; }
 .ed .epost__meta, .ed .epost__meta * { color: #8C6D3A; }  /* 4.6:1 on cream (the light gold was 3.3:1) */
+.ed .efees__row h4 { color: var(--a-ink); }
