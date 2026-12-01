@@ -3976,3 +3976,32 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .ahdr__logo .logo__seal { margin-left: 0; }
 @media (min-width: 992px) { .ahdr__logo .logo__seal { left: calc(100% - 4px); } }
 @media (max-width: 991px) { .ahdr__logo .logo__seal { left: calc(100% - 2px); } }
+
+/* ---- home hero composition (owner): the full reception photo (4:3 original) framed on the ARHA / DENTAL CARE wall sign,
+   which stays whole with clear room under the header at every size; no scroll effect on the photo; a soft bottom shade
+   for the title and the 360 block (the shade also quiets the sofa behind the 360 text). */
+.ahero--home .ahero__img img { object-position: 50% 14%; transform: none !important; animation: none !important; }
+.ahero--home::after { background:
+  linear-gradient(to top, rgba(16, 14, 12, .74) 0%, rgba(16, 14, 12, .52) 18%, rgba(16, 14, 12, .2) 34%, rgba(16, 14, 12, 0) 48%),
+  radial-gradient(ellipse 42% 46% at 100% 100%, rgba(16, 14, 12, .42) 0%, rgba(16, 14, 12, 0) 100%); }
+@media (min-width: 992px) {
+  .ahero--home { height: calc(100svh - var(--a-ubar) - var(--a-hdr)); min-height: 420px; max-height: 100svh; }
+  .ahero--home .ahero__aside { max-width: 320px; }
+}
+@media (min-width: 992px) and (max-height: 760px) {
+  .ahero--home .ahero__text, .ahero--home .ahero__aside { bottom: 36px; }
+  .ahero--home .ahero__aside-p { margin-bottom: 8px; }
+}
+/* phones and tablets: sign at the top of the frame, title, links and the 360 block stacked at the bottom (no longer
+   over the sign) */
+@media (max-width: 991px) {
+  .ahero--home { display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding: 0 var(--a-pad) 36px;
+    height: auto; min-height: max(calc(100svh - var(--a-ubar) - var(--a-hdr)), 620px); max-height: none; }
+  .ahero--home::before { display: none; }
+  .ahero--home .ahero__img img { object-position: 50% 0%; }
+  .ahero--home .ahero__text, .ahero--home .ahero__aside { position: relative; inset: auto; z-index: 2; max-width: 520px; padding: 0; }
+  .ahero--home .ahero__aside-h { font-size: 13px; margin-bottom: 4px; }
+  .ahero--home .ahero__aside-p { font-size: 14px; margin-bottom: 6px; }
+  .ahero--home::after { background: linear-gradient(to top, rgba(16, 14, 12, .8) 0%, rgba(16, 14, 12, .62) 30%, rgba(16, 14, 12, .22) 50%, rgba(16, 14, 12, 0) 62%); }
+}
+@media (min-width: 992px) { .ahero--home .ahero__text { max-width: calc(100% - 320px - 3 * var(--a-pad)); padding-right: 0; } }   /* title wraps before the 360 column */
