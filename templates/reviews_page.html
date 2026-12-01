@@ -1,12 +1,17 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon %}
-{% block body_class %}page-reviews{% endblock %}
+{% from "_macros.html" import icon, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-h-reviews") }}{% endblock %}
+{% block body_class %}page-reviews ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
+{# Patient reviews, editorial look (stage 2, Dec 2026). Same content and order: heading + intro, the Google reviews
+   grid, dental affiliations (only once real ones exist), Get ready to smile. #}
 {% block main %}
-<section class="phead">
-  <div class="wrap">
-    <h1>{{ x.h1 }}</h1>
-    <p>{{ x.intro }}</p>
-  </div>
+{% call ed_hero("a-h-reviews", x.h1) %}{% endcall %}
+<section class="aintro" aria-label="Introduction">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap"><p class="estatement" data-reveal>{{ x.intro }}</p></div>
 </section>
 {% set reviews_layout = "grid" %}
 {% include "_reviews.html" %}
@@ -14,9 +19,9 @@
 {# Dental affiliations & positions: the whole section stays out of the page until the clinic sends real memberships and
    roles (content/reviews-page.yaml `affiliations`). No placeholder text on the public site. #}
 {% if x.affiliations %}
-<section class="affil" aria-labelledby="affil-h">
-  <div class="wrap">
-    <h2 id="affil-h" data-reveal>{{ x.affiliations_heading }}</h2>
+<section class="affil eaffil" aria-labelledby="affil-h">
+  <div class="awrap">
+    <h2 id="affil-h" class="ah2" data-reveal>{{ x.affiliations_heading }}</h2>
     <ul class="affil__row">
       {% for a in x.affiliations %}
       <li class="affil__item"><img src="{{ a.logo }}" alt="{{ a.name }}" loading="lazy"><span class="affil__role">{{ a.role }}</span></li>

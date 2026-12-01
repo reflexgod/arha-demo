@@ -3738,3 +3738,18 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .ekids--tone { background: var(--a-tone); }
 .ekids--tone .ekids__tip { background: var(--a-bg); }
 .esplit .ah3 { margin-top: 8px; }
+
+/* ---- stage 2, group 7: understanding your treatment + reviews (Dec 2026) */
+.ed .ejump { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 48px 0 0; padding: 0; list-style: none; }
+.ed .ejump li { margin: 0; }
+.ed .ejump .alink { font-size: 13px; }
+.eund { padding: 0 0 var(--a-sec); }
+.eund__item { scroll-margin-top: 140px; }
+.ed .eund__q { font-size: 20px; }
+.eund__body { padding: 8px 0 40px; }
+.eund__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-bottom: 12px; }
+.eund__grid .ah3 { font-size: 16px; margin-bottom: 16px; }
+.ed .eund__grid .elist li { font-size: 17px; }
+.eaffil { padding: var(--a-sec) 0; }
+@media (max-width: 767px) { .eund__grid { grid-template-columns: 1fr; gap: 24px; } .ed .eund__q { font-size: 17px; } }
+.awrap.etext__solo { max-width: 1440px; } .etext__solo > * { max-width: 900px; }
