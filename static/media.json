@@ -2409,6 +2409,240 @@
     16
    ],
    "src": "src-assets/stock/euro/p-6182755.jpg"
+  },
+  "hero-aligners-m": {
+   "kind": "stock",
+   "alt": "A young adult with a wide, open smile",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/u-y3kC_7Qhmjk.jpg"
+  },
+  "hero-childrens-orthodontics-m": {
+   "kind": "stock",
+   "alt": "A girl of about ten with long brown hair smiling",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-12743818.jpg"
+  },
+  "hero-fmr-m": {
+   "kind": "stock",
+   "alt": "A smiling older woman with short grey hair in a teal top",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-12644998.jpg"
+  },
+  "hero-dentures-m": {
+   "kind": "stock",
+   "alt": "A smiling woman in her sixties with fair wavy hair, on a pale backdrop",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-6625732.jpg"
+  },
+  "hero-gum-care-m": {
+   "kind": "stock",
+   "alt": "A young woman brushing her teeth",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-9788575.jpg"
+  },
+  "hero-missing-teeth-m": {
+   "kind": "stock",
+   "alt": "A smiling man with a short beard in a denim shirt",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/u-uHwT183HKSw.jpg"
+  },
+  "hero-rct-m": {
+   "kind": "stock",
+   "alt": "A relaxed, smiling woman with long dark hair",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-31863054.jpg"
+  },
+  "hero-smile-design-m": {
+   "kind": "stock",
+   "alt": "A young woman with long fair hair smiling",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-8069910.jpg"
+  },
+  "hero-teeth-whitening-m": {
+   "kind": "stock",
+   "alt": "A young woman with long dark hair and a bright smile",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-35696288.jpg"
+  },
+  "a-rel-aligners": {
+   "kind": "stock",
+   "alt": "A young adult with a wide, open smile",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/euro/u-y3kC_7Qhmjk.jpg"
+  },
+  "a-rel-childrens-orthodontics": {
+   "kind": "stock",
+   "alt": "A girl of about ten with long brown hair smiling",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/euro/p-12743818.jpg"
+  },
+  "a-rel-gum-care": {
+   "kind": "stock",
+   "alt": "A young woman brushing her teeth",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/euro/p-9788575.jpg"
+  },
+  "a-rel-root-canal-treatment": {
+   "kind": "stock",
+   "alt": "A relaxed, smiling woman with long dark hair",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/euro/p-31863054.jpg"
+  },
+  "a-rel-smile-design": {
+   "kind": "stock",
+   "alt": "A young woman with long fair hair smiling",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/euro/p-8069910.jpg"
+  },
+  "a-rel-teeth-whitening": {
+   "kind": "stock",
+   "alt": "A young woman with long dark hair and a bright smile",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/euro/p-35696288.jpg"
+  },
+  "a-rel-dental-implants": {
+   "kind": "stock",
+   "alt": "A crown on an implant post against a black background",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/editorial/implant-crown.jpg"
+  },
+  "a-rel-emergency-dentistry": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, ready for patients",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-02.jpeg"
+  },
+  "a-rel-kids-dentistry": {
+   "kind": "stock",
+   "alt": "A young girl with a bob haircut and a gap-toothed smile",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/stock/euro/p-6182755.jpg"
   }
  },
  "videos": {

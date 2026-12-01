@@ -1,17 +1,18 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, book_href, form %}
+{% from "_ed.html" import ed_preload %}
 {# Treatment page, editorial look (Dec 2026). Same content and order as the standard treatment page (treatment.html):
    hero (h1, answer, Book a consultation, Call us now), the statement, every section as an accordion (first open, the FAQs
    inside the last), Related treatments, and beside them Investment, the CTA card and the enquiry form; then the visit band.
    Only the look changed: a full-bleed hero, a full-bleed photo band and image tiles for the related treatments.
    `t.editorial` only names the images. #}
-{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/{{ t.editorial.hero }}-m-480.avif 480w, /static/img/{{ t.editorial.hero }}-m-800.avif 800w" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/{{ t.editorial.hero }}-960.avif 960w, /static/img/{{ t.editorial.hero }}-1440.avif 1440w, /static/img/{{ t.editorial.hero }}-1920.avif 1920w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
+{% block preload %}{{ ed_preload(t.editorial.hero) }}{% endblock %}
 {% block body_class %}page-treatment ed{% endblock %}
 {% block oldfonts %}{% endblock %}
 {% block crumbs %}{% endblock %}
 {% block main %}
 {% set a = t.editorial %}
-<section class="ahero ahero--treatment" aria-labelledby="hero-h">
+<section class="ahero ahero--treatment{{ ' ahero--flip' if a.get("flip") }}" aria-labelledby="hero-h">
   <div class="ahero__img">{{ picture(a.hero, "100vw", eager=True, mobile=a.hero ~ "-m") }}</div>
   <div class="ahero__text">
     <h1 id="hero-h" class="ahero__h">{{ t.h1 }}</h1>

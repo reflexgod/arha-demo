@@ -221,6 +221,24 @@ images:
   - {name: a-h-practice, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-lower-1920.jpg, ratio: [16, 9], focus: [0.5, 0.5], widths: [960, 1440, 1920], alt: "The reception and waiting area at Arha Dental Care, Peddar Road"}
   - {name: a-h-practice-m, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg, ratio: [9, 16], focus: [0.4, 0.5], widths: [480, 800], alt: "The reception and waiting area at Arha Dental Care, Peddar Road"}
   - {name: hero-kids-m, kind: stock, src: src-assets/stock/euro/p-6182755.jpg, ratio: [9, 16], focus: [0.47, 0.42], widths: [480, 800], alt: "A young girl with a bob haircut and a gap-toothed smile"}
+  - {name: hero-aligners-m, kind: stock, src: src-assets/stock/euro/u-y3kC_7Qhmjk.jpg, ratio: [9, 16], focus: [0.429, 0.534], widths: [480, 800], alt: "A young adult with a wide, open smile"}
+  - {name: hero-childrens-orthodontics-m, kind: stock, src: src-assets/stock/euro/p-12743818.jpg, ratio: [9, 16], focus: [0.408, 0.495], widths: [480, 800], alt: "A girl of about ten with long brown hair smiling"}
+  - {name: hero-fmr-m, kind: stock, src: src-assets/stock/euro/p-12644998.jpg, ratio: [9, 16], focus: [0.455, 0.638], widths: [480, 800], alt: "A smiling older woman with short grey hair in a teal top"}
+  - {name: hero-dentures-m, kind: stock, src: src-assets/stock/euro/p-6625732.jpg, flip: true, ratio: [9, 16], focus: [0.363, 0.28], widths: [480, 800], alt: "A smiling woman in her sixties with fair wavy hair, on a pale backdrop"}
+  - {name: hero-gum-care-m, kind: stock, src: src-assets/stock/euro/p-9788575.jpg, ratio: [9, 16], focus: [0.547, 0.371], widths: [480, 800], alt: "A young woman brushing her teeth"}
+  - {name: hero-missing-teeth-m, kind: stock, src: src-assets/stock/euro/u-uHwT183HKSw.jpg, ratio: [9, 16], focus: [0.49, 0.334], widths: [480, 800], alt: "A smiling man with a short beard in a denim shirt"}
+  - {name: hero-rct-m, kind: stock, src: src-assets/stock/euro/p-31863054.jpg, ratio: [9, 16], focus: [0.473, 0.48], widths: [480, 800], alt: "A relaxed, smiling woman with long dark hair"}
+  - {name: hero-smile-design-m, kind: stock, src: src-assets/stock/euro/p-8069910.jpg, ratio: [9, 16], focus: [0.545, 0.48], widths: [480, 800], alt: "A young woman with long fair hair smiling"}
+  - {name: hero-teeth-whitening-m, kind: stock, src: src-assets/stock/euro/p-35696288.jpg, ratio: [9, 16], focus: [0.542, 0.327], widths: [480, 800], alt: "A young woman with long dark hair and a bright smile"}
+  - {name: a-rel-aligners, kind: stock, src: src-assets/stock/euro/u-y3kC_7Qhmjk.jpg, ratio: [1, 1], focus: [0.429, 0.534], widths: [480, 800], alt: "A young adult with a wide, open smile"}
+  - {name: a-rel-childrens-orthodontics, kind: stock, src: src-assets/stock/euro/p-12743818.jpg, ratio: [1, 1], focus: [0.408, 0.495], widths: [480, 800], alt: "A girl of about ten with long brown hair smiling"}
+  - {name: a-rel-gum-care, kind: stock, src: src-assets/stock/euro/p-9788575.jpg, ratio: [1, 1], focus: [0.547, 0.371], widths: [480, 800], alt: "A young woman brushing her teeth"}
+  - {name: a-rel-root-canal-treatment, kind: stock, src: src-assets/stock/euro/p-31863054.jpg, ratio: [1, 1], focus: [0.473, 0.48], widths: [480, 800], alt: "A relaxed, smiling woman with long dark hair"}
+  - {name: a-rel-smile-design, kind: stock, src: src-assets/stock/euro/p-8069910.jpg, ratio: [1, 1], focus: [0.545, 0.48], widths: [480, 800], alt: "A young woman with long fair hair smiling"}
+  - {name: a-rel-teeth-whitening, kind: stock, src: src-assets/stock/euro/p-35696288.jpg, ratio: [1, 1], focus: [0.542, 0.327], widths: [480, 800], alt: "A young woman with long dark hair and a bright smile"}
+  - {name: a-rel-dental-implants, kind: stock, src: src-assets/stock/editorial/implant-crown.jpg, ratio: [1, 1], focus: [0.5, 0.5], widths: [480, 800], alt: "A crown on an implant post against a black background"}
+  - {name: a-rel-emergency-dentistry, kind: real, src: src-assets/dental-operatory-arha-dental-care-peddar-road-02.jpeg, ratio: [1, 1], focus: [0.5, 0.5], widths: [480, 800], alt: "A treatment room at Arha Dental Care, ready for patients"}
+  - {name: a-rel-kids-dentistry, kind: stock, src: src-assets/stock/euro/p-6182755.jpg, ratio: [1, 1], focus: [0.498, 0.419], widths: [480, 800], alt: "A young girl with a bob haircut and a gap-toothed smile"}
 videos:
   # Home: first treatment card, click-to-play, muted. Arha's own footage (IMG_2303, walk-through filmed in the clinic):
   # 31-39.4 s = treatment chair and unit, then the wall screen showing a digital dental scan; 4:3 band (16 Nov: every card

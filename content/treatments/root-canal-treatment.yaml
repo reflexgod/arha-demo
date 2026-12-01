@@ -86,3 +86,13 @@ cta:
   text: "Book a consultation, or call us if it is urgent."
 form_heading: "Ask us about root canal treatment."
 related: [crowns-bridges-full-mouth-rehabilitation, emergency-dentistry, dental-implants]
+# editorial look (stage 2, Dec 2026, templates/treatment-editorial.html): same content and order as treatment.html;
+# this block only names the images (stock, never patients or cases).
+template: treatment-editorial.html
+editorial:
+  hero: hero-rct
+  flip: true            # mirror on desktop so the face sits right, clear of the title (stock, no lettering)
+  related:
+    - {slug: crowns-bridges-full-mouth-rehabilitation, image: a-rel-crowns}
+    - {slug: emergency-dentistry, image: a-rel-emergency-dentistry}
+    - {slug: dental-implants, image: a-rel-dental-implants}

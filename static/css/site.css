@@ -3785,3 +3785,15 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
   .ed .ebook__form.tform { padding: 24px; }
   .egit__list li, .egit__list li + li { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--a-line); }
 }
+
+/* ---- stage 2, group 9: treatment pages (Dec 2026) */
+@media (min-width: 600px) { .ahero--flip .ahero__img img { transform: scaleX(-1); } }
+.tarticle2 { margin-bottom: 56px; }
+.tart2 + .tart2 { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--a-line); }
+.tart2 .ah3 { margin-bottom: 14px; }
+.ed .tart2 h3, .ed .tart2 .h4 { margin: 22px 0 8px; font: 700 15px/1.3 var(--a-head); letter-spacing: 1.4px; text-transform: uppercase; color: var(--a-ink); }
+.ed .tart2 p, .ed .tart2 li { font-size: 17px; line-height: 1.6; }
+.ed .tart2 ul, .ed .tart2 ol { margin: 0 0 16px; padding-left: 20px; }
+.ed .tart2 table { width: 100%; margin: 8px 0 16px; border-collapse: collapse; font-size: 15px; }
+.ed .tart2 th, .ed .tart2 td { padding: 10px 8px; border-bottom: 1px solid var(--a-line); text-align: left; vertical-align: top; }
+.ed .tart2 th { font: 700 12px/1.3 var(--a-head); letter-spacing: 1.2px; text-transform: uppercase; }
