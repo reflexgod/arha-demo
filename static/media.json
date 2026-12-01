@@ -2019,6 +2019,33 @@
     3
    ],
    "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
+  },
+  "a-tech-hero": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, with the planning desk beside the chair",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
+  },
+  "a-tech-hero-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, with the planning desk beside the chair",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
   }
  },
  "videos": {
