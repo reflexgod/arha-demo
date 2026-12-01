@@ -1,25 +1,27 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block body_class %}page-getting-here{% endblock %}
+{% from "_macros.html" import icon, book_href, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-h-gh") }}{% endblock %}
+{% block body_class %}page-getting-here ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
+{# Getting here & parking, editorial look (stage 2, Dec 2026). Same content and order: heading + intro, Find us (address,
+   hours, map), directions, our door, parking. #}
 {% block main %}
-<section class="phead">
-  <div class="wrap">
-    <h1>{{ x.h1 }}</h1>
-    <p>{{ x.intro }}</p>
-  </div>
-</section>
+{% call ed_hero("a-h-gh", x.h1, x.intro) %}{% endcall %}
+<div class="ecrumbs">{{ crumbs(page.crumbs) }}</div>
 {% include "_location.html" %}
-<section class="ghere" aria-labelledby="dir-h">
-  <div class="wrap ghere__grid">
+<section class="eghere" aria-labelledby="dir-h">
+  <div class="awrap eghere__grid">
     <div>
-      <h2 id="dir-h" data-reveal>{{ x.directions.heading }}</h2>
-      <dl class="ghere__list" data-reveal>
+      <h2 id="dir-h" class="ah2" data-reveal>{{ x.directions.heading }}</h2>
+      <dl class="edl" data-reveal>
         {% for it in x.directions["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p | tbc }}</dd></div>{% endfor %}
       </dl>
     </div>
     <div>
-      <figure class="ghere__door" data-reveal>{{ picture("visit-door", "(min-width: 992px) 40vw, 100vw") }}<figcaption>Our door at 107, Doctor House</figcaption></figure>
-      <h2 data-reveal>{{ x.parking.heading }}</h2>
+      <figure class="eghere__door" data-reveal>{{ picture("visit-door", "(min-width: 992px) 40vw, 100vw") }}<figcaption>Our door at 107, Doctor House</figcaption></figure>
+      <h2 class="ah2" data-reveal>{{ x.parking.heading }}</h2>
       <!-- TODO owner: confirmed parking details (content/getting-here.yaml parking) -->
       <p data-reveal>{{ x.parking.text | tbc }}</p>
     </div>

@@ -1,76 +1,89 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href, form, landmark %}
-{% block body_class %}page-contact{% endblock %}
+{% from "_macros.html" import icon, book_href, form, landmark, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-h-contact") }}{% endblock %}
+{% block body_class %}page-contact ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
+{# Contact, editorial look (stage 2, Dec 2026). Same content and order: heading, the three paragraphs (phone, WhatsApp,
+   address, hours) beside the clinic photo, Request an appointment (#book, #enquiry, the same booking form), Get in
+   touch with us (Appointment / Email us / Call us), Your feedback is important to us, regulators, the visit band. #}
 {% block main %}
-<section class="wrap chero">
-  <div class="chero__media">{{ picture("contact-photo", "(min-width: 992px) 616px, 100vw", eager=True) }}</div>
-  <div class="chero__text">
-    <h1>Book an appointment at Arha Dental Care, Peddar Road</h1>
-    <p>Send us a request below and we'll call or WhatsApp you to agree a time. If you'd rather talk now, call <a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a> or <a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
-    <p>We're at {{ address_one_line() }}, {{ landmark() }}, within easy reach of Kemps Corner, Breach Candy and Malabar Hill.</p>
-    <p>Open {% for day, text in hours_rows() %}{% if loop.first %}{{ day }}{% endif %}{% if loop.index == 6 %} to {{ day }}, {{ text }}{% endif %}{% endfor %}; closed on Sunday.</p>
+{% call ed_hero("a-h-contact", "Book an appointment at Arha Dental Care, Peddar Road") %}{% endcall %}
+
+<section class="aintro" aria-label="How to reach us">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap">
+    <div class="eintro eintro--top">
+      <div class="eintro__img" data-reveal>{{ picture("contact-photo", "(min-width: 992px) 560px, 100vw") }}</div>
+      <div class="eintro__text econtact" data-reveal>
+        <p class="eintro__lead">Send us a request below and we'll call or WhatsApp you to agree a time. If you'd rather talk now, call <a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a> or <a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+        <p>We're at {{ address_one_line() }}, {{ landmark() }}, within easy reach of Kemps Corner, Breach Candy and Malabar Hill.</p>
+        <p>Open {% for day, text in hours_rows() %}{% if loop.first %}{{ day }}{% endif %}{% if loop.index == 6 %} to {{ day }}, {{ text }}{% endif %}{% endfor %}; closed on Sunday.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="cform" id="book" aria-labelledby="book-h">
-  <div class="wrap">
-    <h2 id="book-h">Request an appointment</h2>
+<section class="ebook" id="book" aria-labelledby="book-h">
+  <div class="awrap ebook__grid">
+    <h2 id="book-h" class="ah2">Request an appointment</h2>
     <span id="enquiry"></span>
-    {{ form("f-book", "booking", "") }}
+    <div class="tform ebook__form">{{ form("f-book", "booking", "") }}</div>
   </div>
 </section>
 
-<section class="getintouch" aria-labelledby="git-h">
-  <div class="wrap">
-    <h2 id="git-h" data-reveal>Get in touch with us</h2>
-    <p data-reveal>Our reception team can answer questions about appointments, fees and treatments. For a dental emergency, please call.</p>
-    <div class="git__cards">
-      <div class="git__card" data-reveal>
-        <h3 class="h4">Appointment</h3>
-        <a class="pill" href="#book" data-event="booking_click">Book online</a>
-      </div>
-      <div class="git__card" data-reveal>
-        <h3 class="h4">Email us</h3>
-        {% if site.email %}<a class="pill" href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}<a class="pill" href="#enquiry">Use the enquiry form</a>{{ "[[TBC: clinic email]]" | tbc }}{% endif %}
-      </div>
-      <div class="git__card" data-reveal>
-        <h3 class="h4">Call us</h3>
-        <a class="pill" href="{{ tel(site.phone) }}">{{ site.phone_display }}</a>
-      </div>
-    </div>
+<section class="egit" aria-labelledby="git-h">
+  <div class="awrap">
+    <h2 id="git-h" class="ah2" data-reveal>Get in touch with us</h2>
+    <p class="egit__intro" data-reveal>Our reception team can answer questions about appointments, fees and treatments. For a dental emergency, please call.</p>
+    <ul class="egit__list">
+      <li data-reveal>
+        <h3 class="ah3">Appointment</h3>
+        <p class="alinks"><a class="alink alink--ink" href="#book" data-event="booking_click">Book online</a></p>
+      </li>
+      <li data-reveal>
+        <h3 class="ah3">Email us</h3>
+        <p class="alinks">{% if site.email %}<a class="alink alink--ink" href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}<a class="alink alink--ink" href="#enquiry">Use the enquiry form</a>{{ "[[TBC: clinic email]]" | tbc }}{% endif %}</p>
+      </li>
+      <li data-reveal>
+        <h3 class="ah3">Call us</h3>
+        <p class="alinks"><a class="alink alink--ink" href="{{ tel(site.phone) }}">{{ site.phone_display }}</a></p>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="feedback" aria-labelledby="fb-h">
-  <div class="wrap">
-    <h2 id="fb-h" data-reveal>Your feedback is important to us</h2>
+<section class="etext etext--dark" aria-labelledby="fb-h">
+  <div class="awrap etext__solo">
+    <h2 id="fb-h" class="ah2" data-reveal>Your feedback is important to us</h2>
     <p data-reveal>We're always trying to do better. If you've visited us, we'd be grateful for your feedback.</p>
-    <a class="btn" href="{{ site.google_reviews_url }}" target="_blank" rel="noopener">Leave us a review {{ icon("arrow") }}</a>
+    <p class="alinks" data-reveal><a class="alink" href="{{ site.google_reviews_url }}" target="_blank" rel="noopener">Leave us a review</a></p>
   </div>
 </section>
 
-<section class="regulators" aria-labelledby="reg-h">
+<section class="ereg" aria-labelledby="reg-h">
   <h2 id="reg-h" class="sr-only">Regulators and complaints</h2>
-  <div class="wrap regulators__grid">
-    <div class="reg" data-reveal>
-      <h3>Maharashtra State Dental Council</h3>
+  <div class="awrap ereg__grid">
+    <div class="ereg__item" data-reveal>
+      <h3 class="ah3">Maharashtra State Dental Council</h3>
       <p>Dentists practising in Maharashtra are registered with the State Dental Council, which can look into concerns about a dentist's professional conduct. {{ "[[TBC: wording and contact details, legal review]]" | tbc }}</p>
-      <a class="tlink" href="https://msdcmumbai.in/" target="_blank" rel="noopener">Visit now {{ icon("arrow") }}</a>
+      <p class="alinks"><a class="alink alink--ink" href="https://msdcmumbai.in/" target="_blank" rel="noopener">Visit now</a></p>
     </div>
-    <div class="reg" data-reveal>
-      <h3>Dental Council of India / National Dental Commission</h3>
+    <div class="ereg__item" data-reveal>
+      <h3 class="ah3">Dental Council of India / National Dental Commission</h3>
       <p>The national regulator for dental education and professional standards. The National Dental Commission Act, 2023 replaces the Dental Council of India as the regulator. {{ "[[TBC: confirm current status and wording, legal review]]" | tbc }}</p>
-      <a class="tlink" href="https://dciindia.gov.in/" target="_blank" rel="noopener">Visit now {{ icon("arrow") }}</a>
+      <p class="alinks"><a class="alink alink--ink" href="https://dciindia.gov.in/" target="_blank" rel="noopener">Visit now</a></p>
     </div>
-    <div class="reg reg--wide" data-reveal>
-      <h3>National Consumer Helpline</h3>
+    <div class="ereg__item" data-reveal>
+      <h3 class="ah3">National Consumer Helpline</h3>
       <p>Advice on consumer complaints from the Government of India. Call 1915 or 1800-11-4000, or visit the website. {{ "[[TBC: confirm number and wording, legal review]]" | tbc }}</p>
-      <a class="tlink" href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener">Visit now {{ icon("arrow") }}</a>
+      <p class="alinks"><a class="alink alink--ink" href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener">Visit now</a></p>
     </div>
-    <div class="reg reg--wide" data-reveal>
-      <h3>If something isn't right</h3>
+    <div class="ereg__item" data-reveal>
+      <h3 class="ah3">If something isn't right</h3>
       <p>Please tell us first, so we can put it right. Our complaints policy explains how to raise a concern and how we respond.</p>
-      <a class="tlink" href="/policies/complaints/">Complaints policy {{ icon("right") }}</a>
+      <p class="alinks"><a class="alink alink--ink" href="/policies/complaints/">Complaints policy</a></p>
     </div>
   </div>
 </section>

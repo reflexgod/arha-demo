@@ -3753,3 +3753,35 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .eaffil { padding: var(--a-sec) 0; }
 @media (max-width: 767px) { .eund__grid { grid-template-columns: 1fr; gap: 24px; } .ed .eund__q { font-size: 17px; } }
 .awrap.etext__solo { max-width: 1440px; } .etext__solo > * { max-width: 900px; }
+
+/* ---- stage 2, group 8: getting here + contact (Dec 2026) */
+.ecrumbs { position: relative; height: 0; }
+.ecrumbs > .crumbs { position: absolute; top: 24px; left: 0; right: 0; z-index: 2; }
+.ed .ecrumbs + .loc { padding-top: calc(var(--a-sec) + 24px); }
+.eghere { padding: var(--a-sec) 0; }
+.eghere__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 80px; align-items: start; }
+.eghere__door { margin: 0 0 40px; }
+.eghere__door picture { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.eghere__door img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); }
+.eghere__door figcaption { margin-top: 12px; font: 500 12px/1.4 var(--a-body); letter-spacing: 1.6px; text-transform: uppercase; }
+.ed .econtact a:not(.alink) { color: var(--a-ink); text-decoration: underline; text-underline-offset: 4px; }
+.ebook { padding: var(--a-sec) 0; background: var(--a-tone); scroll-margin-top: 100px; }
+.ebook__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.ebook__form { grid-column: 2; grid-row: 1; }
+.ed .ebook__form.tform { padding: 40px; }
+.egit { padding: var(--a-sec) 0; }
+.ed .egit__intro { max-width: 760px; font-size: 20px; line-height: 1.5; }
+.egit__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 40px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--a-line); }
+.egit__list li { margin: 0; padding: 32px 32px 24px 0; border-right: 1px solid var(--a-line); }
+.egit__list li + li { padding-left: 32px; }
+.egit__list li:last-child { border-right: 0; }
+.ereg { padding: var(--a-sec) 0; background: var(--a-tone); }
+.ereg__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 72px; }
+.ed .ereg__item p:not(.alinks) { font-size: 17px; line-height: 1.55; }
+@media (max-width: 767px) {
+  .eghere__grid, .ebook__grid, .egit__list, .ereg__grid { grid-template-columns: 1fr; }
+  .eghere__grid { gap: 48px; }
+  .ebook__form { grid-column: 1; grid-row: auto; }
+  .ed .ebook__form.tform { padding: 24px; }
+  .egit__list li, .egit__list li + li { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--a-line); }
+}
