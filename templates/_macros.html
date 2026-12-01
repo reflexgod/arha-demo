@@ -12,10 +12,12 @@
 {# reason (optional): pre-fills the booking message, e.g. the floating "free Invisalign consult" button (site.js) #}
 {% macro book_href(treatment="", reason="") %}/contact/{% if treatment or reason %}?{% endif %}{% if treatment %}treatment={{ treatment }}{% endif %}{% if treatment and reason %}&amp;{% endif %}{% if reason %}reason={{ reason }}{% endif %}#book{% endmacro %}
 
-{% macro logo(cls="logo", href="/", tone="light") %}
-{# Wordmark only (owner's change list, Dec 2026: no seal). Left-aligned lockup from tools/logo.py --header-only. #}
+{% macro logo(cls="logo", href="/", tone="light", seal=False) %}
+{# Left-aligned lockup from tools/logo.py --header-only. Header only (owner, Dec 2026): a gold address seal overlapping the
+   top-right of the wordmark (tools/seal.py; decorative here, the address is in the header). Absolutely placed inside the
+   lock with fixed width/height, so it never moves anything (CLS 0); the lock scales as one in the slim header. #}
 <a class="{{ cls }}" href="{{ href }}">
-  <img class="logo__word" src="/static/brand/logo-header-{{ tone }}.svg" width="1791" height="586" alt="{{ site.name }}">
+  <span class="logo__lock"><img class="logo__word" src="/static/brand/logo-header-{{ tone }}.svg" width="1791" height="586" alt="{{ site.name }}">{% if seal %}<img class="logo__seal" src="/static/brand/logo-seal-ring.svg" width="200" height="200" alt="">{% endif %}</span>
 </a>
 {% endmacro %}
 

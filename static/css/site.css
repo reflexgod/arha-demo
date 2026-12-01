@@ -3807,3 +3807,30 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .epost__img img, .eperson__img img, .edoc__img img, .egal__grid img, .egal__grid figure:hover img,
 .eteam__card .member__photo img, .eghere__door img, .page-intl2.ed .ivsplit__media img,
 .afounder__photo img, .aband--doctor .aband__img img, .aband--doctor .aband__photo img { filter: var(--a-grade); }
+
+/* ---- header seal (owner, Dec 2026): gold address ring overlapping the top-right of the wordmark. The lock (wordmark +
+   seal) scales as one in the slim header; the seal is absolutely placed with fixed size, so nothing moves (CLS 0). */
+.logo__lock { display: block; position: relative; line-height: 0; }
+.ahdr__logo .logo__lock { transform-origin: left center; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.ahdr.is-stuck .ahdr__logo .logo__word { transform: none; }
+.ahdr.is-stuck .ahdr__logo .logo__lock { transform: scale(.72); }
+.ahdr__logo .logo__seal { position: absolute; left: calc(100% - 7px); top: 50%; width: 88px; height: 88px; margin-top: -44px;
+  pointer-events: none; transform-origin: left center; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.ahdr.is-stuck .ahdr__logo .logo__seal { transform: scale(.66); }
+@media (max-width: 991px) {
+  .ahdr.is-stuck .ahdr__logo .logo__lock, .ahdr.is-stuck .ahdr__logo .logo__seal { transform: none; }
+  .ahdr__logo .logo__seal { width: 56px; height: 56px; margin-top: -28px; left: calc(100% - 4px); }
+}
+/* founder band below 390px: the stacked grid shrinks with the screen and the credential runs may wrap (no overflow) */
+@media (max-width: 767px) { .afounder { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 419px) { .afounder__cred span { white-space: normal; } }
+/* header seal on phones: shown from 480px, where it clears the Book button by 50px+; hidden below so nothing crowds */
+@media (max-width: 479px) { .ahdr__logo .logo__seal { display: none; } }
+/* seal placement v2: centred on ARHA's cap height and tucked into the empty corner above the last A's leg, clear of
+   DENTAL CARE. The lockup sits 8px lower on its row so the 84px seal fits the 88px row without touching the top bar
+   (and ARHA's caps line up optically with the buttons). */
+@media (min-width: 992px) {
+  .ahdr__logo { margin-top: 16px; }
+  .ahdr__logo .logo__seal { width: 84px; height: 84px; top: -22px; margin-top: 0; left: calc(100% - 4px); }
+}
+@media (max-width: 991px) { .ahdr__logo .logo__seal { top: -8px; margin-top: 0; left: calc(100% - 2px); } }

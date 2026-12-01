@@ -74,7 +74,7 @@
    dropdown groups and links). Below 992px the menu button and drawer take over, as before. #}
 <header class="ahdr" data-ahdr>
   <div class="ahdr__in">
-    {{ logo("logo ahdr__logo", tone="dark") }}
+    {{ logo("logo ahdr__logo", tone="dark", seal=True) }}
     <div class="ahdr__right">
       <a class="ahdr__addr" href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}<span class="sr-only">Address: </span>{{ site.address_short }}</a>
       <a class="ahdr__btn ahdr__btn--book" href="{{ book_href() }}" data-event="booking_click">Book Appointment</a>
