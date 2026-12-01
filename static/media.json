@@ -1006,7 +1006,7 @@
   },
   "standin-dr-nikhil-jain-portrait": {
    "kind": "real",
-   "alt": "The Arha Dental Care sign at 107, Doctor House, with Dr. Nikhil V. Jain's and Dr. Vasant P. Jain's names",
+   "alt": "The Arha Dental Care sign at 107, Doctor House",
    "widths": [
     640,
     1080,
@@ -1561,7 +1561,7 @@
   },
   "tx-find": {
    "kind": "real",
-   "alt": "The Arha Dental Care sign with both doctors' names at 107, Doctor House",
+   "alt": "The Arha Dental Care sign at 107, Doctor House",
    "widths": [
     800,
     1200
@@ -1574,7 +1574,7 @@
   },
   "tx-find-m": {
    "kind": "real",
-   "alt": "The Arha Dental Care sign with both doctors' names at 107, Doctor House",
+   "alt": "The Arha Dental Care sign at 107, Doctor House",
    "widths": [
     480,
     800

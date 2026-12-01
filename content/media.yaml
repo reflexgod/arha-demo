@@ -104,7 +104,7 @@ images:
   # TODO owner: real portraits go in doctor-<id>-card / doctor-<id>-portrait (these stand-ins then stop showing).
   - {name: standin-dr-nikhil-jain-card, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg, ratio: [4, 3.1], focus: [0.5, 0.55], widths: [480, 800], alt: "A treatment room at Arha Dental Care, Peddar Road"}
   - {name: standin-dr-vasant-jain-card, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg, ratio: [4, 3.1], focus: [0.5, 0.5], widths: [480, 800], alt: "The reception and waiting lounge at Arha Dental Care, Peddar Road"}
-  - {name: standin-dr-nikhil-jain-portrait, kind: real, src: assets/img/arha-dental-care-sign-board-phone-1920.jpg, ratio: [4, 3], zoom: 1.0, focus: [0.5, 0.5], widths: [640, 1080, 1440], alt: "The Arha Dental Care sign at 107, Doctor House, with Dr. Nikhil V. Jain's and Dr. Vasant P. Jain's names"}
+  - {name: standin-dr-nikhil-jain-portrait, kind: real, src: assets/img/arha-dental-care-sign-board-phone-1920.jpg, ratio: [4, 3], zoom: 1.0, focus: [0.5, 0.5], widths: [640, 1080, 1440], alt: "The Arha Dental Care sign at 107, Doctor House"}
   - {name: standin-dr-vasant-jain-portrait, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg, ratio: [4, 3], focus: [0.55, 0.5], widths: [640, 1080, 1440], alt: "Reception at Arha Dental Care, Peddar Road"}
 
   # Our work page, until consented cases arrive (owner review, 1 Dec 2026): three treatment links, each with a real clinic
@@ -152,8 +152,8 @@ images:
   - {name: tx-door-m, kind: real, src: assets/img/arha-dental-care-entrance-door-1080.jpg, ratio: [4, 3], focus: [0.5, 0.32], zoom: 1.3, widths: [480, 800], alt: "The entrance to Arha Dental Care at 107, Doctor House"}
   - {name: tx-band2, kind: real, src: assets/img/arha-dental-care-planning-room-1080.jpg, ratio: [4, 3], focus: [0.5, 0.5], widths: [800, 1200], alt: "The planning room at Arha Dental Care"}
   - {name: tx-band2-m, kind: real, src: assets/img/arha-dental-care-planning-room-1080.jpg, ratio: [4, 3], focus: [0.5, 0.5], zoom: 1.2, widths: [480, 800], alt: "The planning room at Arha Dental Care"}
-  - {name: tx-find, kind: real, src: assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg, ratio: [4, 3], focus: [0.5, 0.5], widths: [800, 1200], alt: "The Arha Dental Care sign with both doctors' names at 107, Doctor House"}
-  - {name: tx-find-m, kind: real, src: assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg, ratio: [4, 3], focus: [0.5, 0.45], zoom: 1.25, widths: [480, 800], alt: "The Arha Dental Care sign with both doctors' names at 107, Doctor House"}
+  - {name: tx-find, kind: real, src: assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg, ratio: [4, 3], focus: [0.5, 0.5], widths: [800, 1200], alt: "The Arha Dental Care sign at 107, Doctor House"}
+  - {name: tx-find-m, kind: real, src: assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg, ratio: [4, 3], focus: [0.5, 0.45], zoom: 1.25, widths: [480, 800], alt: "The Arha Dental Care sign at 107, Doctor House"}
   # Dental tourism page (1 Dec 2026): licensed travel stock (credited in src-assets/stock/travel/credits.json), never shown as patients.
   - {name: intl-hero, kind: stock, src: src-assets/stock/travel/marine-drive.jpg, ratio: [21, 9], focus: [0.5, 0.5], widths: [960, 1440, 1920], alt: "The Mumbai skyline along Marine Drive at dusk"}
   - {name: intl-hero-m, kind: stock, src: src-assets/stock/travel/marine-drive.jpg, ratio: [4, 5], focus: [0.62, 0.5], widths: [480, 800], alt: "The Mumbai skyline along Marine Drive at dusk"}

@@ -2678,3 +2678,11 @@ html:not(.js) .rspot__nav { display: none; }
 .rspot__dot:hover::before { background: rgba(15, 27, 39, .5); }
 @media (prefers-reduced-motion: reduce) { .rspot--multi .rspot__slide { transition: none; transform: none !important; } }
 @media (max-width: 767px) { .rspot__nav { gap: 14px; margin-top: 26px; } }
+/* Ownership (owner, Dec 2026): Dr. Nikhil V. Jain is the main profile; other dentists show as smaller, secondary rows/cards */
+.docrow--sub { padding: 64px 0; }
+.docrow--sub .docrow__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 48px; max-width: 1040px; }
+.docrow--sub .nameplate { font-size: clamp(1.4rem, 2vw, 1.8rem); }
+.docrow--sub .docrow__role { font-size: 1.15rem; }
+.page-intl2 .itrust__card--sub h3 { font-size: 1.1rem; }
+.page-intl2 .itrust__card--sub p { font-size: .95rem; }
+@media (max-width: 767px) { .docrow--sub { padding: 48px 0; } .docrow--sub .docrow__grid { grid-template-columns: 1fr; gap: 24px; } .docrow--sub .docrow__photos { max-width: 260px; } }

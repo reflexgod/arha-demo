@@ -262,6 +262,8 @@ def org_node():
         "hasMap": "https://www.google.com/maps?q=" + quote(SITE["maps_query"]),
         "openingHoursSpecification": spec,
         "areaServed": ["Peddar Road", "Kemps Corner", "Breach Candy", "Malabar Hill", "Cumballa Hill", "Tardeo", "South Mumbai"],
+        # founder = Dr. Nikhil V. Jain only (owner, Dec 2026): the first doctor in site.yaml; the others are employees, never founders or partners
+        "founder": {"@type": "Person", "@id": person_id(SITE["doctors"][0]), "name": SITE["doctors"][0]["name"], "url": SITE["domain"] + doctor_path(SITE["doctors"][0])},
         "employee": [{"@type": "Person", "@id": person_id(d), "name": d["name"], "url": SITE["domain"] + doctor_path(d)} for d in SITE["doctors"]],
         "priceRange": "₹₹",
     }
@@ -332,11 +334,11 @@ def treatment_pages():
 def static_pages():
     return [
         {"path": "/", "template": "home.html", "title": "Dentist on Peddar Road, South Mumbai | Arha Dental Care",
-         "description": "Arha Dental Care, 107 Doctor House, Peddar Road: implants, crowns, root canal treatment and children's dentistry, led by prosthodontist Dr. Nikhil V. Jain.",
+         "description": "Arha Dental Care, 107 Doctor House, Peddar Road: implants, crowns, root canal, children's dentistry. Founded and led by prosthodontist Dr. Nikhil V. Jain.",
          "crumbs": None, "schema": [org_node(), website_node(), *person_nodes()], "og_image": "/static/img/home-360-918.jpg",
          "home": load("home.yaml")},
         {"path": "/the-practice/", "template": "practice.html", "title": "About Arha Dental Care | Our Story and Team",
-         "description": "Meet Dr. Nikhil V. Jain, prosthodontist and ITI Scholar (London), and Dr. Vasant P. Jain at Arha Dental Care, 107 Doctor House, Peddar Road, Mumbai.",
+         "description": "Arha Dental Care is Dr. Nikhil V. Jain's practice at 107 Doctor House, Peddar Road, Mumbai, founded and led by the prosthodontist and ITI Scholar (London).",
          "crumbs": [("Home", "/"), ("The practice", "/the-practice/")], "og_image": "/static/img/practice-hero-800.jpg", "fp": load("for-patients.yaml"),
          "schema_fn": lambda p: [org_node(), *person_nodes(), breadcrumb_node(p["crumbs"])]},
         {"path": "/contact/", "template": "contact.html", "title": "Book an Appointment | Arha Dental Care, Peddar Road",
@@ -412,7 +414,7 @@ def owner_pages():
     tech, und, gh, rv = load("technology.yaml"), load("understanding.yaml"), load("getting-here.yaml"), load("reviews-page.yaml")
     pages = [
         {"path": "/our-doctors/", "template": "doctors.html", "title": "Our Dentists on Peddar Road | Arha Dental Care",
-         "description": "Meet the dentists at Arha Dental Care, Peddar Road: Dr. Nikhil V. Jain, prosthodontist and implantologist, and Dr. Vasant P. Jain, dental surgeon.",
+         "description": "Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by the prosthodontist and implantologist. Dr. Vasant P. Jain, B.D.S., also sees patients.",
          "crumbs": [("Home", "/"), ("Our doctors", "/our-doctors/")], "og_image": "/static/img/practice-hero-800.jpg",
          "schema_fn": lambda p: [org_node(), *[person_node(d, full=True) for d in SITE["doctors"]], breadcrumb_node(p["crumbs"])]},
         {"path": "/technology-and-innovation/", "template": "technology.html", "title": tech["title"], "description": tech["description"],

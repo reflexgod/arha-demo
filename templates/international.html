@@ -210,12 +210,12 @@
     <h2 id="it-h" data-reveal>Who will look after you</h2>
     <div class="itrust__grid">
       {% for d in site.doctors %}
-      <article class="itrust__card" data-reveal>
+      <article class="itrust__card{% if not loop.first %} itrust__card--sub{% endif %}" data-reveal>
         <h3>{{ d.name }}</h3>
         <p class="member__role">{{ d.role }}</p>
         <p class="member__cred">{{ d.credentials }}</p>
-        <p>{{ d.bio[0] }}</p>
-        <a class="tlink" href="/the-practice/#meet-the-team">Meet the team {{ icon("right") }}</a>
+        {% if loop.first %}<p>Arha Dental Care is Dr. Nikhil V. Jain's practice. {{ d.bio[0] }}</p>{% else %}<p>{{ d.bio[0] }}</p>{% endif %}
+        <a class="tlink" href="{{ doctor_path(d) }}">{% if loop.first %}About Dr. Nikhil{% else %}Full profile{% endif %}<span class="sr-only">: {{ d.name }}</span> {{ icon("right") }}</a>
       </article>
       {% endfor %}
       <article class="itrust__card" data-reveal>

@@ -5,12 +5,12 @@
 <section class="phead">
   <div class="wrap">
     <h1>Our doctors</h1>
-    <p>Arha Dental Care is a family practice on Peddar Road, led by a prosthodontist. Meet the dentists who will look after you.</p>
+    <p>Arha Dental Care is Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by Dr. Nikhil V. Jain, prosthodontist and implantologist. Dr. Vasant P. Jain, dental surgeon, also sees patients at the practice.</p>
   </div>
 </section>
 
 {% for d in site.doctors %}
-<section class="docrow{% if loop.index is even %} docrow--alt{% endif %}" id="{{ d.id }}" aria-labelledby="{{ d.id }}-h">
+<section class="docrow{% if loop.index is even %} docrow--alt{% endif %}{% if not loop.first %} docrow--sub{% endif %}" id="{{ d.id }}" aria-labelledby="{{ d.id }}-h">
   <div class="wrap docrow__grid">
     <div class="docrow__photos">
       {{ member_photo(d) }}

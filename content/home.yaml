@@ -6,8 +6,8 @@ why:
   # Option 1 of 3 (TO-CONFIRM.md). The page's only <h1>.
   h1: "Why patients choose Arha Dental Care on Peddar Road"
   lead: >-
-    Arha Dental Care is led by Dr. Nikhil V. Jain, a prosthodontist and implantologist and an ITI Scholar (London),
-    with Dr. Vasant P. Jain, dental surgeon. Every option is explained clearly, so you can decide at your own pace.
+    Arha Dental Care is Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by Dr. Nikhil V. Jain,
+    prosthodontist and implantologist and an ITI Scholar (London). Every option is explained clearly, so you can decide at your own pace.
   # Each point is a confirmed fact. {rating}, {count} and {hours} are filled from the data files by the template.
   points:
     - "A prosthodontist, the specialist in restoring and replacing teeth, plans every implant, crown and full-mouth treatment."
@@ -19,7 +19,7 @@ founder:
   heading: "Introducing Dr. Nikhil"
   # 2-3 sentences, from the approved profile copy (site.yaml bio).
   text:
-    - "Dr. Nikhil V. Jain leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth with crowns, bridges, dentures and implants, and an ITI Scholar (London)."
+    - "Dr. Nikhil V. Jain founded and leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth with crowns, bridges, dentures and implants, and an ITI Scholar (London)."
     - "He plans the final teeth first and explains each option before any treatment begins."
 
 problems:
