@@ -1,32 +1,38 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href, member_photo %}
-{% block body_class %}page-doctors{% endblock %}
+{% from "_macros.html" import icon, book_href, member_photo, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{# Our doctors, editorial look (Dec 2026). Same content and order: heading + intro, one row per doctor (photo, name,
+   role, credentials, bio, About the founder / Full profile + Book an appointment), the visit band. #}
+{% block preload %}{{ ed_preload("a-h-doctors") }}{% endblock %}
+{% block body_class %}page-doctors ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="phead">
-  <div class="wrap">
-    <h1>Our doctors</h1>
-    <p>Arha Dental Care is Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by Dr. Nikhil V. Jain, prosthodontist and implantologist. Dr. Vasant P. Jain, dental surgeon, also sees patients at the practice.</p>
+{% call ed_hero("a-h-doctors", "Our doctors") %}{% endcall %}
+
+<section class="aintro" aria-label="Introduction">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap">
+    <p class="estatement" data-reveal>Arha Dental Care is Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by Dr. Nikhil V. Jain, prosthodontist and implantologist. Dr. Vasant P. Jain, dental surgeon, also sees patients at the practice.</p>
   </div>
 </section>
 
 {% for d in site.doctors %}
-<section class="docrow{% if loop.index is even %} docrow--alt{% endif %}{% if not loop.first %} docrow--sub{% endif %}" id="{{ d.id }}" aria-labelledby="{{ d.id }}-h">
-  <div class="wrap docrow__grid">
-    <div class="docrow__photos">
-      {{ member_photo(d) }}
-      <!-- TODO owner: a photo of {{ d.name }} at work (slot doctor-{{ d.id }}-work in content/media.yaml, 4:3). -->
-      {% if has_image("doctor-" ~ d.id ~ "-work") %}<div class="member__photo">{{ picture("doctor-" ~ d.id ~ "-work", "(min-width: 992px) 25vw, 50vw", alt=d.name ~ " at work") }}</div>{% endif %}
-    </div>
-    <div class="docrow__text">
-      <h2 class="nameplate" id="{{ d.id }}-h">{{ d.name | upper }}</h2>
-      <p class="docrow__role">{{ d.role }}</p>
-      <p class="docrow__cred">{{ d.credentials }}</p>
-      {% for para in d.bio %}<p>{{ para | tbc }}</p>{% endfor %}
-      <div class="btns">
-        <a class="btn" href="{{ doctor_path(d) }}">{% if loop.first %}About the founder{% else %}Full profile{% endif %}<span class="sr-only">: {{ d.name }}</span> {{ icon("right") }}</a>
-        <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
-      </div>
-    </div>
+<section class="edoc{{ ' edoc--dark' if loop.first else ' edoc--flip' }}" id="{{ d.id }}" aria-labelledby="{{ d.id }}-h">
+  <div class="edoc__img" data-reveal>
+    {{ member_photo(d) }}
+    <!-- TODO owner: a photo of {{ d.name }} at work (slot doctor-{{ d.id }}-work in content/media.yaml, 4:3). -->
+    {% if has_image("doctor-" ~ d.id ~ "-work") %}<div class="member__photo">{{ picture("doctor-" ~ d.id ~ "-work", "(min-width: 992px) 25vw, 50vw", alt=d.name ~ " at work") }}</div>{% endif %}
+  </div>
+  <div class="edoc__text" data-reveal>
+    <h2 class="ah2" id="{{ d.id }}-h">{{ d.name | upper }}</h2>
+    <p class="ecred">{{ d.role }}</p>
+    <p class="edoc__cred">{{ d.credentials }}</p>
+    {% for para in d.bio %}<p>{{ para | tbc }}</p>{% endfor %}
+    <p class="alinks">
+      <a class="alink{{ '' if loop.first else ' alink--ink' }}" href="{{ doctor_path(d) }}">{% if loop.first %}About the founder{% else %}Full profile{% endif %}<span class="sr-only">: {{ d.name }}</span></a>
+      <a class="alink{{ '' if loop.first else ' alink--ink' }}" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
+    </p>
   </div>
 </section>
 {% endfor %}

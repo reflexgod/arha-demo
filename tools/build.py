@@ -614,6 +614,7 @@ def main():
     # Doctor photos: a slot doctor-<id>-card / doctor-<id>-portrait in content/media.yaml switches the logo placeholder
     # for the photo everywhere (home team cards, the practice page, the profile hero, "Also at Arha"). See NEXT-STEPS.md.
     env.globals["has_image"] = lambda name: name in MEDIA["images"]
+    env.globals["img_widths"] = lambda name: MEDIA["images"][name]["widths"]
     env.globals["pano"] = lambda name: (MEDIA.get("panos") or {}).get(name)
     env.globals["hours_short"] = hours_short
 

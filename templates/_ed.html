@@ -1,0 +1,14 @@
+{# Editorial page parts shared by the stage 2 pages (Dec 2026). Look only: every page keeps its own content and order. #}
+{% macro ed_preload(slot) %}{% set mw = img_widths(slot ~ "-m") %}{% set dw = img_widths(slot) %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{% for w in mw %}/static/img/{{ slot }}-m-{{ w }}.avif {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{% for w in dw %}/static/img/{{ slot }}-{{ w }}.avif {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="100vw" media="(min-width: 600px)">{% endmacro %}
+
+{# full-bleed photo hero: D-DIN caps title bottom-left, an optional line under it, the page's own links (caller) #}
+{% macro ed_hero(slot, title, sub="", short=False) %}
+<section class="ahero{{ ' ahero--short' if short }}" aria-labelledby="hero-h">
+  <div class="ahero__img">{{ picture(slot, "100vw", eager=True, mobile=slot ~ "-m") }}</div>
+  <div class="ahero__text">
+    <h1 id="hero-h" class="ahero__h">{{ title }}</h1>
+    {% if sub %}<p class="ahero__p">{{ sub }}</p>{% endif %}
+    {% if caller is defined %}{% set inner = caller() %}{% if inner | trim %}<p class="alinks">{{ inner }}</p>{% endif %}{% endif %}
+  </div>
+</section>
+{% endmacro %}
