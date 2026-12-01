@@ -285,17 +285,19 @@
     document.addEventListener("focusin", function (e) { if (bar && bar.contains(e.target)) bar.classList.remove("is-away"); });
   })();
 
-  /* ---------------------------------------------------------- scroll-in reveals: soft fade-up, 20px, 0.75s, small stagger */
+  /* ---------------------------------------------------------- scroll-in reveals (owner, Dec 2026): start as soon as ~10% of
+     the element (or 60px of a tall one) is on screen, 0.32s, at most 12px, stagger capped at 0.08s, so nothing stays hidden
+     longer than 0.4s once it is in view. prefers-reduced-motion: no reveal at all (everything visible). */
   var rv = $$("[data-reveal]");
   if (rv.length && !reduceMotion && "IntersectionObserver" in window) {
     var rio = new IntersectionObserver(function (entries) {
       var n = 0;
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.style.setProperty("--rv-d", Math.min(n++ * 0.09, 0.45) + "s");
+        if (!en.isIntersecting || (en.intersectionRatio < 0.1 && en.intersectionRect.height < 60)) return;
+        en.target.style.setProperty("--rv-d", Math.min(n++ * 0.04, 0.08) + "s");
         en.target.classList.add("is-in"); rio.unobserve(en.target);
       });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: [0, 0.02, 0.05, 0.1] });
     rv.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < innerHeight && r.bottom > 0) return; // already on screen at load: never hide it

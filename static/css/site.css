@@ -3941,3 +3941,38 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .ed .erelt__h a { color: var(--a-ink); text-decoration: none; }
 .ed .epost__meta, .ed .epost__meta * { color: #8C6D3A; }  /* 4.6:1 on cream (the light gold was 3.3:1) */
 .ed .efees__row h4 { color: var(--a-ink); }
+
+/* ---- reveals (owner walkthrough, Dec 2026): quick and early everywhere. Overrides every older reveal layer: 0.32s,
+   at most 12px of movement (editorial pages fade only), image zooms/masks 0.4s, so no section sits blank or washed out. */
+.rv { transform: translate3d(0, 12px, 0) !important;
+  transition: opacity .32s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s), transform .32s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s) !important; }
+.ed .rv { transform: none !important; transition: opacity .32s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s) !important; }
+.rv.is-in, .ed .rv.is-in { opacity: 1; transform: none !important; }
+.rv img, .rv picture img, .rv .rv-mask, .rv.rv-mask, .rv .rv-mask img { transition-duration: .4s !important; transition-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .rv, .ed .rv, .rv img, .rv picture img, .rv .rv-mask, .rv.rv-mask { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+}
+
+/* ---- header seal v3 (owner walkthrough): it only kisses the end of the wordmark (the ring meets the foot of the last A,
+   clear of DENTAL CARE), and it is hidden in the slim sticky header. */
+@media (min-width: 992px) { .ahdr__logo .logo__seal { left: calc(100% - 1px); } }
+@media (max-width: 991px) { .ahdr__logo .logo__seal { left: calc(100% + 1px); } }
+.ahdr__logo .logo__seal { transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .2s ease, visibility 0s linear 0s; }
+.ahdr.is-stuck .ahdr__logo .logo__seal { opacity: 0; visibility: hidden; transform: none;
+  transition: opacity .2s ease, visibility 0s linear .2s; }
+
+/* ---- heroes on short desktop windows (owner walkthrough at 1280x637): the hero fills exactly the first screen under the
+   top bar and the header, so its bottom-anchored text is never below the fold; 420px floor keeps the longest treatment
+   copy clear of the header; less bottom space on short windows. */
+@media (min-width: 600px) {
+  .ahero { height: calc(100svh - var(--a-ubar) - var(--a-hdr)); min-height: 420px; }
+}
+@media (min-width: 600px) and (max-height: 760px) {
+  .ahero__text { bottom: 40px; }
+  .ed .ahero .alinks { margin-top: 16px; }
+}
+/* the old global .logo__seal margin no longer applies in the header; offsets are explicit (ink check: <=1px over the
+   foot of the last A, DENTAL CARE 7px+ clear) */
+.ahdr__logo .logo__seal { margin-left: 0; }
+@media (min-width: 992px) { .ahdr__logo .logo__seal { left: calc(100% - 4px); } }
+@media (max-width: 991px) { .ahdr__logo .logo__seal { left: calc(100% - 2px); } }
