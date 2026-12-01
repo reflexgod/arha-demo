@@ -691,3 +691,6 @@ Hidden on public pages; open a page with ?review=1 to see them in place.
 - [ ] number of sittings
 
 <!-- tbc-list:end -->
+
+## Map (1 Dec 2026)
+- The map pin and schema geo now use the Doctor House building on OpenStreetMap (18.97211, 72.80920, Gopalrao Deshmukh Marg, opposite Jaslok Hospital). The old value (18.9647, 72.8089) was about 800 m south. Please confirm it matches the Google Business Profile pin.

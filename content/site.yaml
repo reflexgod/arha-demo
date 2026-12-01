@@ -22,7 +22,7 @@ address:
   postcode: "400026"
   country: "IN"
   landmark: "Opposite Jaslok Hospital"      # confirmed 13 Nov 2026 ("Opp. Jaslok Hospital")
-geo: {lat: 18.9647, lng: 72.8089}           # TBC: check against the Google Business Profile pin
+geo: {lat: 18.97211, lng: 72.80920}         # Doctor House building on OpenStreetMap (way 251084746), Dec 2026; TBC: confirm against the Google Business Profile pin
 maps_query: "Arha Dental Care, Doctor House, 14 Peddar Road, Mumbai 400026"
 
 time_zone: Asia/Kolkata

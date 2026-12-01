@@ -1,10 +1,10 @@
 {#
   Dark "Get ready to smile" split band (fidelity pass, 1 Dec 2026): text, hours and outlined buttons on the left, a
-  dark-styled static map of Peddar Road on the right (same click-to-load facade). Earlier: compact location block (home, /getting-here/, /reviews/, children's page). Polish round, Dec 2026: the address, hours,
+  real OpenStreetMap snapshot of Peddar Road in a contained rounded card on the right (owner, Dec 2026: map_card). Earlier: compact location block (home, /getting-here/, /reviews/, children's page). Polish round, Dec 2026: the address, hours,
   phone and buttons lead; the map is a small card beside them (about 400px wide on desktop) showing a static SVG preview
   of Peddar Road. It stays a click-to-load facade: no Google script or iframe loads until the visitor presses "Show map".
 #}
-{% from "_macros.html" import icon, landmark, map_preview, book_href %}
+{% from "_macros.html" import icon, landmark, map_card, book_href %}
 <section class="loc loc--dark" id="location" aria-labelledby="loc-h">
   <div class="wrap loc__grid">
     <div class="loc__text" data-reveal>
@@ -21,12 +21,12 @@
       <div class="btns">
         <a class="btn btn--light" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
         <a class="btn btn--light" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}<span class="sr-only"> (opens Google Maps)</span></a>
-        {% if page.path != "/getting-here/" %}<a class="loc__more" href="/getting-here/">Getting here &amp; parking</a>{% endif %}
       </div>
+      <p class="loc__links">
+        <a href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
+        {% if page.path != "/getting-here/" %}<a href="/getting-here/">Getting here &amp; parking</a>{% endif %}
+      </p>
     </div>
-    <div class="loc__map" data-map-facade="{{ maps_embed() }}" data-reveal>
-      {{ map_preview() }}
-      <button class="loc__show" type="button" data-map-load>{{ icon("pin") }}Show map<span class="sr-only"> (loads Google Maps)</span></button>
-    </div>
+    <div class="loc__map2" data-reveal>{{ map_card() }}</div>
   </div>
 </section>

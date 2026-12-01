@@ -1,4 +1,4 @@
-{% from "_macros.html" import icon, book_href, landmark, map_preview %}
+{% from "_macros.html" import icon, book_href, landmark, map_card %}
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="visit__panel" data-reveal>
     <h3 id="visit-h">Visit our Peddar Road dental practice</h3>
@@ -13,11 +13,7 @@
     <ul>
       <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ site.address.line1 }}, {{ site.address.line2 }} {{ icon("right", "ico--after") }}</a></li>
     </ul>
-    {# Compact click-to-load map card (owner review, 1 Dec 2026): the same 16:10 card as "Find us"; Google loads on tap only. #}
-    <div class="loc__map visit__map" data-map-facade="{{ maps_embed() }}">
-      {{ map_preview() }}
-      <button class="loc__show" type="button" data-map-load>{{ icon("pin") }}Show map<span class="sr-only"> (loads Google Maps)</span></button>
-    </div>
+    {{ map_card("visit__map") }}
   </div>
   <div class="visit__acc" data-reveal>
     <details class="acc">
