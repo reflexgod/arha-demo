@@ -2725,3 +2725,27 @@ html:not(.js) .rspot__nav { display: none; }
 @media (min-width: 992px) { .loc--dark .loc__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
 .mapcard__label, .mapcard__label small, .mapcard__credit, .mapcard__credit a { text-transform: none; letter-spacing: normal; }
 .mapcard__label { font-family: var(--sans); }
+
+/* Trip planner, three questions (Dec 2026, like the owner's demo): a tapped row highlights briefly, the question fades out
+   (220ms) and the next fades up; small underlined text buttons; the days stepper is a calm serif number. */
+.page-intl2 .pchip.is-picked span { background: rgba(15, 27, 39, .06); padding-left: 12px; font-weight: 500; transition: background-color .15s ease, padding-left .3s var(--ease-out); }
+.page-intl2 .pstep.is-leaving { opacity: 0; transform: translateY(-8px); transition: opacity .22s ease, transform .22s ease; }
+.page-intl2 .pstep:not([hidden]):not(.is-leaving) { animation: ivstep .6s cubic-bezier(.22, .61, .36, 1); }
+.page-intl2 .pstep[data-step="3"] .pstepper { margin-top: 22px; gap: 14px; }
+.page-intl2 .pdays { display: inline-flex; align-items: baseline; gap: 8px; font: 400 1.5rem/1 var(--serif); color: var(--ink); }
+.page-intl2 .pdays input { width: 2.4em; padding: 4px 0; text-align: right; font: 400 1.5rem/1 var(--serif); border: 0; border-bottom: 1px solid transparent; -moz-appearance: textfield; }
+.page-intl2 .pdays input::-webkit-inner-spin-button, .page-intl2 .pdays input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.page-intl2 .pdays input:focus { outline: none; border-bottom-color: var(--ink); }
+.page-intl2 .pstepper button { border: 1px solid var(--iv-line); border-radius: 50%; width: 40px; height: 40px; }
+.page-intl2 .pstepper button:hover { border-color: var(--ink); }
+.pbtn { padding: 6px 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: var(--ink); cursor: pointer;
+  font: 600 .8rem/1.4 var(--label); letter-spacing: .16em; text-transform: uppercase; transition: color .2s ease, border-color .2s ease; }
+.pbtn:hover { color: var(--navy); border-bottom-color: var(--gold); }
+.pbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.pbtn[hidden] { display: none; }
+.pbtn--back { color: var(--iv-muted); border-bottom-color: transparent; }
+.pbtn--quiet { color: var(--iv-muted); border-bottom-color: var(--iv-line); }
+.page-intl2 .planner__nav { gap: 28px; }
+.page-intl2 .planner__nav:not(:has(.pbtn:not([hidden]))) { display: none; }
+.page-intl2 .presult__time { margin-top: 8px; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .page-intl2 .pstep.is-leaving { transition: none; } }
