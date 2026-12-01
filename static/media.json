@@ -1584,6 +1584,111 @@
     3
    ],
    "src": "assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg"
+  },
+  "intl-hero": {
+   "kind": "stock",
+   "alt": "The Mumbai skyline along Marine Drive at dusk",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    21,
+    9
+   ],
+   "src": "src-assets/stock/travel/marine-drive.jpg"
+  },
+  "intl-hero-m": {
+   "kind": "stock",
+   "alt": "The Mumbai skyline along Marine Drive at dusk",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/marine-drive.jpg"
+  },
+  "intl-suitcase": {
+   "kind": "stock",
+   "alt": "A blue suitcase on the floor by a softly lit window",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/arrival.jpg"
+  },
+  "intl-suitcase-m": {
+   "kind": "stock",
+   "alt": "A blue suitcase on the floor by a softly lit window",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/arrival.jpg"
+  },
+  "intl-call": {
+   "kind": "stock",
+   "alt": "A man on a video call at his laptop",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/virtual-call.jpg"
+  },
+  "intl-call-m": {
+   "kind": "stock",
+   "alt": "A man on a video call at his laptop",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/virtual-call.jpg"
+  },
+  "intl-clinic": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, Peddar Road",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-reception-wide-1080.jpg"
+  },
+  "intl-clinic-m": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-reception-wide-1080.jpg"
   }
  },
  "videos": {
