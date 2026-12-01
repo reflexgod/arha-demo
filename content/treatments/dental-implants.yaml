@@ -116,37 +116,13 @@ cta:
   text: "Book your implant consultation."
 form_heading: "Ask us about dental implants."
 related: [crowns-bridges-full-mouth-rehabilitation, dentures, missing-teeth]
-# editorial page (Dec 2026, templates/treatment-editorial.html). Every line below is the approved copy above, arranged for the
-# new layout (no new claims). The pull quote is a real Google review, word for word (content/google-reviews.json).
+# editorial look (Dec 2026, templates/treatment-editorial.html): same content and order as treatment.html; this block
+# only names the images (stock, never patients or cases).
 template: treatment-editorial.html
 editorial:
   hero: a-imp-hero
-  hero_line: "Prosthodontist-led implant care, with every step explained before it begins."
-  intro_h2: "Dental implants at Arha"
-  quote_review: "KANAN SHAH"
-  band: {image: a-imp-band, section: benefits}
-  pairs:
-    - {section: about, image: a-imp-what, link: {href: /treatments/missing-teeth/, label: "Implant, bridge or denture?"}}
-    - {section: aftercare, image: a-imp-care, link: {href: /for-patients/#care-plans, label: "Care plans"}}
-  steps_h2: "Explaining implant treatment"
-  steps_intro: "From the first consultation to the final tooth usually takes a few months, because the bone needs time to bond with the implant. You receive your own timeline after the consultation. [[TBC: Arha's typical timeline]]"
-  steps:
-    - {image: a-imp-step-plan, heading: "Consultation and planning", text: "Examination, X-rays or a scan, and a written plan with the options and costs."}
-    - {image: a-imp-step-place, heading: "Placing the implant", text: "A short procedure under local anaesthetic."}
-    - {image: a-imp-step-heal, heading: "Healing", text: "The bone bonds with the implant; we review how it is settling."}
-    - {image: a-imp-step-final, heading: "The final tooth", text: "Your crown, bridge or denture is made, fitted and checked against your bite."}
+  band: a-imp-band
   related:
     - {slug: crowns-bridges-full-mouth-rehabilitation, image: a-rel-crowns}
     - {slug: dentures, image: a-rel-dentures}
     - {slug: missing-teeth, image: a-rel-missing}
-  faq_h2: "Frequently asked questions"
-  faqs_before:
-    - q: "Am I a candidate for dental implants?"
-      a: "<p>Most adults who have lost one or more teeth can be considered for implants. Your gum health, the amount of bone in your jaw, and your general health all play a part, as do smoking and conditions such as uncontrolled diabetes.</p><p>Before any treatment, we examine your mouth and take the X-rays or scans needed to see the bone. If there is not enough bone, there may still be options, and we explain them at your consultation.</p>"
-    - q: "How long does implant treatment take?"
-      a: "<p>From the first consultation to the final tooth usually takes a few months, because the bone needs time to bond with the implant. Treatment that needs bone grafting takes longer. You receive your own timeline after the consultation. [[TBC: Arha's typical timeline]]</p>"
-  faqs_after:
-    - q: "What is an implant-retained denture?"
-      a: "<p>An implant-retained denture is a full denture held in place by a small number of implants, instead of resting on the gum alone. It can be removable for cleaning, or fixed so that only the dentist takes it out.</p><p>The implants are placed in the jaw and allowed to heal. Attachments on the implants then match fittings inside the denture, so it clips firmly into place. The number of implants depends on your jaw and whether the denture is removable or fixed. [[TBC: the implant-retained denture options Arha offers]]</p><p>Read more about <a href=\"/treatments/dentures/\">dentures</a>.</p>"
-    - q: "Will I need bone grafting or a sinus lift?"
-      a: "<p>An implant needs enough healthy bone around it. When the jaw has shrunk after a tooth was lost, the bone can sometimes be built up first. Not everyone needs this: your X-rays or scan show whether you do. [[TBC: whether bone grafting and sinus lifts are done at Arha]]</p><p>Bone grafting places graft material where the jaw is too thin or too low, either before the implant or at the same time. In the upper back jaw, a sinus lift gently raises the lining of the sinus and adds bone beneath it, to make room for the implant.</p><p>Grafting usually adds healing time before the final tooth is fitted. We include it in your written plan, so you know the timeline before treatment begins.</p>"

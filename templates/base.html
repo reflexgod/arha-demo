@@ -67,24 +67,39 @@
 {# Main menu: 6 calm top-level items (content/nav.yaml `main`). Groups are buttons that open a dropdown on hover, click,
    Enter/Space or tap (site.js "main menu dropdowns"); Esc closes. `cur(l)` marks the current page and its section. #}
 {% macro cur(l) %}{{ here == l.href or (l.get("match") and (here.startswith(l.get("match")[0]) and (l.href != "/our-doctors/" or here != "/doctors/dr-nikhil-v-jain/"))) }}{% endmacro %}
-{# editorial header (Dec 2026): logo left, three calm caps links centred, the booking link underlined, the menu button
-   right. Everything else lives in the drawer. The top bar above keeps the call / call-back / email / open-now line. #}
-{% set about_on = here.startswith("/our-doctors/") or here.startswith("/doctors/") or here.startswith("/the-practice/") %}
+{# Editorial header (Dec 2026): the same items as before the restyle, restyled only. Row 1: logo, the address, Book
+   Appointment and WhatsApp us. Row 2: the approved main menu (content/nav.yaml `main`: 6 items, same labels, order,
+   dropdown groups and links). Below 992px the menu button and drawer take over, as before. #}
 <header class="ahdr" data-ahdr>
   <div class="ahdr__in">
     {{ logo("logo ahdr__logo", tone="dark") }}
-    <nav class="anav" aria-label="Main">
-      <ul>
-        <li><a href="/treatments/"{% if here.startswith("/treatments/") %} aria-current="page"{% endif %}>Treatments</a></li>
-        <li><a href="/our-doctors/"{% if about_on %} aria-current="page"{% endif %}>About us</a></li>
-        <li><a href="/our-work/"{% if here.startswith("/our-work/") %} aria-current="page"{% endif %}>Our work</a></li>
-        <li><a class="anav__book" href="{{ book_href() }}" data-event="booking_click">Book a consultation</a></li>
-      </ul>
-    </nav>
+    <div class="ahdr__right">
+      <a class="ahdr__addr" href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}<span class="sr-only">Address: </span>{{ site.address_short }}</a>
+      <a class="ahdr__btn ahdr__btn--book" href="{{ book_href() }}" data-event="booking_click">Book Appointment</a>
+      <a class="ahdr__btn" href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp us</a>
+    </div>
     <button class="aburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
     </button>
   </div>
+  <nav class="mnav anav" aria-label="Main">
+  <ul class="mnav__list">
+    {% for l in nav.main %}
+    {% if l.get("children") %}{% set ns = namespace(on=false) %}{% for c in l.children %}{% if cur(c) == "True" %}{% set ns.on = true %}{% endif %}{% endfor %}
+    <li class="mnav__item mnav__item--group" data-mnav>
+      <button class="mnav__top{% if ns.on %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="mnav-{{ l.id }}" data-mnav-btn>{{ l.label }}<svg class="mnav__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+      <div class="mnav__panel" id="mnav-{{ l.id }}">
+        <ul>
+          {% for c in l.children %}<li><a class="mnav__link" href="{{ c.href }}"{% if cur(c) == "True" %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </li>
+    {% else %}
+    <li class="mnav__item"><a class="mnav__top" href="{{ l.href }}"{% if cur(l) == "True" %} aria-current="page"{% endif %}>{{ l.label }}</a></li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+  </nav>
 </header>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">

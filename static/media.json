@@ -1825,7 +1825,7 @@
   },
   "a-imp-hero": {
    "kind": "stock",
-   "alt": "A ceramic crown seated on a model of the jaw",
+   "alt": "A dental implant with its crown, held in a gloved hand",
    "widths": [
     960,
     1440,
@@ -1835,11 +1835,11 @@
     16,
     9
    ],
-   "src": "src-assets/stock/editorial/implant-hero.jpg"
+   "src": "src-assets/stock/editorial/implant-hand.jpg"
   },
   "a-imp-hero-m": {
    "kind": "stock",
-   "alt": "A ceramic crown seated on a model of the jaw",
+   "alt": "A dental implant with its crown, held in a gloved hand",
    "widths": [
     480,
     800
@@ -1848,7 +1848,7 @@
     9,
     16
    ],
-   "src": "src-assets/stock/editorial/implant-hero.jpg"
+   "src": "src-assets/stock/editorial/implant-hand.jpg"
   },
   "a-imp-band": {
    "kind": "stock",

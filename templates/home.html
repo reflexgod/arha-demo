@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
+{% from "_macros.html" import icon, book_href, member_photo %}
 {# Home (owner's change list, Dec 2026): six sections only, in this order: 360 hero with the why text and Call/Book,
    Introducing Dr. Nikhil, Common dental problems, Google reviews, the map band, the footer.
    editorial rebuild (Dec 2026): full-bleed hero with the title bottom-left, a quiet intro under it, a black-and-white
@@ -17,17 +17,19 @@
     <div class="pano__viewer" hidden></div>
     <div class="ahero__text">
       <h1 id="hero-h" class="ahero__h">{{ w.h1 }}</h1>
-      <p class="ahero__p">{{ w.hero_line }}</p>
       <p class="alinks">
-        <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book a consultation</a>
         <a class="alink" href="{{ tel(site.phone) }}" data-event="call_click">Call us now</a>
+        <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
       </p>
     </div>
     <div class="ahero__aside">
+      <h2 class="ahero__aside-h">Visit the clinic in 360°</h2>
       {% if pv and pv.src %}
-      <button class="alink" type="button" data-pano-start>Visit the clinic in 360°</button>
+      <p class="ahero__aside-p">Drag, swipe or use the arrow keys to look around.</p>
+      <button class="alink" type="button" data-pano-start>Start the 360° tour</button>
       {% else %}
-      <!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. Until then this link opens the gallery. -->
+      <!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->
+      <p class="ahero__aside-p">Our 360° tour is on its way. Until then, take a look around in photos and a short walk-through film.</p>
       <a class="alink" href="/gallery/">See the clinic</a>
       {% endif %}
     </div>
@@ -42,18 +44,18 @@
   </div>
 </section>
 
-{# Introducing Dr. Nikhil: a large black-and-white band. The photo is Arha's own treatment room (a real clinic photo, never
-   stock and never presented as a portrait). #}
+{# Introducing Dr. Nikhil: a large band, the text block centred in the left half and Dr. Nikhil's own photo (the same
+   photo as before the restyle, in black and white) filling the right half. #}
 {% set nj = site.doctors[0] %}
 <section class="aband aband--dark aband--doctor" aria-labelledby="founder-h">
-  <!-- TODO owner: a black-and-white photo of Dr. Nikhil at work for this band. One-line swap: content/media.yaml a-home-doctor (+ -m). -->
-  <div class="aband__img">{{ picture("a-home-doctor", "100vw", mobile="a-home-doctor-m") }}</div>
+  <!-- TODO owner: a new photo of Dr. Nikhil at work. One-line swap: content/media.yaml doctor-dr-nikhil-jain-card (see NEXT-STEPS 0b). -->
+  <div class="aband__photo">{{ member_photo(nj) }}</div>
   <div class="aband__text" data-reveal>
     <h2 id="founder-h" class="ah2">{{ home.founder.heading }}</h2>
-    <p class="aband__name">{{ nj.name }}</p>
+    <p class="aband__name">{{ nj.name | upper }}</p>
     <p class="aband__cred">{{ nj.degrees }} · {{ nj.role }} · ITI Scholar (London)</p>
     {% for para in home.founder.text %}<p>{{ para }}</p>{% endfor %}
-    <p class="alinks"><a class="alink" href="{{ doctor_path(nj) }}">About the founder</a><a class="alink" href="/our-doctors/">Meet our doctors</a></p>
+    <p class="alinks"><a class="alink" href="{{ doctor_path(nj) }}">About the founder</a></p>
   </div>
 </section>
 
@@ -71,11 +73,11 @@
           <span class="atile__img">{{ picture(tl.image, "(min-width: 992px) 30vw, (min-width: 600px) 45vw, 100vw", alt="") }}</span>
           <h3 class="atile__h">{{ tl.heading }}</h3>
           <span class="atile__p">{{ tl.text }}</span>
+          <span class="atile__go">{{ tr.label }}</span>
         </a>
       </li>
       {% endfor %}
     </ul>
-    <p class="agrid__more" data-reveal><a class="alink alink--ink" href="/treatments/">See all treatments</a></p>
   </div>
 </section>
 

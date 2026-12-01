@@ -3090,3 +3090,183 @@ body.ed { --sans: var(--a-body); --label: var(--a-body); --serif: var(--a-body);
 .drawer__cta .btn--sand { background: var(--a-ink); color: #FAFAF4; }
 .drawer__cta .btn:hover { background: var(--a-ink); color: #FAFAF4; }
 .drawer__close { color: var(--a-ink); }
+
+/* ---- editorial polish after the owner's stage-1 review (Dec 2026) */
+/* (1) near-full-viewport hero: the hero fills the screen under the header (the thin top bar scrolls the last 36px
+   below the fold, as a full-bleed hero should); height comes from CSS only, so nothing shifts */
+.ahero { height: calc(100svh - var(--a-hdr)); min-height: 620px; max-height: 1080px; }
+.ahero__text, .ahero__aside { bottom: 84px; }
+.page-treatment .ahero__text { max-width: 700px; }
+@media (max-width: 599px) { .ahero { height: calc(100svh - var(--a-ubar) - var(--a-hdr)); min-height: 600px; max-height: 760px; } .ahero__text { bottom: 48px; } }
+
+/* (3) founder band at the reference's scale: a tall band, the text block centred in the left half */
+.aband--doctor { align-items: center; min-height: 900px; }
+.aband--doctor::after { background: linear-gradient(to right, rgba(12, 12, 12, .82) 0%, rgba(12, 12, 12, .62) 42%, rgba(12, 12, 12, .12) 70%, rgba(12, 12, 12, 0) 100%); }
+.aband--doctor .aband__text { box-sizing: border-box; width: 50%; max-width: none; padding: var(--a-sec) var(--a-pad); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.aband--doctor .aband__text > * { max-width: 600px; }
+.aband--doctor .ah2 { margin-bottom: 14px; }
+.ed .aband--doctor .aband__name { font-size: 22px; }
+.ed .aband--doctor .aband__cred { margin-bottom: 26px; }
+.aband--doctor .alinks { justify-content: center; }
+@media (max-width: 991px) { .aband--doctor .aband__text { width: 70%; } }
+@media (max-width: 767px) { .aband--doctor { min-height: 0; } .aband--doctor .aband__text { width: auto; align-items: flex-start; text-align: left; } .aband--doctor .alinks { justify-content: flex-start; } }
+
+/* (4) one vertical rhythm on every editorial page: every band is padded var(--a-sec) top and bottom; a light band that
+   follows another light band drops its top padding, so the gap between any two blocks is always one var(--a-sec) */
+.ed .aintro, .ed .aintro--home, .ed .apairs, .ed .agrid, .ed .afaq, .ed .aglance, .ed .acards, .ed .acta, .ed .reviews, .ed .loc.loc--dark { padding-top: var(--a-sec); padding-bottom: var(--a-sec); }
+.ed .asteps { padding-top: var(--a-sec); padding-bottom: 0; }
+.ed :is(.aintro, .apairs, .agrid, .afaq, .aglance, .acards) + :is(.aintro, .apairs, .agrid, .afaq, .aglance, .acards, .asteps) { padding-top: 0; }
+.ed .aintro { position: relative; }
+.ed .aintro > .crumbs { position: absolute; top: 24px; left: 0; right: 0; padding-top: 0; }
+@media (max-width: 599px) { .ed .aintro > .crumbs { top: 16px; } }
+.aband--photo .aband__text { padding-top: var(--a-sec); padding-bottom: var(--a-sec); }
+/* bright treatment macros: only a soft shadow behind the text block, never a dark wash over the photo */
+.page-treatment .ahero::after { background: radial-gradient(ellipse 58% 62% at 0% 100%, rgba(24, 20, 16, .62) 0%, rgba(24, 20, 16, .34) 48%, rgba(24, 20, 16, 0) 78%); }
+.page-treatment .ahero__text { text-shadow: 0 1px 18px rgba(0, 0, 0, .28); }
+@media (max-width: 599px) { .page-treatment .ahero::after { background: linear-gradient(to top, rgba(24, 20, 16, .66) 0%, rgba(24, 20, 16, .3) 38%, rgba(24, 20, 16, 0) 60%); } }
+
+/* ---- header menu (owner correction, Dec 2026): the approved 6-item menu (same items, labels, order, groups, links),
+   restyled in the editorial type: Jost caps, ink underline on hover / current page, a light dropdown panel */
+.ahdr .anav { display: flex; align-items: center; gap: 28px; min-width: 0; }
+.ahdr .mnav__list { display: flex; align-items: center; gap: 26px; margin: 0; padding: 0; list-style: none; }
+.ahdr .mnav .mnav__item { margin: 0; }
+.ahdr .anav .mnav__top { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--a-ink);
+  font: 500 14px/1.2 var(--a-body); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.ahdr .mnav__top::after { bottom: 9px; background: var(--a-ink); }
+.ahdr .mnav__item--group .mnav__top::after { right: 16px; }
+.ahdr .mnav__top:hover, .ahdr .mnav__top:focus-visible, .ahdr .mnav__item.is-open > .mnav__top,
+.ahdr .mnav__top[aria-current="page"], .ahdr .mnav__top.is-current { color: var(--a-ink); }
+.ahdr .mnav__top:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 4px; }
+.ahdr .mnav__chev { color: var(--a-ink); }
+.ahdr .mnav__panel { top: calc(100% + 4px); min-width: 280px; padding: 10px 0 12px; background: var(--a-bg); border-top: 1px solid var(--a-ink);
+  box-shadow: 0 18px 40px rgba(26, 26, 26, .12); }
+.ahdr .mnav__panel ul { display: block; }
+.ahdr .anav .mnav__link { display: block; padding: 11px 28px; border: 0; color: var(--a-ink); font: 400 16px/1.3 var(--a-body); letter-spacing: .5px;
+  text-transform: none; white-space: nowrap; background-image: linear-gradient(var(--a-ink), var(--a-ink)); background-position: 28px calc(100% - 7px); }
+.ahdr .mnav__link:hover, .ahdr .mnav__link:focus-visible, .ahdr .mnav__link[aria-current="page"] { color: var(--a-ink); }
+.ahdr .mnav__link:focus-visible { outline: 2px solid var(--a-gold); outline-offset: -4px; }
+.ahdr .anav .anav__book { flex: none; padding: 6px 0 5px; border-bottom: 1px solid var(--a-ink); font: 500 14px/1.2 var(--a-body); letter-spacing: 1px; white-space: nowrap; }
+.ahdr__in { grid-template-columns: auto 1fr auto; column-gap: 32px; }
+.ahdr .anav { justify-self: center; }
+/* header rows (restore, Dec 2026): row 1 = logo + address + Book Appointment + WhatsApp us; row 2 = the approved menu,
+   centred under a hairline. --a-hdr is the whole header, so the hero still fills the screen under it */
+:root { --a-hdr: 136px; }
+@media (max-width: 991px) { :root { --a-hdr: 90px; } }
+@media (max-width: 599px) { :root { --a-hdr: 72px; } }
+.ahdr__in { grid-template-columns: auto 1fr; height: 86px; column-gap: 32px; }
+.ahdr__right { justify-self: end; display: flex; align-items: center; gap: 28px; }
+.ahdr__addr { display: inline-flex; align-items: center; gap: 8px; color: var(--a-ink); text-decoration: none; font: 500 13px/1.2 var(--a-body); letter-spacing: .9px; text-transform: uppercase; }
+.ahdr__addr .ico { width: 14px; height: 14px; color: var(--a-gold); }
+.ahdr__addr:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ahdr__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 20px; border: 1px solid var(--a-ink); color: var(--a-ink); text-decoration: none;
+  font: 500 13px/1 var(--a-body); letter-spacing: 1px; text-transform: uppercase; transition: background-color .3s ease, color .3s ease; }
+.ahdr__btn .ico { width: 15px; height: 15px; }
+.ahdr__btn--book, .ahdr__btn:hover { background: var(--a-ink); color: #FFFFFF; }
+.ahdr__btn--book:hover { background: transparent; color: var(--a-ink); }
+.ahdr__btn:focus-visible, .ahdr__addr:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 3px; }
+.ahdr > .anav { display: flex; justify-content: center; border-top: 1px solid var(--a-line); }
+.ahdr .mnav__list { gap: clamp(26px, 2.8vw, 44px); }
+.ahdr .anav .mnav__top { font-size: 13px; letter-spacing: 1px; min-height: 48px; }
+.ahdr .mnav__top::after { bottom: 12px; }
+.ahdr .mnav__panel { top: 100%; }
+.ahdr .aburger { display: none; }
+@media (max-width: 1199px) { .ahdr__addr { font-size: 12px; letter-spacing: .5px; } .ahdr__right { gap: 16px; } .ahdr__btn { padding: 0 14px; } }
+@media (max-width: 991px) {
+  .ahdr > .anav, .ahdr__right { display: none; }
+  .ahdr__in { grid-template-columns: 44px 1fr 44px; height: var(--a-hdr); }
+  .ahdr .aburger { display: grid; }
+}
+
+/* ---- restore pass (owner rule, Dec 2026): the pre-restyle content and markup, in the editorial look only ---- */
+
+/* footer: the same footer as before (logo, contact list, Book appointment, Treatments / Explore / Legal, small print,
+   Back to top), in charcoal with the editorial type and underlined links instead of filled buttons */
+.ftr { background: var(--a-dark); color: rgba(255, 255, 255, .86); padding: var(--a-sec) 0 56px; font-family: var(--a-body); }
+.ftr .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--a-pad); box-sizing: border-box; }
+.ftr__logo { width: 240px; }
+.ftr__contact a, .ftr__contact span, .ftr__cols a, .ftr__cookie { font: 400 15px/1.4 var(--a-body); letter-spacing: .3px; color: rgba(255, 255, 255, .86); }
+.ftr__contact a:hover, .ftr__cols a:hover, .ftr__cookie:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 4px; }
+.ftr__contact .ico { color: var(--a-gold-l); }
+.ftr .lab, .ftr__cols h2 { font: 700 13px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: #FFFFFF; }
+.ftr .btn, .ftr .btn--sand { display: inline-flex; align-items: center; gap: 8px; min-height: 0; padding: 6px 0 5px; border: 0; border-bottom: 1px solid currentColor; border-radius: 0;
+  background: none; color: #FFFFFF; font: 500 14px/1.2 var(--a-body); letter-spacing: 1.5px; text-transform: uppercase; box-shadow: none; }
+.ftr .btn .ico { width: 12px; height: 12px; }
+.ftr .btn:hover { color: var(--a-gold-l); background: none; }
+.ftr__small { font: 400 13px/1.55 var(--a-body); color: rgba(255, 255, 255, .62); }
+.ftr__top { justify-self: end; align-self: end; }
+@media (max-width: 767px) { .ftr__logo { width: 190px; } }
+
+/* visit band (shared partial): the same panel and accordions, editorial colours and type */
+.ed .visit__panel { background: var(--a-dark); padding: var(--a-sec) var(--a-pad); }
+.ed .visit__panel h3 { font: 700 24px/1.25 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; color: #FFFFFF; }
+.ed .visit__panel .lab { font: 500 13px/1.2 var(--a-body); letter-spacing: 2px; text-transform: uppercase; color: var(--a-gold-l); }
+.ed .visit__panel a { font: 500 14px/1.3 var(--a-body); letter-spacing: 1.2px; text-transform: uppercase; color: #FFFFFF; }
+.ed .visit__panel a .ico { color: var(--a-gold-l); }
+.ed .visit__acc { background: var(--a-bg); padding: var(--a-sec) var(--a-pad); }
+.ed .visit__acc .acc { border-color: var(--a-line); }
+.ed .visit__acc .acc summary h4 { font: 700 18px/1.3 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; color: var(--a-ink); }
+.ed .visit__acc .acc__body, .ed .visit__acc .acc__body p { font: 400 17px/1.6 var(--a-body); color: var(--a-ink); }
+.ed .visit__map { border-radius: 0; }
+
+/* home hero: the 360 panel ("Visit the clinic in 360°"), bottom right, quiet */
+.ahero--home .ahero__aside { left: auto; right: var(--a-pad); bottom: 84px; max-width: 340px; text-align: left; color: #FFFFFF; background: none; padding: 0; }
+.ahero__aside-h { margin: 0 0 8px; font: 700 15px/1.3 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; color: #FFFFFF; }
+.ahero__aside-p { margin: 0 0 14px; font: 400 15px/1.5 var(--a-body); color: rgba(255, 255, 255, .9); }
+@media (max-width: 991px) {
+  /* phones and tablets: the 360 panel sits top-left over a soft shade, the hero title keeps the bottom-left */
+  .ahero--home .ahero__aside { top: 20px; bottom: auto; left: var(--a-pad); right: var(--a-pad); max-width: 420px; }
+  .ahero--home::before { content: ""; position: absolute; inset: 0 0 auto; height: 220px; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(20, 18, 16, .55), rgba(20, 18, 16, 0)); }
+  .ahero__aside-p { font-size: 14px; margin-bottom: 10px; }
+}
+
+/* home founder band: text centred in the left half, Dr. Nikhil's photo (the same photo as before) fills the right half */
+.aband--doctor { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 900px; }
+.aband--doctor::after { display: none; }
+.aband--doctor .aband__text { position: relative; grid-column: 1; grid-row: 1; width: auto; align-self: center; }
+.aband--doctor .aband__photo { grid-column: 2; grid-row: 1; position: relative; overflow: hidden; }
+.aband--doctor .aband__photo .member__photo, .aband--doctor .aband__photo picture { position: absolute; inset: 0; margin: 0; border-radius: 0; }
+.aband--doctor .aband__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); border-radius: 0; }
+@media (max-width: 767px) {
+  .aband--doctor { grid-template-columns: 1fr; min-height: 0; }
+  .aband--doctor .aband__photo { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 5; }
+  .aband--doctor .aband__text { grid-row: 2; }
+}
+.atile__go { display: block; margin-top: 12px; font: 500 13px/1.3 var(--a-body); letter-spacing: 1.5px; text-transform: uppercase; color: var(--a-ink);
+  text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+/* treatments index */
+.acards__more { margin: 56px 0 0; text-align: center; }
+.aintro__copy p { font: 400 20px/1.6 var(--a-body); max-width: 900px; }
+
+/* treatment page body: accordions + related on the left, Investment / CTA card / enquiry form on the right */
+.aphoto { height: clamp(320px, 42vw, 620px); overflow: hidden; }
+.aphoto picture, .aphoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tbody2 { padding: var(--a-sec) 0; }
+.tbody2__grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: start; }
+.afaq__sub { margin: 22px 0 8px; font: 700 15px/1.35 var(--a-head); letter-spacing: 1px; text-transform: uppercase; }
+.arel { margin-top: var(--a-sec); }
+.arel .ah2 { margin-bottom: 32px; }
+.arel__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.arel__list li { margin: 0; }
+.arel .atile__img img { aspect-ratio: 1 / 1; }
+.tside2 { display: grid; gap: 40px; position: sticky; top: 24px; }
+.aglance2 { padding: 36px 32px; background: var(--a-tone); }
+.aglance2 dl { margin: 18px 0 22px; }
+.aglance2 dt { margin-top: 14px; font: 500 12px/1.2 var(--a-body); letter-spacing: 1.5px; text-transform: uppercase; color: #6B6A63; }
+.aglance2 dd { margin: 4px 0 0; font: 400 17px/1.5 var(--a-body); }
+.actacard { position: relative; color: #FFFFFF; background: var(--a-dark); }
+.actacard__img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: saturate(.6); }
+.actacard__in { padding: 28px 32px 32px; }
+.actacard__in .ah3 { color: #FFFFFF; }
+.actacard__in p { margin: 10px 0 18px; font: 400 16px/1.5 var(--a-body); }
+.ed .tform { padding: 32px; background: #FFFFFF; border: 1px solid var(--a-line); }
+@media (max-width: 991px) {
+  .tbody2__grid { grid-template-columns: 1fr; gap: 56px; }
+  .tside2 { position: static; }
+}
+@media (max-width: 599px) { .arel__list { grid-template-columns: 1fr; } .aglance2, .actacard__in, .ed .tform { padding: 24px; } }
+.aband--doctor .aband__photo img { position: absolute; inset: 0; max-width: none; }
+.aband--doctor .aband__photo .member__photo { aspect-ratio: auto; height: 100%; }
+.ed .tform button[type=submit], .ed .tform .btn { background: var(--a-dark); border-color: var(--a-dark); color: #FFFFFF; border-radius: 0; font: 500 14px/1 var(--a-body); letter-spacing: 1.5px; }
+.ed .tform button[type=submit]:hover, .ed .tform .btn:hover { background: transparent; color: var(--a-ink); }

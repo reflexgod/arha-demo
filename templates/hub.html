@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, book_href %}
-{# Treatments index, editorial (Dec 2026): full-bleed hero (Arha's own treatment room), a quiet intro, the three groups as
-   three-up image cards with their treatment links, a dark "first visit" split (the approved first-visit steps from
-   content/for-patients.yaml), a greyscale 3x2 grid of common problems, the FAQ accordion and a calm CTA band. #}
+{# Treatments index, editorial look (Dec 2026). Same content and order as before the restyle: the heading, intro and two
+   links, the three treatment groups with their links, the "Understanding your treatment" link, the FAQ and the visit
+   band. Only the look changed: a full-bleed hero (Arha's own treatment room) and image cards for the groups. #}
 {% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tx-hero-m-480.avif 480w, /static/img/a-tx-hero-m-800.avif 800w" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tx-hero-960.avif 960w, /static/img/a-tx-hero-1440.avif 1440w, /static/img/a-tx-hero-1920.avif 1920w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
 {% block body_class %}page-hub ed{% endblock %}
 {% block oldfonts %}{% endblock %}
@@ -13,18 +13,18 @@
   <div class="ahero__img">{{ picture("a-tx-hero", "100vw", eager=True, mobile="a-tx-hero-m") }}</div>
   <div class="ahero__text">
     <h1 id="hero-h" class="ahero__h">{{ h.h1 }}</h1>
-    <p class="ahero__p">Every treatment starts with a consultation and a plan you can read before anything begins.</p>
-    <p class="alinks"><a class="alink" href="{{ book_href() }}" data-event="booking_click">Book a consultation</a></p>
+    <p class="alinks">
+      <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book a consultation</a>
+      <a class="alink" href="{{ tel(site.phone) }}">Call us now</a>
+    </p>
   </div>
 </section>
-{% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
 
-<section class="aintro" aria-labelledby="intro-h">
+<section class="aintro" aria-label="About our treatments">
+  {% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
   <div class="awrap aintro__grid aintro__grid--solo">
-    <div data-reveal>
-      <h2 id="intro-h" class="ah2">Treatments at Arha</h2>
+    <div class="aintro__copy" data-reveal>
       {% for p in h.intro %}<p>{{ p | tbc }}</p>{% endfor %}
-      <p class="alinks"><a class="alink alink--ink" href="/understanding-your-treatment/">Understanding your treatment</a><a class="alink alink--ink" href="/childrens-dentistry/">Pediatric dentistry</a></p>
     </div>
   </div>
 </section>
@@ -44,40 +44,7 @@
       </li>
       {% endfor %}
     </ul>
-  </div>
-</section>
-
-{% set np = fp.new_patients %}
-<section class="asplit" aria-labelledby="visit-h">
-  <div class="asplit__text" data-reveal>
-    <h2 id="visit-h" class="ah2">What to expect at your first visit</h2>
-    <p class="asplit__lead">{{ np.lead }}</p>
-    <dl class="asplit__list">
-      {% for st in np.steps %}<div><dt>{{ st.h }}</dt><dd>{{ st.p }}</dd></div>{% endfor %}
-    </dl>
-    <!-- TODO owner: confirm the first-visit steps, the usual length of a first appointment and anything else to bring (content/for-patients.yaml). -->
-    <p class="alinks"><a class="alink" href="/for-patients/#new-patients">Patient information</a></p>
-  </div>
-  <div class="asplit__img">{{ picture("a-tx-visit", "(min-width: 992px) 50vw, 100vw") }}</div>
-</section>
-
-<section class="agrid" aria-labelledby="probs-h">
-  <div class="awrap">
-    <div class="agrid__head" data-reveal>
-      <h2 id="probs-h" class="ah2">{{ home.problems.heading }}</h2>
-      <p>{{ home.problems.intro }}</p>
-    </div>
-    <ul class="agrid__list">
-      {% for tl in home.problems.tiles %}{% set tr = nav.treatments | selectattr("slug", "equalto", tl.slug) | first %}
-      <li data-reveal>
-        <a class="atile" href="{{ tr.href }}">
-          <span class="atile__img">{{ picture(tl.image, "(min-width: 992px) 30vw, (min-width: 600px) 45vw, 100vw", alt="") }}</span>
-          <h3 class="atile__h">{{ tl.heading }}</h3>
-          <span class="atile__p">{{ tl.text }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
+    <p class="acards__more" data-reveal><a class="alink alink--ink" href="/understanding-your-treatment/">Understanding your treatment: process, aftercare and things to consider</a></p>
   </div>
 </section>
 
@@ -95,11 +62,5 @@
   </div>
 </section>
 
-<section class="acta" aria-labelledby="cta-h">
-  <div class="awrap acta__in" data-reveal>
-    <h2 id="cta-h" class="ah2">Not sure which treatment you need?</h2>
-    <p>You don't need to know before you come. Book a consultation and we'll talk you through the options.</p>
-    <p class="alinks"><a class="alink" href="{{ book_href() }}" data-event="booking_click">Book a consultation</a><a class="alink" href="{{ tel(site.phone) }}" data-event="call_click">Call {{ site.phone_display }}</a></p>
-  </div>
-</section>
+{% include "_visit.html" %}
 {% endblock %}
