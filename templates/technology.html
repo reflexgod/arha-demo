@@ -1,67 +1,103 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
+{% from "_macros.html" import icon, book_href, form %}
 {% block body_class %}page-tech{% endblock %}
-{# Technology & innovation (polish round, Dec 2026): calm hero, intro statement, grouped equipment (H2 per group; each item
-   an H3, one line and a real Arha photo, alternating left/right), mid CTA, comfort list, why it matters, closing CTA.
-   Only equipment documented in the repo / visible in Arha's own photos (content/technology.yaml). #}
+{# Technology & innovation (fidelity pass, 1 Dec 2026). Structure after the owner's reference: calm hero, big statement and
+   a two-column intro with a photo, then grouped sections (sticky title on the left, large 4:3 photo cards stacked on the
+   right), a "Get in touch" enquiry card (the site's normal enquiry form), a wide CTA band with a photo, a second
+   statement, the comfort group, the comfort list, "Why it matters to you" as a clean list, a closing CTA band.
+   Only equipment documented in the repo and visible in Arha's own photos (content/technology.yaml). #}
 {% block main %}
-<section class="phead phead--tech">
-  <div class="wrap">
+<section class="txhero">
+  <div class="wrap txhero__in">
     <h1>{{ x.h1 }}</h1>
-    <p>{{ x.tagline }}</p>
-    <div class="btns">
-      <a class="btn" href="{{ tel(site.phone) }}" data-event="call_click">Call us now {{ icon("right") }}</a>
-      <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
-    </div>
-  </div>
-</section>
-
-<section class="tintro" aria-label="Introduction">
-  <div class="wrap tintro__grid">
-    <p class="tintro__statement" data-reveal>{{ x.statement }}</p>
-    <p class="tintro__text" data-reveal>{{ x.intro }}</p>
-  </div>
-</section>
-
-{% for g in x.groups %}
-<section class="tgroup2{% if loop.index is even %} tgroup2--alt{% endif %}" id="{{ g.id }}" aria-labelledby="{{ g.id }}-h">
-  <div class="wrap">
-    <h2 id="{{ g.id }}-h" class="tgroup2__h" data-reveal>{{ g.heading }}</h2>
-    <div class="tgroup2__rows">
-      {% for it in g["items"] %}
-      <div class="techrow{% if loop.index is even %} techrow--flip{% endif %}">
-        <div class="techrow__media" data-reveal>{{ picture(it.image, "(min-width: 992px) 44vw, 100vw") }}</div>
-        <div class="techrow__text" data-reveal>
-          <h3>{{ it.heading }}</h3>
-          <p>{{ it.text }}</p>
-        </div>
+    <div class="txhero__row">
+      <p>{{ x.tagline }}</p>
+      <div class="btns">
+        <a class="btn btn--light" href="{{ tel(site.phone) }}" data-event="call_click">{{ icon("phone") }} {{ site.phone_display }}</a>
+        <a class="btn btn--sand" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="txintro" aria-label="Introduction">
+  <div class="wrap">
+    <p class="txintro__statement" data-reveal>{{ x.statement }}</p>
+    <div class="txintro__grid">
+      <div class="txintro__media rv-mask" data-reveal>{{ picture(x.intro_image, "(min-width: 992px) 420px, 100vw") }}</div>
+      <div class="txintro__text" data-reveal>
+        <p class="txintro__lead">{{ x.intro_lead }}</p>
+        <p>{{ x.intro }}</p>
+        <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book online {{ icon("right") }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% macro group(g) %}
+<section class="txgroup" id="{{ g.id }}" aria-labelledby="{{ g.id }}-h">
+  <div class="wrap txgroup__grid">
+    <div class="txgroup__side">
+      <div class="txgroup__sticky">
+        <h2 id="{{ g.id }}-h" data-reveal>{{ g.heading }}</h2>
+        <p data-reveal>{{ g.text }}</p>
+      </div>
+    </div>
+    <ul class="txgroup__items">
+      {% for it in g["items"] %}
+      <li class="txcard" data-reveal>
+        <div class="txcard__media rv-mask">{{ picture(it.image, "(min-width: 992px) 640px, 100vw") }}</div>
+        <div class="txcard__text"><h3>{{ it.heading }}</h3><p>{{ it.text }}</p></div>
+      </li>
       {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endmacro %}
+
+{{ group(x.groups[0]) }}
+
+<section class="txtouch" aria-labelledby="touch-h">
+  <div class="wrap txtouch__grid">
+    <div class="txtouch__card" data-reveal>
+      <div class="txtouch__img">{{ picture(x.touch.image, "(min-width: 992px) 560px, 100vw") }}</div>
+      <div class="txtouch__over">
+        <h2 id="touch-h">{{ x.touch.heading }}</h2>
+        {% if site.show_reviews and reviews %}<p class="txtouch__rating"><span class="stars" aria-hidden="true">★★★★★</span> {{ "%.1f" | format(reviews.rating) }} from {{ reviews.count }} Google reviews</p>{% endif %}
+        <p>{{ x.touch.text }}</p>
+      </div>
+    </div>
+    <div class="txtouch__form" data-reveal>{{ form("f-tech", "enquiry") }}</div>
+  </div>
+</section>
+
+{{ group(x.groups[1]) }}
+
+<section class="txband" aria-labelledby="band-h">
+  <div class="wrap txband__in" data-reveal>
+    <div class="txband__img rv-mask">{{ picture(x.band.image, "(min-width: 992px) 300px, 100vw") }}</div>
+    <div class="txband__panel">
+      <h2 id="band-h">{{ x.band.heading }}</h2>
+      <div class="btns">
+        <a class="btn btn--light-ink" href="{{ tel(site.phone) }}" data-event="call_click">{{ icon("phone") }} Call us</a>
+        <!-- TODO owner: confirm the complimentary consult is a current offer (notes/TO-CONFIRM.md). -->
+        <a class="btn btn--solid" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult {{ icon("right") }}</a>
+      </div>
     </div>
   </div>
 </section>
-{% if loop.first %}
-<section class="cta-band cta-band--slim" aria-labelledby="midcta-h">
-  <div class="wrap cta-band__in" data-reveal>
-    <div>
-      <h2 id="midcta-h">{{ x.mid_cta.heading }}</h2>
-      <p>{{ x.mid_cta.text }}</p>
-    </div>
-    <div class="btns">
-      <!-- TODO owner: confirm the complimentary consult is a current offer (notes/TO-CONFIRM.md). -->
-      <a class="btn btn--sand" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult {{ icon("right") }}</a>
-      <a class="btn btn--light" href="{{ tel(site.phone) }}" data-event="call_click">Call us {{ icon("right") }}</a>
-    </div>
-  </div>
+
+<section class="txstatement" aria-label="Behind the scenes">
+  <div class="wrap"><p data-reveal>{{ x.statement2 }}</p></div>
 </section>
-{% endif %}
-{% endfor %}
+
+{{ group(x.groups[2]) }}
 <!-- TODO owner: confirm the full equipment list (content/technology.yaml, notes/TO-CONFIRM.md) -->
 
-<section class="comfort2" aria-labelledby="comfort-h">
-  <div class="wrap comfort2__grid">
-    <h2 id="comfort-h" data-reveal>{{ x.comfort.heading }}</h2>
-    <ul class="comfort2__list">
+<section class="txcomfort" aria-labelledby="comfort-h">
+  <div class="wrap txgroup__grid">
+    <div class="txgroup__side"><h2 id="comfort-h" data-reveal>{{ x.comfort.heading }}</h2></div>
+    <ul class="txcomfort__list">
       {% for c in x.comfort["items"] %}
       {% if "[[TBC" in c.name %}<!-- TODO owner: the clinic's own comfort offerings (notes/TO-CONFIRM.md). -->{% endif %}
       <li class="{% if '[[TBC' in c.name %}tbc-block{% endif %}" data-reveal><strong>{{ c.name | tbc }}</strong><span>{{ c.text | tbc }}</span></li>
@@ -70,12 +106,17 @@
   </div>
 </section>
 
-<section class="whyit" aria-labelledby="why-h">
+<section class="txwhy" aria-labelledby="why-h">
   <div class="wrap">
     <h2 id="why-h" data-reveal>{{ x.why.heading }}</h2>
-    <ul class="whyit__row">
-      {% for b in x.why.blocks %}<li data-reveal><h3>{{ b.h }}</h3><p>{{ b.p }}</p></li>{% endfor %}
-    </ul>
+    <div class="txwhy__list">
+      {% for b in x.why.blocks %}
+      <details class="txwhy__item" data-reveal>
+        <summary><h3>{{ b.h }}</h3><span class="txwhy__ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span></summary>
+        <p>{{ b.p }}</p>
+      </details>
+      {% endfor %}
+    </div>
   </div>
 </section>
 

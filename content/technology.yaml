@@ -1,39 +1,57 @@
 # Technology & innovation page (/technology-and-innovation/). Only equipment that is documented in the repo
 # (tools/technology.py, content/for-patients.yaml) and visible in Arha's own photos. No brand or model names.
 # Everything else the clinic may have is listed for the owner in notes/TO-CONFIRM.md, never published unconfirmed.
-# Polish round (Dec 2026): calm hero, intro statement, three grouped sections (each item = H3 + one line + a real photo,
-# alternating left/right), a mid-page CTA band, the comfort list, "Why it matters to you" and a closing CTA band.
+# Fidelity pass (1 Dec 2026): hero; big statement + two-column intro with a photo; grouped sections with a sticky
+# title on the left and large 4:3 photo cards stacked on the right; a "Get in touch" enquiry card; a wide CTA band with
+# a photo; a second statement; the comfort group; the comfort list; "Why it matters to you" as a clean list; closing CTA.
 title: "Dental Technology on Peddar Road | Arha Dental Care"
 description: "The equipment behind your treatment at Arha Dental Care, Peddar Road: in-house X-rays, planning on screen and separate steam sterilisation."
 h1: "Technology & innovation"
-tagline: "The equipment behind your care at Arha, and what each piece means for you."
+tagline: "The rooms and equipment behind your care at Arha."
 
-statement: "Good equipment makes treatment more precise and visits more comfortable."
+statement: "Good equipment makes treatment more precise, and visits more comfortable."
+intro_image: tx-intro
+intro_lead: "Everything on this page is in the practice today, photographed in the clinic at 107, Doctor House."
 intro: >-
-  These are the rooms and the equipment you will see at Arha Dental Care on Peddar Road. We list only what is in the
-  practice today, with a photo taken in the clinic, and what each one means for you.
+  From the X-ray room to the sterilisation area, each piece is here for a reason: to see clearly, to plan before
+  anything begins, and to keep every visit clean and calm. Below is what you will find, and what each one means for you.
 
 groups:
   - id: diagnosis
-    heading: "Diagnosis & planning"
+    heading: "See what we see: diagnosis & planning"
+    text: "Clear images and time at the planning desk come first, before any treatment is agreed."
     items:
-      - {image: tech-xray, heading: "Panoramic X-ray, in-house", text: "Routine X-rays of all your teeth and both jaws are taken here during your visit, with no trip to a separate imaging centre."}
-      - {image: tech-desk, heading: "Planning on screen", text: "Your X-rays and photographs are shown on a large screen at a desk, so you see what the dentist sees before anything is decided."}
+      - {image: tx-xray, heading: "Panoramic X-ray, in-house", text: "Routine X-rays of all your teeth and both jaws are taken here during your visit, with no trip to a separate imaging centre."}
+      - {image: tx-planning, heading: "Planning on screen", text: "Your X-rays and photographs are shown on a large screen at the planning desk, so you see what the dentist sees before anything is decided."}
+      - {image: tx-screen, heading: "Your images, in the room", text: "A wall screen in the treatment room shows your images while you are in the chair, so each step can be explained as it happens."}
   - id: treatment
     heading: "Treatment"
+    text: "Calm, well-lit rooms designed around the dental chair."
     items:
-      - {image: tech-chair, heading: "Treatment rooms", text: "Fully adjustable chairs and overhead lights, so you lie back comfortably and the work area is well lit."}
+      - {image: tx-room, heading: "Treatment rooms", text: "Fully adjustable chairs and overhead lights, so you lie back comfortably and the work area is well lit."}
+      - {image: tx-daylight, heading: "Daylight and space", text: "Rooms with windows and room to move, so longer appointments feel less closed in."}
+      - {image: tx-unit, heading: "Everything within reach", text: "Each chair has its own unit with the instruments for your treatment laid out beside it."}
   - id: care
     heading: "Comfort, cleanliness & care"
+    text: "From the moment you arrive, much of the care happens behind the scenes."
     items:
-      - {image: tech-steriliser, heading: "Steam sterilisation", text: "Instruments are cleaned and sterilised in their own room, away from where you are treated."}
-      - {image: tech-instruments, heading: "Instrument care", text: "Handpieces are cleaned and oiled by an automatic unit after use, and distilled water is made on site for the equipment."}
+      - {image: tx-steriliser, heading: "Steam sterilisation", text: "Instruments are cleaned and sterilised with steam after every use."}
+      - {image: tx-sterile-room, heading: "A separate sterilisation area", text: "Sterilisation has its own space, away from the rooms where you are treated."}
+      - {image: tx-instruments, heading: "Instrument care", text: "Handpieces are cleaned and oiled by an automatic unit after use, and distilled water is made on site for the equipment."}
+      - {image: tx-lounge, heading: "A calm waiting lounge", text: "A quiet reception and lounge where you can sit before your appointment."}
 # TODO owner: confirm or add equipment (e.g. 3D/CBCT X-ray, intraoral scanner, rotary root canal files, dental microscope,
 # steriliser class, laser). Each confirmed item = one line in the right group with its own clinic photo.
 
-mid_cta:
-  heading: "See the practice and talk through your options"
-  text: "A first consultation is a conversation and an examination, with a plan you can read before anything begins."
+touch:
+  heading: "Get in touch"
+  text: "Questions about a treatment or the equipment we use? Send us a note and we'll call or WhatsApp you during opening hours."
+  image: tx-touch
+
+band:
+  image: tx-band
+  heading: "Discover a calmer, clearer approach to your care"
+
+statement2: "Good care continues behind the scenes, in the rooms you may never see."
 
 comfort:
   heading: "For a comfortable visit, we offer:"
@@ -41,18 +59,18 @@ comfort:
   items:
     - {name: "A calm waiting lounge", text: "A quiet place to sit at reception before your appointment."}
     - {name: "Time for each step", text: "Local anaesthetic for treatment, and no rushing from one step to the next."}
-    - {name: "Your images, explained", text: "X-rays and photographs shown on screen at a desk, in plain words."}
+    - {name: "Your images, explained", text: "X-rays and photographs shown on screen, in plain words."}
     - {name: "A written estimate", text: "You receive it before any course of treatment begins."}
     - {name: "[[TBC: further comfort offerings]]", text: "[[TBC: the clinic's comfort offerings, e.g. headphones, blankets, sedation, refreshments]]"}
 
 why:
   heading: "Why it matters to you"
   blocks:
-    - {h: "Comfort", p: "Adjustable chairs, good light and time for each step make longer visits easier."}
-    - {h: "Accuracy", p: "X-rays of all your teeth and both jaws give the plan a complete starting point."}
+    - {h: "Greater comfort", p: "Adjustable chairs, good light and time for each step make longer visits easier."}
+    - {h: "Better accuracy", p: "X-rays of all your teeth and both jaws give the plan a complete starting point."}
     - {h: "Clear planning", p: "You see your own images on screen and understand the plan before you agree to it."}
-    - {h: "Confidence", p: "Separate sterilisation and careful instrument care mean every visit starts with clean, checked equipment."}
     - {h: "Fewer trips", p: "Routine X-rays are taken here, so there is no separate visit to an imaging centre."}
+    - {h: "Confidence in care", p: "Separate sterilisation and careful instrument care mean every visit starts with clean, checked equipment."}
 
 close_cta:
   heading: "Come and see the practice for yourself"

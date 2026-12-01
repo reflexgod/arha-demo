@@ -22,9 +22,16 @@
         <span class="sr-only">Rated {{ "%.1f" | format(reviews.rating) }} out of 5 on Google from {{ reviews.count }} reviews.</span>
       </p>
     </div>
+    {% set spot = (reviews.featured | selectattr("name", "equalto", site.get("reviews_spotlight", "")) | first) if site.get("reviews_spotlight") else none %}
+    {% if spot %}{% set sp = spot.name.split() %}
+    <figure class="rspot" data-reveal>
+      <blockquote class="rspot__q"><p>{{ spot.pull or spot.text }}</p></blockquote>
+      <figcaption class="rspot__by"><span class="stars" aria-hidden="true">★★★★★</span><cite>{{ sp[0] | capitalize }}{% if sp | length > 1 %} {{ sp[-1][0] | upper }}.{% endif %}</cite>, Google review</figcaption>
+    </figure>
+    {% endif %}
     <div class="reviews__row"{% if not grid %} data-drift{% endif %} tabindex="0" role="region" aria-label="Google reviews{% if not grid %}, scroll sideways for more{% endif %}">
       <ul class="reviews__list">
-        {% for r in reviews.featured %}{% set parts = r.name.split() %}{% set pull = r.pull or r.text %}
+        {% for r in reviews.featured if not spot or r.name != spot.name %}{% set parts = r.name.split() %}{% set pull = r.pull or r.text %}
         <li class="rcard" data-reveal>
           <figure class="rcard__fig">
             <blockquote class="rcard__q"><p>{{ pull }}</p></blockquote>

@@ -89,6 +89,7 @@ address_short: "14 Peddar Road, Opp. Jaslok Hospital"   # the header line (owner
 google_reviews_url: "https://share.google/PzhwgJ9QJMErZnk9R"
 
 # Switches
+reviews_spotlight: "Varsha Jain"              # the one review set large above the cards (name as in google-reviews.json); "" = none
 show_reviews: true                          # ON 13 Nov 2026 (Viraaj approved): homepage reviews band from content/google-reviews.json
 established: ""                             # TBC: year Arha opened. Empty = no year shown.
 

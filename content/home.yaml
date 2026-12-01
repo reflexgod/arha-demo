@@ -33,5 +33,12 @@ problems:
     - {image: prob-gums, heading: "Gum disease", text: "Gums that bleed when you brush are usually inflamed, and that is treatable.", slug: gum-care}
     - {image: prob-crowns, heading: "Old or fake-looking crowns and veneers", text: "Crowns and veneers that look dark, bulky or flat can be replaced as part of a planned smile.", slug: smile-design}
 
+services:
+  heading: "Services we provide"
+  text: "General, restorative, cosmetic and children's dentistry, all under one roof at 107, Doctor House."
+  image: home-services
+newpatients:
+  label: "New patients"
+  heading: "Book a complimentary consult"
 location:
   heading: "Find us on Peddar Road"

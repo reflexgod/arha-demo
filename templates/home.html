@@ -73,6 +73,31 @@
   </div>
 </section>
 
+{# c2) Services we provide: every treatment as a plain list beside a large clinic photo #}
+<section class="svc" aria-labelledby="svc-h">
+  <div class="wrap svc__grid">
+    <div class="svc__text">
+      <h2 id="svc-h" data-reveal>{{ home.services.heading }}</h2>
+      <p class="svc__intro" data-reveal>{{ home.services.text }}</p>
+      <ul class="svc__list">
+        {% for t in nav.treatments %}<li data-reveal><a href="{{ t.href }}"><span>{{ t.label }}</span>{{ icon("right") }}</a></li>{% endfor %}
+      </ul>
+      <a class="btn" href="/treatments/" data-reveal>All treatments {{ icon("right") }}</a>
+    </div>
+    <div class="svc__media rv-mask" data-reveal>{{ picture(home.services.image, "(min-width: 992px) 560px, 100vw") }}</div>
+  </div>
+</section>
+
+{# c3) New patients: a slim dark band #}
+<!-- TODO owner: confirm the complimentary consult is a current offer (notes/TO-CONFIRM.md). -->
+<section class="npband" aria-label="{{ home.newpatients.label }}">
+  <div class="wrap npband__in" data-reveal>
+    <p class="npband__label">{{ home.newpatients.label }}</p>
+    <p class="npband__h">{{ home.newpatients.heading }}</p>
+    <a class="btn btn--light" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book now {{ icon("right") }}</a>
+  </div>
+</section>
+
 {# d) Google reviews (word for word, content/google-reviews.json) #}
 {% include "_reviews.html" %}
 
