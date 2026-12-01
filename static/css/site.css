@@ -3638,3 +3638,37 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .egal__wide picture { aspect-ratio: 8 / 5 !important; }
 @media (max-width: 767px) { .egal--page { padding-top: 72px; } }
 @media (min-width: 1100px) { .egal__wide4 { grid-column: span 2; } .egal__wide4 picture { aspect-ratio: 8 / 5 !important; } }
+
+/* ---- stage 2, group 4: our work + case pages (Dec 2026) */
+.ework { position: relative; padding: 112px 0 var(--a-sec); }
+.ework > .crumbs { position: absolute; top: 24px; left: 0; right: 0; }
+.ework__note { max-width: 860px; padding: 64px 72px; margin-bottom: var(--a-sec); background: var(--a-dark); color: #FAFAF4; }
+.ework__note .ah2 { color: #FFFFFF; }
+.ed .ework__note p:not(.alinks) { font-size: 20px; line-height: 1.55; color: rgba(250, 250, 244, .9); }
+.ework__h { margin-bottom: 40px; }
+.ework__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 0; padding: 0; list-style: none; }
+.ework__card { margin: 0; }
+.ework__a { display: block; color: var(--a-ink); text-decoration: none; }
+.ework__img { display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 22px; }
+.ework__img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.ework__a:hover img { transform: scale(1.04); }
+.ework__a .ah3 { margin-bottom: 14px; }
+.ework__a:hover .alink { border-bottom-color: var(--a-gold); }
+.ed .cs { position: relative; padding: 112px 0 var(--a-sec); }
+.ed .cs > .crumbs { position: absolute; top: 24px; left: 0; right: 0; }
+.ed .cs__grid { max-width: 1440px; }
+.ed .cs h1 { margin-top: 14px; color: var(--a-ink); }
+.ed .cs__lab { font: 500 13px/1 var(--a-body); letter-spacing: 1.6px; color: var(--a-gold); }
+.ed .cs__story { font: 400 20px/1.55 var(--a-body); }
+.ed .cs__face .baslider { border-radius: 0; }
+.ed .cs__face img, .ed .csmore img { filter: none; }
+.ed .csc .ah2 { margin: 0; }
+.ed .csmore { background: var(--a-dark); color: #FAFAF4; }
+.ed .csmore .ah2 { color: #FFFFFF; margin: 0; }
+@media (max-width: 767px) {
+  .ework { padding-top: 88px; }
+  .ework__note { padding: 40px 24px; }
+  .ework__grid { grid-template-columns: 1fr; }
+  .ed .cs { padding-top: 88px; }
+}
+.ed .ph-frame, .ed .csc__fig, .ed .csc__fig img, .ed .baslider, .ed .baslider__lab { border-radius: 0; }

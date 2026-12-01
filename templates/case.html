@@ -1,8 +1,10 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block body_class %}page-case{% endblock %}
+{% from "_macros.html" import icon, book_href, crumbs %}
+{% block body_class %}page-case ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
 {#
-  One before/after case (fidelity pass, 1 Dec 2026). Layout after the owner's reference: a small "Patient" label and the
+  One before/after case (fidelity pass, 1 Dec 2026; editorial type and links, stage 2). Layout after the owner's reference: a small "Patient" label and the
   name line with a short story, a tall full-face drag slider beside it, then the close-ups as a stacked BEFORE / AFTER
   pair with arrows to step through the pairs, then a black "See more transformations" band with three greyscale
   thumbnails and an underlined "See all" link. Real, consented cases only (content/cases.yaml); never stock.
@@ -32,15 +34,16 @@
 {% endmacro %}
 {% block main %}
 {% set c = case %}
-<section class="cs" aria-labelledby="cs-h">
-  <div class="wrap cs__grid">
+<section class="cs ecase" aria-labelledby="cs-h">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap cs__grid">
     <div class="cs__text">
       <p class="cs__lab">Patient</p>
-      <h1 id="cs-h">{{ (c.get("patient") or c.title) | tbc }}</h1>
-      {% if c.treatment %}{% set tr = nav.treatments | selectattr("slug", "equalto", c.treatment) | first %}<p class="cs__tr"><a class="tlink" href="{{ tr.href }}">{{ tr.label }} {{ icon("right") }}</a></p>{% endif %}
+      <h1 id="cs-h" class="ahero__h cs__h">{{ (c.get("patient") or c.title) | tbc }}</h1>
+      {% if c.treatment %}{% set tr = nav.treatments | selectattr("slug", "equalto", c.treatment) | first %}<p class="cs__tr alinks"><a class="alink alink--ink" href="{{ tr.href }}">{{ tr.label }}</a></p>{% endif %}
       <p class="cs__story">{{ c.story | tbc }}</p>
       <p class="case__note">Shared with the patient's written consent. Every patient is different, and results vary.</p>
-      <a class="btn" href="{{ book_href(c.treatment or '') }}" data-event="booking_click">Book a consultation {{ icon("right") }}</a>
+      <p class="alinks"><a class="alink alink--ink" href="{{ book_href(c.treatment or '') }}" data-event="booking_click">Book a consultation</a></p>
     </div>
     <div class="cs__face">{{ compare(c, "face", "Full face", "(min-width: 992px) 560px, 100vw") }}</div>
   </div>
@@ -48,9 +51,9 @@
 
 {% if c.closeups %}
 <section class="csc" aria-labelledby="csc-h" data-pairs>
-  <div class="wrap csc__in">
+  <div class="awrap csc__in">
     <div class="csc__head">
-      <h2 id="csc-h">Close-ups</h2>
+      <h2 id="csc-h" class="ah2">Close-ups</h2>
       {% if c.closeups | length > 1 %}
       <div class="csc__nav">
         <button class="csc__arrow" type="button" data-pair-prev aria-label="Previous close-up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
@@ -72,10 +75,10 @@
 
 {% if cases %}
 <section class="csmore" aria-labelledby="more-h">
-  <div class="wrap">
+  <div class="awrap">
     <div class="csmore__head">
-      <h2 id="more-h">See more transformations</h2>
-      <a class="csmore__all" href="/our-work/">See all</a>
+      <h2 id="more-h" class="ah2">See more transformations</h2>
+      <a class="csmore__all alink" href="/our-work/">See all</a>
     </div>
     <ul class="csmore__grid">
       {% for o in cases %}

@@ -1,46 +1,45 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block body_class %}page-work{% endblock %}
+{% from "_macros.html" import icon, book_href, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{# Our work, editorial look (Dec 2026). Same content and order: heading + intro, then either the case cards or (until
+   the first consented cases arrive) the "Case studies are on their way" note with Book a consultation and the three
+   most-asked treatments (clinic photos, never results). #}
+{% block preload %}{{ ed_preload("a-h-work") }}{% endblock %}
+{% block body_class %}page-work ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="phead">
-  <div class="wrap">
-    <h1>{{ x.h1 }}</h1>
-    <p>{{ x.intro }}</p>
-  </div>
-</section>
-<section class="work" aria-label="Cases">
-  <div class="wrap">
+{% call ed_hero("a-h-work", x.h1, x.intro) %}{% endcall %}
+<section class="ework" aria-label="Cases">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap">
     {% if cases %}
-    <ul class="work__grid">
+    <ul class="ework__grid">
       {% for c in cases %}
-      <li class="wcard" data-reveal>
-        <a class="wcard__a" href="{{ c.path }}">
-          {% if has_image("case-" ~ c.slug ~ "-face-after") %}<span class="wcard__media">{{ picture("case-" ~ c.slug ~ "-face-after", "(min-width: 992px) 30vw, 100vw", alt="") }}</span>
-          {% else %}<span class="wcard__media ph-frame"><span>Photograph to follow</span></span>{% endif %}
-          <h2 class="h4">{{ c.title | tbc }}</h2>
-          <span class="tlink">See the case {{ icon("right") }}</span>
+      <li class="ework__card" data-reveal>
+        <a class="ework__a" href="{{ c.path }}">
+          {% if has_image("case-" ~ c.slug ~ "-face-after") %}<span class="ework__img">{{ picture("case-" ~ c.slug ~ "-face-after", "(min-width: 992px) 30vw, 100vw", alt="") }}</span>
+          {% else %}<span class="ework__img ph-frame"><span>Photograph to follow</span></span>{% endif %}
+          <h2 class="ah3">{{ c.title | tbc }}</h2>
+          <span class="alink alink--ink">See the case</span>
         </a>
       </li>
       {% endfor %}
     </ul>
     {% else %}
-    {# Until the first consented cases arrive: a calm, intentional page. A short note, then three treatment links with
-       real clinic photos (rooms and equipment, never results). #}
     <!-- TODO owner: real before/after cases with written patient consent (content/cases.yaml). -->
-    <div class="workwait">
-      <div class="workwait__note" data-reveal>
-        <h2>Case studies are on their way</h2>
-        <p>{{ x.empty }}</p>
-        <div class="btns"><a class="btn btn--solid" href="{{ book_href('smile-design') }}" data-event="booking_click">Book a consultation {{ icon("right") }}</a></div>
-      </div>
-      <h2 class="workwait__h" data-reveal>Treatments our patients ask about most</h2>
-      <ul class="workwait__grid">
-        {% for slug, img in [("dental-implants", "work-implants"), ("smile-design", "work-smile"), ("crowns-bridges-full-mouth-rehabilitation", "work-fmr")] %}
-        {% set tr = nav.treatments | selectattr("slug", "equalto", slug) | first %}
-        <li class="wcard" data-reveal><a class="wcard__a" href="{{ tr.href }}"><span class="wcard__media">{{ picture(img, "(min-width: 992px) 30vw, 100vw") }}</span><h3 class="h4">{{ tr.label }}</h3><span class="tlink">About this treatment {{ icon("right") }}</span></a></li>
-        {% endfor %}
-      </ul>
+    <div class="ework__note" data-reveal>
+      <h2 class="ah2">Case studies are on their way</h2>
+      <p>{{ x.empty }}</p>
+      <p class="alinks"><a class="alink" href="{{ book_href('smile-design') }}" data-event="booking_click">Book a consultation</a></p>
     </div>
+    <h2 class="ah2 ework__h" data-reveal>Treatments our patients ask about most</h2>
+    <ul class="ework__grid">
+      {% for slug, img in [("dental-implants", "work-implants"), ("smile-design", "work-smile"), ("crowns-bridges-full-mouth-rehabilitation", "work-fmr")] %}
+      {% set tr = nav.treatments | selectattr("slug", "equalto", slug) | first %}
+      <li class="ework__card" data-reveal><a class="ework__a" href="{{ tr.href }}"><span class="ework__img">{{ picture(img, "(min-width: 992px) 30vw, 100vw") }}</span><h3 class="ah3">{{ tr.label }}</h3><span class="alink alink--ink">About this treatment</span></a></li>
+      {% endfor %}
+    </ul>
     {% endif %}
   </div>
 </section>
