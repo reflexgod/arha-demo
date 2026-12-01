@@ -4,6 +4,25 @@ Updated 1 Dec 2026 (owner's change list, section 00); first written 13 Nov 2026 
 Preview: https://arha-v5.pages.dev (Cloudflare Pages builds `python tools/build.py` -> `dist/` on every push to `v5`;
 noindexed).
 
+## 0000. 1 Dec 2026: grouped main menu (owner: "very cluttered"), committed locally on v5, NOT pushed
+- **6 top-level items** (`main` in content/nav.yaml): About (About the founder, Our doctors, The practice, Gallery) ·
+  Explore treatments (All treatments, Pediatric dentistry, Understanding your treatment) · Technology & innovation ·
+  Our work · Dental tourism · Getting here & parking. Every page and URL is unchanged; only the grouping moved.
+- **Type and bar:**
+  - Barlow Condensed 500, 13px, uppercase, .12em tracking (the top-bar label font).
+  - Centred, with even gaps of clamp(28px, 2.9vw, 48px): 30px at 1024, 42 at 1440, 48 at 1920.
+  - The bar is 48px with a 1px gold hairline on top. Current section: gold text and underline.
+- **Dropdowns** (site.js "main menu dropdowns"):
+  - Near-black panel that fades and rises 8px over 200ms, with a gold underline on hover/current.
+  - Opens on mouse hover, click, Enter/Space, ArrowDown (focuses the first link) and tap.
+  - Esc closes and returns focus. Outside click or tabbing away closes it. aria-expanded/aria-controls are set.
+  - The sticky bar never slides away while a dropdown is open.
+- **Drawer:** the same grouping as expandable sections (About, Explore treatments), then the four single links, then Contact.
+- **QA:**
+  - Menu fit at 1024/1280/1366/1440/1536/1920 and 1920 @125%: one line, centred, even gaps, nothing clipped, no overflow.
+  - Behaviour checks 31/31 (mouse, keyboard, touch, reduced motion, drawer).
+  - Home Lighthouse mobile 99/100/100, CLS 0. Shots in review/polish-dec/menu-v2/.
+
 ## 000. 1 Dec 2026: polish round (motion, reviews, floating button, map, menu fit, Technology page), committed locally on v5, NOT pushed
 Do not push until Viraaj says "ship". Owner items: notes/TO-CONFIRM.md, "Polish round" section. Motion notes: notes/motion.md.
 - **Floating button:** the two side tabs and the call bar's "Book a consult" are gone. There is one 56px navy round button

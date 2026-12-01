@@ -36,17 +36,26 @@ legal:
   - {href: "/policies/cookies/", label: "Cookie policy"}
   - {href: "/policies/accessibility/", label: "Accessibility"}
 
-# Main menu (owner's change list, Dec 2026): the dark bar under the header, in this order, on every page.
+# Main menu (owner feedback, 1 Dec 2026): 6 calm top-level items; the groups open a dropdown (desktop) or an
+# expandable section (drawer). Only the grouping lives here: every page keeps its URL. `match` = URL prefixes that mark
+# the item as the current section.
 main:
-  - {href: "/doctors/dr-nikhil-v-jain/", label: "About the founder"}
-  - {href: "/treatments/", label: "Explore treatments"}
-  - {href: "/international-patients/", label: "Dental tourism"}
-  - {href: "/childrens-dentistry/", label: "Pediatric dentistry"}
+  - id: about
+    label: "About"
+    children:
+      - {href: "/doctors/dr-nikhil-v-jain/", label: "About the founder"}
+      - {href: "/our-doctors/", label: "Our doctors", match: ["/doctors/"]}
+      - {href: "/the-practice/", label: "The practice"}
+      - {href: "/gallery/", label: "Gallery"}
+  - id: treatments
+    label: "Explore treatments"
+    children:
+      - {href: "/treatments/", label: "All treatments", match: ["/treatments/"]}
+      - {href: "/childrens-dentistry/", label: "Pediatric dentistry"}
+      - {href: "/understanding-your-treatment/", label: "Understanding your treatment"}
   - {href: "/technology-and-innovation/", label: "Technology & innovation"}
-  - {href: "/the-practice/", label: "The practice"}
-  - {href: "/our-doctors/", label: "Our doctors"}
-  - {href: "/gallery/", label: "Gallery"}
-  - {href: "/our-work/", label: "Our work"}
+  - {href: "/our-work/", label: "Our work", match: ["/our-work/"]}
+  - {href: "/international-patients/", label: "Dental tourism"}
   - {href: "/getting-here/", label: "Getting here & parking"}
 
 # Treatments page: every treatment under three headings (slugs from `treatments` above).

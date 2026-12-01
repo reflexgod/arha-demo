@@ -218,6 +218,49 @@
     if (document.readyState === "complete") setTimeout(watch, 300); else addEventListener("load", function () { setTimeout(watch, 300); });
   }
 
+  /* ---------------------------------------------------------- main menu dropdowns ("About", "Explore treatments").
+     Open on hover (mouse), on click / Enter / Space, and on tap; one at a time. Esc closes and returns focus to the
+     button; a click outside or focus leaving the group closes it. ArrowDown opens and moves to the first link. */
+  (function () {
+    var groups = $$("[data-mnav]");
+    if (!groups.length) return;
+    var hoverMq = window.matchMedia ? matchMedia("(hover: hover) and (pointer: fine)") : null;
+    var set = function (li, open) {
+      var btn = $("[data-mnav-btn]", li);
+      li.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open) { li._hover = false; clearTimeout(li._t); }
+    };
+    var closeAll = function (except) { groups.forEach(function (g) { if (g !== except && g.classList.contains("is-open")) set(g, false); }); };
+    groups.forEach(function (li) {
+      var btn = $("[data-mnav-btn]", li);
+      btn.addEventListener("click", function () {
+        // a mouse user who opened it by hovering and then clicks keeps it open (no flicker shut)
+        if (li._hover) { li._hover = false; return; }
+        var open = !li.classList.contains("is-open");
+        closeAll(li); set(li, open);
+      });
+      li.addEventListener("mouseenter", function () {
+        if (!hoverMq || !hoverMq.matches) return;
+        clearTimeout(li._t); closeAll(li);
+        if (!li.classList.contains("is-open")) { set(li, true); li._hover = true; setTimeout(function () { li._hover = false; }, 400); }
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!hoverMq || !hoverMq.matches) return;
+        clearTimeout(li._t); li._t = setTimeout(function () { set(li, false); }, 160);
+      });
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && li.classList.contains("is-open")) { set(li, false); btn.focus(); e.stopPropagation(); }
+        else if (e.key === "ArrowDown" && e.target === btn) {
+          e.preventDefault(); closeAll(li); set(li, true);
+          var first = $(".mnav__link", li); if (first) requestAnimationFrame(function () { first.focus(); });
+        }
+      });
+      li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) set(li, false); });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest("[data-mnav]")) closeAll(null); });
+  })();
+
   /* ---------------------------------------------------------- sticky menu bar (desktop) / navy header (phones): once the page
      has scrolled past the header it gets a soft shadow; it slides away while scrolling down and back when scrolling up */
   (function () {
@@ -228,7 +271,7 @@
       ticking = false; if (!bar) return;
       var prev = bar.previousElementSibling, top = prev ? prev.getBoundingClientRect().bottom + window.scrollY : 0;  // where the bar sits before it sticks
       var y = window.scrollY, stuck = y > top + 4;
-      var drawerOpen = !!$(".drawer.is-open");
+      var drawerOpen = !!$(".drawer.is-open") || !!$(".mnav__item.is-open");
       bar.classList.toggle("is-stuck", stuck);
       if (!stuck || drawerOpen || y < lastY - 4) bar.classList.remove("is-away");
       else if (y > lastY + 6 && y > top + 320) bar.classList.add("is-away");
