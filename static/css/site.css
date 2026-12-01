@@ -2207,3 +2207,47 @@ html:not(.js) .baslider__range { display: none; }
 .page-children .thero__card .btns { margin-top: 28px; }
 @media (max-width: 767px) { .page-children .thero { margin: 10px 10px 0; border-radius: 16px; } }
 .undhero .chips { justify-content: flex-start; }
+
+
+/* ======================================================================================================================
+   Owner review on a 1280x640 laptop (1 Dec 2026): slimmer header, footer clear of the cookie button, pediatric rhythm.
+   ====================================================================================================================== */
+/* Header: top bar 36 + navy band 88 + menu 48 = about 172px on desktop (was 265 at 1280). Logo about 44px tall; address
+   and the two buttons share one line, vertically centred. */
+@media (min-width: 992px) {
+  :root { --ubar-h: 36px; --hdr-h: 88px; --logo-w: 168px; }
+  .ubar__links a, .ubar__links button { padding: 3px 0; }
+  .hdr__in { min-height: var(--hdr-h); }
+  .hdr .logo { width: 168px; transform: translateY(-2px); }
+  .hdr__right { flex-direction: row; align-items: center; gap: 28px; }
+  .hdr__btns { gap: 12px; }
+  .hdr__btns .btn { padding: 10px 20px; }
+  .navstrip.mnav, .navstrip.mnav > .mnav__list { min-height: 48px; }
+  .navstrip.mnav .mnav__top { padding-top: 0; padding-bottom: 0; min-height: 48px; }
+}
+@media (min-width: 1440px) { :root { --hdr-h: 92px; } .hdr .logo { width: 176px; } }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .hdr__right { gap: 18px; }
+  .hdr__addr { font-size: .78rem; }
+  .hdr__btns .btn { padding: 9px 14px; }
+}
+/* phones and tablets: a 76px navy band with a 40px-tall logo */
+@media (max-width: 991px) {
+  :root { --hdr-h: 76px; }
+  .hdr .logo { width: 124px; transform: none; }
+}
+
+/* footer: room at the bottom so the cookie button (bottom left) never covers the closing lines */
+.ftr { padding-bottom: 80px; }
+@media (max-width: 767px) { .ftr { padding-bottom: 96px; } }
+
+/* doctor profile: the clinic sign (founder only, until the portrait arrives) shown once and smaller */
+.phero__media.phero__media--sign { max-width: 440px; justify-self: center; }
+
+/* pediatric: the statement flows straight into the first row */
+.kstate { padding: 72px 0 0; }
+.kstate + .krow { padding-top: 40px; }
+.krow { padding: 56px 0; }
+@media (max-width: 767px) { .kstate { padding-top: 48px; } .kstate + .krow { padding-top: 28px; } .krow { padding: 40px 0; } }
+@media (min-width: 992px) { .hdr .logo { width: 136px; } }
+@media (min-width: 1440px) { .hdr .logo { width: 142px; } }

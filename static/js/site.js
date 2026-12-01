@@ -558,7 +558,15 @@
         // past the hero = its bottom has gone above the top of the screen
         pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; syncFab();
       }).observe(heroEl); else pastHero = true;
-      if (ftrEl) new IntersectionObserver(function (en) { overFooter = en[0].isIntersecting; syncFab(); }).observe(ftrEl);
+      // hidden over the footer and over the dark "Get ready to smile" map band (keeps the map label clear)
+      var covers = $$(".ftr, .loc--dark"), hits = new Map();
+      if (covers.length) {
+        var co = new IntersectionObserver(function (en) {
+          en.forEach(function (x) { hits.set(x.target, x.isIntersecting); });
+          overFooter = covers.some(function (c) { return hits.get(c); }); syncFab();
+        });
+        covers.forEach(function (c) { co.observe(c); });
+      }
     } else pastHero = true;
     if ("MutationObserver" in window) {
       if (cookieBox) new MutationObserver(syncFab).observe(cookieBox, { attributes: true, attributeFilter: ["hidden"] });

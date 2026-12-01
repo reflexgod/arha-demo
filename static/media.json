@@ -980,7 +980,7 @@
   },
   "standin-dr-nikhil-jain-card": {
    "kind": "real",
-   "alt": "Dr. Nikhil V. Jain's name on the Arha Dental Care sign at 107, Doctor House",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
    "widths": [
     480,
     800
@@ -989,11 +989,11 @@
     4,
     3.1
    ],
-   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
   },
   "standin-dr-vasant-jain-card": {
    "kind": "real",
-   "alt": "Dr. Vasant P. Jain's name on the Arha Dental Care sign at 107, Doctor House",
+   "alt": "The reception and waiting lounge at Arha Dental Care, Peddar Road",
    "widths": [
     480,
     800
@@ -1002,7 +1002,7 @@
     4,
     3.1
    ],
-   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg"
   },
   "standin-dr-nikhil-jain-portrait": {
    "kind": "real",
@@ -1020,7 +1020,7 @@
   },
   "standin-dr-vasant-jain-portrait": {
    "kind": "real",
-   "alt": "The Arha Dental Care sign at 107, Doctor House, with Dr. Vasant P. Jain's and Dr. Nikhil V. Jain's names",
+   "alt": "Reception at Arha Dental Care, Peddar Road",
    "widths": [
     640,
     1080,
@@ -1030,7 +1030,7 @@
     4,
     3
    ],
-   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg"
   },
   "work-implants": {
    "kind": "real",
