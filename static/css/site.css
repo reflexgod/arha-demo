@@ -2650,3 +2650,31 @@ html:not(.js) .baslider__range { display: none; }
   .t2intro__media { aspect-ratio: 4 / 5; margin: 40px 0 0; }
   .t2intro__text { padding: 36px 0 56px; }
 }
+
+/* ---- Featured reviews carousel (Dec 2026): every slide shares one grid cell, so the box is as tall as the longest
+   quote and never changes height (CLS 0). Crossfade + 24px slide over ~500ms; thin round arrows and small dots below. */
+.rspot__stage { position: relative; display: grid; touch-action: pan-y; }
+.rspot__slide { grid-area: 1 / 1; margin: 0; align-self: center; }
+.rspot--multi .rspot__slide { opacity: 0; visibility: hidden; transform: translateX(24px);
+  transition: opacity .5s cubic-bezier(.22, .61, .36, 1), transform .5s cubic-bezier(.22, .61, .36, 1), visibility 0s linear .5s; }
+.rspot--multi .rspot__slide.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.rspot--multi .rspot__slide.is-out-l { transform: translateX(-24px); }
+.rspot--multi .rspot__slide.is-from-l { transform: translateX(-24px); }
+.rspot--multi.is-drag .rspot__stage { cursor: grabbing; user-select: none; }
+.rspot--multi .rspot__stage { cursor: grab; }
+.rspot--multi:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.rspot__nav { position: relative; display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 34px; }
+html:not(.js) .rspot__nav { display: none; }
+.rspot__arrow { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(15, 27, 39, .22); border-radius: 50%;
+  background: transparent; color: var(--ink); cursor: pointer; transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+.rspot__arrow svg { width: 15px; height: 15px; }
+.rspot__arrow:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.rspot__arrow:focus-visible, .rspot__dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.rspot__dots { display: flex; gap: 2px; }
+.rspot__dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.rspot__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+  background: rgba(15, 27, 39, .22); transition: background-color .3s ease, transform .3s ease; }
+.rspot__dot[aria-current="true"]::before { background: var(--ink); transform: scale(1.25); }
+.rspot__dot:hover::before { background: rgba(15, 27, 39, .5); }
+@media (prefers-reduced-motion: reduce) { .rspot--multi .rspot__slide { transition: none; transform: none !important; } }
+@media (max-width: 767px) { .rspot__nav { gap: 14px; margin-top: 26px; } }

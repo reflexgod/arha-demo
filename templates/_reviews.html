@@ -22,16 +22,38 @@
         <span class="sr-only">Rated {{ "%.1f" | format(reviews.rating) }} out of 5 on Google from {{ reviews.count }} reviews.</span>
       </p>
     </div>
-    {% set spot = (reviews.featured | selectattr("name", "equalto", site.get("reviews_spotlight", "")) | first) if site.get("reviews_spotlight") else none %}
-    {% if spot %}{% set sp = spot.name.split() %}
-    <figure class="rspot" data-reveal>
-      <blockquote class="rspot__q"><p>{{ spot.pull or spot.text }}</p></blockquote>
-      <figcaption class="rspot__by"><span class="stars" aria-hidden="true">★★★★★</span><cite>{{ sp[0] | capitalize }}{% if sp | length > 1 %} {{ sp[-1][0] | upper }}.{% endif %}</cite>, Google review</figcaption>
-    </figure>
+    {# featured reviews: a calm carousel (crossfade + slight slide, swipe/drag, arrows, dots, keyboard, 7 s auto-advance
+       that pauses on hover/focus and is off with reduced motion; static/js/site.js [data-rspot]). Every slide sits in
+       the same grid cell, so the box is always as tall as the longest quote and nothing below moves. #}
+    {% set names = site.get("reviews_spotlight") or [] %}
+    {% if names is string %}{% set names = [names] %}{% endif %}
+    {% set spots = [] %}
+    {% for nm in names %}{% for r in reviews.featured if r.name == nm %}{% set _ = spots.append(r) %}{% endfor %}{% endfor %}
+    {% set spot_names = spots | map(attribute="name") | list %}
+    {% if spots %}
+    <div class="rspot{% if spots | length > 1 %} rspot--multi{% endif %}" data-reveal{% if spots | length > 1 %} data-rspot role="region" aria-roledescription="carousel" aria-label="Featured Google reviews" tabindex="0"{% endif %}>
+      <div class="rspot__stage" aria-live="off" data-rspot-stage>
+        {% for r in spots %}{% set sp = r.name.split() %}
+        <figure class="rspot__slide{% if loop.first %} is-on{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ spots | length }}"{% if not loop.first %} aria-hidden="true"{% endif %} data-rspot-slide>
+          <blockquote class="rspot__q"><p>{{ r.pull or r.text }}</p></blockquote>
+          <figcaption class="rspot__by"><span class="stars" aria-hidden="true">{{ "★" * r.stars }}</span><span class="sr-only">{{ r.stars }} out of 5 stars. </span><cite>{{ sp[0] | capitalize }}{% if sp | length > 1 %} {{ sp[-1][0] | upper }}.{% endif %}</cite>, Google review</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      {% if spots | length > 1 %}
+      <div class="rspot__nav">
+        <button class="rspot__arrow" type="button" data-rspot-prev aria-label="Previous review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="rspot__dots">
+          {% for r in spots %}<button class="rspot__dot" type="button" data-rspot-dot="{{ loop.index0 }}" aria-label="Show review {{ loop.index }} of {{ spots | length }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+        </div>
+        <button class="rspot__arrow" type="button" data-rspot-next aria-label="Next review"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      {% endif %}
+    </div>
     {% endif %}
     <div class="reviews__row"{% if not grid %} data-drift{% endif %} tabindex="0" role="region" aria-label="Google reviews{% if not grid %}, scroll sideways for more{% endif %}">
       <ul class="reviews__list">
-        {% for r in reviews.featured if not spot or r.name != spot.name %}{% set parts = r.name.split() %}{% set pull = r.pull or r.text %}
+        {% for r in reviews.featured if r.name not in spot_names %}{% set parts = r.name.split() %}{% set pull = r.pull or r.text %}
         <li class="rcard" data-reveal>
           <figure class="rcard__fig">
             <blockquote class="rcard__q"><p>{{ pull }}</p></blockquote>

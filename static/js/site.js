@@ -666,3 +666,60 @@
     });
   });
 })();
+
+/* Featured reviews carousel ([data-rspot]): arrows, dots, keyboard arrows, swipe / drag, 7 s auto-advance that pauses on
+   hover, focus, while off-screen or in a background tab, and never runs with reduced motion. */
+(function () {
+  var root = document.querySelector("[data-rspot]");
+  if (!root) return;
+  var slides = [].slice.call(root.querySelectorAll("[data-rspot-slide]"));
+  var dots = [].slice.call(root.querySelectorAll("[data-rspot-dot]"));
+  var stage = root.querySelector("[data-rspot-stage]");
+  var n = slides.length, i = 0, timer = null, hover = false, focus = false, seen = true;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (n < 2) return;
+  slides.forEach(function (s, k) { if (k) s.inert = true; });
+  function show(k, dir, user) {
+    k = (k + n) % n; if (k === i) return;
+    if (dir === undefined) dir = k > i ? 1 : -1;
+    var from = slides[i], to = slides[k];
+    to.classList.remove("is-out-l", "is-from-l");
+    if (dir < 0) { to.style.transition = "none"; to.classList.add("is-from-l"); void to.offsetWidth; to.style.transition = ""; }
+    from.classList.remove("is-on", "is-from-l"); if (dir > 0) from.classList.add("is-out-l"); else from.classList.remove("is-out-l");
+    from.setAttribute("aria-hidden", "true"); from.inert = true;
+    to.classList.remove("is-from-l"); to.classList.add("is-on"); to.removeAttribute("aria-hidden"); to.inert = false;
+    dots[i] && dots[i].removeAttribute("aria-current"); dots[k] && dots[k].setAttribute("aria-current", "true");
+    i = k;
+    if (user) { stage.setAttribute("aria-live", "polite"); restart(); }
+  }
+  function tick() { if (!hover && !focus && seen && !document.hidden) show(i + 1, 1); }
+  function restart() { if (reduce) return; clearInterval(timer); timer = setInterval(tick, 7000); }
+  root.querySelector("[data-rspot-prev]").addEventListener("click", function () { show(i - 1, -1, true); });
+  root.querySelector("[data-rspot-next]").addEventListener("click", function () { show(i + 1, 1, true); });
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k, undefined, true); }); });
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1, 1, true); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1, -1, true); }
+  });
+  root.addEventListener("mouseenter", function () { hover = true; });
+  root.addEventListener("mouseleave", function () { hover = false; });
+  root.addEventListener("focusin", function () { focus = true; });
+  root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) focus = false; });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(root);
+  // swipe on touch, drag with the mouse: a 40px horizontal move changes the review
+  var x0 = null, y0 = 0, pid = null;
+  stage.addEventListener("pointerdown", function (e) { if (e.button) return; x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; });
+  stage.addEventListener("pointermove", function (e) {
+    if (x0 === null || e.pointerId !== pid) return;
+    if (Math.abs(e.clientX - x0) > 8 && Math.abs(e.clientX - x0) > Math.abs(e.clientY - y0)) { root.classList.add("is-drag"); if (e.pointerType === "mouse") e.preventDefault(); }
+  });
+  function end(e) {
+    if (x0 === null || e.pointerId !== pid) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; root.classList.remove("is-drag");
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true);
+  }
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", function () { x0 = null; root.classList.remove("is-drag"); });
+  stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  restart();
+})();
