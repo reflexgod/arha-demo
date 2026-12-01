@@ -1302,7 +1302,7 @@ html:not(.review) .tbc-block { display: none !important; }
 .fab__btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 .fab__i { position: absolute; width: 24px; height: 24px; transition: opacity .25s var(--ease), transform .35s var(--ease-out); }
 .fab__i--x { width: 20px; height: 20px; opacity: 0; transform: rotate(-90deg) scale(.6); }
-.fab.is-open .fab__i--cal { opacity: 0; transform: rotate(90deg) scale(.6); }
+.fab.is-open .fab__i--call { opacity: 0; transform: rotate(90deg) scale(.6); }
 .fab.is-open .fab__i--x { opacity: 1; transform: none; }
 .fab__panel { width: min(320px, calc(100vw - 32px)); padding: 20px 20px 12px; border-radius: 14px; background: var(--paper); color: var(--ink);
   box-shadow: 0 18px 48px rgba(15, 27, 39, .2), 0 2px 8px rgba(15, 27, 39, .08); transform-origin: 100% 100%;
@@ -3379,3 +3379,17 @@ body.ed { --sans: var(--a-body); --label: var(--a-body); --serif: var(--a-body);
 @media (max-width: 399px) { .ahdr__in { column-gap: 10px; } .ahdr__logo .logo__word { height: 34px; } .ahdr__btn--book { height: 38px; padding: 0 10px; font-size: 11px; letter-spacing: .6px; } }
 @media (max-width: 339px) { .ahdr__in { padding: 0 16px; } .ahdr__logo .logo__word { height: 30px; } .ahdr__btn--book { padding: 0 8px; } }
 @media (max-width: 1279px) { .ubar__status { display: none; } }
+
+/* ---- floating consult button (owner, Dec 2026): visible from the first paint on every page and width, with a short
+   fade-in; --fab-lift (site.js) raises it clear of the cookie banner and the docked call bar. Opacity and transform
+   only, so it never shifts anything. */
+.fab, .fab.is-shown { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0, calc(-1 * var(--fab-lift, 0px)), 0);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1); animation: fab-in .5s ease-out both; }
+@keyframes fab-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 991px) { .fab.is-docked { bottom: calc(16px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .fab, .fab.is-shown { animation: none; transition: none; } }
+.fab__i--call { width: 23px; height: 23px; }
+/* top strip status: hidden until site.js has written the real open / closed line (no slide from the placeholder) */
+.js .ubar__status:not(.is-set) { visibility: hidden; }
+.ubar__status.is-set { animation: fab-in .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .ubar__status.is-set { animation: none; } }

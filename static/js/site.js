@@ -110,6 +110,7 @@
     var s = status(clinicNow());
     st.classList.toggle("is-closed", !s.open);
     $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " <small>· " + s.sub + "</small>" : "");
+    st.classList.add("is-set");  // shown once it holds the real status, so the placeholder never slides (CLS 0)
   }
   tick(); setInterval(tick, 30000);
 
@@ -532,7 +533,7 @@
   var fab = $("[data-fab]");
   if (fab) {
     var tog = $("[data-fab-toggle]", fab), panel = $(".fab__panel", fab), cookieBox = $("#cookie"), callBar = $("[data-callbar]");
-    var pastHero = false, overFooter = false, isOpen = false;
+    var isOpen = false;
     var setOpen = function (open, focusBtn) {
       isOpen = open; fab.classList.toggle("is-open", open);
       tog.setAttribute("aria-expanded", open ? "true" : "false");
@@ -545,33 +546,26 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) setOpen(false, true); });
     document.addEventListener("click", function (e) { if (isOpen && !fab.contains(e.target)) setOpen(false); });
     fab.addEventListener("focusout", function (e) { if (isOpen && e.relatedTarget && !fab.contains(e.relatedTarget)) setOpen(false); });
+    // always shown (CSS); it only lifts clear of the cookie banner and the docked call bar, with a transform
     var syncFab = function () {
-      var cookieOpen = !!(cookieBox && !cookieBox.hidden);
-      var show = pastHero && !overFooter && !cookieOpen;
-      fab.classList.toggle("is-shown", show);
-      fab.classList.toggle("is-docked", !!(callBar && callBar.classList.contains("is-shown")));
-      if (!show && isOpen) setOpen(false);
+      // lift only for a bar or banner docked at the bottom of the screen (on phones the cookie banner sits at the top)
+      var h = 0, vh = window.innerHeight;
+      var dock = function (el) {
+        if (!el || el.hidden || getComputedStyle(el).display === "none") return 0;
+        var r = el.getBoundingClientRect();
+        return r.bottom >= vh - 2 && r.top > vh / 2 ? Math.round(r.height) : 0;
+      };
+      if (callBar && callBar.classList.contains("is-shown")) h = Math.max(h, dock(callBar));
+      h = Math.max(h, dock(cookieBox));
+      fab.style.setProperty("--fab-lift", h + "px");
+      fab.classList.toggle("is-lifted", h > 0);
     };
-    var heroEl = $("[data-callbar-first]") || $("#main > section"), ftrEl = $(".ftr");
-    if ("IntersectionObserver" in window) {
-      if (heroEl) new IntersectionObserver(function (en) {
-        // past the hero = its bottom has gone above the top of the screen
-        pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; syncFab();
-      }).observe(heroEl); else pastHero = true;
-      // hidden over the footer and over the dark "Get ready to smile" map band (keeps the map label clear)
-      var covers = $$(".ftr, .loc--dark, .aband--dark"), hits = new Map();
-      if (covers.length) {
-        var co = new IntersectionObserver(function (en) {
-          en.forEach(function (x) { hits.set(x.target, x.isIntersecting); });
-          overFooter = covers.some(function (c) { return hits.get(c); }); syncFab();
-        });
-        covers.forEach(function (c) { co.observe(c); });
-      }
-    } else pastHero = true;
     if ("MutationObserver" in window) {
       if (cookieBox) new MutationObserver(syncFab).observe(cookieBox, { attributes: true, attributeFilter: ["hidden"] });
       if (callBar) new MutationObserver(syncFab).observe(callBar, { attributes: true, attributeFilter: ["class"] });
     }
+    if ("ResizeObserver" in window && cookieBox) new ResizeObserver(syncFab).observe(cookieBox);
+    window.addEventListener("resize", syncFab);
     syncFab();
   }
 
