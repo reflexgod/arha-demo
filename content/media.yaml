@@ -239,6 +239,12 @@ images:
   - {name: a-rel-dental-implants, kind: stock, src: src-assets/stock/editorial/implant-crown.jpg, ratio: [1, 1], focus: [0.5, 0.5], widths: [480, 800], alt: "A crown on an implant post against a black background"}
   - {name: a-rel-emergency-dentistry, kind: real, src: src-assets/dental-operatory-arha-dental-care-peddar-road-02.jpeg, ratio: [1, 1], focus: [0.5, 0.5], widths: [480, 800], alt: "A treatment room at Arha Dental Care, ready for patients"}
   - {name: a-rel-kids-dentistry, kind: stock, src: src-assets/stock/euro/p-6182755.jpg, ratio: [1, 1], focus: [0.498, 0.419], widths: [480, 800], alt: "A young girl with a bob haircut and a gap-toothed smile"}
+  - {name: hero-emergency-m, kind: real, src: src-assets/dental-operatory-arha-dental-care-peddar-road-02.jpeg, ratio: [9, 16], focus: [0.5, 0.5], widths: [480, 800], alt: "A treatment room at Arha Dental Care, ready for patients"}
+  - {name: a-h-blog, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg, ratio: [16, 9], focus: [0.5, 0.7], widths: [960, 1440, 1920], alt: "A treatment room at Arha Dental Care, Peddar Road, with the glass partition and the dental chair"}
+  - {name: a-h-blog-m, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg, ratio: [9, 16], focus: [0.55, 0.5], widths: [480, 800], alt: "A treatment room at Arha Dental Care, Peddar Road, with the glass partition and the dental chair"}
+  - {name: a-h-ref, kind: real, src: assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg, ratio: [16, 9], focus: [0.5, 0.6], widths: [960, 1440, 1920], alt: "The panoramic X-ray unit at Arha Dental Care"}
+  - {name: a-h-ref-m, kind: real, src: assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg, ratio: [9, 16], focus: [0.5, 0.5], widths: [480, 800], alt: "The panoramic X-ray unit at Arha Dental Care"}
+  - {name: hero-for-patients-m, kind: real, src: src-assets/dental-operatory-arha-dental-care-peddar-road-01.jpeg, ratio: [9, 16], focus: [0.5, 0.5], widths: [480, 800], alt: "A treatment room at Arha Dental Care, Peddar Road"}
 videos:
   # Home: first treatment card, click-to-play, muted. Arha's own footage (IMG_2303, walk-through filmed in the clinic):
   # 31-39.4 s = treatment chair and unit, then the wall screen showing a digital dental scan; 4:3 band (16 Nov: every card

@@ -2643,6 +2643,86 @@
     1
    ],
    "src": "src-assets/stock/euro/p-6182755.jpg"
+  },
+  "hero-emergency-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, ready for patients",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-02.jpeg"
+  },
+  "a-h-blog": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road, with the glass partition and the dental chair",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "a-h-blog-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road, with the glass partition and the dental chair",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "a-h-ref": {
+   "kind": "real",
+   "alt": "The panoramic X-ray unit at Arha Dental Care",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "a-h-ref-m": {
+   "kind": "real",
+   "alt": "The panoramic X-ray unit at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "hero-for-patients-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-01.jpeg"
   }
  },
  "videos": {

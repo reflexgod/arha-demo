@@ -3834,3 +3834,30 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
   .ahdr__logo .logo__seal { width: 84px; height: 84px; top: -22px; margin-top: 0; left: calc(100% - 4px); }
 }
 @media (max-width: 991px) { .ahdr__logo .logo__seal { top: -8px; margin-top: 0; left: calc(100% - 2px); } }
+
+/* ---- stage 2, group 10: policy pages (Dec 2026) */
+.epol { position: relative; padding: calc(var(--a-sec) + 24px) 0 var(--a-sec); }
+.epol > .crumbs { position: absolute; top: 24px; left: 0; right: 0; }
+.epol__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 64px; align-items: start; }
+.ed .epol__date { margin: 6px 0 0; font: 500 12px/1.5 var(--a-body); letter-spacing: 1.6px; text-transform: uppercase; color: var(--a-mute, #5C5C57); }
+.epol__text { max-width: 760px; }
+.ed .epol__text p, .ed .epol__text li { font-size: 18px; line-height: 1.65; }
+.ed .epol__intro p:first-child { font-size: 22px; line-height: 1.5; }
+.epol__sec { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--a-line); }
+.epol__sec .ah3 { margin-bottom: 16px; }
+.ed .epol__text ul { margin: 0 0 20px; padding: 0; list-style: none; }
+.ed .epol__text ul li { position: relative; padding-left: 26px; margin-bottom: 8px; }
+.ed .epol__text ul li::before { content: ""; position: absolute; left: 0; top: .8em; width: 12px; height: 1px; background: var(--a-gold); }
+.ed .epol__text a:not(.alink) { color: var(--a-ink); text-decoration: underline; text-underline-offset: 4px; }
+.epol__more { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--a-line); }
+.ed .epol__label { margin: 0 0 16px; font: 700 14px/1.3 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+.epol__more ul { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.ed .epol__more ul li { padding: 0; margin: 0; }
+.ed .epol__more ul li::before { display: none; }
+@media (max-width: 767px) { .epol__grid { grid-template-columns: 1fr; gap: 24px; } .ed .epol__text p, .ed .epol__text li { font-size: 17px; } .ed .epol__intro p:first-child { font-size: 19px; } }
+.eemg { padding: 0 0 var(--a-sec); }
+
+/* owner review (Dec 2026): card photos fill their frame, so titles sit ~20px under the image (Our work, article cards) */
+.ework__img picture, .epost__img picture { display: block; height: 100%; }
+/* greyscale also for article images (cards and the post page), as for treatment/problem and case grids */
+.epost__img img, .epostpg__img img { filter: grayscale(1) contrast(1.04); }
