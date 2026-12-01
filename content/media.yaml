@@ -154,6 +154,15 @@ images:
   - {name: tx-band2-m, kind: real, src: assets/img/arha-dental-care-planning-room-1080.jpg, ratio: [4, 3], focus: [0.5, 0.5], zoom: 1.2, widths: [480, 800], alt: "The planning room at Arha Dental Care"}
   - {name: tx-find, kind: real, src: assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg, ratio: [4, 3], focus: [0.5, 0.5], widths: [800, 1200], alt: "The Arha Dental Care sign with both doctors' names at 107, Doctor House"}
   - {name: tx-find-m, kind: real, src: assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg, ratio: [4, 3], focus: [0.5, 0.45], zoom: 1.25, widths: [480, 800], alt: "The Arha Dental Care sign with both doctors' names at 107, Doctor House"}
+  # Dental tourism page (1 Dec 2026): licensed travel stock (credited in src-assets/stock/travel/credits.json), never shown as patients.
+  - {name: intl-hero, kind: stock, src: src-assets/stock/travel/marine-drive.jpg, ratio: [21, 9], focus: [0.5, 0.5], widths: [960, 1440, 1920], alt: "The Mumbai skyline along Marine Drive at dusk"}
+  - {name: intl-hero-m, kind: stock, src: src-assets/stock/travel/marine-drive.jpg, ratio: [4, 5], focus: [0.62, 0.5], widths: [480, 800], alt: "The Mumbai skyline along Marine Drive at dusk"}
+  - {name: intl-suitcase, kind: stock, src: src-assets/stock/travel/arrival.jpg, ratio: [4, 5], focus: [0.42, 0.5], widths: [640, 960], alt: "A blue suitcase on the floor by a softly lit window"}
+  - {name: intl-suitcase-m, kind: stock, src: src-assets/stock/travel/arrival.jpg, ratio: [4, 5], focus: [0.42, 0.55], zoom: 1.15, widths: [480, 800], alt: "A blue suitcase on the floor by a softly lit window"}
+  - {name: intl-call, kind: stock, src: src-assets/stock/travel/virtual-call.jpg, ratio: [4, 5], focus: [0.5, 0.45], widths: [640, 960], alt: "A man on a video call at his laptop"}
+  - {name: intl-call-m, kind: stock, src: src-assets/stock/travel/virtual-call.jpg, ratio: [4, 5], focus: [0.5, 0.45], zoom: 1.1, widths: [480, 800], alt: "A man on a video call at his laptop"}
+  - {name: intl-clinic, kind: real, src: assets/img/arha-dental-care-reception-wide-1080.jpg, ratio: [4, 5], focus: [0.5, 0.5], widths: [640, 960], alt: "Reception at Arha Dental Care, Peddar Road"}
+  - {name: intl-clinic-m, kind: real, src: assets/img/arha-dental-care-reception-wide-1080.jpg, ratio: [4, 5], focus: [0.5, 0.5], zoom: 1.1, widths: [480, 800], alt: "Reception at Arha Dental Care, Peddar Road"}
 videos:
   # Home: first treatment card, click-to-play, muted. Arha's own footage (IMG_2303, walk-through filmed in the clinic):
   # 31-39.4 s = treatment chair and unit, then the wall screen showing a digital dental scan; 4:3 band (16 Nov: every card

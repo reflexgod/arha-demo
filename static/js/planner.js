@@ -220,7 +220,7 @@
     var waUrl = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(waText);
     var vcUrl = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(waText + NL + NL + "I'd like to book a video consultation.");
     result.innerHTML =
-      '<div class="presult__top presult__top--' + v.k + '"><p class="label">Your sample plan</p><h3>' + esc(v.h) + "</h3><p>" + tbc(v.p) + "</p>" +
+      '<div class="presult__top presult__top--' + v.k + '"><h3>' + esc(v.h) + "</h3><p>" + tbc(v.p) + "</p>" +
       '<p class="presult__meta">' + esc(country().name) + (z.label !== "you" ? " · " + esc(z.label) : "") + " · " + esc(when) + "</p>" +
       '<p class="presult__note">' + esc(D.plans.note) + "</p></div>" +
       '<div class="presult__tl">' + sel.map(function (t) {

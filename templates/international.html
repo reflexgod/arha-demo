@@ -1,37 +1,50 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, book_href %}
-{% block preload %}<link rel="preload" as="image" href="/static/img/practice-story-715.avif" type="image/avif" imagesrcset="/static/img/practice-story-480.avif 480w, /static/img/practice-story-715.avif 715w" imagesizes="(min-width: 992px) 50vw, 100vw">{% endblock %}
-{% block body_class %}page-intl{% endblock %}
+{% block preload %}<link rel="preload" as="image" type="image/avif" media="(min-width: 600px)" href="/static/img/intl-hero-1440.avif" imagesrcset="/static/img/intl-hero-960.avif 960w, /static/img/intl-hero-1440.avif 1440w, /static/img/intl-hero-1920.avif 1920w" imagesizes="100vw"><link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" href="/static/img/intl-hero-m-800.avif" imagesrcset="/static/img/intl-hero-m-480.avif 480w, /static/img/intl-hero-m-800.avif 800w" imagesizes="100vw">{% endblock %}
+{% block body_class %}page-intl page-intl2{% endblock %}
+{#
+  Dental tourism (1 Dec 2026 restyle, after the owner's own demo site's "Plan your visit" feel): cream / sand sections
+  alternating with white, large serif headings with air, big editorial photos (licensed travel stock, credited, never
+  shown as patients; Arha's own photo for the clinic), thin underlined links, slow fade-ups. The planner is the same
+  five questions (static/js/planner.js), shown one at a time with a thin progress line and a soft transition.
+#}
 {% block main %}
-<section class="ihero">
-  <div class="ihero__media">{{ picture("practice-story", "(min-width: 992px) 50vw, 100vw", eager=True) }}</div>
-  <div class="ihero__text">
+<section class="ivhero">
+  <div class="wrap ivhero__text">
     <h1>{{ i.h1 }}</h1>
-    <p class="ihero__sub">{{ i.sub }}</p>
-    <div class="btns">
-      <a class="btn btn--solid" href="#planner" data-plan-start>Plan my trip {{ icon("right") }}</a>
-      <a class="btn" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a>
+    <div class="ivhero__row">
+      <p class="ivhero__sub">{{ i.sub }}</p>
+      <p class="ivlinks">
+        <a class="ulink" href="#planner" data-plan-start>Plan my trip</a>
+        <a class="ulink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
+      </p>
+    </div>
+  </div>
+  <div class="ivhero__media">{{ picture("intl-hero", "100vw", eager=True, mobile="intl-hero-m") }}</div>
+</section>
+
+<section class="ivhow" aria-labelledby="ihow-h">
+  <div class="wrap ivsplit">
+    <div class="ivsplit__media rv-mask" data-reveal>{{ picture("intl-call", "(min-width: 992px) 520px, 100vw", mobile="intl-call-m") }}</div>
+    <div class="ivsplit__text">
+      <h2 id="ihow-h" data-reveal>{{ i.how.heading }}</h2>
+      <ul class="ivrows">
+        {% for st in i.how.steps %}<li data-reveal><h3>{{ st.h }}</h3><p>{{ st.p | tbc }}</p></li>{% endfor %}
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="ihow" aria-labelledby="ihow-h">
-  <div class="wrap">
-    <h2 id="ihow-h" data-reveal>{{ i.how.heading }}</h2>
-    <ol class="ihow__steps">
-      {% for s in i.how.steps %}<li data-reveal><h3 class="h4">{{ s.h }}</h3><p>{{ s.p | tbc }}</p></li>{% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="iplan" id="planner" aria-labelledby="plan-h">
-  <div class="wrap">
-    <h2 id="plan-h">Plan your visits in five steps</h2>
-    <p class="iplan__intro">A sample plan in about a minute. Nothing is sent to us until you choose to share it. {{ plans.note }}</p>
+<section class="iplan ivplan" id="planner" aria-labelledby="plan-h">
+  <div class="wrap ivsplit ivsplit--plan">
+    <div class="ivsplit__media rv-mask" data-reveal>{{ picture("intl-suitcase", "(min-width: 992px) 520px, 100vw", mobile="intl-suitcase-m") }}</div>
+    <div class="ivsplit__text">
+    <h2 id="plan-h">Plan your visit</h2>
+    <p class="iplan__intro">Coming from abroad? A few quick questions, and we'll show how treatment could fit your trip. Nothing is sent to us until you choose to share it. {{ plans.note }}</p>
     <noscript><p class="iplan__noscript">The planner needs JavaScript. You can <a href="{{ wa(site.whatsapp, i.whatsapp_text) }}">WhatsApp us your dates</a> instead.</p></noscript>
     <div class="planner" data-planner data-callbar-hide hidden>
       <div class="planner__head">
-        <p class="planner__count" aria-live="polite">Step <b data-pstep-n>1</b> of 5</p>
+        <p class="planner__count sr-only" aria-live="polite">Step <b data-pstep-n>1</b> of 5</p>
         <div class="planner__bar" role="progressbar" aria-label="Planner progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
       </div>
       <form class="pform" novalidate>
@@ -102,13 +115,16 @@
       </form>
       <div class="presult" data-presult hidden tabindex="-1"></div>
     </div>
+    </div>
   </div>
 </section>
 
 <section class="iupload" id="upload" aria-labelledby="up-h">
-  <div class="wrap">
+  <div class="wrap ivform">
+    <div class="ivform__side">
     <h2 id="up-h" data-reveal>Send us your X-rays securely</h2>
     <p class="iupload__intro">The dentist can look at recent X-rays, scans or photos before your consultation. Files go to a private folder that only the clinic can open. A full plan is confirmed only after an examination.</p>
+    </div>
     <form class="form" id="f-xray" data-form="xray" novalidate>
       <input type="hidden" name="form" value="xray">
       <input type="hidden" name="page" value="">
@@ -188,7 +204,9 @@
 </section>
 
 <section class="itrust" aria-labelledby="it-h">
-  <div class="wrap">
+  <div class="wrap ivsplit ivsplit--trust">
+    <div class="ivsplit__media rv-mask" data-reveal>{{ picture("intl-clinic", "(min-width: 992px) 520px, 100vw", mobile="intl-clinic-m") }}</div>
+    <div class="ivsplit__text">
     <h2 id="it-h" data-reveal>Who will look after you</h2>
     <div class="itrust__grid">
       {% for d in site.doctors %}
@@ -206,6 +224,7 @@
         <a class="tlink" href="/the-practice/#technology">Rooms and equipment {{ icon("right") }}</a>
       </article>
     </div>
+  </div>
   </div>
 </section>
 
