@@ -3672,3 +3672,56 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
   .ed .cs { padding-top: 88px; }
 }
 .ed .ph-frame, .ed .csc__fig, .ed .csc__fig img, .ed .baslider, .ed .baslider__lab { border-radius: 0; }
+
+/* ---- stage 2, group 5: dental tourism in the editorial system (Dec 2026). Same sections and planner; palette,
+   type and photos follow the rest of the site: cream / tone / dark bands, D-DIN caps headings, Jost text, greyscale. */
+.page-intl2.ed { --iv-cream: var(--a-bg); --iv-sand: var(--a-tone); --iv-line: var(--a-line); --iv-muted: #4A4A46; --serif: var(--a-body); }
+.page-intl2.ed main { background: var(--a-bg); }
+.page-intl2.ed .ivhow { position: relative; padding-top: 112px; background: var(--a-bg); }
+.page-intl2.ed .ivhow > .crumbs { display: block; position: absolute; top: 24px; left: 0; right: 0; }
+.page-intl2.ed main h2 { font: 700 24px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: var(--a-ink); }
+.page-intl2.ed main h3 { font: 700 18px/1.25 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; color: var(--a-ink); }
+.page-intl2.ed main .ahero__h { font: 700 26px/1.2 var(--a-head); letter-spacing: 2px; color: #FAFAF4; }
+.page-intl2.ed .pstep__h { font: 700 20px/1.3 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+.page-intl2.ed .pstepper input { font: 400 22px/1 var(--a-body); }
+.page-intl2.ed .presult h3, .page-intl2.ed .presult .presult__h { font: 700 20px/1.3 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+.page-intl2.ed .ipanel h3 { font-size: 20px; }
+.page-intl2.ed .ivsplit, .page-intl2.ed .ivform { max-width: 1440px; margin: 0 auto; padding: 0 var(--a-pad); box-sizing: border-box; }
+.page-intl2.ed .icountry .wrap, .page-intl2.ed .iarea .wrap, .page-intl2.ed .ipract .wrap, .page-intl2.ed .faqband .wrap { max-width: 1440px; padding: 0 var(--a-pad); box-sizing: border-box; }
+.page-intl2.ed .ivsplit__media img { filter: grayscale(1) contrast(1.04); }
+.page-intl2.ed .ivrows p, .page-intl2.ed .iplan__intro, .page-intl2.ed .iupload__intro, .page-intl2.ed .iarea__intro, .page-intl2.ed .iarea__item p { font-size: 18px; line-height: 1.55; }
+.page-intl2.ed .iarea, .page-intl2.ed .iupload { background: var(--a-bg); }
+.page-intl2.ed .icountry, .page-intl2.ed .iplan.ivplan { background: var(--a-tone); }
+.page-intl2.ed .ipract { padding: var(--a-sec) 0; background: var(--a-bg); }
+.page-intl2.ed .itrust { padding: var(--a-sec) 0; text-align: left; background: var(--a-tone); }
+.page-intl2.ed .itrust h2 { margin-top: 0; }
+/* accordions: the site's FAQ rows */
+.page-intl2.ed .acc { border: 0; border-bottom: 1px solid var(--a-line); border-radius: 0; background: none; }
+.page-intl2.ed .acc:first-child { border-top: 1px solid var(--a-line); }
+.page-intl2.ed .acc summary { padding: 22px 0; }
+.page-intl2.ed .acc summary h3, .page-intl2.ed .acc summary .h4 { margin: 0; font: 700 17px/1.3 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; }
+.page-intl2.ed .acc__body p { font-size: 17px; }
+/* FAQ band: dark, as every other page's dark band */
+.page-intl2.ed .faqband { margin-top: 0; padding: var(--a-sec) 0; background: var(--a-dark); text-align: left; }
+.page-intl2.ed .faqband h2 { margin-top: 0; color: #FFFFFF; }
+.page-intl2.ed .faqband .acc { border-color: rgba(250, 250, 244, .22); }
+.page-intl2.ed .faqband .acc summary h3, .page-intl2.ed .faqband .acc summary .h4 { color: #FFFFFF; }
+/* links and buttons: uppercase underline links; the upload button square and dark */
+.page-intl2.ed .ulink, .page-intl2.ed .iarea .tlink, .page-intl2.ed .ipanel .tlink, .page-intl2.ed .itrust .tlink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; }
+.page-intl2.ed .planner__nav .btn, .page-intl2.ed .pbtn { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; }
+.page-intl2.ed #f-xray .btn, .page-intl2.ed #f-xray button[type=submit] { border-radius: 0; background: var(--a-dark); border-color: var(--a-dark); color: #FFFFFF; font: 500 14px/1 var(--a-body); letter-spacing: 1.5px; text-transform: uppercase; }
+.page-intl2.ed #f-xray button[type=submit]:hover { background: transparent; color: var(--a-ink); }
+.page-intl2.ed #f-xray input[type=file] { background: var(--a-tone); }
+.page-intl2.ed .itab { font: 500 13px/1.4 var(--a-body); letter-spacing: 1.5px; }
+.page-intl2.ed .itrust__card { border-radius: 0; background: none; box-shadow: none; }
+@media (max-width: 767px) { .page-intl2.ed .ivhow { padding-top: 88px; } }
+/* dental tourism band order: cream, tone, cream, tone, then the dark visit band (no two dark bands touching) */
+.page-intl2.ed .ipract { background: var(--a-tone); }
+.page-intl2.ed .itrust { background: var(--a-bg); }
+.page-intl2.ed .faqband { background: var(--a-tone); color: var(--a-ink); }
+.page-intl2.ed .faqband h2 { color: var(--a-ink); }
+.page-intl2.ed .faqband .acc { border-color: var(--a-line); }
+.page-intl2.ed .faqband .acc summary h3, .page-intl2.ed .faqband .acc summary .h4, .page-intl2.ed .faqband .acc__ico, .page-intl2.ed .faqband a { color: var(--a-ink); }
+.page-intl2.ed .faqband__list, .page-intl2.ed .ipract__list { max-width: 980px; margin-left: 0; margin-right: 0; }
+.page-intl2.ed .visit h2, .page-intl2.ed .visit .h2 { color: #FFFFFF; }
+.page-intl2.ed .visit__panel h3 { color: #FFFFFF; }

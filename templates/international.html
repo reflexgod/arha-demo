@@ -1,29 +1,21 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block preload %}<link rel="preload" as="image" type="image/avif" media="(min-width: 600px)" href="/static/img/intl-hero-1440.avif" imagesrcset="/static/img/intl-hero-960.avif 960w, /static/img/intl-hero-1440.avif 1440w, /static/img/intl-hero-1920.avif 1920w" imagesizes="100vw"><link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" href="/static/img/intl-hero-m-800.avif" imagesrcset="/static/img/intl-hero-m-480.avif 480w, /static/img/intl-hero-m-800.avif 800w" imagesizes="100vw">{% endblock %}
-{% block body_class %}page-intl page-intl2{% endblock %}
+{% from "_macros.html" import icon, book_href, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("intl-hero") }}{% endblock %}
+{% block body_class %}page-intl page-intl2 ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
 {#
-  Dental tourism (1 Dec 2026 restyle, after the owner's own demo site's "Plan your visit" feel): cream / sand sections
+  Dental tourism (stage 2, Dec 2026: editorial hero and type over the same sections and planner; earlier 1 Dec 2026 restyle, after the owner's own demo site's "Plan your visit" feel): cream / sand sections
   alternating with white, large serif headings with air, big editorial photos (licensed travel stock, credited, never
   shown as patients; Arha's own photo for the clinic), thin underlined links, slow fade-ups. The planner is the same
   five questions (static/js/planner.js), shown one at a time with a thin progress line and a soft transition.
 #}
 {% block main %}
-<section class="ivhero">
-  <div class="wrap ivhero__text">
-    <h1>{{ i.h1 }}</h1>
-    <div class="ivhero__row">
-      <p class="ivhero__sub">{{ i.sub }}</p>
-      <p class="ivlinks">
-        <a class="ulink" href="#planner" data-plan-start>Plan my trip</a>
-        <a class="ulink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
-      </p>
-    </div>
-  </div>
-  <div class="ivhero__media">{{ picture("intl-hero", "100vw", eager=True, mobile="intl-hero-m") }}</div>
-</section>
+{% call ed_hero("intl-hero", i.h1, i.sub) %}<a class="alink" href="#planner" data-plan-start>Plan my trip</a><a class="alink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>{% endcall %}
 
 <section class="ivhow" aria-labelledby="ihow-h">
+  {{ crumbs(page.crumbs) }}
   <div class="wrap ivsplit">
     <div class="ivsplit__media rv-mask" data-reveal>{{ picture("intl-call", "(min-width: 992px) 520px, 100vw", mobile="intl-call-m") }}</div>
     <div class="ivsplit__text">
