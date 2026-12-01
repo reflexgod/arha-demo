@@ -1,15 +1,16 @@
 # Technology & innovation page (/technology-and-innovation/). Only equipment that is documented in the repo
 # (tools/technology.py, content/for-patients.yaml) and visible in Arha's own photos. No brand or model names.
 # Everything else the clinic may have is listed for the owner in notes/TO-CONFIRM.md, never published unconfirmed.
-# Fidelity pass (1 Dec 2026): hero; big statement + two-column intro with a photo; grouped sections with a sticky
-# title on the left and large 4:3 photo cards stacked on the right; a "Get in touch" enquiry card; a wide CTA band with
-# a photo; a second statement; the comfort group; the comfort list; "Why it matters to you" as a clean list; closing CTA.
+# v2 (1 Dec 2026, owner: "ditto" the reference's order and rhythm, but no sticky column and no stacking sections):
+# hero -> statement -> intro (photo | divider | lead + text + Book) -> group (title left, cards right: H3, text, 4:3 photo)
+# -> Get in touch (photo card + form) -> feature row (text | big photo) -> group -> CTA band with photo -> feature row
+# flipped -> statement -> group -> group -> "Why it matters to you" list -> CTA band -> find-us row -> rating statement.
 title: "Dental Technology on Peddar Road | Arha Dental Care"
 description: "The equipment behind your treatment at Arha Dental Care, Peddar Road: in-house X-rays, planning on screen and separate steam sterilisation."
 h1: "Technology & innovation"
-tagline: "The rooms and equipment behind your care at Arha."
+tagline: "Experienced care, supported by clear images and careful planning."
 
-statement: "Good equipment makes treatment more precise, and visits more comfortable."
+statement: "At Arha, good equipment is there to make treatment more precise, and every visit more comfortable."
 intro_image: tx-intro
 intro_lead: "Everything on this page is in the practice today, photographed in the clinic at 107, Doctor House."
 intro: >-
@@ -17,51 +18,58 @@ intro: >-
   anything begins, and to keep every visit clean and calm. Below is what you will find, and what each one means for you.
 
 groups:
-  - id: diagnosis
+  diagnosis:
     heading: "See what we see: diagnosis & planning"
     text: "Clear images and time at the planning desk come first, before any treatment is agreed."
     items:
       - {image: tx-xray, heading: "Panoramic X-ray, in-house", text: "Routine X-rays of all your teeth and both jaws are taken here during your visit, with no trip to a separate imaging centre."}
       - {image: tx-planning, heading: "Planning on screen", text: "Your X-rays and photographs are shown on a large screen at the planning desk, so you see what the dentist sees before anything is decided."}
       - {image: tx-screen, heading: "Your images, in the room", text: "A wall screen in the treatment room shows your images while you are in the chair, so each step can be explained as it happens."}
-  - id: treatment
-    heading: "Treatment"
-    text: "Calm, well-lit rooms designed around the dental chair."
+  treatment:
+    heading: "Designed for you: calm, well-lit treatment rooms"
+    text: "Rooms built around the dental chair, with daylight and space to move."
     items:
-      - {image: tx-room, heading: "Treatment rooms", text: "Fully adjustable chairs and overhead lights, so you lie back comfortably and the work area is well lit."}
       - {image: tx-daylight, heading: "Daylight and space", text: "Rooms with windows and room to move, so longer appointments feel less closed in."}
       - {image: tx-unit, heading: "Everything within reach", text: "Each chair has its own unit with the instruments for your treatment laid out beside it."}
-  - id: care
+      - {image: tx-glass, heading: "Private rooms", text: "Each treatment room has its own glass door, so your appointment stays quiet and private."}
+  care:
     heading: "Comfort, cleanliness & care"
     text: "From the moment you arrive, much of the care happens behind the scenes."
     items:
       - {image: tx-steriliser, heading: "Steam sterilisation", text: "Instruments are cleaned and sterilised with steam after every use."}
-      - {image: tx-sterile-room, heading: "A separate sterilisation area", text: "Sterilisation has its own space, away from the rooms where you are treated."}
       - {image: tx-instruments, heading: "Instrument care", text: "Handpieces are cleaned and oiled by an automatic unit after use, and distilled water is made on site for the equipment."}
+  visit:
+    heading: "Clear plans & calm visits"
+    text: "Time to talk things through, and a quiet place to wait."
+    items:
+      - {image: tx-consult, heading: "A written estimate first", text: "Your plan and its estimate are explained at the consultation desk, and you receive the estimate in writing before any course of treatment begins."}
       - {image: tx-lounge, heading: "A calm waiting lounge", text: "A quiet reception and lounge where you can sit before your appointment."}
+      - {image: tx-door, heading: "Easy to find", text: "107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital."}
 # TODO owner: confirm or add equipment (e.g. 3D/CBCT X-ray, intraoral scanner, rotary root canal files, dental microscope,
-# steriliser class, laser). Each confirmed item = one line in the right group with its own clinic photo.
+# steriliser class, laser). Each confirmed item = one card in the right group with its own clinic photo.
 
 touch:
   heading: "Get in touch"
   text: "Questions about a treatment or the equipment we use? Send us a note and we'll call or WhatsApp you during opening hours."
   image: tx-touch
 
+feature1:
+  image: tx-feature
+  heading: "Treatment rooms built around you"
+  text: "Fully adjustable chairs and overhead lights, so you lie back comfortably and the work area is well lit. The planning desk sits in the same room, so your images are never far away."
+
+feature2:
+  image: tx-sterile-room
+  heading: "A separate sterilisation area"
+  text: "Sterilisation has its own space, away from the rooms where you are treated. Instruments are cleaned, sterilised and stored there between patients."
+  link: {label: "About the practice", href: "/the-practice/"}
+
 band:
   image: tx-band
-  heading: "Discover a calmer, clearer approach to your care"
+band2:
+  image: tx-band2
 
-statement2: "Good care continues behind the scenes, in the rooms you may never see."
-
-comfort:
-  heading: "For a comfortable visit, we offer:"
-  # Facts already stated elsewhere on the site. The clinic's own list is a TODO (TO-CONFIRM.md).
-  items:
-    - {name: "A calm waiting lounge", text: "A quiet place to sit at reception before your appointment."}
-    - {name: "Time for each step", text: "Local anaesthetic for treatment, and no rushing from one step to the next."}
-    - {name: "Your images, explained", text: "X-rays and photographs shown on screen, in plain words."}
-    - {name: "A written estimate", text: "You receive it before any course of treatment begins."}
-    - {name: "[[TBC: further comfort offerings]]", text: "[[TBC: the clinic's comfort offerings, e.g. headphones, blankets, sedation, refreshments]]"}
+statement2: "Good care doesn't stop at diagnosis and planning. It carries on behind the scenes, in rooms you may never see."
 
 why:
   heading: "Why it matters to you"
@@ -72,6 +80,8 @@ why:
     - {h: "Fewer trips", p: "Routine X-rays are taken here, so there is no separate visit to an imaging centre."}
     - {h: "Confidence in care", p: "Separate sterilisation and careful instrument care mean every visit starts with clean, checked equipment."}
 
-close_cta:
-  heading: "Come and see the practice for yourself"
-  text: "107, Doctor House, Peddar Road, opposite Jaslok Hospital."
+find:
+  image: tx-find
+  heading: "Find us on Peddar Road"
+  text: "Arha Dental Care is at 107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital, a short drive from Kemps Corner, Breach Candy and Malabar Hill."
+  link: {label: "Getting here & parking", href: "/getting-here/"}

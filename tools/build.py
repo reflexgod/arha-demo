@@ -100,7 +100,7 @@ def mark_tbc_only(out):
     return TBC_ONLY_RE.sub(rep, out)
 
 
-def picture(name, sizes, cls="", eager=False, alt=None, pos=None):
+def picture(name, sizes, cls="", eager=False, alt=None, pos=None, mobile=None):
     m = MEDIA["images"][name]
     ws = m["widths"]
     rw, rh = m["ratio"]
@@ -111,8 +111,15 @@ def picture(name, sizes, cls="", eager=False, alt=None, pos=None):
     style = f' style="object-position:{pos}"' if pos else ""
     load_attr = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     alt_text = html.escape(alt if alt is not None else m["alt"], quote=True)
+    # art direction: `mobile` = a second slot (same ratio, tighter crop) used on phones, below 600px wide
+    art = ""
+    if mobile and mobile in MEDIA["images"]:
+        mw = MEDIA["images"][mobile]["widths"]
+        mset = lambda ext: ", ".join(f"/static/img/{mobile}-{w}.{ext} {w}w" for w in mw)
+        art = "".join(f'<source media="(max-width: 599px)" type="image/{t}" srcset="{mset(e)}" sizes="100vw">'
+                      for t, e in (("avif", "avif"), ("webp", "webp"), ("jpeg", "jpg")))
     return Markup(
-        f'<picture class="{cls}">'
+        f'<picture class="{cls}">{art}'
         f'<source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
         f'<source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}">'
         f'<img src="/static/img/{name}-{ws[min(1, len(ws) - 1)]}.jpg" srcset="{srcset("jpg")}" sizes="{sizes}" '
