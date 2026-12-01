@@ -3797,3 +3797,13 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .ed .tart2 table { width: 100%; margin: 8px 0 16px; border-collapse: collapse; font-size: 15px; }
 .ed .tart2 th, .ed .tart2 td { padding: 10px 8px; border-bottom: 1px solid var(--a-line); text-align: left; vertical-align: top; }
 .ed .tart2 th { font: 700 12px/1.3 var(--a-head); letter-spacing: 1.2px; text-transform: uppercase; }
+
+/* ---- owner review (Dec 2026): Arha's own clinic and equipment photos stay in COLOUR, one soft warm grade (clean
+   whites, neutral marble, no cast). Greyscale only on the treatment/problem tile grids (.atile) and the case grids
+   (.ework, .csmore), as the editorial reference does. Heroes, splits, bands, gallery, team and CTA photos: colour. */
+:root { --a-grade: saturate(.84) contrast(.97) brightness(1.02) sepia(.035); }
+.ahero__img img, .aphoto img, .actacard__img img,
+.eintro__img img, .eitem__img img, .esplit__img img, .eband__img img, .etouch__img img,
+.epost__img img, .eperson__img img, .edoc__img img, .egal__grid img, .egal__grid figure:hover img,
+.eteam__card .member__photo img, .eghere__door img, .page-intl2.ed .ivsplit__media img,
+.afounder__photo img, .aband--doctor .aband__img img, .aband--doctor .aband__photo img { filter: var(--a-grade); }
