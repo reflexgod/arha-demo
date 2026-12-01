@@ -1,10 +1,11 @@
 {% macro icon(name, cls="") %}<svg class="ico {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>{% endmacro %}
 
-{# Doctor photo, or the logo placeholder until the clinic's photo arrives. The swap is one entry in content/media.yaml:
-   slot doctor-<id>-card (team cards, 4:3.1 box) or doctor-<id>-portrait (profile hero); see notes/NEXT-STEPS.md. #}
-{% macro member_photo(d) %}{% set slot = "doctor-" ~ d.id ~ "-card" %}<div class="member__photo">{% if has_image(slot) %}{{ picture(slot, "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw", alt="Portrait of " ~ (d.name | strip_tbc)) }}{% else %}<img class="member__ph" src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="Portrait of {{ d.name | strip_tbc or 'a team member' }} to follow">{% endif %}</div>{% endmacro %}
+{# Doctor photo. Real portrait first (content/media.yaml slot doctor-<id>-card / doctor-<id>-portrait); until it arrives,
+   a real clinic photo: the entrance at 107, Doctor House cropped to that doctor's own name plate (standin-<id>-*), or a
+   treatment room for anyone without a plate. Never a logo tile, never stock. #}
+{% macro member_photo(d) %}{% set slot = "doctor-" ~ d.id ~ "-card" %}{% set alt_slot = "standin-" ~ d.id ~ "-card" %}<div class="member__photo">{% if has_image(slot) %}{{ picture(slot, "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw", alt="Portrait of " ~ (d.name | strip_tbc)) }}{% elif has_image(alt_slot) %}<!-- TODO owner: real portrait of {{ d.name | strip_tbc }} (content/media.yaml {{ slot }}). -->{{ picture(alt_slot, "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw") }}{% else %}<!-- TODO owner: real portrait ({{ slot }}). -->{{ picture("gallery-chair-window", "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw") }}{% endif %}</div>{% endmacro %}
 
-{% macro doctor_portrait(d) %}{% set slot = "doctor-" ~ d.id ~ "-portrait" %}{% if has_image(slot) %}<div class="phero__media">{{ picture(slot, "(min-width: 992px) 50vw, 100vw", eager=True, alt="Portrait of " ~ d.name) }}</div>{% else %}<div class="phero__media dhero__ph"><img src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="Portrait of {{ d.name }} to follow"></div>{% endif %}{% endmacro %}
+{% macro doctor_portrait(d) %}{% set slot = "doctor-" ~ d.id ~ "-portrait" %}{% set alt_slot = "standin-" ~ d.id ~ "-portrait" %}{% if has_image(slot) %}<div class="phero__media">{{ picture(slot, "(min-width: 992px) 50vw, 100vw", eager=True, alt="Portrait of " ~ d.name) }}</div>{% elif has_image(alt_slot) %}<!-- TODO owner: real portrait of {{ d.name }} (content/media.yaml {{ slot }}). --><div class="phero__media phero__media--sign">{{ picture(alt_slot, "(min-width: 992px) 50vw, 100vw", eager=True) }}</div>{% else %}<div class="phero__media">{{ picture("gallery-chair-window", "(min-width: 992px) 50vw, 100vw", eager=True) }}</div>{% endif %}{% endmacro %}
 
 {% macro landmark() %}{% if site.address.landmark %}{{ site.address.landmark[0] | lower }}{{ site.address.landmark[1:] }}{% else %}{{ "[[TBC: landmark]]" | tbc }}{% endif %}{% endmacro %}
 

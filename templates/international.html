@@ -189,13 +189,12 @@
 
 <section class="itrust" aria-labelledby="it-h">
   <div class="wrap">
-    <img class="team__mark" src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="">
     <h2 id="it-h" data-reveal>Who will look after you</h2>
     <div class="itrust__grid">
       {% for d in site.doctors %}
       <article class="itrust__card" data-reveal>
         <h3>{{ d.name }}</h3>
-        <p class="pill">{{ d.role }}</p>
+        <p class="member__role">{{ d.role }}</p>
         <p class="member__cred">{{ d.credentials }}</p>
         <p>{{ d.bio[0] }}</p>
         <a class="tlink" href="/the-practice/#meet-the-team">Meet the team {{ icon("right") }}</a>
@@ -212,7 +211,6 @@
 
 <section class="faqband" aria-labelledby="faq-h">
   <div class="wrap">
-    <img class="faqband__mark" src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="">
     <h2 id="faq-h">{{ i.faq_heading }}</h2>
     <div class="faqband__list">
       {% for qa in i.faqs %}

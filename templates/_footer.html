@@ -16,24 +16,24 @@
     </div>
     <div class="ftr__cols">
       <div>
-        <p class="pill">Treatments</p>
+        <h2 class="lab">Treatments</h2>
         <ul>
           {% for t in nav.treatments[:4] %}<li><a href="{{ t.href }}">{{ t.get("short") or t.label }}</a></li>{% endfor %}
           <li><a href="/treatments/">All treatments</a></li>
         </ul>
       </div>
       <div>
-        <p class="pill">Explore</p>
+        <h2 class="lab">Explore</h2>
         <ul>
           {% for l in nav.explore %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}
           <li><a href="/understanding-your-treatment/">Understanding your treatment</a></li>
-          <li><a href="/reviews/">Reviews &amp; affiliations</a></li>
+          <li><a href="/reviews/">Patient reviews</a></li>
           <li><a href="/getting-here/">Getting here &amp; parking</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
       <div>
-        <p class="pill">Legal</p>
+        <h2 class="lab">Legal</h2>
         <ul>
           {% for l in nav.legal %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}
           <li><button class="ftr__cookie" type="button" data-cookie-open>Cookie settings</button></li>

@@ -977,6 +977,99 @@
     3
    ],
    "src": "assets/img/arha-dental-care-equipment-counter-1080.jpg"
+  },
+  "standin-dr-nikhil-jain-card": {
+   "kind": "real",
+   "alt": "Dr. Nikhil V. Jain's name on the Arha Dental Care sign at 107, Doctor House",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3.1
+   ],
+   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+  },
+  "standin-dr-vasant-jain-card": {
+   "kind": "real",
+   "alt": "Dr. Vasant P. Jain's name on the Arha Dental Care sign at 107, Doctor House",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3.1
+   ],
+   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+  },
+  "standin-dr-nikhil-jain-portrait": {
+   "kind": "real",
+   "alt": "The Arha Dental Care sign at 107, Doctor House, with Dr. Nikhil V. Jain's and Dr. Vasant P. Jain's names",
+   "widths": [
+    640,
+    1080,
+    1440
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+  },
+  "standin-dr-vasant-jain-portrait": {
+   "kind": "real",
+   "alt": "The Arha Dental Care sign at 107, Doctor House, with Dr. Vasant P. Jain's and Dr. Nikhil V. Jain's names",
+   "widths": [
+    640,
+    1080,
+    1440
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+  },
+  "work-implants": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-operatory-chair-1080.jpg"
+  },
+  "work-smile": {
+   "kind": "real",
+   "alt": "A digital dental scan on the screen in a treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-scan-screen-1080.jpg"
+  },
+  "work-fmr": {
+   "kind": "real",
+   "alt": "The consultation desk and screen at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-consultation-desk-1080.jpg"
   }
  },
  "videos": {

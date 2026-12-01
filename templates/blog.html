@@ -21,8 +21,8 @@
       {% for b in posts %}
       <article class="postcard" data-cat="{{ b.category }}" data-reveal>
         <a class="postcard__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 1200px) 400px, (min-width: 768px) 45vw, 100vw", alt="") }}</a>
-        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
         <h2 class="postcard__h"><a href="{{ b.path }}">{{ b.h1 }}</a></h2>
+        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
         <p class="postcard__ex">{{ b.excerpt }}</p>
         <a class="btn btn--sm" href="{{ b.path }}">Read more<span class="sr-only">: {{ b.h1 }}</span></a>
       </article>

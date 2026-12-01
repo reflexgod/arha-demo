@@ -15,7 +15,7 @@
     <div class="gallery__grid">
       <figure class="gallery__tour">{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", g_sizes) }}<figcaption>Walk-through (1:24)</figcaption></figure>
       {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-scan", "Digital scans"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-glass-door", "Treatment room"), ("gallery-steriliser", "Steriliser"), ("gallery-sterilisation", "Sterilisation area"), ("gallery-unit", "Dental unit"), ("visit-door", "Our door at 107, Doctor House")] %}
-      <figure>{{ picture(name, g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
+      <figure{% if name == "gallery-reception" %} class="gallery__wide"{% endif %}>{{ picture(name, "(min-width: 992px) 640px, 100vw" if name == "gallery-reception" else g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
       {% endfor %}
     </div>
   </div>

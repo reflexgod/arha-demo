@@ -8,11 +8,10 @@
   <div class="wrap">
     <div class="post__img" data-callbar-first>{{ picture(post.image, "(min-width: 1440px) 1312px, 100vw", eager=True) }}</div>
     <div class="post__in">
-      <p class="meta post__meta"><span>{{ post.category }}</span> <time class="meta__time" datetime="{{ post.date }}">{{ post.date | nicedate }}</time> <span class="meta__time">{{ post.minutes }} min read</span></p>
       <h1>{{ post.h1 }}</h1>
       <p class="post__lead">{{ post.lead }}</p>
+      <p class="meta post__meta"><span>{{ post.category }}</span> <time class="meta__time" datetime="{{ post.date }}">{{ post.date | nicedate }}</time> <span class="meta__time">{{ post.minutes }} min read</span></p>
       <div class="byline">
-        <a class="byline__ph" href="{{ doctor_path(a) }}" tabindex="-1" aria-hidden="true"><img src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt=""></a>
         <div>
           <p class="byline__by">Written by <a href="{{ doctor_path(a) }}">{{ a.name }}</a>, {{ a.degrees }}, {{ a.role }}</p>
           {% if post.reviewed %}
@@ -80,8 +79,8 @@
       {% for b in (same + other)[:3] %}
       <article class="postcard" data-reveal>
         <a class="postcard__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 992px) 400px, 100vw", alt="") }}</a>
-        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
         <h3 class="postcard__h"><a href="{{ b.path }}">{{ b.h1 }}</a></h3>
+        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
         <a class="btn btn--sm" href="{{ b.path }}">Read more<span class="sr-only">: {{ b.h1 }}</span></a>
       </article>
       {% endfor %}

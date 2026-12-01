@@ -1821,3 +1821,39 @@ html:not(.js) .baslider__range { display: none; }
 .baslider { width: 100%; } @media (min-width: 992px) { .ba--face .baslider { max-width: 640px; } }
 @media (min-width: 992px) and (max-width: 1279px) { .fpctas .ctacard h3 { min-height: 3.7rem; } .fpctas .ctacard p { min-height: 2.9em; } }
 @media (max-width: 767px) { .phead--tech .btns { flex-direction: column; align-items: center; } .phead--tech .btns .btn { width: 100%; max-width: 320px; justify-content: center; } }
+
+/* ---- owner review (1 Dec 2026): plain small uppercase section labels instead of outlined pills (footer, Visit panel,
+   team roles); clickable chips keep their pill shape. */
+.lab { margin: 0; padding: 0; border: 0; font: 500 var(--lab)/1.2 var(--label); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
+.ftr .lab, .visit__panel .lab { color: var(--gold-light); }
+.ftr__cols .lab { margin-bottom: 22px; }
+.visit__panel .lab { margin-top: 64px; }
+.visit__panel .lab:first-child { margin-top: 0; }
+.visit__panel .lab + ul { margin-top: 24px; }
+.visit__panel ul + .lab { margin-top: 48px; }
+@media (max-width: 767px) { .visit__panel .lab { margin-top: 48px; } }
+.member__role { margin: 14px 0 0; font: 500 var(--lab)/1.3 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+.visit__map { max-width: 420px; margin-top: 28px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+/* blog: the category and reading time sit under the title (no kicker above headings) */
+.postcard__h + .meta { margin-top: 10px; }
+.post__lead + .post__meta { margin-top: 18px; }
+/* gallery (owner review): no orphan tile at any width. Desktop 4 cols: film 2x2 + reception 2-wide + 10 = 16 cells.
+   Tablet 3 cols: film 2x2 + 11 = 15. Phone 2 cols: film 2x2 + reception 2-wide + 10 = 16. */
+.gallery--page .gallery__grid { grid-auto-flow: row dense; }
+.gallery--page .gallery__grid .gallery__tour { grid-column: span 2; grid-row: span 2; }
+.gallery--page .gallery__grid .gallery__wide { grid-column: span 2; aspect-ratio: auto; }
+@media (min-width: 768px) and (max-width: 991px) { .gallery--page .gallery__grid .gallery__wide { grid-column: auto; aspect-ratio: 1; } }
+/* our work, before the first consented cases (owner review): a calm note card, then three treatment links */
+.workwait__note { max-width: 760px; margin: 0 auto; padding: 56px 64px; border: 1px solid var(--sand); border-radius: 12px; background: var(--white); text-align: center; }
+.workwait__note h2 { font: 300 calc(var(--h2) * .8)/1.2 var(--sans); }
+.workwait__note p { max-width: 36em; margin: 16px auto 0; color: var(--slate); }
+.workwait__note .btns { justify-content: center; margin-top: 28px; }
+.workwait__h { margin: 96px 0 0; text-align: center; font: 300 calc(var(--h2) * .8)/1.2 var(--sans); }
+.workwait__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 40px 0 0; padding: 0; list-style: none; }
+.workwait__grid .wcard__media { aspect-ratio: 4 / 3; }
+@media (max-width: 991px) { .workwait__grid { grid-template-columns: 1fr 1fr; } .workwait__grid li:last-child { grid-column: 1 / -1; } .workwait__grid li:last-child .wcard__media { aspect-ratio: 16 / 7; } }
+@media (max-width: 767px) { .workwait__note { padding: 36px 24px; } .workwait__h { margin-top: 64px; } .workwait__grid { grid-template-columns: 1fr; gap: 28px; } .workwait__grid li:last-child .wcard__media { aspect-ratio: 4 / 3; } }
+/* doctor profile hero while the real portrait is pending: the clinic sign with the doctors' names, shown whole at 4:3 */
+.phero__media.phero__media--sign { aspect-ratio: 4 / 3; align-self: center; border-radius: 12px; }
+@media (max-width: 991px) { .phero__media.phero__media--sign { aspect-ratio: 4 / 3; } }
+.member__photo { background: var(--stone); }

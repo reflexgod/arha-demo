@@ -2,17 +2,22 @@
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="visit__panel" data-reveal>
     <h3 id="visit-h">Visit our Peddar Road dental practice</h3>
-    <p class="pill">Chat with us</p>
+    <h4 class="lab">Chat with us</h4>
     <ul>
       <li><a href="{{ tel(site.phone) }}">{{ icon("phone") }}Phone {{ site.phone_display }} {{ icon("right", "ico--after") }}</a></li>
       <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% else %}<a href="/contact/#enquiry">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% endif %}</li>
       <li><a href="/contact/#enquiry">{{ icon("chat") }}Make an enquiry {{ icon("right", "ico--after") }}</a></li>
       <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">{{ icon("wa") }}Start WhatsApp chat {{ icon("right", "ico--after") }}</a></li>
     </ul>
-    <p class="pill">Find us</p>
+    <h4 class="lab">Find us</h4>
     <ul>
       <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ site.address.line1 }}, {{ site.address.line2 }} {{ icon("right", "ico--after") }}</a></li>
     </ul>
+    {# Compact click-to-load map card (owner review, 1 Dec 2026): the same 16:10 card as "Find us"; Google loads on tap only. #}
+    <div class="loc__map visit__map" data-map-facade="{{ maps_embed() }}">
+      {{ map_preview() }}
+      <button class="loc__show" type="button" data-map-load>{{ icon("pin") }}Show map<span class="sr-only"> (loads Google Maps)</span></button>
+    </div>
   </div>
   <div class="visit__acc" data-reveal>
     <details class="acc">
@@ -62,12 +67,3 @@
     </details>
   </div>
 </section>
-{# Click-to-load map, slim strip (polish round, Dec 2026): a static SVG preview of Peddar Road until the visitor asks for
-   the Google map. No Google script or iframe loads before that. #}
-<div class="map" data-map-facade="{{ maps_embed() }}">
-  {{ map_preview() }}
-  <div class="map__bar">
-    <button class="map__show" type="button" data-map-load>{{ icon("pin") }}Show map<span class="sr-only"> (loads Google Maps)</span></button>
-    <a class="btn btn--solid map__dir" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}<span class="sr-only"> (opens Google Maps)</span></a>
-  </div>
-</div>

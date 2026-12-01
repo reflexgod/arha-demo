@@ -415,7 +415,7 @@ def owner_pages():
          "description": "Photos and a short walk-through film of Arha Dental Care at 107, Doctor House, Peddar Road: reception, treatment rooms, X-ray and sterilisation.",
          "crumbs": [("Home", "/"), ("Gallery", "/gallery/")], "og_image": "/static/img/gallery-reception-800.jpg", "schema_fn": basic},
         {"path": "/reviews/", "template": "reviews_page.html", "title": rv["title"], "description": rv["description"],
-         "crumbs": [("Home", "/"), ("Reviews & affiliations", "/reviews/")], "x": rv,
+         "crumbs": [("Home", "/"), (rv["h1"], "/reviews/")], "x": rv,
          "og_image": "/static/img/practice-hero-800.jpg", "schema_fn": basic},
         {"path": "/understanding-your-treatment/", "template": "understanding.html", "title": und["title"], "description": und["description"],
          "crumbs": [("Home", "/"), ("Understanding your treatment", "/understanding-your-treatment/")], "x": und,

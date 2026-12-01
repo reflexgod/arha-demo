@@ -81,8 +81,8 @@
       {% for b in doc_posts[:3] %}
       <article class="postcard" data-reveal>
         <a class="postcard__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 992px) 400px, 100vw", alt="") }}</a>
-        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
         <h3 class="postcard__h"><a href="{{ b.path }}">{{ b.h1 }}</a></h3>
+        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
         <a class="btn btn--sm" href="{{ b.path }}">Read more<span class="sr-only">: {{ b.h1 }}</span></a>
       </article>
       {% endfor %}
@@ -100,7 +100,7 @@
       <article class="member" data-reveal>
         {{ member_photo(o) }}
         <h3>{{ o.name }}</h3>
-        <p class="pill">{{ o.role }}</p>
+        <p class="member__role">{{ o.role }}</p>
         <p class="member__cred">{{ o.credentials }}</p>
         <a class="btn" href="{{ doctor_path(o) }}">View profile<span class="sr-only"> of {{ o.name }}</span> {{ icon("right") }}</a>
       </article>

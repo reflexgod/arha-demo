@@ -99,6 +99,19 @@ images:
   - {name: tech-steriliser, kind: real, src: assets/img/arha-dental-care-steriliser-1080.jpg, ratio: [4, 3], widths: [480, 800], focus: [0.5, 0.5], alt: "The steam steriliser in Arha's sterilisation room"}
   - {name: tech-instruments, kind: real, src: assets/img/arha-dental-care-equipment-counter-1080.jpg, ratio: [4, 3], widths: [480, 800], focus: [0.5, 0.8], alt: "The automatic handpiece cleaning unit and water distiller on the counter"}
 
+  # Doctor photo stand-ins (1 Dec 2026, owner review): until real portraits arrive, each doctor's card and profile show a
+  # crop of the entrance at 107, Doctor House centred on that doctor's own name plate. Never a logo tile.
+  # TODO owner: real portraits go in doctor-<id>-card / doctor-<id>-portrait (these stand-ins then stop showing).
+  - {name: standin-dr-nikhil-jain-card, kind: real, src: assets/img/arha-dental-care-sign-board-phone-1920.jpg, ratio: [4, 3.1], zoom: 2.2, focus: [0.745, 0.68], place: [0.5, 0.3], widths: [480, 800], alt: "Dr. Nikhil V. Jain's name on the Arha Dental Care sign at 107, Doctor House"}
+  - {name: standin-dr-vasant-jain-card, kind: real, src: assets/img/arha-dental-care-sign-board-phone-1920.jpg, ratio: [4, 3.1], zoom: 2.2, focus: [0.255, 0.68], place: [0.5, 0.3], widths: [480, 800], alt: "Dr. Vasant P. Jain's name on the Arha Dental Care sign at 107, Doctor House"}
+  - {name: standin-dr-nikhil-jain-portrait, kind: real, src: assets/img/arha-dental-care-sign-board-phone-1920.jpg, ratio: [4, 3], zoom: 1.0, focus: [0.5, 0.5], widths: [640, 1080, 1440], alt: "The Arha Dental Care sign at 107, Doctor House, with Dr. Nikhil V. Jain's and Dr. Vasant P. Jain's names"}
+  - {name: standin-dr-vasant-jain-portrait, kind: real, src: assets/img/arha-dental-care-sign-board-phone-1920.jpg, ratio: [4, 3], zoom: 1.0, focus: [0.5, 0.5], widths: [640, 1080, 1440], alt: "The Arha Dental Care sign at 107, Doctor House, with Dr. Vasant P. Jain's and Dr. Nikhil V. Jain's names"}
+
+  # Our work page, until consented cases arrive (owner review, 1 Dec 2026): three treatment links, each with a real clinic
+  # photo (rooms and equipment, never a result or a patient).
+  - {name: work-implants, kind: real, src: assets/img/arha-dental-care-operatory-chair-1080.jpg, ratio: [4, 3], focus: [0.5, 0.55], widths: [480, 800], alt: "A treatment room at Arha Dental Care"}
+  - {name: work-smile, kind: real, src: assets/img/arha-dental-care-scan-screen-1080.jpg, ratio: [4, 3], focus: [0.5, 0.5], widths: [480, 800], alt: "A digital dental scan on the screen in a treatment room at Arha Dental Care"}
+  - {name: work-fmr, kind: real, src: assets/img/arha-dental-care-consultation-desk-1080.jpg, ratio: [4, 3], focus: [0.5, 0.5], widths: [480, 800], alt: "The consultation desk and screen at Arha Dental Care"}
 videos:
   # Home: first treatment card, click-to-play, muted. Arha's own footage (IMG_2303, walk-through filmed in the clinic):
   # 31-39.4 s = treatment chair and unit, then the wall screen showing a digital dental scan; 4:3 band (16 Nov: every card
