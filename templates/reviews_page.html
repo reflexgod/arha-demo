@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block body_class %}page-reviews{% endblock %}
+{% block main %}
+<section class="phead">
+  <div class="wrap">
+    <h1>{{ x.h1 }}</h1>
+    <p>{{ x.intro }}</p>
+  </div>
+</section>
+{% set reviews_heading_level = 2 %}
+{% include "_reviews.html" %}
+
+<section class="affil" aria-labelledby="affil-h">
+  <div class="wrap">
+    <h2 id="affil-h" data-reveal>{{ x.affiliations_heading }}</h2>
+    {% if x.affiliations %}
+    <ul class="affil__row">
+      {% for a in x.affiliations %}
+      <li class="affil__item"><img src="{{ a.logo }}" alt="{{ a.name }}" loading="lazy"><span class="affil__role">{{ a.role }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <!-- TODO owner: association logos and the exact role for each (content/reviews-page.yaml affiliations). Shown only with ?review=1 until then. -->
+    <ul class="affil__row tbc-block">
+      {% for n in range(x.placeholders) %}
+      <li class="affil__item affil__item--ph"><span class="affil__logo-ph" aria-hidden="true"></span><span class="affil__role">{{ "[[TBC: association logo and role]]" | tbc }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="affil__note">Our dentists' professional memberships and positions will be listed here.</p>
+    {% endif %}
+  </div>
+</section>
+{% include "_location.html" %}
+{% endblock %}

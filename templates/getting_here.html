@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href %}
+{% block body_class %}page-getting-here{% endblock %}
+{% block main %}
+<section class="phead">
+  <div class="wrap">
+    <h1>{{ x.h1 }}</h1>
+    <p>{{ x.intro }}</p>
+  </div>
+</section>
+{% include "_location.html" %}
+<section class="ghere" aria-labelledby="dir-h">
+  <div class="wrap ghere__grid">
+    <div>
+      <h2 id="dir-h" data-reveal>{{ x.directions.heading }}</h2>
+      <dl class="ghere__list" data-reveal>
+        {% for it in x.directions["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p | tbc }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+    <div>
+      <figure class="ghere__door" data-reveal>{{ picture("visit-door", "(min-width: 992px) 40vw, 100vw") }}<figcaption>Our door at 107, Doctor House</figcaption></figure>
+      <h2 data-reveal>{{ x.parking.heading }}</h2>
+      <!-- TODO owner: confirmed parking details (content/getting-here.yaml parking) -->
+      <p data-reveal>{{ x.parking.text | tbc }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

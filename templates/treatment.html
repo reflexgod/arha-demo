@@ -31,7 +31,6 @@
       <div class="tcard tarticle" data-reveal>
         {% for s in t.sections if not s.get("faqs") %}
         <section class="tart">
-          <p class="label">{{ s.label }}</p>
           <h2>{{ s.heading }}</h2>
           {{ s.body | tbc }}
         </section>
@@ -41,7 +40,7 @@
       <div class="tcard" data-reveal>
         {% for s in t.sections if t.get("layout") != "article" or s.get("faqs") %}
         <details class="acc tacc"{% if loop.first %} open{% endif %}>
-          <summary><span class="label">{{ s.label }}</span><h3>{{ s.heading }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
+          <summary><h3>{{ s.heading }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
           <div class="acc__body">
             {% if s.get("faqs") %}
               {% for qa in s.faqs %}<h4>{{ qa.q }}</h4><p>{{ qa.a | tbc }}</p>{% endfor %}
@@ -63,7 +62,6 @@
     </div>
     <aside class="tside" aria-label="Investment and enquiries">
       <div class="glance" data-reveal>
-        <p class="label">Cost</p>
         <h3>Investment</h3>
         <dl>
           <dt>Time</dt><dd>{{ t.glance.time | tbc }}</dd>

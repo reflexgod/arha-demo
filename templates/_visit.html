@@ -1,5 +1,4 @@
 {% from "_macros.html" import icon, book_href, landmark %}
-{% if page.path == "/" %}{% include "_reviews.html" %}{% endif %}
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="visit__panel" data-reveal>
     <h3 id="visit-h">Visit our Peddar Road dental practice</h3>
@@ -63,6 +62,9 @@
     </details>
   </div>
 </section>
-<div class="map" data-map="{{ maps_embed() }}">
+{# Click-to-load map (owner's change list, Dec 2026): no Google script or iframe until the visitor asks for it #}
+<div class="map" data-map-facade="{{ maps_embed() }}">
+  <div class="loc__ph" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"></use></svg></div>
+  <button class="btn map__show" type="button" data-map-load>Show map {{ icon("pin") }}<span class="sr-only"> (loads Google Maps)</span></button>
   <a class="btn map__dir" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}</a>
 </div>

@@ -1,6 +1,7 @@
 """Convert the Illustrator logo PDF into clean, cropped SVGs + favicons.
 
-Usage: python -I tools/logo.py src-assets/ArhaDental_FinalLogo.pdf
+Usage: python -I tools/logo.py src-assets/ArhaDental_FinalLogo.pdf [--header-only]
+  --header-only writes just the v5 header lockups (static/brand/logo-header-{light,dark}.svg).
 The vector paths are copied exactly from the PDF (coordinates rounded to 0.01pt) and
 cropped to the artwork; only the fill colour is swapped for the site's tokens.
   p1 = wordmark "ARHA / DENTAL CARE", p4 = tooth icon (gold on white).
@@ -85,6 +86,35 @@ print(f"icon:     {len(icon)} paths, {icon_box.width:.1f} x {icon_box.height:.1f
 (OUT / "logo-wordmark-dark.svg").write_text(svg(word, word_box, CHARCOAL, "Arha Dental Care"), encoding="utf-8")
 (OUT / "logo-wordmark-light.svg").write_text(svg(word, word_box, PAPER, "Arha Dental Care"), encoding="utf-8")
 (OUT / "logo-icon-gold.svg").write_text(svg(icon, icon_box, BRONZE, "Arha Dental Care"), encoding="utf-8")
+
+
+def header_lockup(fill, title="Arha Dental Care"):
+    """Header lockup (owner's change list, Dec 2026): the wordmark only, no seal, with DENTAL CARE moved left so both
+    lines start on the same left edge (a left-aligned lockup). Glyphs, sizes and the line gap are the PDF's own;
+    only the second line moves. LOGO_ALIGN = "centre" gives back the original centred artwork."""
+    drawings = [d for d in doc[0].get_drawings() if d.get("fill")]
+    top = min(d["rect"].y0 for d in drawings)
+    in2 = [d["rect"].y0 > top + word_box.height * .5 for d in drawings]
+    line1 = [d for d, two in zip(drawings, in2) if not two]
+    line2 = [d for d, two in zip(drawings, in2) if two]
+    shift = 0 if LOGO_ALIGN == "centre" else word_box.x0 - min(d["rect"].x0 for d in line2)
+    first = [p for (p, _), two in zip(word, in2) if not two]
+    second = [p for (p, _), two in zip(word, in2) if two]
+    right = max(max(d["rect"].x1 for d in line1), max(d["rect"].x1 for d in line2) + shift)
+    width = right - word_box.x0
+    body = "".join(f'<path d="{d}"/>' for d in first)
+    body += f'<g transform="translate({fmt(shift)} 0)">' + "".join(f'<path d="{d}"/>' for d in second) + "</g>"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {fmt(width)} {fmt(word_box.height)}" role="img" aria-label="{title}">'
+            f'<title>{title}</title><g fill="{fill}">{body}</g></svg>\n')
+
+
+LOGO_ALIGN = "left"
+BRAND = ROOT / "static" / "brand"  # the v5 site's logo files
+for _name, _fill in (("logo-header-light.svg", PAPER), ("logo-header-dark.svg", CHARCOAL)):
+    (BRAND / _name).write_text(header_lockup(_fill), encoding="utf-8")
+    print("wrote", BRAND / _name)
+if "--header-only" in sys.argv:  # the seal below needs the v4 D-DIN font file, which is no longer in the repo
+    sys.exit(0)
 
 # Favicon: bronze icon centred on a charcoal square (icon height = 72% of the square).
 side = max(icon_box.width, icon_box.height) / 0.72

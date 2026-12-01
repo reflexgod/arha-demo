@@ -81,7 +81,11 @@ team_tbc:
   - {id: team-assistant, name: "[[TBC: name]]", role: "[[TBC: dental assistant?]]", hidden: true, bio: ["[[TBC: short bio]]"]}
   - {id: team-reception, name: "[[TBC: name]]", role: "[[TBC: practice manager / reception?]]", hidden: true, bio: ["[[TBC: short bio]]"]}
 
-same_as: []                                 # TBC: [{label: Instagram, url: "https://..."}, Google Business Profile, Facebook]. Shown in the menus + schema sameAs
+# schema sameAs + footer links. The Google Business Profile is the clinic's own Maps listing (cid from content/google-reviews.json).
+same_as:
+  - {label: Google, url: "https://maps.google.com/?cid=14102714287196192950"}
+instagram: ""                               # TODO owner: Instagram profile URL (e.g. https://www.instagram.com/<handle>/). Empty = the footer item is a TBC tag (hidden on public pages, shown with ?review=1); filled = footer link + schema sameAs.
+address_short: "14 Peddar Road, Opp. Jaslok Hospital"   # the header line (owner's change list, Dec 2026)
 google_reviews_url: "https://share.google/PzhwgJ9QJMErZnk9R"
 
 # Switches

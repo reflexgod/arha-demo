@@ -15,8 +15,9 @@ PAGES = """/ /blog/ /blog/are-dental-implants-right-for-me/ /blog/dental-implant
 /blog/when-should-a-child-first-see-a-dentist/ /contact/ /doctors/dr-nikhil-v-jain/ /doctors/dr-vasant-p-jain/
 /emergency-dentist-south-mumbai/ /for-patients/ /international-patients/ /policies/privacy/ /referrals/ /the-practice/
 /treatments/ /treatments/aligners/ /treatments/childrens-orthodontics/ /treatments/crowns-bridges-full-mouth-rehabilitation/
-/treatments/dental-implants/ /treatments/dentures/ /treatments/gum-care/ /treatments/kids-dentistry/ /treatments/missing-teeth/
-/treatments/root-canal-treatment/ /treatments/smile-design/ /treatments/teeth-whitening/""".split()
+/treatments/dental-implants/ /treatments/dentures/ /treatments/gum-care/ /childrens-dentistry/ /treatments/missing-teeth/
+/treatments/root-canal-treatment/ /treatments/smile-design/ /treatments/teeth-whitening/
+/our-doctors/ /technology-and-innovation/ /gallery/ /our-work/ /reviews/ /understanding-your-treatment/ /getting-here/""".split()
 
 PREP = """async () => {
   document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; });

@@ -1,0 +1,18 @@
+# Getting here & parking (/getting-here/). Address facts from site.yaml only. Parking details are a TODO for the owner.
+title: "Getting Here and Parking | Arha Dental Care, Peddar Road"
+description: "How to reach Arha Dental Care at 107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital, Mumbai 400026, with directions and parking."
+h1: "Getting here & parking"
+intro: >-
+  Arha Dental Care is at 107, Doctor House, 14 Peddar Road (Dr Gopalrao Deshmukh Marg), directly opposite Jaslok
+  Hospital.
+directions:
+  heading: "Finding us"
+  items:
+    - {h: "Opposite Jaslok Hospital", p: "Doctor House stands on Peddar Road, across the road from Jaslok Hospital. If you can see the hospital entrance, you are a few steps away."}
+    - {h: "On Peddar Road", p: "Peddar Road is officially Dr Gopalrao Deshmukh Marg, running between Kemps Corner and Haji Ali in South Mumbai."}
+    - {h: "From Kemps Corner, Breach Candy or Malabar Hill", p: "A short drive or taxi ride. Ask for Doctor House, opposite Jaslok Hospital, Peddar Road."}
+    - {h: "At Doctor House", p: "[[TBC: floor, lift and where to go on arrival || Look for door 107, Arha Dental Care.]]"}
+parking:
+  heading: "Parking"
+  # TODO owner: confirmed parking details (where, paid or free, valet or not, drop-off point).
+  text: "[[TBC: where patients can park, whether it is paid, and the easiest drop-off point || Parking near Peddar Road can be limited, so please allow a few extra minutes. Call us before your visit and we will tell you the easiest option.]]"

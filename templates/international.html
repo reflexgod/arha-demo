@@ -6,7 +6,6 @@
 <section class="ihero">
   <div class="ihero__media">{{ picture("practice-story", "(min-width: 992px) 50vw, 100vw", eager=True) }}</div>
   <div class="ihero__text">
-    <p class="pill">International &amp; NRI patients</p>
     <h1>{{ i.h1 }}</h1>
     <p class="ihero__sub">{{ i.sub }}</p>
     <div class="btns">
@@ -27,7 +26,6 @@
 
 <section class="iplan" id="planner" aria-labelledby="plan-h">
   <div class="wrap">
-    <p class="label">Trip planner</p>
     <h2 id="plan-h">Plan your visits in five steps</h2>
     <p class="iplan__intro">A sample plan in about a minute. Nothing is sent to us until you choose to share it. {{ plans.note }}</p>
     <noscript><p class="iplan__noscript">The planner needs JavaScript. You can <a href="{{ wa(site.whatsapp, i.whatsapp_text) }}">WhatsApp us your dates</a> instead.</p></noscript>
@@ -109,7 +107,6 @@
 
 <section class="iupload" id="upload" aria-labelledby="up-h">
   <div class="wrap">
-    <p class="label">Before you fly</p>
     <h2 id="up-h" data-reveal>Send us your X-rays securely</h2>
     <p class="iupload__intro">The dentist can look at recent X-rays, scans or photos before your consultation. Files go to a private folder that only the clinic can open. A full plan is confirmed only after an examination.</p>
     <form class="form" id="f-xray" data-form="xray" novalidate>

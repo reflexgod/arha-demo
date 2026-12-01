@@ -195,6 +195,15 @@ def hours_rows():
     return rows
 
 
+def hours_short():
+    """"Monday to Saturday, 9:30 AM to 6:30 PM" from site.yaml (assumes one block of identical open days, as now)."""
+    open_days = [i for i in [1, 2, 3, 4, 5, 6, 0] if SITE["hours"][i]]
+    first, last = open_days[0], open_days[-1]
+    o, c = SITE["hours"][first]
+    up = lambda s: fmt_time(s).replace("am", "AM").replace("pm", "PM")
+    return f"{DAYS[first]} to {DAYS[last]}, {up(o)} to {up(c)}"
+
+
 def address_one_line():
     a = SITE["address"]
     road = f" ({a['road']})" if a.get("road") else ""
@@ -247,8 +256,9 @@ def org_node():
     }
     if SITE.get("email"):
         node["email"] = SITE["email"]
-    if SITE.get("same_as"):
-        node["sameAs"] = [x["url"] for x in SITE["same_as"]]
+    same = [x["url"] for x in SITE.get("same_as") or []] + ([SITE["instagram"]] if SITE.get("instagram") else [])
+    if same:
+        node["sameAs"] = same
     return node
 
 
@@ -312,7 +322,8 @@ def static_pages():
     return [
         {"path": "/", "template": "home.html", "title": "Dentist on Peddar Road, South Mumbai | Arha Dental Care",
          "description": "Arha Dental Care, 107 Doctor House, Peddar Road: implants, crowns, root canal treatment and children's dentistry, led by prosthodontist Dr. Nikhil V. Jain.",
-         "crumbs": None, "schema": [org_node(), *person_nodes()], "og_image": "/static/img/home-hero-918.jpg"},
+         "crumbs": None, "schema": [org_node(), website_node(), *person_nodes()], "og_image": "/static/img/home-360-918.jpg",
+         "home": load("home.yaml")},
         {"path": "/the-practice/", "template": "practice.html", "title": "About Arha Dental Care | Our Story and Team",
          "description": "Meet Dr. Nikhil V. Jain, prosthodontist and ITI Scholar (London), and Dr. Vasant P. Jain at Arha Dental Care, 107 Doctor House, Peddar Road, Mumbai.",
          "crumbs": [("Home", "/"), ("The practice", "/the-practice/")], "og_image": "/static/img/practice-hero-800.jpg", "fp": load("for-patients.yaml"),
@@ -383,6 +394,53 @@ def more_pages():
     return pages
 
 
+def owner_pages():
+    """Pages from the owner's change list (Dec 2026): Our doctors, Technology & innovation, Gallery, Our work (+ one page
+    per consented case), Reviews & affiliations, Understanding your treatment, Getting here & parking."""
+    basic = lambda p: [org_node(), breadcrumb_node(p["crumbs"])]
+    tech, und, gh, rv = load("technology.yaml"), load("understanding.yaml"), load("getting-here.yaml"), load("reviews-page.yaml")
+    pages = [
+        {"path": "/our-doctors/", "template": "doctors.html", "title": "Our Dentists on Peddar Road | Arha Dental Care",
+         "description": "Meet the dentists at Arha Dental Care, Peddar Road: Dr. Nikhil V. Jain, prosthodontist and implantologist, and Dr. Vasant P. Jain, dental surgeon.",
+         "crumbs": [("Home", "/"), ("Our doctors", "/our-doctors/")], "og_image": "/static/img/practice-hero-800.jpg",
+         "schema_fn": lambda p: [org_node(), *[person_node(d, full=True) for d in SITE["doctors"]], breadcrumb_node(p["crumbs"])]},
+        {"path": "/technology-and-innovation/", "template": "technology.html", "title": tech["title"], "description": tech["description"],
+         "crumbs": [("Home", "/"), ("Technology & innovation", "/technology-and-innovation/")], "x": tech,
+         "og_image": "/static/img/tech-xray-800.jpg", "schema_fn": basic},
+        {"path": "/gallery/", "template": "gallery.html", "title": "Clinic Gallery | Arha Dental Care, Peddar Road",
+         "description": "Photos and a short walk-through film of Arha Dental Care at 107, Doctor House, Peddar Road: reception, treatment rooms, X-ray and sterilisation.",
+         "crumbs": [("Home", "/"), ("Gallery", "/gallery/")], "og_image": "/static/img/gallery-reception-800.jpg", "schema_fn": basic},
+        {"path": "/reviews/", "template": "reviews_page.html", "title": rv["title"], "description": rv["description"],
+         "crumbs": [("Home", "/"), ("Reviews & affiliations", "/reviews/")], "x": rv,
+         "og_image": "/static/img/practice-hero-800.jpg", "schema_fn": basic},
+        {"path": "/understanding-your-treatment/", "template": "understanding.html", "title": und["title"], "description": und["description"],
+         "crumbs": [("Home", "/"), ("Understanding your treatment", "/understanding-your-treatment/")], "x": und,
+         "og_image": "/static/img/hero-for-patients-1080.jpg", "schema_fn": basic},
+        {"path": "/getting-here/", "template": "getting_here.html", "title": gh["title"], "description": gh["description"],
+         "crumbs": [("Home", "/"), ("Getting here & parking", "/getting-here/")], "x": gh,
+         "og_image": "/static/img/visit-door-800.jpg", "schema_fn": basic},
+    ]
+    cases = load("cases.yaml")
+    # Real, consented cases only. ARHA_CASES_DEMO=1 (local review builds only, never deployed) renders the layout with
+    # neutral "photograph to follow" frames so the owner can see the structure before the first case arrives.
+    real = [c for c in cases["cases"] if c.get("consent")]
+    if os.environ.get("ARHA_CASES_DEMO") == "1" and not real:
+        real = [{"slug": f"case-{n}", "title": f"Case {n}", "treatment": "", "consent": "", "story": "[[TBC: case story]]",
+                 "face": {}, "closeups": [{"label": "Front teeth"}, {"label": "Left side"}, {"label": "Right side"}]} for n in range(1, 5)]
+    for c in real:
+        c["path"] = f"/our-work/{c['slug']}/"
+    pages.append({"path": "/our-work/", "template": "our_work.html", "title": cases["title"], "description": cases["description"],
+                  "crumbs": [("Home", "/"), ("Our work", "/our-work/")], "x": cases, "cases": real,
+                  "og_image": "/static/img/practice-hero-800.jpg", "schema_fn": basic})
+    for i, c in enumerate(real):
+        others = (real[i + 1:] + real[:i])[:3]
+        pages.append({"path": c["path"], "template": "case.html", "title": f"{strip_tbc(c['title'])}: Before and After | Arha Dental Care"[:60],
+                      "description": f"{strip_tbc(c['title'])}: before and after photographs from Arha Dental Care, Peddar Road, shared with the patient's consent."[:155],
+                      "crumbs": [("Home", "/"), ("Our work", "/our-work/"), (c["title"], c["path"])], "case": c, "cases": others,
+                      "noindex": not c.get("consent"), "og_image": "/static/img/practice-hero-800.jpg", "schema_fn": basic})
+    return pages
+
+
 def blog_pages():
     """Blog index + posts (content/blog/*.yaml). Article schema; the clinical reviewer stays [[TBC]] until a doctor signs off."""
     idx = load("blog.yaml")
@@ -432,7 +490,7 @@ def doctor_pages(posts):
     pages = []
     for d in SITE["doctors"]:
         path = doctor_path(d)
-        crumbs = [("Home", "/"), ("The practice", "/the-practice/"), (d["name"], path)]
+        crumbs = [("Home", "/"), ("Our doctors", "/our-doctors/"), (d["name"], path)]
         prof = {"@type": "ProfilePage", "@id": SITE["domain"] + path, "url": SITE["domain"] + path, "name": f"{d['name']}, {d['role']}",
                 "mainEntity": {"@id": person_id(d)}, "isPartOf": {"@id": SITE["domain"] + "/#website"}, "inLanguage": "en-IN",
                 "breadcrumb": breadcrumb_node(crumbs)}
@@ -507,7 +565,8 @@ def hash_assets(dist):
     for f in files:
         if f.suffix not in (".css", ".js"):
             rename(f)
-    for f in files:
+    # third-party files (static/vendor) first: site.js refers to them, and they refer to nothing of ours
+    for f in sorted(files, key=lambda f: "vendor" not in f.parts):
         if f.suffix in (".css", ".js"):
             f.write_text(rewrite(f.read_text(encoding="utf-8")), encoding="utf-8")
             rename(f)
@@ -542,15 +601,17 @@ def main():
     # Doctor photos: a slot doctor-<id>-card / doctor-<id>-portrait in content/media.yaml switches the logo placeholder
     # for the photo everywhere (home team cards, the practice page, the profile hero, "Also at Arha"). See NEXT-STEPS.md.
     env.globals["has_image"] = lambda name: name in MEDIA["images"]
+    env.globals["pano"] = lambda name: (MEDIA.get("panos") or {}).get(name)
+    env.globals["hours_short"] = hours_short
 
     blog = blog_pages()
     pages = (static_pages() + treatment_pages() + more_pages() + blog
-             + doctor_pages([p["post"] for p in blog if "post" in p]) + international_page())
+             + doctor_pages([p["post"] for p in blog if "post" in p]) + international_page() + owner_pages())
     rendered = {}
     for p in pages:
         schema = p["schema_fn"](p) if "schema_fn" in p else p.get("schema", [])
         ctx = {"page": p, "schema": jsonld(*schema) if schema else "", "canonical": SITE["domain"] + (p["path"] if p["path"] != "/404.html" else "/"),
-               **{k: p[k] for k in ("t", "h", "fp", "pol", "blog", "post", "posts", "i", "plans", "plan_json", "doc", "doc_posts") if k in p}}
+               **{k: p[k] for k in ("t", "h", "fp", "pol", "blog", "post", "posts", "i", "plans", "plan_json", "doc", "doc_posts", "home", "x", "cases", "case") if k in p}}
         out = mark_tbc_only(env.get_template(p["template"]).render(**ctx))
         rendered[p["path"]] = out
         target = DIST / (p["path"].lstrip("/") or "index.html")

@@ -1,0 +1,37 @@
+# Home page (owner's change list, Dec 2026): five sections only, in this order:
+# 360° view + why patients choose Arha · Introducing Dr. Nikhil · Common problems · Google reviews · Location.
+# Facts here are only the confirmed ones (site.yaml, google-reviews.json). Heading options for the owner: notes/TO-CONFIRM.md.
+
+why:
+  # Option 1 of 3 (TO-CONFIRM.md). The page's only <h1>.
+  h1: "Why patients choose Arha Dental Care on Peddar Road"
+  lead: >-
+    Arha Dental Care is led by Dr. Nikhil V. Jain, a prosthodontist and implantologist and an ITI Scholar (London),
+    with Dr. Vasant P. Jain, dental surgeon. Every option is explained clearly, so you can decide at your own pace.
+  # Each point is a confirmed fact. {rating}, {count} and {hours} are filled from the data files by the template.
+  points:
+    - "A prosthodontist, the specialist in restoring and replacing teeth, plans every implant, crown and full-mouth treatment."
+    - "Rated {rating} on Google from {count} reviews."
+    - "At 107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital."
+    - "Open {hours}."
+
+founder:
+  heading: "Introducing Dr. Nikhil"
+  # 2-3 sentences, from the approved profile copy (site.yaml bio).
+  text:
+    - "Dr. Nikhil V. Jain leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth with crowns, bridges, dentures and implants, and an ITI Scholar (London)."
+    - "He plans the final teeth first and explains each option before any treatment begins."
+
+problems:
+  heading: "Common dental problems we fix"
+  intro: "Six of the most common reasons patients come to see us. Choose one to see how it can be treated."
+  tiles:
+    - {image: prob-chipped, heading: "Broken or chipped teeth", text: "Small chips can often be repaired in tooth-coloured material; a larger break may need a crown.", slug: crowns-bridges-full-mouth-rehabilitation}
+    - {image: prob-yellow, heading: "Yellow or discoloured teeth", text: "A professional clean lifts surface stains; whitening lightens deeper colour.", slug: teeth-whitening}
+    - {image: prob-gaps, heading: "Gaps between teeth", text: "Gaps can be closed by gently moving the teeth with clear aligners.", slug: aligners}
+    - {image: prob-fillings, heading: "Silver fillings", text: "Old metal fillings can crack or leak at the edges, and can be replaced in tooth-coloured material or with a crown.", slug: crowns-bridges-full-mouth-rehabilitation}
+    - {image: prob-gums, heading: "Gum disease", text: "Gums that bleed when you brush are usually inflamed, and that is treatable.", slug: gum-care}
+    - {image: prob-crowns, heading: "Old or fake-looking crowns and veneers", text: "Crowns and veneers that look dark, bulky or flat can be replaced as part of a planned smile.", slug: smile-design}
+
+location:
+  heading: "Find us on Peddar Road"

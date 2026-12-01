@@ -1,6 +1,6 @@
 # Image sources (Arha v5)
 
-Generated 20 Nov 2026 by `tools/image_sources.py` from `content/media.yaml`, `src-assets/stock/v5/credits.json` and the people library's provenance
+Generated 1 Dec 2026 by `tools/image_sources.py` from `content/media.yaml`, `src-assets/stock/v5/credits.json` and the people library's provenance
 (`git show c45ca34:tools/people.json`). Every image on the v5 site is listed once. Rerun it after any image change.
 
 **Style (20 Nov 2026):** stock people are free studio portraits (Pexels/Unsplash) chosen to look like the stock on
@@ -18,7 +18,7 @@ not graded. Files: AVIF + WebP + JPEG at each listed width, served with content-
 **Checks:** no stock file is used by two slots (the generator fails if one is). Every face and head was checked in frame
 at 1440, 768 and 390 px (`tools/qa/crops.py` contact sheets, by eye).
 
-## Stock (33)
+## Stock (39)
 
 | Slot | Photographer | Source | Licence | Alt text |
 |---|---|---|---|---|
@@ -55,8 +55,14 @@ at 1440, 768 and 390 px (`tools/qa/crops.py` contact sheets, by eye).
 | `blog-root-canal` | Maxwell Araujo | https://www.pexels.com/photo/23285900/ | Pexels License | A smiling woman with dark hair pulled back, on a light grey backdrop |
 | `blog-child-first-visit` | cottonbro studio | https://www.pexels.com/photo/4709845/ | Pexels License | A young girl laughing, showing a gap where a baby tooth was |
 | `blog-implant-cost` | cottonbro studio | https://www.pexels.com/photo/7225159/ | Pexels License | A smiling older woman in a cream roll-neck jumper, in soft window light |
+| `prob-chipped` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-persons-mouth-MwVyhJ-HraA | Unsplash License | Close-up of front teeth with worn and chipped edges |
+| `prob-yellow` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-persons-mouth-X7smMpe1CDE | Unsplash License | Close-up of a smile with yellowed teeth |
+| `prob-gaps` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-persons-mouth-enO4DQOQu7k | Unsplash License | Close-up of upper front teeth with small gaps between them |
+| `prob-fillings` | Ozkan Guner | https://unsplash.com/photos/close-up-of-a-persons-mouth-lQNl2Vdn0fs | Unsplash License | Back teeth with old silver (amalgam) fillings |
+| `prob-gums` | Ozkan Guner | https://unsplash.com/photos/a-persons-mouth-with-teeth-bPlnHzLw_Mw | Unsplash License | A dentist checking red, inflamed gums with a probe |
+| `prob-crowns` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-snowman-j-9ThYuNIHM | Unsplash License | Metal-ceramic crowns on a dental model, with dark edges at the gum line |
 
-## Arha's own photos and video (27)
+## Arha's own photos and video (34)
 
 | Slot | Source file | Origin | Rights |
 |---|---|---|---|
@@ -85,8 +91,38 @@ at 1440, 768 and 390 px (`tools/qa/crops.py` contact sheets, by eye).
 | `gallery-sterilisation` | `assets/img/autoclave-pantry-equipment-arha-dental-care-mumbai-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `gallery-unit` | `assets/img/arha-dental-care-delivery-unit-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `visit-door` | `assets/img/arha-dental-care-entrance-door-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `home-360` | `assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tech-xray` | `assets/img/arha-dental-care-xray-room-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tech-chair` | `assets/img/arha-dental-care-chair-window-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tech-desk` | `assets/img/arha-dental-care-consultation-desk-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tech-steriliser` | `assets/img/arha-dental-care-steriliser-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tech-instruments` | `assets/img/arha-dental-care-equipment-counter-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+| `tech-scan` | `assets/img/arha-dental-care-scan-screen-1080.jpg` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `home-film` | `src-assets/IMG_2303.MOV` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
 | `practice-tour` | `src-assets/IMG_2303.MOV` | Arha Dental Care's own photo/video (owner-supplied) | Owned by the clinic |
+
+## Replaced on 1 Dec 2026 (owner change list (Dec 2026); compared with bec15ec)
+
+| Slot | Before | Now | Alt text now |
+|---|---|---|---|
+| `home-card-fmr` | Moe Magners, https://www.pexels.com/photo/5335405/ | Christian Buehner, https://unsplash.com/photos/smiling-man-with-glasses-and-beard-portrait-DItYlc26zVI | A smiling man with curly hair, a beard and round glasses |
+| `home-card-kids` | RDNE Stock project, https://www.pexels.com/photo/6182764/ | azra melek, https://www.pexels.com/photo/40706578/ | A young girl grinning with her hands on her head |
+| `hero-fmr` | Moe Magners, https://www.pexels.com/photo/5335305/ | BOOM 💥 Photography, https://www.pexels.com/photo/12644998/ | A smiling older woman with short grey hair in a teal top |
+| `hero-missing-teeth` | Moe Magners, https://www.pexels.com/photo/5330483/ | Samuel Yongbo Kwon, https://unsplash.com/photos/a-man-with-a-beard-and-a-blue-shirt-uHwT183HKSw | A smiling man with a short beard in a denim shirt |
+| `cta-dentures` | Alex Green, https://www.pexels.com/photo/6625720/ | PodMatch, https://unsplash.com/photos/a-smiling-man-poses-for-the-camera-sNuQ3EhnfYQ | A smiling man in a dark short-sleeved shirt against a white wall |
+| `cta-missing-teeth` | Moe Magners, https://www.pexels.com/photo/5335398/ | Anna Tarazevich, https://www.pexels.com/photo/4928703/ | A woman with her hair tied back, laughing, in a black T-shirt |
+| `cta-teeth-whitening` | bishenova, https://www.pexels.com/photo/35696285/ | Carlos Gil, https://unsplash.com/photos/a-man-with-his-arms-crossed-smiling-S4CXgCbs9BE | A smiling bearded man in a white T-shirt |
+| `cta-smile-design` | bishenova, https://www.pexels.com/photo/35696289/ | Derick McKinney, https://unsplash.com/photos/man-in-gray-polo-shirt-smiling-QuwQYDBI6sI | A young man with fair hair smiling broadly |
+| `cta-gum-care` | Marcus Aurelius, https://www.pexels.com/photo/9788574/ | Wenny Chen, https://unsplash.com/photos/a-woman-holding-a-toothbrush-in-her-right-hand-u7qidb2tNDA | A young woman with fair hair holding a toothbrush, smiling |
+| `hub-implants` | Alex Green, https://www.pexels.com/photo/6625737/ | Lucas Calloch, https://unsplash.com/photos/a-man-with-a-beard-smiling-at-the-camera-jhIAP6Le4OY | A smiling man with a short beard in a white T-shirt |
+| `hub-children` | Anna Shvets, https://www.pexels.com/photo/3905795/ | Jessica Pope, https://www.pexels.com/photo/20759603/ | A young boy in a blue shirt grinning |
+| `blog-implant-timeline` | Moe Magners, https://www.pexels.com/photo/5335290/ | George Dagerotip, https://unsplash.com/photos/a-person-smiling-for-the-camera-pTHEQXiz0Ks | A woman with a dark bob haircut and a wide smile |
+| `blog-implant-vs-bridge` | Mikhail Nilov, https://www.pexels.com/photo/8317653/ | Kaboompics.com, https://www.pexels.com/photo/8558897/ | A smiling woman in her sixties with auburn hair and round glasses |
+| `blog-implant-aftercare` | Moe Magners, https://www.pexels.com/photo/5335401/ | DIEGO SÁNCHEZ, https://unsplash.com/photos/woman-in-white-satin-halter-top-0ZyDJJyzH14 | A smiling woman with sleek dark hair on a grey studio backdrop |
+
+New slots: `home-360` (`assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg`); `prob-chipped` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-persons-mouth-MwVyhJ-HraA); `prob-yellow` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-persons-mouth-X7smMpe1CDE); `prob-gaps` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-persons-mouth-enO4DQOQu7k); `prob-fillings` (Ozkan Guner, https://unsplash.com/photos/close-up-of-a-persons-mouth-lQNl2Vdn0fs); `prob-gums` (Ozkan Guner, https://unsplash.com/photos/a-persons-mouth-with-teeth-bPlnHzLw_Mw); `prob-crowns` (Ozkan Guner, https://unsplash.com/photos/a-close-up-of-a-snowman-j-9ThYuNIHM); `tech-xray` (`assets/img/arha-dental-care-xray-room-1080.jpg`); `tech-chair` (`assets/img/arha-dental-care-chair-window-1080.jpg`); `tech-desk` (`assets/img/arha-dental-care-consultation-desk-1080.jpg`); `tech-steriliser` (`assets/img/arha-dental-care-steriliser-1080.jpg`); `tech-instruments` (`assets/img/arha-dental-care-equipment-counter-1080.jpg`); `tech-scan` (`assets/img/arha-dental-care-scan-screen-1080.jpg`).
+
+No slot kept its photo with a new crop.
 
 ## Replaced on 20 Nov 2026 (owner follow-up; compared with 4d4cb13)
 

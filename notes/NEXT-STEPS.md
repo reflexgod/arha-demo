@@ -1,8 +1,37 @@
 # Arha v5: next steps (read this first)
 
-Updated 13 Nov 2026 (after Step 4) so a fresh session can continue with no chat history. Branch `v5`.
+Updated 1 Dec 2026 (owner's change list, section 00); first written 13 Nov 2026 so a fresh session can continue with no chat history. Branch `v5`.
 Preview: https://arha-v5.pages.dev (Cloudflare Pages builds `python tools/build.py` -> `dist/` on every push to `v5`;
 noindexed).
+
+## 00. 1 Dec 2026: owner's change list (header, home, new pages), committed locally on v5, NOT pushed
+Do not push, merge or deploy until Viraaj says "ship". Open owner items: notes/TO-CONFIRM.md, top section.
+- **Header:** wordmark only (`tools/logo.py --header-only` writes `static/brand/logo-header-{light,dark}.svg`: the
+  DENTAL CARE line is left-aligned under ARHA, then nudged up 6px in CSS). The top bar has Call us now, Arrange a call back
+  (a `<dialog id="callback">` form, kind `callback`, sent to the same Apps Script endpoint), WhatsApp chat, Email and Clinic
+  tour (360°), plus the open/closed status at 1280 and wider. The right side holds the short address and Book Appointment + WhatsApp us.
+  The menu is a near-black bar with 10 items (`nav.main` in content/nav.yaml). Labels wrap onto two lines at 992-1279,
+  and phones get the drawer.
+- **Floating consults:** vertical tabs on the right edge at 768 and wider, low down so they clear the menu. They hide over the
+  footer and while the cookie banner is open. On phones there is one "Book a consult" button docked in the call bar,
+  which opens the two choices. Each links to `/contact/?treatment=..&reason=invisalign|complimentary#book`, and `site.js`
+  pre-fills the message.
+- **Home:** five sections only (`templates/home.html`, `content/home.yaml`): the 360° box and why-Arha H1, Introducing Dr.
+  Nikhil, six problem tiles (stock close-ups, credited), Google reviews, and the location (`_location.html`, click-to-load
+  map, Dentist JSON-LD with sameAs). The 360° viewer is Pannellum 2.5.6 in static/vendor and loads only on tap.
+- **New pages** (`owner_pages()` in tools/build.py): /our-doctors/, /technology-and-innovation/, /gallery/, /reviews/,
+  /understanding-your-treatment/, /getting-here/, /our-work/ (+ /our-work/<slug>/ per consented case). Children's
+  dentistry moved to /childrens-dentistry/ (301 from both old URLs). About the founder = /doctors/dr-nikhil-v-jain/.
+  /treatments/ is now an intro band + 3 grouped link lists (`treatment_groups` in nav.yaml).
+- **Design rules applied:** no eyebrow labels (removed from the treatment, emergency, for-patients, international and blog
+  templates) and no 01/02 step counters (now a short gold rule). Doctor names are letter-spaced name plates.
+- **Build:** vendor files are hashed before site.js (site.js references them). All maps are click-to-load.
+- **QA (1 Dec):** no overflow on any page at 1440/1024/768/390. Card-row audit clean apart from the pre-existing
+  /for-patients/ overlay cards at 1024. The interaction checks pass: call-back dialog (open, validation, Esc,
+  drawer), maps, the floats (visible, hide over the footer, no overlap), reason pre-fill, 10 menu items fit at 1024/1440,
+  360° viewer (lazy, drag, keys). Lighthouse mobile home: 99/100/100/69 (SEO = noindex only), same as before.
+  Turnstile reports error 110200 on 127.0.0.1 only (domain not allowed); recheck the call-back form on arha-v5.pages.dev after the push.
+- Screenshots: review/owner-dec/before, review/owner-dec/after.
 
 ## 0. 16 Nov 2026: owner fixes (alignment, images, polish), pushed to v5
 - **Cards:** every card grid has one 4:3 media box (object-fit: cover); home cards, blog cards and "more from the blog" use

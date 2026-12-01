@@ -40,7 +40,6 @@
   <div class="wrap payband__grid">
     {% for key, block in [("care-plans", fp.care_plans), ("payment-options", fp.payment)] %}
     <div class="payband__col" id="{{ key }}" data-reveal>
-      <p class="pill">{{ block.label }}</p>
       <h2>{{ block.heading }}</h2>
       {% for p in block.body %}<p>{{ p | tbc }}</p>{% endfor %}
       <a class="btn btn--light" href="{{ block.button.href }}">{{ block.button.label }} {{ icon("right") }}</a>
@@ -56,7 +55,6 @@
     <div class="feecard" data-reveal>
       {% for g in fp.fees.groups %}
       <div class="feegroup">
-        <p class="label">Fees</p>
         <h3>{{ g.heading }}</h3>
         <div class="feelist">
           {% for r in g.rows %}<div class="feerow"><h4>{{ r }}</h4><p>{{ "[[TBC: fee || On request]]" | tbc }}</p></div>{% endfor %}

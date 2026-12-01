@@ -1,0 +1,34 @@
+# Technology & innovation page (/technology-and-innovation/). Only equipment that is documented in the repo
+# (tools/technology.py, content/for-patients.yaml) and visible in Arha's own photos. No brand or model names.
+# Everything else the clinic may have is listed for the owner in notes/TO-CONFIRM.md, never published unconfirmed.
+title: "Dental Technology on Peddar Road | Arha Dental Care"
+description: "The equipment behind your treatment at Arha Dental Care, Peddar Road: in-house X-rays, planning on screen and separate steam sterilisation."
+h1: "Technology & innovation at Arha Dental Care"
+intro: >-
+  Good equipment makes treatment more precise and visits more comfortable. These are the rooms and equipment you will
+  see at Arha, and what each one means for you.
+
+items:
+  - {image: tech-xray, heading: "Panoramic X-ray, in-house", text: "Routine X-rays of all your teeth and both jaws are taken here during your visit, with no trip to a separate imaging centre."}
+  - {image: tech-desk, heading: "Planning on screen", text: "Your X-rays and photographs are shown on a large screen at a desk, so you see what the dentist sees before anything is decided."}
+  - {image: tech-chair, heading: "Treatment rooms", text: "Fully adjustable chairs and overhead lights, so you lie back comfortably and the work area is well lit."}
+  - {image: tech-steriliser, heading: "Steam sterilisation", text: "Instruments are cleaned and sterilised in their own room, away from where you are treated."}
+  - {image: tech-instruments, heading: "Instrument care", text: "Handpieces are cleaned and oiled by an automatic unit after use, and distilled water is made on site for the equipment."}
+# TODO owner: confirm or add equipment (e.g. 3D/CBCT X-ray, intraoral scanner, rotary root canal files, dental microscope,
+# steriliser class, laser). Each confirmed item = one line above with its own photo.
+
+comfort:
+  heading: "For a comfortable visit, we offer"
+  # Facts already stated elsewhere on the site. The clinic's own list is a TODO (TO-CONFIRM.md).
+  items:
+    - "A calm waiting lounge at reception."
+    - "Local anaesthetic for treatment, and time for each step."
+    - "Your X-rays and photographs explained on screen, at a desk."
+    - "A written estimate before any course of treatment begins."
+    - "[[TBC: the clinic's comfort offerings, e.g. headphones, blankets, sedation, refreshments]]"
+
+why:
+  heading: "Why it matters to you"
+  text:
+    - "X-rays taken on site mean fewer trips and a quicker answer. Seeing your own images on screen means you understand the plan before you agree to it."
+    - "Separate sterilisation and careful instrument care mean every visit starts with clean, checked equipment."

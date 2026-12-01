@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href %}
+{% block body_class %}page-gallery{% endblock %}
+{% block main %}
+<section class="phead">
+  <div class="wrap">
+    <h1>Gallery</h1>
+    <p>Photos and a short walk-through film of Arha Dental Care at 107, Doctor House, Peddar Road, all taken at the clinic.</p>
+    <p><a class="tlink" href="/#clinic-360">Visit the clinic in 360° {{ icon("right") }}</a></p>
+  </div>
+</section>
+<section class="gallery gallery--page" aria-label="Photos of the clinic">
+  <div class="wrap">
+    {% set g_sizes = "(min-width: 992px) 320px, (min-width: 768px) 33vw, 50vw" %}
+    <div class="gallery__grid">
+      <figure class="gallery__tour">{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", g_sizes) }}<figcaption>Walk-through (1:24)</figcaption></figure>
+      {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-scan", "Digital scans"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-glass-door", "Treatment room"), ("gallery-steriliser", "Steriliser"), ("gallery-sterilisation", "Sterilisation area"), ("gallery-unit", "Dental unit"), ("visit-door", "Our door at 107, Doctor House")] %}
+      <figure>{{ picture(name, g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include "_visit.html" %}
+{% endblock %}

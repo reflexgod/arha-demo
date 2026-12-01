@@ -13,7 +13,7 @@
   /* ---------------------------------------------------------- old links from the previous site */
   var legacy = { "#doctors": "/the-practice/#meet-the-team", "#team": "/the-practice/#meet-the-team", "#about": "/the-practice/#our-story",
     "#services": "/treatments/", "#treatments": "/treatments/", "#contact": "/contact/", "#book": "/contact/#book",
-    "#appointment": "/contact/#book", "#faq": "/for-patients/", "#location": "/contact/" };
+    "#appointment": "/contact/#book", "#faq": "/for-patients/" };
   if (location.pathname === "/" && legacy[location.hash]) { location.replace(legacy[location.hash]); return; }
 
   /* ---------------------------------------------------------- analytics (GA4 only after consent) */
@@ -104,17 +104,12 @@
     }
     return { open: false, text: "Closed", sub: "" };
   }
-  var clock = $("[data-clock]");
+  var st = $("[data-status]");  /* top bar: open / closed status (the date-and-time clock made way for the new links) */
   function tick() {
-    if (!clock) return;
-    var n = clinicNow(), s = status(n);
-    var h12 = n.h % 12 || 12;
-    $("[data-clock-text]", clock).textContent = n.wd + " " + n.day + " " + n.month + " | " + h12 + ":" + (n.m < 10 ? "0" : "") + n.m + (n.h < 12 ? " AM" : " PM") + " IST";
-    var st = $("[data-status]", clock);
+    if (!st) return;
+    var s = status(clinicNow());
     st.classList.toggle("is-closed", !s.open);
-    $("[data-status-text]", clock).innerHTML = s.text + (s.sub ? " <small>· " + s.sub + "</small>" : "");
-    var use = $("svg use", clock);
-    if (use) use.setAttribute("href", n.h >= 6 && n.h < 19 ? "#i-sun" : "#i-moon");
+    $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " <small>· " + s.sub + "</small>" : "");
   }
   tick(); setInterval(tick, 30000);
 
@@ -339,6 +334,14 @@
   var params = new URLSearchParams(location.search);
   var pre = params.get("treatment");
   if (pre) { var sel = $("#f-book-treatment"); if (sel && $('option[value="' + pre.replace(/[^a-z-]/g, "") + '"]', sel)) sel.value = pre; }
+  /* floating consult buttons: ?reason= pre-fills the booking request */
+  var REASONS = { invisalign: "I'd like to book a free Invisalign consultation.", complimentary: "I'd like to book a complimentary consultation." };
+  var why = REASONS[params.get("reason")];
+  if (why) {
+    var bm = $("#f-book-msg"), bc = $("#f-book-concern");
+    if (bm && !bm.value) bm.value = why;
+    if (bc) bc.value = "Booking an appointment";
+  }
 
   var tsLoaded = false;
   function loadTurnstile() {
@@ -389,6 +392,7 @@
       if (!f.elements.consent.checked) { say(kind === "referral" ? "Please confirm the patient has agreed to this referral." : "Please tick the box so we can contact you about your request."); f.elements.consent.focus(); return; }
       if (Date.now() - started < 3000) { say("Please try again in a moment."); return; }
 
+      if (kind === "callback") f.elements.message.value = "Please call me back. Preferred time: " + (f.elements.when.value || "Any time");
       var data = new URLSearchParams();
       new FormData(f).forEach(function (v, key) { if (typeof v === "string") data.append(key, v); });
       if (!cfg.formsEndpoint && kind === "xray") {
@@ -412,7 +416,7 @@
       if (!cfg.formsEndpoint) {
         // Preview without a forms backend: hand the request over to WhatsApp instead of losing it.
         var t = f.elements.treatment && f.elements.treatment.value ? f.elements.treatment.options ? f.elements.treatment.options[f.elements.treatment.selectedIndex].text : f.elements.treatment.value : "";
-        var msg = "Hello Arha Dental Care, I'd like to " + (f.getAttribute("data-form") === "booking" ? "request an appointment" : "ask a question") +
+        var msg = "Hello Arha Dental Care, I'd like to " + (kind === "booking" ? "request an appointment" : kind === "callback" ? "arrange a call back" : "ask a question") +
           ".\nName: " + name + "\nPhone: " + phone + (f.elements.concern && f.elements.concern.value ? "\nQuery: " + f.elements.concern.value : "") + (t ? "\nAbout: " + t : "") + (f.elements.when && f.elements.when.value ? "\nPreferred time: " + f.elements.when.value : "") +
           (f.elements.message.value.trim() ? "\n" + f.elements.message.value.trim() : "");
         track("form_submit", { form: f.getAttribute("data-form"), method: "whatsapp_fallback" });
@@ -441,11 +445,101 @@
           if (kind === "xray") track("xray_upload_submit", { files: files.length });
           f.reset(); started = Date.now();
           say(kind === "referral" ? "Thank you. We've received the referral and will confirm by email or phone." :
+            kind === "callback" ? "Thank you. We'll call you back during opening hours." :
             kind === "xray" ? "Thank you. Your files are with us securely; we'll be in touch on WhatsApp or by email." : "Thank you. We've received your request and will call or WhatsApp you during opening hours.", true);
           if (window.turnstile) try { turnstile.reset(); } catch (e) {}
         })
         .catch(function () { say("Sorry, that didn't go through. Please call us on " + cfg.phone + " or WhatsApp us."); })
         .then(function () { btn.disabled = false; });
+    });
+  });
+
+  /* ---------------------------------------------------------- Arrange a call back (top bar, drawer): native <dialog> */
+  var cbk = $("#callback");
+  $$("[data-callback]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!cbk || !cbk.showModal) { location.href = "/contact/#book"; return; }
+      var dr = $("#drawer");
+      if (dr && dr.classList.contains("is-open")) { var dc = $("[data-drawer-close]", dr); if (dc) dc.click(); }
+      cbk.showModal(); cbk._opener = b;
+      var nm = $("input[name=name]", cbk); if (nm) nm.focus();
+      track("callback_open");
+    });
+  });
+  if (cbk && cbk.showModal) {
+    $("[data-dialog-close]", cbk).addEventListener("click", function () { cbk.close(); });
+    cbk.addEventListener("click", function (e) { if (e.target === cbk) cbk.close(); });
+    cbk.addEventListener("close", function () { if (cbk._opener && cbk._opener.offsetParent) cbk._opener.focus(); });
+  }
+
+  /* ---------------------------------------------------------- floating consult buttons (right edge only) */
+  var fab = $("[data-fab]");
+  if (fab) {
+    var tog = $("[data-fab-toggle]", fab), cookieBox = $("#cookie"), callBar = $("[data-callbar]"), overFooter = false;
+    var closeFab = function () { fab.classList.remove("is-open"); tog.setAttribute("aria-expanded", "false"); };
+    tog.addEventListener("click", function () {
+      var open = !fab.classList.contains("is-open");
+      fab.classList.toggle("is-open", open); tog.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && fab.classList.contains("is-open")) { closeFab(); tog.focus(); } });
+    document.addEventListener("click", function (e) { if (!fab.contains(e.target)) closeFab(); });
+    var syncFab = function () {
+      fab.classList.toggle("is-hidden", overFooter || !!(cookieBox && !cookieBox.hidden));
+      fab.classList.toggle("is-raised", !!(callBar && callBar.classList.contains("is-shown")));
+    };
+    var ftrEl = $(".ftr");
+    if (ftrEl && "IntersectionObserver" in window) new IntersectionObserver(function (en) { overFooter = en[0].isIntersecting; syncFab(); }).observe(ftrEl);
+    if ("MutationObserver" in window) {
+      if (cookieBox) new MutationObserver(syncFab).observe(cookieBox, { attributes: true, attributeFilter: ["hidden"] });
+      if (callBar) new MutationObserver(syncFab).observe(callBar, { attributes: true, attributeFilter: ["class"] });
+    }
+    syncFab();
+  }
+
+  /* ---------------------------------------------------------- click-to-load map (no Google script until asked) */
+  $$("[data-map-load]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var box = b.closest("[data-map-facade]");
+      if (!box || box.dataset.loaded) return;
+      box.dataset.loaded = "1";
+      var f = document.createElement("iframe");
+      f.src = box.getAttribute("data-map-facade"); f.title = "Map showing Arha Dental Care on Peddar Road";
+      f.referrerPolicy = "no-referrer-when-downgrade"; f.setAttribute("allowfullscreen", "");
+      box.insertBefore(f, box.firstChild); box.classList.add("is-loaded"); b.hidden = true;
+      track("map_load");
+    });
+  });
+
+  /* ---------------------------------------------------------- 360 view (Pannellum 2.5.6, MIT, self-hosted) */
+  $$("[data-pano]").forEach(function (box) {
+    var start = $("[data-pano-start]", box), raw = box.getAttribute("data-pano-cfg");
+    if (!start || !raw) return;
+    var conf = JSON.parse(raw);
+    var load = function (tag, attrs) {
+      return new Promise(function (ok, bad) {
+        var el = document.createElement(tag);
+        Object.keys(attrs).forEach(function (k) { el[k] = attrs[k]; });
+        el.onload = ok; el.onerror = bad; document.head.appendChild(el);
+      });
+    };
+    start.addEventListener("click", function () {
+      var label = start.innerHTML; start.disabled = true; start.textContent = "Loading…";
+      // phones get the 4096 px file (the WebGL texture limit on most of them); larger screens the full-size one
+      var keys = Object.keys(conf.files), small = Math.max(screen.width, screen.height) < 1400 || !conf.files["6000"];
+      var src = small ? (conf.files["4096"] || conf.files[keys[0]]) : conf.files["6000"];
+      Promise.all([load("link", { rel: "stylesheet", href: "/static/vendor/pannellum/pannellum.css" }),
+                   load("script", { src: "/static/vendor/pannellum/pannellum.js" })])
+        .then(function () {
+          var v = $(".pano__viewer", box);
+          v.hidden = false; box.classList.add("is-live");
+          window.pannellum.viewer(v, { type: "equirectangular", panorama: src, autoLoad: true, hfov: conf.hfov || 100, yaw: conf.yaw || 0,
+            showZoomCtrl: true, keyboardZoom: true, mouseZoom: false, compass: false });
+          v.setAttribute("role", "application");
+          v.setAttribute("aria-label", "360 degree view of Arha Dental Care. Drag, swipe or use the arrow keys to look around.");
+          v.tabIndex = 0; v.focus();
+          track("pano_open");
+        })
+        .catch(function () { start.disabled = false; start.innerHTML = label; });
     });
   });
 })();

@@ -1,7 +1,8 @@
-# Treatments hub (/treatments/). Cards link to a treatment page when one exists ("href"); otherwise no button.
+# Treatments hub (/treatments/). Owner's change list (Dec 2026): intro band, then every treatment as a plain list of links
+# under three headings (content/nav.yaml treatment_groups). `categories` below is no longer rendered (kept for reference).
 title: "Dental Treatments on Peddar Road, Mumbai | Arha Dental Care"
 description: "Every treatment at Arha Dental Care, Peddar Road: implants, crowns and full-mouth rehabilitation, root canal treatment, children's dentistry and more."
-h1: "Dental treatments on Peddar Road, planned for lasting results"
+h1: "Comprehensive dental treatments on Peddar Road, South Mumbai"
 intro:
   - >-
     At Arha Dental Care we look after adults and children, from routine check-ups to complex treatment that rebuilds a
@@ -9,7 +10,7 @@ intro:
     replacing and restoring teeth.
   - >-
     Every treatment starts with a consultation, an examination and a plan you can read before anything begins. Choose a
-    category below, or book a consultation and we'll talk you through the options.
+    treatment below, or book a consultation and we'll talk you through the options.
 categories:
   - id: implants
     heading: "Implants and rehabilitation"
@@ -47,7 +48,7 @@ categories:
     heading: "Children's dentistry"
     image: hub-children
     cards:
-      - {label: "Kids' dentistry", heading: "Dentistry for children", href: /treatments/kids-dentistry/,
+      - {label: "Kids' dentistry", heading: "Dentistry for children", href: /childrens-dentistry/,
          text: "Gentle first visits, check-ups, fluoride and fissure sealants, and treatment explained at your child's pace."}
   - id: general
     heading: "General dentistry"

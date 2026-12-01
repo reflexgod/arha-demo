@@ -1,0 +1,31 @@
+{#
+  Compact location block (home and /getting-here/). The map is a click-to-load facade: no Google script or iframe loads
+  until the visitor presses "Show map". The address stays as visible text for local search.
+#}
+{% from "_macros.html" import icon, landmark %}
+<section class="loc" id="location" aria-labelledby="loc-h">
+  <div class="wrap loc__grid">
+    <div class="loc__map" data-map-facade="{{ maps_embed() }}">
+      <div class="loc__ph" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-pin"></use></svg></div>
+      <button class="btn loc__show" type="button" data-map-load>Show map {{ icon("pin") }}<span class="sr-only"> (loads Google Maps)</span></button>
+    </div>
+    <div class="loc__text">
+      <h2 id="loc-h">{{ home.location.heading if home is defined else "Find us" }}</h2>
+      <address>
+        <strong>{{ site.name }}</strong><br>
+        {{ site.address.line1 }},<br>
+        {{ site.address.line2 }} ({{ site.address.road }}),<br>
+        Opp. {{ site.address.landmark.removeprefix("Opposite ") }},<br>
+        {{ site.address.locality }} {{ site.address.postcode }}
+      </address>
+      <dl class="loc__facts">
+        <div><dt>Hours</dt><dd>{{ hours_short() }}.{% if not site.hours[0] %} Closed on Sunday.{% endif %}</dd></div>
+        <div><dt>Phone</dt><dd><a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a></dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--solid" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}<span class="sr-only"> (opens Google Maps)</span></a>
+        {% if page.path != "/getting-here/" %}<a class="btn" href="/getting-here/">Getting here &amp; parking {{ icon("right") }}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

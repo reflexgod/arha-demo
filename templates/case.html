@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href %}
+{% block body_class %}page-case{% endblock %}
+{% macro frame(c, key, side, label, sizes) %}{% set slot = "case-" ~ c.slug ~ "-" ~ key ~ "-" ~ side %}<figure class="ba__fig">{% if has_image(slot) %}{{ picture(slot, sizes, alt=label ~ ", " ~ side) }}{% else %}<!-- TODO owner: {{ label }} {{ side }} photograph --><span class="ph-frame"><span>Photograph to follow</span></span>{% endif %}<figcaption>{{ side | capitalize }}</figcaption></figure>{% endmacro %}
+{% block main %}
+{% set c = case %}
+<section class="phead phead--case">
+  <div class="wrap">
+    <h1>{{ c.title | tbc }}</h1>
+    {% if c.treatment %}{% set tr = nav.treatments | selectattr("slug", "equalto", c.treatment) | first %}<p><a class="tlink" href="{{ tr.href }}">{{ tr.label }} {{ icon("right") }}</a></p>{% endif %}
+  </div>
+</section>
+<section class="case" aria-label="Before and after">
+  <div class="wrap">
+    <div class="ba ba--face">
+      {{ frame(c, "face", "before", "Full face", "(min-width: 992px) 40vw, 50vw") }}
+      {{ frame(c, "face", "after", "Full face", "(min-width: 992px) 40vw, 50vw") }}
+    </div>
+    <div class="case__close">
+      {% for cu in c.closeups %}
+      <div class="ba ba--close">
+        <h2 class="h4">{{ cu.label }}</h2>
+        {{ frame(c, "close" ~ loop.index, "before", cu.label, "(min-width: 992px) 20vw, 50vw") }}
+        {{ frame(c, "close" ~ loop.index, "after", cu.label, "(min-width: 992px) 20vw, 50vw") }}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="case__story">
+      <h2>The story</h2>
+      <p>{{ c.story | tbc }}</p>
+      <p class="case__note">Shared with the patient's written consent. Every patient is different, and results vary.</p>
+    </div>
+  </div>
+</section>
+{% if cases %}
+<section class="work work--more" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 id="more-h">See more transformations</h2>
+    <ul class="work__grid">
+      {% for o in cases %}
+      <li class="wcard"><a class="wcard__a" href="{{ o.path }}">{% if has_image("case-" ~ o.slug ~ "-face-after") %}<span class="wcard__media">{{ picture("case-" ~ o.slug ~ "-face-after", "(min-width: 992px) 30vw, 100vw", alt="") }}</span>{% else %}<span class="wcard__media ph-frame"><span>Photograph to follow</span></span>{% endif %}<h3 class="h4">{{ o.title | tbc }}</h3><span class="tlink">See the case {{ icon("right") }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

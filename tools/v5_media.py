@@ -1,6 +1,6 @@
 """v5 media: crop photos and cut videos to the slots in content/media.yaml.
 
-Usage:  .venv/Scripts/python -I tools/v5_media.py [images|videos|all] [name ...]
+Usage:  .venv/Scripts/python -I tools/v5_media.py [images|videos|panos|all] [name ...]
 Writes static/img/<name>-<w>.{avif,webp,jpg}, static/video/<name>-<w>.{mp4,webm} + poster images, and
 static/media.json (sizes for width/height attributes, kind real/stock, alt). Sources are never modified.
 """
@@ -215,12 +215,34 @@ def do_video(spec):
             "audio": bool(spec.get("audio")), "alt": spec.get("alt", "")}
 
 
+PANO = ROOT / "static" / "pano"
+
+
+def do_pano(spec):
+    """360 view for the Pannellum viewer: an equirectangular JPEG resized to at most 6000 px wide (the viewer's WebGL
+    texture limit on most phones is 4096, so a 4096 copy is written too and phones load that one)."""
+    if not spec.get("src"):
+        return {"src": "", "poster": spec["poster"], "title": spec.get("title", ""), "hfov": spec.get("hfov", 100), "yaw": spec.get("yaw", 0)}
+    im = ImageOps.exif_transpose(Image.open(ROOT / spec["src"])).convert("RGB")
+    if abs(im.width / im.height - 2) > 0.02:
+        raise SystemExit(f"{spec['name']}: a 360 photo must be 2:1 (equirectangular); this one is {im.width}x{im.height}")
+    PANO.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for w in (6000, 4096):
+        w = min(w, im.width)
+        im.resize((w, w // 2), Image.LANCZOS).save(PANO / f"{spec['name']}-{w}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+        files[str(w)] = f"/static/pano/{spec['name']}-{w}.jpg"
+    return {"src": spec["src"], "files": files, "poster": spec["poster"], "title": spec.get("title", ""),
+            "hfov": spec.get("hfov", 100), "yaw": spec.get("yaw", 0)}
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     only = set(sys.argv[2:])
     spec = yaml.safe_load((ROOT / "content" / "media.yaml").read_text(encoding="utf-8"))
     man = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"images": {}, "videos": {}}
-    for kind in ("images", "videos"):  # a slot deleted from media.yaml leaves the site too (e.g. a doctor photo taken back out)
+    man.setdefault("panos", {})
+    for kind in ("images", "videos", "panos"):  # a slot deleted from media.yaml leaves the site too (e.g. a doctor photo taken back out)
         keep = {s["name"] for s in spec.get(kind, [])}
         for gone in [n for n in man[kind] if n not in keep]:
             print("dropped", kind, gone)
@@ -237,6 +259,12 @@ def main():
                 continue
             print("video", s["name"])
             man["videos"][s["name"]] = do_video(s)
+    if what in ("panos", "all"):
+        for s in spec.get("panos", []):
+            if only and s["name"] not in only:
+                continue
+            print("pano", s["name"])
+            man["panos"][s["name"]] = do_pano(s)
     MANIFEST.write_text(json.dumps(man, indent=1, ensure_ascii=False), encoding="utf-8")
 
 

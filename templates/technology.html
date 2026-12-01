@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href %}
+{% block body_class %}page-tech{% endblock %}
+{% block main %}
+<section class="phead">
+  <div class="wrap">
+    <h1>{{ x.h1 }}</h1>
+    <p>{{ x.intro }}</p>
+  </div>
+</section>
+
+<section class="techlist" aria-label="Our equipment">
+  <div class="wrap">
+    <ul class="techlist__grid">
+      {% for it in x["items"] %}
+      <li class="techitem" data-reveal>
+        <div class="techitem__media">{{ picture(it.image, "(min-width: 992px) 30vw, (min-width: 600px) 45vw, 100vw") }}</div>
+        <h2 class="h4">{{ it.heading }}</h2>
+        <p>{{ it.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    <!-- TODO owner: confirm the full equipment list (content/technology.yaml, notes/TO-CONFIRM.md) -->
+  </div>
+</section>
+
+<section class="comfort" aria-labelledby="comfort-h">
+  <div class="wrap comfort__grid">
+    <div>
+      <h2 id="comfort-h" data-reveal>{{ x.comfort.heading }}</h2>
+      <ul class="ticks" data-reveal>
+        {% for c in x.comfort["items"] %}<li>{{ c | tbc }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 data-reveal>{{ x.why.heading }}</h2>
+      {% for para in x.why.text %}<p data-reveal>{{ para }}</p>{% endfor %}
+      <a class="btn" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
+    </div>
+  </div>
+</section>
+
+{% include "_visit.html" %}
+{% endblock %}

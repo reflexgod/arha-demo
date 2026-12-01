@@ -8,12 +8,13 @@
 
 {% macro landmark() %}{% if site.address.landmark %}{{ site.address.landmark[0] | lower }}{{ site.address.landmark[1:] }}{% else %}{{ "[[TBC: landmark]]" | tbc }}{% endif %}{% endmacro %}
 
-{% macro book_href(treatment="") %}/contact/{% if treatment %}?treatment={{ treatment }}{% endif %}#book{% endmacro %}
+{# reason (optional): pre-fills the booking message, e.g. the floating "free Invisalign consult" button (site.js) #}
+{% macro book_href(treatment="", reason="") %}/contact/{% if treatment or reason %}?{% endif %}{% if treatment %}treatment={{ treatment }}{% endif %}{% if treatment and reason %}&amp;{% endif %}{% if reason %}reason={{ reason }}{% endif %}#book{% endmacro %}
 
 {% macro logo(cls="logo", href="/") %}
+{# Wordmark only (owner's change list, Dec 2026: no seal). Left-aligned lockup from tools/logo.py --header-only. #}
 <a class="{{ cls }}" href="{{ href }}">
-  <img class="logo__word" src="/static/brand/logo-wordmark-light.svg" width="1791" height="586" alt="{{ site.name }}">
-  <img class="logo__seal" src="/static/brand/logo-seal-bronze.svg" width="200" height="200" alt="">
+  <img class="logo__word" src="/static/brand/logo-header-light.svg" width="1791" height="586" alt="{{ site.name }}">
 </a>
 {% endmacro %}
 
@@ -87,5 +88,41 @@
   <button class="btn btn--solid" type="submit">{% if kind == "booking" %}Send my request{% else %}Send enquiry{% endif %} {{ icon("arrow") }}</button>
   <p class="form__status" role="status" aria-live="polite"></p>
   {% if kind == "booking" %}<p class="form__note">This is a request, not a confirmed booking. We'll call or WhatsApp you to agree a time.</p>{% endif %}
+</form>
+{% endmacro %}
+
+{#
+  Call back request (top bar "Arrange a call back"). Same submission path as the enquiry forms (forms endpoint in
+  site.yaml -> Apps Script -> Sheet + email, with honeypot and Turnstile); form = "callback". The preferred time travels
+  in the message field, so the Apps Script needs no change.
+#}
+{% macro callback_form(id) %}
+<form class="form form--cbk" id="{{ id }}" data-form="callback" novalidate>
+  <input type="hidden" name="form" value="callback">
+  <input type="hidden" name="page" value="">
+  <input type="hidden" name="email" value="">
+  <input type="hidden" name="message" value="">
+  <div class="hp" aria-hidden="true"><label for="{{ id }}-company">Company</label><input type="text" id="{{ id }}-company" name="company" tabindex="-1" autocomplete="off"></div>
+  <div>
+    <label for="{{ id }}-name">Your name *</label>
+    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" required>
+  </div>
+  <div>
+    <label for="{{ id }}-phone">Phone number *</label>
+    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+  </div>
+  <div>
+    <label for="{{ id }}-when">Preferred time</label>
+    <select id="{{ id }}-when" name="when">
+      <option>Any time</option>
+      <option>Morning</option>
+      <option>Around midday</option>
+      <option>Afternoon</option>
+    </select>
+  </div>
+  <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>Arha Dental Care may call me about this request. <a href="/policies/privacy/">Privacy policy</a>. *</span></label>
+  <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}"></div>
+  <button class="btn btn--solid" type="submit">Request a call back {{ icon("arrow") }}</button>
+  <p class="form__status" role="status" aria-live="polite"></p>
 </form>
 {% endmacro %}

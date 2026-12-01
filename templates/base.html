@@ -1,4 +1,4 @@
-{% from "_macros.html" import icon, logo, book_href, crumbs %}
+{% from "_macros.html" import icon, logo, book_href, crumbs, callback_form %}
 <!doctype html>
 <html lang="en-IN"{% if review_build %} class="review"{% endif %}>
 <head>
@@ -43,16 +43,21 @@
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-burger" viewBox="0 0 43 38"><path d="M4 9h35M4 19h35M4 29h35" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.6 3 3 0 0 1-3.6-3.2 3 3 0 0 1-3.6-3.6A3 3 0 0 1 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
+{% set tour_href = "#clinic-360" if page.path == "/" else "/#clinic-360" %}
 <div class="ubar">
   <div class="wrap ubar__in">
-    <a href="{{ book_href('dental-implants') }}" data-event="booking_click">Book an implant consultation {{ icon("arrow") }}</a>
-    <span class="ubar__clock" data-clock>
-      {{ icon("sun") }}<span data-clock-text>{{ site.address.locality }}</span>
-      <span class="ubar__status" data-status><i></i><span data-status-text>Opening hours</span></span>
-    </span>
+    <ul class="ubar__links">
+      <li><a href="{{ tel(site.phone) }}" data-event="call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
+      <li><button type="button" data-callback>{{ icon("chat") }}<span class="ubar__long">Arrange a call back</span><span class="ubar__short">Call back</span></button></li>
+      <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">{{ icon("wa") }}<span class="ubar__long">WhatsApp chat</span><span class="ubar__short">WhatsApp</span></a></li>
+      <li class="ubar__opt">{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<!-- TODO owner: clinic email (site.yaml email). Until then Email opens the enquiry form. --><a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
+      <li class="ubar__opt"><a href="{{ tour_href }}">{{ icon("pin") }}Clinic tour (360°)</a></li>
+    </ul>
+    <span class="ubar__status" data-status><i></i><span data-status-text>Opening hours</span></span>
   </div>
 </div>
 
@@ -60,15 +65,10 @@
   <div class="wrap hdr__in">
     {{ logo() }}
     <div class="hdr__right">
-      <ul class="hdr__links">
-        <li><a href="{{ tel(site.phone) }}">{{ icon("phone") }}<span class="sr-only">Phone </span>{{ site.phone_display }}</a></li>
-        <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
-        <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">{{ icon("wa") }}WhatsApp</a></li>
-        <li><a href="/emergency-dentist-south-mumbai/">{{ icon("info") }}Emergencies</a></li>
-      </ul>
+      <a class="hdr__addr" href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}<span class="sr-only">Address: </span>{{ site.address_short }}</a>
       <div class="hdr__btns">
-        <a class="btn" href="{{ book_href() }}" data-event="booking_click">Book appointment {{ icon("arrow") }}</a>
-        <a class="btn btn--sand" href="{{ book_href('dental-implants') }}" data-event="booking_click">Implant consultation {{ icon("arrow") }}</a>
+        <a class="btn btn--sand" href="{{ book_href() }}" data-event="booking_click">Book Appointment {{ icon("arrow") }}</a>
+        <a class="btn" href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp us</a>
       </div>
     </div>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
@@ -81,8 +81,8 @@
 {% set emergency = "/emergency-dentist-south-mumbai/" %}
 <nav class="navstrip" aria-label="Main">
   <ul>
-    {% for href, label in [("/", "Home"), ("/treatments/", "Treatments"), ("/the-practice/", "The Practice"), ("/for-patients/", "For Patients"), ("/blog/", "Blog"), ("/referrals/", "Referrals"), ("/contact/", "Contact")] %}
-    <li><a class="nav__a" href="{{ href }}"{% if here == href or (href != "/" and here.startswith(href)) %} aria-current="page"{% endif %}>{{ label }}</a></li>
+    {% for l in nav.main %}
+    <li><a class="nav__a" href="{{ l.href }}"{% if here == l.href or (l.href == "/treatments/" and here.startswith("/treatments/")) or (l.href == "/our-doctors/" and here.startswith("/doctors/") and here != nav.main[0].href) or (l.href == "/our-work/" and here.startswith("/our-work/")) %} aria-current="page"{% endif %}>{{ l.label }}</a></li>
     {% endfor %}
   </ul>
 </nav>
@@ -91,28 +91,32 @@
   <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
   <ul>
     <li><a class="dr__a" href="/">Home</a></li>
+    {% for l in nav.main %}
+    {% if l.href == "/treatments/" %}
     <li><button class="dr__a" type="button" aria-expanded="false" data-dr>Treatments {{ icon("chev") }}</button>
       <ul class="dr__sub">
         {% for t in nav.treatments %}<li><a href="{{ t.href }}">{{ t.label }}</a></li>{% endfor %}
         <li><a href="/treatments/">All treatments</a></li>
+        <li><a href="/understanding-your-treatment/">Understanding your treatment</a></li>
       </ul></li>
-    <li><button class="dr__a" type="button" aria-expanded="false" data-dr>The Practice {{ icon("chev") }}</button>
-      <ul class="dr__sub"><li><a href="/the-practice/">The practice</a></li>{% for l in nav.practice %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}</ul></li>
-    <li><button class="dr__a" type="button" aria-expanded="false" data-dr>For Patients {{ icon("chev") }}</button>
-      <ul class="dr__sub"><li><a href="/for-patients/">For patients</a></li>{% for l in nav.patients %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}</ul></li>
-    <li><a class="dr__a" href="/blog/">Blog</a></li>
-    <li><a class="dr__a" href="/referrals/">Referrals</a></li>
+    {% else %}
+    <li><a class="dr__a" href="{{ l.href }}">{{ l.label }}</a></li>
+    {% endif %}
+    {% endfor %}
     <li><button class="dr__a" type="button" aria-expanded="false" data-dr>Contact {{ icon("chev") }}</button>
       <ul class="dr__sub">
         <li><a href="/contact/">Contact and booking</a></li>
         <li><a href="{{ tel(site.phone) }}">Call {{ site.phone_display }}</a></li>
+        <li><button type="button" data-callback>Arrange a call back</button></li>
         <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us</a></li>
+        <li><a href="/reviews/">Reviews</a></li>
         <li><a href="{{ emergency }}">Emergencies</a></li>
       </ul></li>
   </ul>
+  <p class="drawer__addr">{{ icon("pin") }}{{ address_full() }}</p>
   <div class="drawer__cta">
-    <a class="btn" href="{{ book_href() }}" data-event="booking_click">Book appointment {{ icon("arrow") }}</a>
-    <a class="btn btn--sand" href="{{ book_href('dental-implants') }}" data-event="booking_click">Implant consultation {{ icon("arrow") }}</a>
+    <a class="btn btn--sand" href="{{ book_href() }}" data-event="booking_click">Book Appointment {{ icon("arrow") }}</a>
+    <a class="btn" href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a>
   </div>
 </div>
 
@@ -140,6 +144,23 @@
 </div>
 <button class="cookie-reopen" type="button" aria-label="Cookie settings" data-cookie-reopen hidden><svg aria-hidden="true"><use href="#i-cookie"></use></svg></button>
 <a class="callfab" href="{{ tel(site.phone) }}" data-callbar>{{ icon("phone") }}Call us <span class="callfab__num">{{ site.phone_display }}</span></a>
+
+{# Floating consult buttons (owner's change list): right side only. Desktop/tablet = two tabs on the right edge, inside the
+   page margin; phones = one button that opens the two choices. Hidden over the footer and while the cookie banner is open. #}
+<div class="fab" data-fab>
+  <button class="fab__toggle" type="button" aria-expanded="false" aria-controls="fab-list" data-fab-toggle>Book a consult</button>
+  <ul class="fab__list" id="fab-list">
+    <li><a class="fab__btn" href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click">Book a free Invisalign consult</a></li>
+    <li><a class="fab__btn" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult</a></li>
+  </ul>
+</div>
+
+<dialog class="cbk" id="callback" aria-labelledby="callback-h">
+  <button class="cbk__close" type="button" aria-label="Close" data-dialog-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <h2 id="callback-h" class="h4">Arrange a call back</h2>
+  <p>Leave your name and number and we'll call you back during opening hours ({{ hours_short() }}).</p>
+  {{ callback_form("f-callback") }}
+</dialog>
 
 <script id="cfg" type="application/json">{{ client_config() }}</script>
 <script src="/static/js/site.js?v={{ js_v }}" defer></script>

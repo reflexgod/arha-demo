@@ -100,8 +100,8 @@
         <button class="btn" type="button" data-dialog="bio-{{ d.id }}">Learn more<span class="sr-only"> about {{ d.name | strip_tbc }}</span> {{ icon("right") }}</button>
         <dialog class="bio" id="bio-{{ d.id }}" aria-labelledby="bio-{{ d.id }}-h">
           <button class="bio__close" type="button" aria-label="Close" data-dialog-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
-          <p class="label">{{ d.role | tbc }}</p>
           <h3 id="bio-{{ d.id }}-h">{{ d.name | tbc }}</h3>
+          <p class="bio__role">{{ d.role | tbc }}</p>
           {% if d.get("credentials") %}<p class="member__cred">{{ d.credentials }}</p>{% endif %}
           {% for para in d.bio %}<p>{{ para | tbc }}</p>{% endfor %}
           <div class="bio__btns">
