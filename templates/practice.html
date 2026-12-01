@@ -1,110 +1,105 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href, landmark, member_photo %}
-{% block preload %}<link rel="preload" as="image" href="/static/img/practice-hero-800.avif" type="image/avif" imagesrcset="/static/img/practice-hero-480.avif 480w, /static/img/practice-hero-800.avif 800w, /static/img/practice-hero-1440.avif 1440w" imagesizes="(min-width: 992px) 50vw, 100vw">{% endblock %}
-{% block body_class %}page-practice{% endblock %}
+{% from "_macros.html" import icon, book_href, landmark, member_photo, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{# The practice, editorial look (Dec 2026). Same content and order as before: hero (heading + line), Our story, Why
+   patients choose Arha, Inside the practice (walk-through + 10 photos with captions), the technology accordion, Meet
+   the team (cards with Learn more dialogs), the visit band. #}
+{% block preload %}{{ ed_preload("a-h-practice") }}{% endblock %}
+{% block body_class %}page-practice ed{% endblock %}
+{% block oldfonts %}{% endblock %}
 {% block crumbs %}{% endblock %}
 {% block main %}
-<section class="phero">
-  <div class="phero__panel">
-    <div class="phero__card">
-      <h1>A prosthodontist-led practice on Peddar Road.</h1>
-      <p>Arha Dental Care looks after adults and children from across South Mumbai, with the time and planning that complex dentistry needs.</p>
-    </div>
-  </div>
-  <div class="phero__media">{{ picture("practice-hero", "(min-width: 992px) 50vw, 100vw", eager=True) }}</div>
-</section>
-{% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
+{% call ed_hero("a-h-practice", "A prosthodontist-led practice on Peddar Road.", "Arha Dental Care looks after adults and children from across South Mumbai, with the time and planning that complex dentistry needs.") %}{% endcall %}
 
-<section class="story" id="our-story" aria-labelledby="story-h">
-  <div class="wrap">
-    <div class="story__top" style="padding-top:64px">
-      <div class="story__media">
-        {{ picture("practice-story", "(min-width: 992px) 616px, 100vw") }}
-      </div>
-      <div>
-        <h2 id="story-h">Our story</h2>
-        <p class="story__lead">Arha Dental Care is at 107 Doctor House, {{ site.address.line2 }}, {{ landmark() }}.{% if site.established %} We opened in {{ site.established }}.{% endif %}</p>
-        <div class="story__cols">
-          <p>Arha Dental Care is Dr. Nikhil V. Jain's practice. He founded it and leads it; he holds an MDS in prosthodontics, the specialty that restores and replaces teeth, and is an ITI Scholar (London). Dr. Vasant P. Jain, a dental surgeon, also sees patients at the practice.</p>
-          <p>Our patients range from young children at their first visit to adults who need crowns, root canal treatment, implants or a full-mouth rehabilitation. Whatever the treatment, we start with a proper examination and explain the options before anything is done.</p>
-          <p>{{ "[[TBC: the clinic's own story: how Arha began, what the name means, what matters most to the doctors]]" | tbc }}</p>
-        </div>
+<section class="aintro" id="our-story" aria-labelledby="story-h">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap">
+    <div class="eintro eintro--top">
+      <div class="eintro__img" data-reveal>{{ picture("practice-story", "(min-width: 992px) 560px, 100vw") }}</div>
+      <div class="eintro__text" data-reveal>
+        <h2 id="story-h" class="ah2">Our story</h2>
+        <p class="eintro__lead">Arha Dental Care is at 107 Doctor House, {{ site.address.line2 }}, {{ landmark() }}.{% if site.established %} We opened in {{ site.established }}.{% endif %}</p>
+        <p>Arha Dental Care is Dr. Nikhil V. Jain's practice. He founded it and leads it; he holds an MDS in prosthodontics, the specialty that restores and replaces teeth, and is an ITI Scholar (London). Dr. Vasant P. Jain, a dental surgeon, also sees patients at the practice.</p>
+        <p>Our patients range from young children at their first visit to adults who need crowns, root canal treatment, implants or a full-mouth rehabilitation. Whatever the treatment, we start with a proper examination and explain the options before anything is done.</p>
+        <p>{{ "[[TBC: the clinic's own story: how Arha began, what the name means, what matters most to the doctors]]" | tbc }}</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="whyus" id="why-choose-us" aria-labelledby="why-h">
-  <div class="wrap">
-    <h2 id="why-h" data-reveal>Why patients choose Arha</h2>
-    <div class="whyus__grid">
-      <div>
-        <h3>Planned by a prosthodontist</h3>
+<section class="etext etext--dark" id="why-choose-us" aria-labelledby="why-h">
+  <div class="awrap">
+    <h2 id="why-h" class="ah2" data-reveal>Why patients choose Arha</h2>
+    <ul class="etext__list etext__list--3">
+      <li class="etext__item" data-reveal>
+        <h3 class="ah3">Planned by a prosthodontist</h3>
         <p>Implants, crowns, bridges and full-mouth work are planned with the final teeth in mind: how they look, how you bite and how long they will last.</p>
-      </div>
-      <div>
-        <h3>Clear explanations</h3>
+      </li>
+      <li class="etext__item" data-reveal>
+        <h3 class="ah3">Clear explanations</h3>
         <p>We show you what we see, explain each option with its pros and cons, and give you a written estimate before treatment begins.</p>
-      </div>
-      <div>
-        <h3>A calm, clean clinic</h3>
+      </li>
+      <li class="etext__item" data-reveal>
+        <h3 class="ah3">A calm, clean clinic</h3>
         <p>Every room is cleaned and every instrument sterilised between patients. {{ "[[TBC: sterilisation and equipment details]]" | tbc }}</p>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="gallery" id="inside-the-practice" aria-labelledby="gallery-h">
-  <div class="wrap">
-    <h2 id="gallery-h" data-reveal>Inside the practice</h2>
-    <p class="gallery__intro" data-reveal>Photos and a short walk-through filmed at Arha Dental Care, 107 Doctor House, Peddar Road.</p>
-    {% set g_sizes = "(min-width: 992px) 320px, (min-width: 768px) 33vw, 50vw" %}
-    <div class="gallery__grid">
-      <figure class="gallery__tour">{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", "(min-width: 992px) 320px, (min-width: 768px) 33vw, 50vw") }}<figcaption>Walk-through (1:24)</figcaption></figure>
+<section class="egal" id="inside-the-practice" aria-labelledby="gallery-h">
+  <div class="awrap">
+    <div class="egroup__head" data-reveal>
+      <h2 id="gallery-h" class="ah2">Inside the practice</h2>
+      <p>Photos and a short walk-through filmed at Arha Dental Care, 107 Doctor House, Peddar Road.</p>
+    </div>
+    {% set g_sizes = "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw" %}
+    <div class="egal__grid">
+      <figure class="egal__tour gallery__tour" data-reveal>{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw") }}<figcaption>Walk-through (1:24)</figcaption></figure>
       {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-scan", "Digital scans"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-glass-door", "Treatment room"), ("gallery-steriliser", "Steriliser"), ("gallery-sterilisation", "Sterilisation area"), ("gallery-unit", "Dental unit")] %}
-      <figure>{{ picture(name, g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
+      <figure data-reveal>{{ picture(name, g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="tech" id="technology" aria-labelledby="tech-h">
-  <div class="wrap">
-    <h2 id="tech-h" data-reveal>{{ fp.technology.heading }}</h2>
-    <p class="tech__intro" data-reveal>{{ fp.technology.intro }}</p>
-    <div class="tech__list" data-reveal>
+<section class="afaq ewhy" id="technology" aria-labelledby="tech-h">
+  <div class="awrap afaq__in">
+    <h2 id="tech-h" class="ah2" data-reveal>{{ fp.technology.heading }}</h2>
+    <p class="afaq__intro" data-reveal>{{ fp.technology.intro }}</p>
+    <div class="afaq__list" data-reveal>
       {% for it in fp.technology["items"] %}
-      <details class="acc">
-        <summary><h3>{{ it.h }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
-        <div class="acc__body"><p>{{ it.p | tbc }}</p></div>
+      <details class="afaq__item">
+        <summary><h3 class="afaq__q">{{ it.h }}</h3><span class="afaq__ico" aria-hidden="true"></span></summary>
+        <div class="afaq__a"><p>{{ it.p | tbc }}</p></div>
       </details>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="team" id="meet-the-team" aria-labelledby="team-h" style="background:var(--stone)">
-  <div class="wrap">
-    <h2 id="team-h" data-reveal>Meet the team at your Peddar Road dental practice</h2>
-    <div class="team__grid">
+<section class="eteam" id="meet-the-team" aria-labelledby="team-h">
+  <div class="awrap">
+    <h2 id="team-h" class="ah2" data-reveal>Meet the team at your Peddar Road dental practice</h2>
+    <div class="eteam__grid">
       {% for d in site.doctors + site.team_tbc %}
-      <article class="member" id="{{ d.id }}"{% if d.get("hidden") %} hidden{% endif %} data-reveal>
+      <article class="eteam__card member" id="{{ d.id }}"{% if d.get("hidden") %} hidden{% endif %} data-reveal>
         {{ member_photo(d) }}
-        <h3>{{ d.name | tbc }}</h3>
-        <p class="member__role">{{ d.role | tbc }}</p>
-        {% if d.get("credentials") %}<p class="member__cred">{{ d.credentials }}</p>{% endif %}
-        {% if d.get("registration") is not none %}<p class="member__reg">{% if d.registration %}Reg. no. {{ d.registration }}{% else %}{{ "[[TBC: registration no.]]" | tbc }}{% endif %}</p>{% endif %}
-        <button class="btn" type="button" data-dialog="bio-{{ d.id }}">Learn more<span class="sr-only"> about {{ d.name | strip_tbc }}</span> {{ icon("right") }}</button>
-        <dialog class="bio" id="bio-{{ d.id }}" aria-labelledby="bio-{{ d.id }}-h">
+        <h3 class="ah3">{{ d.name | tbc }}</h3>
+        <p class="ecred">{{ d.role | tbc }}</p>
+        {% if d.get("credentials") %}<p class="eteam__cred">{{ d.credentials }}</p>{% endif %}
+        {% if d.get("registration") is not none %}<p class="eteam__cred">{% if d.registration %}Reg. no. {{ d.registration }}{% else %}{{ "[[TBC: registration no.]]" | tbc }}{% endif %}</p>{% endif %}
+        <p class="alinks"><button class="alink alink--ink" type="button" data-dialog="bio-{{ d.id }}">Learn more<span class="sr-only"> about {{ d.name | strip_tbc }}</span></button></p>
+        <dialog class="bio ebio" id="bio-{{ d.id }}" aria-labelledby="bio-{{ d.id }}-h">
           <button class="bio__close" type="button" aria-label="Close" data-dialog-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
-          <h3 id="bio-{{ d.id }}-h">{{ d.name | tbc }}</h3>
-          <p class="bio__role">{{ d.role | tbc }}</p>
-          {% if d.get("credentials") %}<p class="member__cred">{{ d.credentials }}</p>{% endif %}
+          <h3 id="bio-{{ d.id }}-h" class="ah3">{{ d.name | tbc }}</h3>
+          <p class="ecred">{{ d.role | tbc }}</p>
+          {% if d.get("credentials") %}<p class="eteam__cred">{{ d.credentials }}</p>{% endif %}
           {% for para in d.bio %}<p>{{ para | tbc }}</p>{% endfor %}
-          <div class="bio__btns">
-            {% if d.get("slug") %}<a class="btn" href="{{ doctor_path(d) }}">Full profile {{ icon("right") }}</a>{% endif %}
-            <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
-          </div>
+          <p class="alinks">
+            {% if d.get("slug") %}<a class="alink alink--ink" href="{{ doctor_path(d) }}">Full profile</a>{% endif %}
+            <a class="alink alink--ink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
+          </p>
         </dialog>
       </article>
       {% endfor %}

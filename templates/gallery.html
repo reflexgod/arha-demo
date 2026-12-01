@@ -1,21 +1,23 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block body_class %}page-gallery{% endblock %}
+{% from "_macros.html" import icon, book_href, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{# Gallery, editorial look (Dec 2026). Same content and order: heading, line, Visit the clinic in 360°, the walk-through
+   and 11 captioned photos (reception wide), the visit band. Photos are greyscale until hovered. #}
+{% block preload %}{{ ed_preload("a-h-gallery") }}{% endblock %}
+{% block body_class %}page-gallery ed{% endblock %}
+{% block oldfonts %}{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="phead">
-  <div class="wrap">
-    <h1>Gallery</h1>
-    <p>Photos and a short walk-through film of Arha Dental Care at 107, Doctor House, Peddar Road, all taken at the clinic.</p>
-    <p><a class="tlink" href="/#clinic-360">Visit the clinic in 360° {{ icon("right") }}</a></p>
-  </div>
-</section>
-<section class="gallery gallery--page" aria-label="Photos of the clinic">
-  <div class="wrap">
-    {% set g_sizes = "(min-width: 992px) 320px, (min-width: 768px) 33vw, 50vw" %}
-    <div class="gallery__grid">
-      <figure class="gallery__tour">{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", g_sizes) }}<figcaption>Walk-through (1:24)</figcaption></figure>
+{% call ed_hero("a-h-gallery", "Gallery", "Photos and a short walk-through film of Arha Dental Care at 107, Doctor House, Peddar Road, all taken at the clinic.") %}<a class="alink" href="/#clinic-360">Visit the clinic in 360°</a>{% endcall %}
+
+<section class="egal egal--page" aria-label="Photos of the clinic">
+  {{ crumbs(page.crumbs) }}
+  <div class="awrap">
+    {% set g_sizes = "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw" %}
+    <div class="egal__grid">
+      <figure class="egal__tour gallery__tour" data-reveal>{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", g_sizes) }}<figcaption>Walk-through (1:24)</figcaption></figure>
       {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-scan", "Digital scans"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-glass-door", "Treatment room"), ("gallery-steriliser", "Steriliser"), ("gallery-sterilisation", "Sterilisation area"), ("gallery-unit", "Dental unit"), ("visit-door", "Our door at 107, Doctor House")] %}
-      <figure{% if name == "gallery-reception" %} class="gallery__wide"{% endif %}>{{ picture(name, "(min-width: 992px) 640px, 100vw" if name == "gallery-reception" else g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
+      <figure{% if name in ("gallery-reception", "visit-door") %} class="egal__wide"{% elif name == "gallery-unit" %} class="egal__wide4"{% endif %} data-reveal>{{ picture(name, "(min-width: 992px) 700px, 100vw" if name in ("gallery-reception", "visit-door") else g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
       {% endfor %}
     </div>
   </div>
