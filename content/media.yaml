@@ -220,6 +220,7 @@ images:
   - {name: a-h-nikhil-m, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg, ratio: [9, 16], focus: [0.4, 0.55], widths: [480, 800], alt: "A treatment room at Arha Dental Care, Peddar Road, with the glass partition and the dental chair"}
   - {name: a-h-practice, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-lower-1920.jpg, ratio: [16, 9], focus: [0.5, 0.5], widths: [960, 1440, 1920], alt: "The reception and waiting area at Arha Dental Care, Peddar Road"}
   - {name: a-h-practice-m, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg, ratio: [9, 16], focus: [0.4, 0.5], widths: [480, 800], alt: "The reception and waiting area at Arha Dental Care, Peddar Road"}
+  - {name: hero-kids-m, kind: stock, src: src-assets/stock/euro/p-6182755.jpg, ratio: [9, 16], focus: [0.47, 0.42], widths: [480, 800], alt: "A young girl with a bob haircut and a gap-toothed smile"}
 videos:
   # Home: first treatment card, click-to-play, muted. Arha's own footage (IMG_2303, walk-through filmed in the clinic):
   # 31-39.4 s = treatment chair and unit, then the wall screen showing a digital dental scan; 4:3 band (16 Nov: every card

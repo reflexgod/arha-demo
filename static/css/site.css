@@ -3725,3 +3725,16 @@ button.alink { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.5px; text-tra
 .page-intl2.ed .faqband__list, .page-intl2.ed .ipract__list { max-width: 980px; margin-left: 0; margin-right: 0; }
 .page-intl2.ed .visit h2, .page-intl2.ed .visit .h2 { color: #FFFFFF; }
 .page-intl2.ed .visit__panel h3 { color: #FFFFFF; }
+
+/* ---- stage 2, group 6: children's dentistry (Dec 2026); shared list styles */
+.ed .elist { margin: 4px 0 22px; padding: 0; list-style: none; }
+.ed .elist li { position: relative; margin: 0 0 10px; padding-left: 26px; font-size: 18px; line-height: 1.5; }
+.ed .elist li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 1px; background: var(--a-gold); }
+.ed .edl { margin: 8px 0 24px; border-top: 1px solid var(--a-line); }
+.ed .edl > div { padding: 16px 0; border-bottom: 1px solid var(--a-line); }
+.ed .edl dt { font: 700 16px/1.3 var(--a-head); letter-spacing: 1.4px; text-transform: uppercase; }
+.ed .edl dd { margin: 6px 0 0; font-size: 17px; line-height: 1.55; }
+.ed .ekids__tip { padding: 18px 22px; background: var(--a-tone); font-size: 17px !important; }
+.ekids--tone { background: var(--a-tone); }
+.ekids--tone .ekids__tip { background: var(--a-bg); }
+.esplit .ah3 { margin-top: 8px; }

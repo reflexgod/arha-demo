@@ -2396,6 +2396,19 @@
     16
    ],
    "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg"
+  },
+  "hero-kids-m": {
+   "kind": "stock",
+   "alt": "A young girl with a bob haircut and a gap-toothed smile",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-6182755.jpg"
   }
  },
  "videos": {
