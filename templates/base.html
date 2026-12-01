@@ -49,14 +49,12 @@
   <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.6 3 3 0 0 1-3.6-3.2 3 3 0 0 1-3.6-3.6A3 3 0 0 1 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
-{% set tour_href = "#clinic-360" if page.path == "/" else "/#clinic-360" %}
 <div class="ubar">
   <div class="wrap ubar__in">
     <ul class="ubar__links">
       <li><a href="{{ tel(site.phone) }}" data-event="call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
       <li><button type="button" data-callback>{{ icon("chat") }}<span class="ubar__long">Arrange a call back</span><span class="ubar__short">Call back</span></button></li>
       <li class="ubar__opt">{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<!-- TODO owner: clinic email (site.yaml email). Until then Email opens the enquiry form. --><a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
-      <li class="ubar__opt"><a href="{{ tour_href }}">{{ icon("pin") }}Clinic tour (360°)</a></li>
     </ul>
     <span class="ubar__status" data-status><i></i><span data-status-text>Opening hours</span></span>
   </div>
