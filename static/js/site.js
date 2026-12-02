@@ -66,6 +66,11 @@
       if (on) { var c = readConsent() || {}; $$("[data-pref]", prefs).forEach(function (x) { x.checked = !!c[x.getAttribute("data-pref")]; }); $("[data-pref]", prefs).focus(); }
     };
     if (!consent) banner.hidden = false; else if (reopen) reopen.hidden = false;
+    // the bar's real height (it can wrap more at large zoom); CSS reserves max(its own estimate, this) under the heroes
+    var root = document.documentElement;
+    var syncCk = function () { if (!banner.hidden && prefs.hidden && root.classList.contains("ck")) root.style.setProperty("--ck-live", banner.offsetHeight + "px"); };
+    syncCk();
+    if ("ResizeObserver" in window) new ResizeObserver(syncCk).observe(banner);
     prefBtn.addEventListener("click", function () { showPrefs(true); });
     $$("[data-consent]", banner).forEach(function (b) {
       b.addEventListener("click", function () {
@@ -73,6 +78,7 @@
         CATS.forEach(function (k) { c[k] = v === "all" ? true : v === "none" ? false : !!$('[data-pref="' + k + '"]', prefs).checked; });
         store.set("arha-consent", JSON.stringify(c));
         banner.hidden = true; showPrefs(false);
+        root.classList.remove("ck"); root.style.removeProperty("--ck-live");
         if (reopen) reopen.hidden = false;
         applyConsent(c);
       });

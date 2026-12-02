@@ -27,7 +27,7 @@
 <link rel="preload" href="/static/fonts/barlow-condensed-500-latin.woff2" as="font" type="font/woff2" crossorigin>{% endblock %}
 {% block preload %}{% endblock %}
 <link rel="stylesheet" href="/static/css/site.css?v={{ css_v }}">
-<script>document.documentElement.classList.add("js")</script>
+<script>/* "ck": no cookie choice stored yet, so the cookie bar opens; the hero leaves room for it from the first paint */document.documentElement.classList.add("js");try{localStorage.getItem("arha-consent")||document.documentElement.classList.add("ck")}catch(e){document.documentElement.classList.add("ck")}</script>
 {{ schema }}
 </head>
 <body id="top" class="{% block body_class %}{% endblock %}">
@@ -158,7 +158,7 @@
   </div>
 </div>
 <button class="cookie-reopen" type="button" aria-label="Cookie settings" data-cookie-reopen hidden><svg aria-hidden="true"><use href="#i-cookie"></use></svg></button>
-<a class="callfab" href="{{ tel(site.phone) }}" data-callbar>{{ icon("phone") }}Call us <span class="callfab__num">{{ site.phone_display }}</span></a>
+{# owner (Dec 2026): one floating call icon only, so the docked "Call us" bar is gone on every width #}
 
 {# Floating consult button (owner, Dec 2026): one round button with a gold line phone icon, bottom right, visible from the
    moment the page loads on every page and width (a short fade-in only). It opens a small panel with the two consult

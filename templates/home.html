@@ -37,8 +37,14 @@
   <div class="aintro aintro--home">
     <div class="awrap">
       <p class="alead" data-reveal>{{ w.lead }}</p>
+      {# phones: a 2x2 grid with a small gold line icon over each fact (the desktop row has no icons) #}
+      {% set why_ico = [
+        '<path d="M7.6 3.5c-2.3 0-4.1 1.8-4.1 4.3 0 2.2.9 3.6 1.6 5.4.6 1.6.8 3.4 1.2 5.3.3 1.5.9 2.5 1.9 2.5 1.2 0 1.5-1.4 1.8-3 .3-1.5.6-3 2-3s1.7 1.5 2 3c.3 1.6.6 3 1.8 3 1 0 1.6-1 1.9-2.5.4-1.9.6-3.7 1.2-5.3.7-1.8 1.6-3.2 1.6-5.4 0-2.5-1.8-4.3-4.1-4.3-1.8 0-2.7 1-4.4 1s-2.6-1-4.4-1z"/>',
+        '<path d="M12 3.6l2.6 5.3 5.8.9-4.2 4.1 1 5.8L12 16.9l-5.2 2.8 1-5.8-4.2-4.1 5.8-.9z"/>',
+        '<path d="M12 21s-6.5-6.1-6.5-11.1a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/>',
+        '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'] %}
       <ul class="awhy">
-        {% for pt in w.points %}<li data-reveal>{{ pt.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}</li>{% endfor %}
+        {% for pt in w.points %}<li data-reveal><svg class="awhy__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ why_ico[loop.index0 % 4] | safe }}</svg>{{ pt.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}</li>{% endfor %}
       </ul>
     </div>
   </div>
