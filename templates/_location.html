@@ -5,7 +5,7 @@
   of Peddar Road. It stays a click-to-load facade: no Google script or iframe loads until the visitor presses "Show map".
 #}
 {% from "_macros.html" import icon, landmark, map_card, book_href %}
-<section class="loc loc--dark" id="location" aria-labelledby="loc-h">
+<section class="loc loc--dark loc--nomap" id="location" aria-labelledby="loc-h">
   <div class="wrap loc__grid">
     <div class="loc__text" data-reveal>
       <h2 id="loc-h">{{ "Find us" if page.path == "/getting-here/" else "Get ready to smile" }}</h2>
@@ -27,6 +27,6 @@
         {% if page.path != "/getting-here/" %}<a href="/getting-here/">Getting here &amp; parking</a>{% endif %}
       </p>
     </div>
-    <div class="loc__map2" data-reveal>{{ map_card() }}</div>
+    {# owner (2 Dec 2026): no map; the text block runs full width (address, hours and phone stay for local SEO) #}
   </div>
 </section>
