@@ -3,6 +3,13 @@
 Everything on the site that is a placeholder, a sample or an unconfirmed fact. Tick items off as the clinic answers. Updated 3 Nov 2026, after v4-polish was merged into v4 and v4 was pushed.
 Contact details and hours are changed in one place: `SITE` in `tools/pages.py`, then run `tools/pages.py` and `tools/cases_markup.py`.
 
+## Technology page upgrade (2 Dec 2026, branch `v5`)
+- [ ] **Equipment on the client's reference page that Arha may or may not have** (not published; nothing in the repo
+  confirms them): 3D / CBCT X-ray, intraoral scanner (two Google reviews mention an iTero scan), AI-assisted
+  imaging/planning software, digital smile design, rotary root canal system, dental microscope, laser, steriliser class.
+  For each one Arha has: one confirmed line + one clinic photo, then it becomes a card in the right group in
+  `content/technology.yaml`.
+
 ## Fidelity pass (1 Dec 2026, branch `v5`, committed locally, NOT pushed)
 - [ ] **Doctor portraits**: real photos of Dr. Nikhil V. Jain and Dr. Vasant P. Jain. Until then the cards show the clinic
   sign with each doctor's name (slots `standin-*` in content/media.yaml; replace with `doctor-<id>-*`).

@@ -15,23 +15,7 @@
       {# Riya placeholder: the AI receptionist widget is not part of v5 yet. When it is approved, include it here. #}
     </div>
     <div class="ftr__cols">
-      <div>
-        <h2 class="lab">Treatments</h2>
-        <ul>
-          {% for t in nav.treatments[:4] %}<li><a href="{{ t.href }}">{{ t.get("short") or t.label }}</a></li>{% endfor %}
-          <li><a href="/treatments/">All treatments</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="lab">Explore</h2>
-        <ul>
-          {% for l in nav.explore %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}
-          <li><a href="/understanding-your-treatment/">Understanding your treatment</a></li>
-          <li><a href="/reviews/">Patient reviews</a></li>
-          <li><a href="/getting-here/">Getting here &amp; parking</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
+      {# owner (2 Dec 2026): the Treatments and Explore columns are gone; every page stays reachable from the menu or drawer #}
       <div>
         <h2 class="lab">Legal</h2>
         <ul>

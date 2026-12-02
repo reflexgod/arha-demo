@@ -4112,3 +4112,82 @@ html.ck body { padding-bottom: var(--ck-res); }
   .ahero--home .ahero__aside::before { content: ""; position: absolute; z-index: -1; inset: -90px -110px -70px -120px; pointer-events: none;
     background: radial-gradient(closest-side, rgba(16, 14, 12, .72) 0%, rgba(16, 14, 12, .6) 45%, rgba(16, 14, 12, .3) 75%, rgba(16, 14, 12, 0) 100%); }
 }
+
+/* ==== Technology & innovation, deep upgrade (owner, Dec 2026, after the client's reference) ====
+   Equipment sections: heading pinned on the left (sticky), cards scroll on the right with a gap. NO stacking: cards are
+   in normal flow, none is sticky, none overlaps another. Phones: heading, then cards, nothing sticky.
+   Arha's own photos in colour with the soft warm grade throughout this page. */
+.page-tech img { filter: var(--a-grade) !important; }
+.epin { padding: var(--a-sec) 0; }
+.epin--tone { background: var(--a-tone); }
+.epin__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
+.epin__head { align-self: stretch; }
+.epin__sticky { position: sticky; top: 138px; }   /* stuck header is 98px tall at 1024+ */
+.ed .epin__h { margin: 0 0 20px; font: 700 32px/1.2 var(--a-head); letter-spacing: 2px; }
+.epin__sticky p { margin: 0; max-width: 420px; font: 400 18px/1.55 var(--a-body); color: rgba(26, 26, 26, .78); }
+.epin__list { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
+.epin__list > li { margin: 0; }
+.ecard { overflow: hidden; border: 1px solid var(--a-line); border-radius: 14px; background: #FFFFFF; }
+.epin--tone .ecard { background: #FDFDF9; }
+.ecard__img { aspect-ratio: 4 / 3; overflow: hidden; }
+.ecard__img picture, .ecard__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ecard__text { padding: 32px 36px 36px; }
+.ed .ecard__h { margin: 0 0 12px; font: 700 22px/1.25 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; color: var(--a-ink); }
+.ecard__text p { margin: 0; max-width: 560px; font: 400 18px/1.6 var(--a-body); color: rgba(26, 26, 26, .82); }
+@media (max-width: 991px) {
+  .epin__grid { grid-template-columns: 1fr; gap: 36px; }
+  .epin__sticky { position: static; }
+  .ed .epin__h { font-size: 26px; }
+}
+@media (max-width: 599px) {
+  .ed .epin__h { font-size: 22px; letter-spacing: 1.6px; }
+  .epin__list { gap: 24px; }
+  .ecard__text { padding: 22px 22px 26px; }
+  .ed .ecard__h { font-size: 18px; }
+  .ecard__text p { font-size: 16px; }
+}
+/* Why it matters: 5-up feature grid with small gold line icons */
+.ewhy2 { padding: var(--a-sec) 0; }
+.ed .ewhy2__title { margin: 0 0 48px; text-align: center; }
+.ewhy2__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 32px; margin: 0; padding: 0; list-style: none; }
+.ewhy2__item { margin: 0; padding-top: 22px; border-top: 1px solid var(--a-line); }
+.ewhy2__ico { display: block; width: 30px; height: 30px; margin-bottom: 16px; fill: none; stroke: var(--a-gold); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.ed .ewhy2__h { margin: 0 0 8px; font: 700 16px/1.3 var(--a-head); letter-spacing: 1.4px; text-transform: uppercase; color: var(--a-ink); }
+.ewhy2__item p { margin: 0; font: 400 16px/1.5 var(--a-body); color: rgba(26, 26, 26, .8); }
+@media (max-width: 1099px) { .ewhy2__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .ewhy2__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } .ewhy2__item p { font-size: 15px; } }
+/* Our work link under the reviews; closing band */
+.ework2 { padding: 0 0 var(--a-sec); }
+.ework2__in { display: flex; justify-content: center; }
+.ework2__in .alinks { margin: 0; }
+.eclose { padding: 72px 0; background: var(--a-dark); color: #FAFAF4; }
+.eclose__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: 48px; align-items: start; }
+.eclose .ah2 { margin: 0; color: #FFFFFF; }
+.eclose__col p { margin: 0 0 14px; font: 400 17px/1.5 var(--a-body); color: rgba(250, 250, 244, .86); }
+.eclose__col .alinks { margin: 0; }
+@media (max-width: 767px) { .eclose__grid { grid-template-columns: 1fr; gap: 28px; } .eclose { padding: 56px 0; } }
+@media (min-width: 992px) { .ecard__img { aspect-ratio: 3 / 2; } }
+
+/* ==== footer (owner, 2 Dec 2026): Legal column only; smaller logo (~62%); smaller, tighter contact rows; 2 columns on
+   desktop (contact + Book appointment left, Legal right), small print and Back to top below; 1 column on phones */
+.ftr .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "main cols" "legal top"; gap: 56px 64px; align-items: start; }
+.ftr__main { grid-area: main; display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; }
+.ftr__cols { grid-area: cols; display: block; justify-self: end; min-width: 220px; margin: 0; }
+.ftr__cols > div { margin: 0; }
+.ftr__cols ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ftr__cols li { margin: 0; }
+.ftr__legal { grid-area: legal; margin: 0; }
+.ftr__top { grid-area: top; justify-self: end; align-self: end; margin: 0; }
+.ftr__logo { width: 150px; margin: 0 0 28px; }
+.ftr__contact { display: grid; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
+.ftr__contact li { margin: 0; }
+.ftr__contact a { display: inline-flex; align-items: flex-start; gap: 10px; max-width: 440px; font: 400 15px/1.45 var(--a-body); }
+.ftr__contact .ico { flex: none; width: 14px; height: 14px; margin-top: 3px; }
+@media (max-width: 767px) {
+  .ftr .wrap { grid-template-columns: 1fr; grid-template-areas: "main" "cols" "legal" "top"; gap: 40px; }
+  .ftr__cols { justify-self: start; }
+  .ftr__top { justify-self: start; }
+  .ftr__logo { width: 118px; }
+  .ftr__contact a { font-size: 14.5px; }
+}
+@media (max-width: 767px) { .ftr__contact li:nth-child(4) a { gap: 8px; font-size: 12.5px; letter-spacing: 0; line-height: 1.45; } }   /* address on 2 lines at 375+ */

@@ -14,20 +14,20 @@
 {% block crumbs %}{% endblock %}
 {% macro pic(slot, sizes) %}{{ picture(slot, sizes, mobile=slot ~ "-m") }}{% endmacro %}
 {% macro group(g, id, tone) %}
-{# heading and intro on top, then the items as a 2-column grid (photo first); an odd last item runs full width #}
-{% set n = g["items"] | length %}
-<section class="egroup{{ ' egroup--tone' if tone }}" id="{{ id }}" aria-labelledby="{{ id }}-h">
-  <div class="awrap">
-    <div class="egroup__head" data-reveal>
-      <h2 id="{{ id }}-h" class="ah2">{{ g.heading }}</h2>
+{# owner (Dec 2026), after the reference: the heading and intro stay pinned on the LEFT (sticky) while the equipment cards
+   scroll on the RIGHT. Cards scroll normally with a gap: no stacking, no card ever covers another. Phones: heading, then
+   the cards stacked, nothing sticky. Each card: the real clinic photo in colour, the item in caps, the patient text. #}
+<section class="epin{{ ' epin--tone' if tone }}" id="{{ id }}" aria-labelledby="{{ id }}-h">
+  <div class="awrap epin__grid">
+    <div class="epin__head"><div class="epin__sticky" data-reveal>
+      <h2 id="{{ id }}-h" class="ah2 epin__h">{{ g.heading }}</h2>
       <p>{{ g.text }}</p>
-    </div>
-    <ul class="egroup__list">
+    </div></div>
+    <ul class="epin__list">
       {% for it in g["items"] %}
-      {% set wide = (n % 2 == 1 and loop.last) %}
-      <li class="eitem{{ ' eitem--wide' if wide }}" data-reveal>
-        <div class="eitem__img">{{ pic(it.image, "(min-width: 1200px) 860px, (min-width: 768px) 60vw, 100vw" if wide else "(min-width: 1200px) 660px, (min-width: 768px) 48vw, 100vw") }}</div>
-        <div class="eitem__text"><h3 class="ah3">{{ it.heading }}</h3><p>{{ it.text }}</p></div>
+      <li class="ecard" data-reveal>
+        <div class="ecard__img">{{ pic(it.image, "(min-width: 1200px) 760px, (min-width: 992px) 58vw, 100vw") }}</div>
+        <div class="ecard__text"><h3 class="ecard__h">{{ it.heading }}</h3><p>{{ it.text }}</p></div>
       </li>
       {% endfor %}
     </ul>
@@ -117,17 +117,24 @@
 <!-- TODO owner: confirm the full equipment list (content/technology.yaml, notes/TO-CONFIRM.md) -->
 {{ group(x.groups.visit, "visit", False) }}
 
-<section class="afaq ewhy" aria-labelledby="why-h">
-  <div class="awrap afaq__in">
-    <h2 id="why-h" class="ah2" data-reveal>{{ x.why.heading }}</h2>
-    <div class="afaq__list" data-reveal>
+<section class="ewhy2" aria-labelledby="why-h">
+  <div class="awrap">
+    <h2 id="why-h" class="ah2 ewhy2__title" data-reveal>{{ x.why.heading }}</h2>
+    {# owner (Dec 2026): a 5-item feature grid with small gold line icons (was an accordion); same headings and lines #}
+    {% set why_ico = {'Greater comfort': '<path d="M5 11V7.5A2.5 2.5 0 0 1 7.5 5h9A2.5 2.5 0 0 1 19 7.5V11"/><path d="M3.5 11.5a1.5 1.5 0 0 1 3 0V14h11v-2.5a1.5 1.5 0 0 1 3 0V17H3.5z"/><path d="M6 17v2M18 17v2"/>', 'Better accuracy': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>', 'Clear planning': '<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/><path d="M7 12.5l3-3 2.5 2 4-4"/>', 'Fewer trips': '<path d="M12 21s-6-5.6-6-10.2a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><path d="M9.5 10.5l1.8 1.8 3.4-3.6"/>', 'Confidence in care': '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>'} %}
+    <ul class="ewhy2__list">
       {% for b in x.why.blocks %}
-      <details class="afaq__item"{% if loop.first %} open{% endif %}>
-        <summary><h3 class="afaq__q">{{ b.h }}</h3><span class="afaq__ico" aria-hidden="true"></span></summary>
-        <div class="afaq__a"><p>{{ b.p }}</p></div>
-      </details>
+      <li class="ewhy2__item" data-reveal><svg class="ewhy2__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ why_ico.get(b.h, '') | safe }}</svg><h3 class="ewhy2__h">{{ b.h }}</h3><p>{{ b.p }}</p></li>
       {% endfor %}
-    </div>
+    </ul>
+  </div>
+</section>
+
+{# verified Google reviews (the shared strip: exact pull quotes, first name + initial, "Google review"), then Our work #}
+{% include "_reviews.html" %}
+<section class="ework2" aria-label="Our work">
+  <div class="awrap ework2__in" data-reveal>
+    <p class="alinks"><a class="alink alink--ink" href="/our-work/">See our work</a></p>
   </div>
 </section>
 
@@ -146,4 +153,13 @@
   </div>
 </section>
 {% endif %}
+
+{# closing band (owner, Dec 2026): fees and payment, then how to get here #}
+<section class="eclose" aria-labelledby="close-h">
+  <div class="awrap eclose__grid">
+    <h2 id="close-h" class="ah2" data-reveal>Before your visit</h2>
+    <div class="eclose__col" data-reveal><p>Typical fees for each treatment, and the ways you can pay.</p><p class="alinks"><a class="alink" href="/for-patients/#fee-guide">Fee guide &amp; payment options</a></p></div>
+    <div class="eclose__col" data-reveal><p>107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital.</p><p class="alinks"><a class="alink" href="/getting-here/">Getting here &amp; parking</a></p></div>
+  </div>
+</section>
 {% endblock %}
