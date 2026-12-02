@@ -16,7 +16,6 @@
     <div class="ahero__img">{{ picture("a-home-hero", "100vw", eager=True, mobile="a-home-hero-m") }}</div>
     <div class="pano__viewer" hidden></div>
     <div class="ahero__text">
-      <h1 id="hero-h" class="ahero__h">{{ w.h1 }}</h1>
       <p class="alinks">
         <a class="alink" href="{{ tel(site.phone) }}" data-event="call_click">Call us now</a>
         <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
@@ -36,6 +35,8 @@
   </div>
   <div class="aintro aintro--home">
     <div class="awrap">
+      {# owner (2 Dec 2026): the page title moved out of the hero; it heads the intro band and stays the page H1 #}
+      <h1 id="hero-h" class="aintro__h">{{ w.h1 }}</h1>
       <p class="alead" data-reveal>{{ w.lead }}</p>
       {# phones: a 2x2 grid with a small gold line icon over each fact (the desktop row has no icons) #}
       {% set why_ico = [
