@@ -746,3 +746,14 @@
   stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
   restart();
 })();
+
+/* Touch screens (no hover): B&W photo cards that link somewhere turn to colour once half in view (CSS: .is-col). */
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover: none)").matches || !("IntersectionObserver" in window)) return;
+  var cards = document.querySelectorAll(".epost, a.atile, .ework__a, .csmore a");
+  if (!cards.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-col"); io.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  [].forEach.call(cards, function (c) { io.observe(c); });
+})();

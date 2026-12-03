@@ -5012,3 +5012,66 @@ body.ed, body { padding-top: var(--a-hdr); }
 .ed .afounder__quote figcaption { margin-top: 18px; }
 @media (max-width: 767px) { .ed .afounder__text { text-align: left; } .ed .afounder__text .alinks { justify-content: flex-start; } .ed .afounder__quote { margin: 36px 0 32px; } }
 .ed .ah2, .ed .ah3 { text-wrap: balance; }
+
+/* ==== v6 round 7 (Viraaj, 3 Dec 2026, look only) ==== */
+/* header: the 6 menu items are always visible on desktop (>=1200px), never wrapped, never behind the menu button.
+   >=1440px: one row (13px caps, 1px tracking). 1200-1439px: a slim centred row of its own under the logo row, behind a
+   hairline. The seal sits clear to the right of the wordmark (smaller lockup). */
+@media (min-width: 992px) {
+  .ahdr.vh .logo__word { height: 38px !important; }
+  .ahdr.vh .ahdr__logo, .ahdr.vh .logo__lock { height: 38px; }
+  .ahdr.vh .ahdr__logo .logo__seal { width: 66px; height: 66px; top: -14px; margin-top: 0; left: calc(100% + 10px); }
+  .ahdr.vh .ahdr__logo { padding-right: 80px !important; }
+}
+@media (max-width: 991px) {
+  .ahdr.vh .ahdr__logo .logo__seal { left: calc(100% + 6px); }
+  .ahdr.vh .ahdr__logo { padding-right: 62px !important; }
+}
+@media (min-width: 1440px) { .ahdr.vh .vmenu .mnav__list { gap: 20px; } }
+@media (min-width: 1200px) and (max-width: 1439px) {
+  :root { --v-row: 80px; --v-menu: 44px; --a-hdr: calc(var(--v-top) + var(--v-row) + var(--v-menu)); }
+  .ahdr.vh .ahdr__in { grid-template-rows: var(--v-row) var(--v-menu); height: auto !important; padding: 0 32px !important; }
+  .ahdr.vh .ahdr__logo, .ahdr.vh .vh__end { grid-row: 1; }
+  .ahdr.vh .vmenu { display: block !important; grid-row: 2; grid-column: 1 / -1; height: var(--v-menu); margin: 0 -32px; border-top: 1px solid rgba(26, 26, 26, .1); }
+  .ahdr.vh .vmenu .mnav__list { height: 100%; gap: 34px; justify-content: center; }
+  .ahdr.vh .vmenu .mnav__top { font-size: 13px !important; letter-spacing: 1px !important; min-height: var(--v-menu); }
+  .ahdr .vmenu .mnav__panel { top: 100%; }
+  .ahdr.vh .vh__book { font-size: 14px; }
+}
+
+/* home: the 360 visit is the hero (the panorama, once set, fills it) */
+.ahero .pano__viewer.pnlm-container { position: absolute !important; inset: 0; z-index: 3; width: 100% !important; height: 100% !important; }
+.vhome1 .ahero--home .ahero__text { max-width: 720px; }
+.vwhyh__h { margin: 0 0 24px; max-width: 900px; }
+
+/* section rhythm: about 64-88px between sections on desktop, 48-56px on phones */
+:root { --a-sec: 80px; }
+@media (max-width: 991px) { :root { --a-sec: 64px; } }
+@media (max-width: 599px) { :root { --a-sec: 52px; } }
+.vwhyh { padding: var(--a-sec) 0; }
+@media (max-width: 599px) { .vwhyh { padding: var(--a-sec) 0; } .vwhyh .vwhyh__lead { margin-bottom: 40px; } }
+.vwhyh .vwhyh__lead { margin-bottom: 56px; }
+.ed .loc, .loc { padding-top: var(--a-sec) !important; padding-bottom: var(--a-sec) !important; }
+.ed .reviews { padding: var(--a-sec) 0; }
+.ed .aintro, .aintro--home { padding-top: var(--a-sec); padding-bottom: var(--a-sec); }
+@media (min-width: 768px) { .ed .afounder { min-height: clamp(600px, 48vw, 780px); } .ed .afounder__text { padding-top: 88px; padding-bottom: 88px; } }
+
+/* home problem tiles: one 1px underline under the link (it had a text underline and a border) */
+.page-home .atile__go { text-decoration: none; }
+
+/* B&W photo cards that link somewhere: colour (and a 1.02 zoom inside the frame) on hover and keyboard focus; on touch
+   screens the photo turns to colour once the card is half in view (site.js adds .is-col); reduced motion = instant */
+.epost__img, .atile__img, .ework__img, .csmore__media { overflow: hidden; }
+.epost__img img, .atile__img img, .ework__img img, .csmore__media img { transition: filter .4s ease, transform .4s ease !important; }
+.epost:hover .epost__img img, .epost:focus-within .epost__img img,
+a.atile:hover .atile__img img, a.atile:focus-visible .atile__img img, li:focus-within > a.atile .atile__img img,
+.ework__a:hover .ework__img img, .ework__a:focus-visible .ework__img img,
+.csmore a:hover .csmore__media img, .csmore a:focus-visible .csmore__media img { filter: grayscale(0) !important; transform: scale(1.02) !important; }
+@media (hover: none) {
+  .epost.is-col .epost__img img, a.atile.is-col .atile__img img, .ework__a.is-col .ework__img img, .csmore a.is-col .csmore__media img { filter: grayscale(0) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .epost__img img, .atile__img img, .ework__img img, .csmore__media img { transition: none !important; }
+  .epost:hover .epost__img img, .epost:focus-within .epost__img img, a.atile:hover .atile__img img, a.atile:focus-visible .atile__img img,
+  .ework__a:hover .ework__img img, .ework__a:focus-visible .ework__img img, .csmore a:hover .csmore__media img, .csmore a:focus-visible .csmore__media img { transform: none !important; }
+}
