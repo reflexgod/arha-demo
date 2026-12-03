@@ -16,8 +16,9 @@
       <p class="ivhero__sub">{{ i.sub }}</p>
       <p class="ivlinks">
         <a class="ulink" href="#planner" data-plan-start>Plan my trip</a>
-        <a class="ulink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
+        <a class="ulink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
       </p>
+      <p class="ivwa">From abroad, WhatsApp or call <a href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener" data-event="whatsapp_click"><strong>{{ site.whatsapp }}</strong></a> (India, country code +91).</p>
     </div>
   </div>
   <div class="ivhero__media">{{ picture("intl-hero", "100vw", eager=True, mobile="intl-hero-m") }}</div>
@@ -135,7 +136,7 @@
       <dl>
         <div><dt>Time difference</dt><dd data-tzdiff="{{ c.zones | map(attribute='tz') | join(',') }}" data-tzlabels="{{ c.zones | map(attribute='label') | join('|') }}">Mumbai is on India Standard Time (UTC+5:30), with no daylight saving.</dd></div>
         <div><dt>Flight time</dt><dd>{{ c.flight | tbc }}</dd></div>
-        <div><dt>How to reach us</dt><dd>{{ c.reach | tbc }} <a class="tlink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a></dd></div>
+        <div><dt>How to reach us</dt><dd>{{ c.reach | tbc }} Our number with the country code: {{ site.whatsapp }}. <a class="tlink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a></dd></div>
         <div><dt>Paying</dt><dd>{{ c.pay | tbc }}</dd></div>
       </dl>
     </div>

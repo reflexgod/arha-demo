@@ -76,8 +76,10 @@ area:
   heading: "Getting to Peddar Road"
   intro: "Arha Dental Care is at 107 Doctor House, 14 Peddar Road, in South Mumbai. These are rough guides only. We don't recommend hotels or travel companies."
   items:
-    - {h: "From Mumbai airport (CSMIA)", p: "[[TBC: approximate distance and usual travel time by road || We share directions from the airport when you plan your visit.]]"}
-    - {h: "Nearby areas", p: "Kemps Corner, Breach Candy, Cumballa Hill and Malabar Hill are close by. [[TBC: distances]]"}
+    # distances: OpenStreetMap road routes (OSRM, 3 Dec 2026); no drive times, because they depend on traffic
+    - {h: "From Mumbai airport (CSMIA)", p: "About 22 km by road from Terminal 2 and 19 km from Terminal 1, via the Bandra–Worli Sea Link and the Coastal Road. Allow extra time at busy hours. <a href=\"/getting-here/#drive-h\">Step-by-step directions</a>."}
+    - {h: "Nearby areas", p: "Kemps Corner (about 1.6 km by road), Breach Candy (about 2.2 km), Cumballa Hill and Malabar Hill are close by."}
+    - {h: "Staying nearby", p: "[[TBC: hotels near Peddar Road the clinic is happy to mention by name (OpenStreetMap's list is incomplete, so none are named yet) || Ask us on WhatsApp and we will tell you which areas are closest to the clinic.]]"}
     - {h: "Getting around", p: "Taxis and app-based cabs are the simplest way to reach us. [[TBC: parking and drop-off at Doctor House]]"}
 
 practical:

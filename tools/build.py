@@ -258,8 +258,10 @@ def address_full():
     return f"{a['line1']}, {a['line2']}{road}{near}, {a['locality']} {a['postcode']}"
 
 
-def maps_dir():
-    return "https://www.google.com/maps/dir/?api=1&destination=" + quote(SITE["maps_query"])
+def maps_dir(origin=""):
+    """Google Maps directions to the clinic; origin (optional) pre-fills the starting point."""
+    o = "&origin=" + quote(origin) if origin else ""
+    return "https://www.google.com/maps/dir/?api=1" + o + "&destination=" + quote(SITE["maps_query"])
 
 
 def maps_embed():

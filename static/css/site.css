@@ -3218,3 +3218,21 @@ html:not(.js) .cmp__pick { display: none; }
 .js .hspot__item:not(.is-on) span { display: none; }
 .hspot__item.is-on button::before { background: var(--gold); }
 @media (max-width: 991px) { .hspot__grid { grid-template-columns: 1fr; } }
+
+/* ================================================================ v7 getting here: driving routes; tourism WhatsApp line */
+.gdrive { padding: var(--vpad) 0; background: var(--blush); }
+.gdrive__intro { margin: 12px 0 32px; max-width: 46em; }
+.gdrive__panel { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; }
+.gdrive__panel h3 { font: 400 calc(var(--h3) * .7)/1.15 var(--serif); color: var(--navy); }
+.gdrive__dist { margin: 10px 0 24px; font: 500 var(--lab)/var(--lab-lh) var(--label); letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-text); }
+.gdrive__steps { position: relative; margin: 0; padding: 0; list-style: none; }
+.gdrive__steps::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 1px; background: var(--gold); opacity: .55; }
+.gdrive__steps li { position: relative; margin: 0; padding: 0 0 20px 34px; font: 300 1rem/1.5 var(--sans); }
+.gdrive__steps li::before { content: ""; position: absolute; left: 0; top: .35em; width: 13px; height: 13px; border-radius: 50%; background: var(--blush); border: 1px solid var(--gold); }
+.gdrive__steps li:last-child::before { background: var(--gold); }
+.gdrive__src { margin-top: 24px; font: 300 .85rem/1.4 var(--sans); color: var(--slate); }
+.gdrive .h7tabs__list { justify-content: flex-start; gap: 0 18px; }
+.ghere .btn--solid { margin-top: 20px; }
+.ivwa { margin-top: 14px; font: 300 .95rem/1.45 var(--sans); }
+.ivwa a { color: inherit; }
+@media (max-width: 991px) { .gdrive__panel { grid-template-columns: 1fr; } }
