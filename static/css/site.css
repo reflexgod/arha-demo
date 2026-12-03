@@ -4747,3 +4747,129 @@ body.ed { font-size: 18px; line-height: 25px; letter-spacing: .5px; }
 .visit .acc summary, .visit .acc summary h4, .visit .acc h4, .visit .acc__body, .visit .acc__body * { color: #FFFFFF !important; }
 .visit .acc, .visit .acc summary { border-color: rgba(255, 255, 255, .2) !important; }
 @media (min-width: 992px) { .page-contact .egit__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } .page-contact .egit__list > li:nth-child(4) { border-left: 1px solid rgba(26, 26, 26, .15); } }
+
+/* ---- v6 home (3 Dec 2026): why-patients-choose pillars + the 360 band ---- */
+.vwhyh { background: #FAFAF4; padding: var(--a-sec) 0; }
+.vwhyh .vintro__in { text-align: center; max-width: 760px; margin: 0 auto 64px; }
+.vwhyh .vintro__in p { margin: 16px 0 0; }
+.vpill3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 64px; list-style: none; margin: 0 auto; padding-top: 0; padding-bottom: 0; }
+.vpill3 li { margin: 0; text-align: center; }
+.vpill3__h { margin: 0 0 12px; font: 700 16px/1.3 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: #1A1A1A; }
+.vpill3 p { margin: 0 auto; max-width: 340px; }
+@media (max-width: 991px) { .vpill3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } }
+@media (max-width: 599px) { .vpill3 { grid-template-columns: minmax(0, 1fr); gap: 36px; } .vwhyh .vintro__in { margin-bottom: 44px; } }
+.v360 { background: #1A1A1A; color: #FFFFFF; padding: var(--a-sec) 0; }
+.v360__head { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+.v360__head .ah2, .v360__head p { color: #FFFFFF; }
+.v360__head p { margin: 12px 0 0; }
+.v360__stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.v360__poster, .v360__poster picture { position: absolute; inset: 0; }
+.v360__poster img { width: 100%; height: 100%; object-fit: cover; filter: var(--a-grade); }
+.v360__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18, 15, 12, .7) 0%, rgba(18, 15, 12, .15) 45%, rgba(18, 15, 12, 0) 70%); pointer-events: none; }
+.v360 .pano__viewer { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; }
+.v360__cta { position: absolute; left: 40px; bottom: 32px; z-index: 2; margin: 0; }
+.v360__cta .alink { color: #FFFFFF; border-bottom: 1px solid #FFFFFF; background: none; font-size: 16px; }
+.v360.is-live .v360__poster, .v360.is-live .v360__cta, .v360.is-live .v360__stage::after { display: none; }
+@media (max-width: 599px) { .v360__stage { aspect-ratio: 4 / 5; } .v360__cta { left: 20px; right: 20px; bottom: 20px; } }
+.v360 .pano__viewer.pnlm-container { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; }
+
+/* ==== v6 chrome = Neha ma'am's version (0f75439), restyled (3 Dec 2026) ====
+   top strip (charcoal, ivory caps) + ivory header row (wordmark, short address, Book Appointment, WhatsApp us, menu button)
+   + her 10-item menu row (>=1200px). The whole header is fixed; once the page scrolls, it slides up by the strip's height
+   (a transform, so no layout shift). */
+:root { --v-top: 36px; --v-row: 84px; --v-menu: 48px; --a-hdr: calc(var(--v-top) + var(--v-row) + var(--v-menu)); }
+@media (max-width: 1199px) { :root { --v-menu: 0px; --v-row: 80px; } }
+@media (max-width: 599px) { :root { --v-top: 34px; --v-row: 64px; } }
+body.ed, body { padding-top: var(--a-hdr); }
+.ahdr.vh { height: var(--a-hdr) !important; display: block; }
+.ahdr.vh.vh.is-stuck { transform: translate3d(0, calc(-1 * var(--v-top)), 0) !important; transition: transform .35s ease; }
+.ahdr.vh.vh { transition: transform .35s ease; }
+@media (prefers-reduced-motion: reduce) { .ahdr.vh.vh, .ahdr.vh.vh.is-stuck { transition: none; } }
+.vtop { height: var(--v-top); background: #1A1A1A; color: #FAFAF4; }
+.vtop__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 40px; }
+.vtop__links { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.vtop__links a, .vtop__links button { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; color: #FAFAF4;
+  font: 700 12px/1 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.vtop__links a:hover, .vtop__links button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.vtop__links a:focus-visible, .vtop__links button:focus-visible { outline: 1px solid #FAFAF4; outline-offset: 3px; }
+.vtop__short { display: none; }
+.vtop__status { display: inline-flex; align-items: center; gap: 8px; color: #FAFAF4; font: 700 12px/1 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
+.vtop__status.is-set { opacity: 1; }
+.vtop__status small { font: inherit; letter-spacing: inherit; }
+.vtop__status i { width: 7px; height: 7px; border-radius: 50%; background: #FAFAF4; }
+.vtop__status.is-closed i { background: none; box-shadow: inset 0 0 0 1px #FAFAF4; }
+.ahdr.vh .ahdr__in { display: flex !important; align-items: center; gap: 32px; height: var(--v-row) !important; padding: 0 40px; }
+.ahdr.vh .ahdr__logo { margin-right: auto !important; }
+.vh__addr { color: #1A1A1A; text-decoration: none; font: 500 13px/1.2 var(--a-head); letter-spacing: 1px; text-transform: uppercase; }
+.vh__addr:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ahdr.vh .vh__book { grid-column: auto; font: 700 16px/1 var(--a-head); letter-spacing: 1px; white-space: nowrap; }
+.ahdr.vh .aburger { margin-left: -4px; }
+.vmenu { height: var(--v-menu); border-top: 1px solid rgba(26, 26, 26, .1); }
+.vmenu ul { height: 100%; display: flex; align-items: center; justify-content: center; gap: 30px; margin: 0; padding: 0 40px; list-style: none; }
+.vmenu__a { display: inline-flex; align-items: center; min-height: 44px; color: #1A1A1A; text-decoration: none; white-space: nowrap;
+  font: 700 14px/1 var(--a-head); letter-spacing: 1px; text-transform: uppercase; }
+.vmenu__a:hover, .vmenu__a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+@media (max-width: 1599px) { .vmenu ul { gap: 22px; } .vmenu__a { font-size: 13px; } }
+@media (max-width: 1360px) { .vmenu ul { gap: 18px; } .vmenu__a { font-size: 12px; letter-spacing: .6px; } .ahdr.vh .vh__book { font-size: 14px; } .vh__addr { font-size: 12px; } }
+@media (max-width: 1199px) { .vmenu { display: none; } }
+@media (max-width: 991px) { .vh__addr { display: none; } .vtop__opt { display: none; } }
+@media (max-width: 767px) {
+  .ahdr.vh .ahdr__in { display: grid !important; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; padding: 0 16px; }
+  .ahdr.vh .ahdr__logo { grid-column: 2; justify-self: center; margin: 0 !important; }
+  .ahdr.vh .vh__book { display: none; }
+  .ahdr.vh .aburger { grid-column: 3; justify-self: end; margin: 0 -10px 0 0; }
+  .vtop__in { padding: 0 16px; } .vtop__links { gap: 18px; } .vtop__long { display: none; } .vtop__short { display: inline; }
+}
+@media (max-width: 599px) { .vtop__status { display: none; } .vtop__in { justify-content: center; } }
+
+/* floating consults: two slim charcoal tabs on the right edge (>=768px); phones: bottom bar with Call us now + Book a consult */
+.vtabs__list { position: fixed; right: 0; top: 50%; z-index: 55; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none;
+  transform: translateY(-50%); transition: transform .3s ease, opacity .3s ease, visibility .3s; }
+.vtabs__a { display: block; writing-mode: vertical-rl; transform: rotate(180deg); padding: 18px 10px; background: #1A1A1A; color: #FAFAF4; text-decoration: none;
+  font: 700 12px/1 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; }
+.vtabs__a:hover { background: #000; text-decoration: underline; text-underline-offset: 4px; }
+.vtabs__a:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 2px; }
+.vtabs.is-hidden .vtabs__list { opacity: 0; visibility: hidden; transform: translate(100%, -50%); }
+.vbar { display: none; }
+@media (max-width: 767px) {
+  body { padding-bottom: 56px; }
+  .vbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 56; display: grid; grid-template-columns: 1fr 1fr; height: 56px; background: #1A1A1A; }
+  .vbar__a { display: flex; align-items: center; justify-content: center; padding: 0 12px; border: 0; background: none; color: #FAFAF4; cursor: pointer; text-decoration: none;
+    font: 700 13px/1 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; }
+  .vbar__a + .vbar__a { box-shadow: inset 1px 0 0 rgba(250, 250, 244, .25); }
+  .vbar__a[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 5px; }
+  .vtabs__list, .vtabs.is-hidden .vtabs__list { top: auto; bottom: 56px; left: 0; right: 0; gap: 0; transform: translateY(8px); opacity: 0; visibility: hidden; background: #1A1A1A; }
+  .vtabs.is-open .vtabs__list { transform: none; opacity: 1; visibility: visible; }
+  .vtabs__a { writing-mode: horizontal-tb; transform: none; padding: 18px 24px; border-top: 1px solid rgba(250, 250, 244, .2); font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .vtabs__list { transition: none; } }
+
+/* home section 1 (Neha's "360 view + why patients choose Arha"): the four points as pillars, then the 360 stage */
+.vhome1 .vwhyh { padding-bottom: 96px; }
+.vpill3 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px; }
+.vpill3__h { font: 700 16px/1.3 var(--a-head); letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; color: #1A1A1A; }
+@media (max-width: 1099px) { .vpill3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .vpill3 { grid-template-columns: minmax(0, 1fr); gap: 32px; } .vhome1 .vwhyh { padding-bottom: 72px; } }
+/* v5 chrome restyled (3 Dec 2026, replaces the 10-item row above): the 6-item menu row with its dropdown panels, seal logo */
+:root { --v-menu: 52px; }
+@media (max-width: 991px) { :root { --v-menu: 0px; } }
+.ahdr.vh .vmenu { display: block; height: var(--v-menu); border-top: 1px solid rgba(26, 26, 26, .1); }
+.ahdr.vh .vmenu .mnav__list { height: 100%; display: flex; align-items: center; justify-content: center; gap: 40px; margin: 0; padding: 0 40px; }
+.ahdr.vh .vmenu .mnav__top { font: 700 14px/1 var(--a-head) !important; letter-spacing: 1.5px !important; }
+.ahdr.vh .mnav__top[aria-current], .ahdr.vh .mnav__top.is-current { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 1199px) { .ahdr.vh .vmenu .mnav__list { gap: 26px; } .ahdr.vh .vmenu .mnav__top { font-size: 13px !important; letter-spacing: 1px !important; } }
+@media (max-width: 991px) { .ahdr.vh .vmenu { display: none; } }
+.ahdr.vh .logo__seal { display: block !important; }
+.vwhyh__h { margin: 0; }
+.vpill3 li p { margin: 0 auto; max-width: 320px; }
+.vf--min .vf__cols--foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+.vf--min .vf__logo .logo, .vf--min .vf__logo .logo__lock { display: block; background: none; padding: 0; }
+.vf--min .vf__logo .logo__word { height: 44px; width: auto; display: block; }
+.vtop__links li { display: flex; align-items: center; margin: 0; }
+.vtop__links a, .vtop__links button { height: 32px; min-height: 0; line-height: 1; vertical-align: middle; }
+.vwhyh .vintro__in { max-width: 920px; }
+.vhome1 .ahero--home .ahero__img::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(18, 15, 12, .72) 0%, rgba(18, 15, 12, .35) 30%, rgba(18, 15, 12, 0) 55%); }
+.vhome1 .ahero--home .ahero__text { z-index: 2; }
+.ahdr.vh .vmenu { max-width: none; width: 100%; margin: 0; }
+.v360__stage { background: #1A1A1A; }

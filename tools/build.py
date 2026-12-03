@@ -232,7 +232,7 @@ def address_full():
 def steps_of(body):
     """v6 process band: split a section body made of an optional intro, one <ol> of steps that each start with a
     <strong>Title.</strong>, and an optional closing paragraph. Returns None when the body has no such list, so the
-    section stays in the accordion. Words are never changed; the title's closing full stop moves out of the label."""
+    section stays in the accordion. Words are never changed; titles keep their full stop (v5 copy exactly)."""
     m = re.search(r"<ol>(.*?)</ol>", body or "", flags=re.S)
     if not m:
         return None
@@ -241,7 +241,7 @@ def steps_of(body):
         t = re.match(r"\s*<strong>(.*?)</strong>\s*(.*)", li, flags=re.S)
         if not t:
             return None
-        items.append({"title": re.sub(r"\s+", " ", t.group(1)).strip().rstrip("."), "text": re.sub(r"\s+", " ", t.group(2)).strip()})
+        items.append({"title": re.sub(r"\s+", " ", t.group(1)).strip(), "text": re.sub(r"\s+", " ", t.group(2)).strip()})
     return {"before": body[:m.start()].strip(), "items": items, "after": body[m.end():].strip()} if len(items) >= 2 else None
 
 
@@ -681,6 +681,13 @@ def hash_assets(dist):
     return mapping
 
 
+def slim_html(s):
+    """v6 (3 Dec 2026): drop source indentation and blank lines from the served HTML, so the hero stays in the first
+    ~14 KB gzip window. Text, comments and attributes are unchanged; there is no <pre> and the textareas are single-line."""
+    s = re.sub(r"\n[ \t]+", "\n", s)
+    return re.sub(r"\n{2,}", "\n", s)
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -722,7 +729,7 @@ def main():
         if p["path"].endswith("/"):
             target = DIST / p["path"].lstrip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(out, encoding="utf-8")
+        target.write_text(slim_html(out), encoding="utf-8")
 
     errors = check(pages, rendered)
 

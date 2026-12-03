@@ -1,39 +1,10 @@
 {% from "_macros.html" import icon, logo %}
-{# v6 footer (Dec 2026; round 4: black pre-footer with visit / call / hours, then the black footer). One caps line, then thin columns: visit (address + Google Maps), call, hours
-   (with the live open/closed status that used to sit in the top strip), connect (WhatsApp, Instagram once it is set) and
-   Legal. The same small print and Back to top as before. No logo strip. #}
-<section class="vpre" aria-label="Visit, call and hours">
-  <div class="awrap">
-    <p class="vf__line">Find us on Peddar Road</p>
-    <div class="vf__cols vf__cols--pre">
-      <div>
-        <h2 class="vf__h">Visit</h2>
-        <p>{{ address_full() }}</p>
-        <p><a class="vf__a" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions<span class="sr-only"> (opens Google Maps)</span></a></p>
-      </div>
-      <div>
-        <h2 class="vf__h">Call</h2>
-        <p><a class="vf__a" href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ site.phone }}</a></p>
-        <p><button class="vf__a" type="button" data-callback>Arrange a call back</button></p>
-      </div>
-      <div>
-        <h2 class="vf__h">Hours</h2>
-        <p>{{ hours_short() }}. Closed on Sunday.</p>
-        <p class="vf__status" data-status><i></i><span data-status-text>Opening hours</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-<footer class="ftr vf">
+{# v6 footer = v5's exactly (owner, 2 Dec 2026: only the logo, the Legal column, one small line with the copyright and the
+   short disclaimer, and Back to top), restyled as the black Apa-style footer band. #}
+<footer class="ftr vf vf--min">
   <div class="awrap">
     <div class="vf__cols vf__cols--foot">
-      <div>
-        <h2 class="vf__h">Connect</h2>
-        <ul>
-          <li><a class="vf__a" href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a></li>
-          {% if site.instagram %}<li><a class="vf__a" href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
-        </ul>
-      </div>
+      <div class="vf__logo">{{ logo("logo ftr__logo", tone="light") }}</div>
       <div>
         <h2 class="vf__h">Legal</h2>
         <ul>

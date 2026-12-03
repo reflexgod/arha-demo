@@ -10,76 +10,54 @@
 {% block main %}
 {% set w = home.why %}
 {% set pv = pano("clinic-360") %}
-{% set lead2 = w.lead.rsplit(". ", 1) %}
-{% set np = fp.new_patients %}
-{# v6 home (Dec 2026): the same words, in the editorial rhythm: hero (the page H1, one line, the two links) -> centred intro
-   -> the four facts as pillars -> the interior band (the 360 / See the clinic block, moved out of the hero) -> the warm
-   grey first-visit band (for-patients.yaml, word for word) -> three first-visit steps on clinic photos -> Dr. Nikhil ->
-   reviews -> the problem tiles -> location. #}
-<section class="ahero ahero--home vhome" aria-labelledby="hero-h">
-  <div class="ahero__img">{{ picture("a-home-hero", "(max-width: 599px) calc(100vw - 48px), 100vw", eager=True, mobile="a-home-hero-m") }}</div>
-  <div class="ahero__text">
-    <h1 id="hero-h" class="ahero__h">{{ w.h1 }}</h1>
-    <p class="ahero__p">{{ lead2[1] }}</p>
-    <p class="alinks">
-      <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
-      <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>
-    </p>
+{# v6 home = the v5 build's five sections and copy (be56b4f, the arha-v5 preview), restyled only:
+   1) 360 view + Why patients choose Arha: full-bleed clinic photo with Call us now / Book an appointment, then the ivory
+      intro band headed by the page's only H1 (owner, 2 Dec 2026), the lead and the four points as pillars, then the 360
+      block as a large inset stage; 2) Introducing Dr. Nikhil; 3) the six problem tiles; 4) Google reviews; 5) location. #}
+{% macro fill(x) %}{{ x.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}{% endmacro %}
+<section class="vhome1" aria-labelledby="hero-h">
+  <div class="ahero ahero--home vhome">
+    <div class="ahero__img">{{ picture("a-home-hero", "(max-width: 599px) calc(100vw - 48px), 100vw", eager=True, mobile="a-home-hero-m") }}</div>
+    <div class="ahero__text">
+      <p class="alinks">
+        <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>
+        <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
+      </p>
+    </div>
   </div>
-</section>
-
-<section class="vintro" aria-labelledby="intro-h">
-  <div class="awrap vintro__in" data-reveal>
-    <h2 id="intro-h" class="ah2">{{ site.name }}</h2>
-    <p>{{ lead2[0] }}.</p>
-  </div>
-  <div class="awrap">
-    <ul class="vpillars">
-      {% for pt in w.points %}<li data-reveal>{{ pt.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}</li>{% endfor %}
+  <div class="vwhyh">
+    <div class="awrap vintro__in" data-reveal>
+      <h1 id="hero-h" class="ah2 vwhyh__h">{{ w.h1 }}</h1>
+      <p>{{ w.lead }}</p>
+    </div>
+    <ul class="awrap vpill3">
+      {% for pt in w.points %}<li data-reveal><p>{{ fill(pt) }}</p></li>{% endfor %}
     </ul>
   </div>
-</section>
-
-{# interior band = the 360 block: the poster fills the band; Pannellum (self-hosted, MIT) loads only on "Start the 360° tour" #}
-<section class="vband pano" id="clinic-360" data-pano aria-labelledby="band-h"{% if pv and pv.src %} data-pano-cfg='{{ {"files": pv.files, "title": pv.title, "hfov": pv.hfov, "yaw": pv.yaw} | tojson }}'{% endif %}>
-  <div class="vband__img">{{ picture("a-home-band", "100vw", mobile="a-home-band-m") }}</div>
-  <div class="pano__viewer" hidden></div>
-  <div class="awrap vband__text" data-reveal>
-    <h2 id="band-h" class="ah2">Visit the clinic in 360°</h2>
-    {% if pv and pv.src %}
-    <p>Drag, swipe or use the arrow keys to look around.</p>
-    <p class="alinks"><button class="alink" type="button" data-pano-start>Start the 360° tour</button><a class="alink" href="/the-practice/">The practice</a></p>
-    {% else %}
-    <!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->
-    <p>Our 360° tour is on its way. Until then, take a look around in photos and a short walk-through film.</p>
-    <p class="alinks"><a class="alink" href="/gallery/">See the clinic</a><a class="alink" href="/the-practice/">The practice</a></p>
-    {% endif %}
+  {# the 360 block (v5's words): poster = a real reception photo (lazy, fixed ratio, so CLS 0). Pannellum (self-hosted,
+     MIT) and the panorama load only on "Start the 360° tour" (site.js, fires pano_open). Until Arha's own 360 photo is set
+     in media.yaml (panos: clinic-360 src) it shows v5's line and "See the clinic". #}
+  <div class="v360 pano" id="clinic-360" data-pano{% if pv and pv.src %} data-pano-cfg='{{ {"files": pv.files, "title": pv.title, "hfov": pv.hfov, "yaw": pv.yaw} | tojson }}'{% endif %}>
+    <div class="awrap v360__head" data-reveal>
+      <h2 class="ah2">Visit the clinic in 360°</h2>
+      {% if pv and pv.src %}<p>Drag, swipe or use the arrow keys to look around.</p>
+      {% else %}<!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->
+      <p>Our 360° tour is on its way. Until then, take a look around in photos and a short walk-through film.</p>{% endif %}
+    </div>
+    <div class="awrap">
+      <div class="v360__stage">
+        <div class="v360__poster">{{ picture("v6-360", "(max-width: 599px) calc(100vw - 48px), calc(100vw - 160px)", mobile="v6-360-m") }}</div>
+        <div class="pano__viewer" hidden></div>
+        <p class="alinks v360__cta">
+          {% if pv and pv.src %}<button class="alink" type="button" data-pano-start>Start the 360° tour</button>
+          {% else %}<a class="alink" href="/gallery/">See the clinic</a>{% endif %}
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="vstate" aria-labelledby="state-h">
-  <div class="awrap vstate__in" data-reveal>
-    <h2 id="state-h" class="ah2">{{ np.heading }}</h2>
-    <p>{{ np.lead }}</p>
-    <p class="alinks"><a class="alink alink--ink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a></p>
-  </div>
-</section>
-
-{% set jr = [("a-jr-talk", np.steps[1]), ("a-jr-exam", np.steps[2]), ("a-jr-plan", np.steps[3])] %}
-<section class="vjourney" aria-label="Your first visit">
-  <ul class="vjourney__list">
-    {% for img, st in jr %}
-    <li class="vjourney__tile" data-reveal>
-      <div class="vjourney__img">{{ picture(img, "(min-width: 768px) 34vw, 100vw") }}</div>
-      <div class="vjourney__text"><h3 class="ah3">{{ st.h }}</h3><p>{{ st.p }}</p></div>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
-
-{# Introducing Dr. Nikhil (owner, Dec 2026): an editorial split. Left, on the site grid: heading, name, credentials,
-   the founder copy, a verified Google review that names him (its `pull`, word for word) and the two links. Right: the
-   real clinic photo (never stock) with a slow scale-in. Phones: photo first, then the text. #}
+{# 2) Introducing Dr. Nikhil (owner, Dec 2026): editorial split; the real clinic photo (never stock) until his own photo arrives. #}
 {% set nj = site.doctors[0] %}
 {% set fq = reviews.featured | selectattr("name", "equalto", "Anand Kothari") | list %}
 <section class="afounder" aria-labelledby="founder-h">
@@ -102,10 +80,7 @@
   </div>
 </section>
 
-{# Google reviews (word for word, content/google-reviews.json) #}
-{% include "_reviews.html" %}
-
-{# Common dental problems: greyscale 3x2 grid, centred heading, subhead and a "see all" link #}
+{# 3) Common dental problems: greyscale 3x2 grid, centred heading, subhead and a "see all" link #}
 <section class="agrid" aria-labelledby="probs-h">
   <div class="awrap">
     <div class="agrid__head" data-reveal>
@@ -127,6 +102,11 @@
   </div>
 </section>
 
-{# Map / location band #}
+{# 4) Google reviews (word for word, content/google-reviews.json) #}
+{% include "_reviews.html" %}
+
+{# 5) Location with the click-to-load map #}
 {% include "_location.html" %}
 {% endblock %}
+{# the v5 home has five sections only, so no booking photo band here (the pre-footer and footer follow). #}
+{% block cta_band %}{% endblock %}

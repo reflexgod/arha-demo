@@ -106,10 +106,12 @@
   /* ---------------------------------------------------------- live clock and open / closed status (clinic time) */
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var clinicFmt = null;
   function clinicNow() {
     var parts = {};
-    new Intl.DateTimeFormat("en-GB", { timeZone: cfg.timeZone || "Asia/Kolkata", weekday: "short", day: "numeric", month: "short",
-      hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    clinicFmt = clinicFmt || new Intl.DateTimeFormat("en-GB", { timeZone: cfg.timeZone || "Asia/Kolkata", weekday: "short", day: "numeric", month: "short",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23" });  // built once: the time-zone data is slow to load
+    clinicFmt.formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
     return { dow: DAYS.indexOf(parts.weekday), day: parts.day, month: parts.month, h: +parts.hour, m: +parts.minute, wd: parts.weekday };
   }
   function toMin(t) { var x = t.split(":"); return +x[0] * 60 + +x[1]; }
@@ -125,15 +127,18 @@
     }
     return { open: false, text: "Closed", sub: "" };
   }
-  var st = $("[data-status]");  /* top bar: open / closed status (the date-and-time clock made way for the new links) */
+  var sts = [].slice.call(document.querySelectorAll("[data-status]"));  /* open / closed status: top strip + pre-footer */
   function tick() {
-    if (!st) return;
+    if (!sts.length) return;
     var s = status(clinicNow());
-    st.classList.toggle("is-closed", !s.open);
-    $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " <small>· " + s.sub + "</small>" : "");
-    st.classList.add("is-set");  // shown once it holds the real status, so the placeholder never slides (CLS 0)
+    sts.forEach(function (st) {
+      st.classList.toggle("is-closed", !s.open);
+      $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " <small>· " + s.sub + "</small>" : "");
+      st.classList.add("is-set");  // shown once it holds the real status, so the placeholder never slides (CLS 0)
+    });
   }
-  tick(); setInterval(tick, 30000);
+  // first run when the page is idle (the status is invisible until set, so nothing shifts), then every 30 s
+  (window.requestIdleCallback || function (f) { return setTimeout(f, 200); })(function () { tick(); setInterval(tick, 30000); });
 
   /* ---------------------------------------------------------- dropdowns + Discover mega menu (desktop): hover or click, fade/slide in */
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
