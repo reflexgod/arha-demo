@@ -89,3 +89,5 @@ All from Unsplash under the Unsplash License (free for commercial use, no waterm
 | `static/img/a-h-peddar-*` | Drone Master | https://unsplash.com/photos/an-aerial-view-of-a-highway-and-a-city-6HFzCSYD6QY | Haji Ali, Mumbai, Maharashtra, India |
 | `static/img/v6-hero-implants-*` | Ozkan Guner | https://unsplash.com/photos/a-persons-mouth-with-teeth-and-a-group-of-white-balls-hfzFOSO19Tk |  |
 | `static/img/v6-hero-smile-*` | Sarahí Rivera | https://unsplash.com/photos/a-close-up-of-a-persons-mouth-ShDiBFScqH4 |  |
+| `static/img/v6-cta-*` | Andriyko Podilnyk | https://unsplash.com/photos/grayscale-photo-of-smiling-woman-pZP0XIl7k5g |  |
+| `static/img/v6-cta-m-*` | Alexander Krivitskiy | https://unsplash.com/photos/a-woman-with-long-hair-SS69QR0zdu0 |  |
