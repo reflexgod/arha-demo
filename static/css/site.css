@@ -4974,3 +4974,40 @@ body.ed, body { padding-top: var(--a-hdr); }
 .vwhyh .vwhyh__lead { max-width: 760px; margin: 0 0 72px; font-size: 20px; line-height: 1.5; }
 @media (max-width: 599px) { .vwhyh .vwhyh__lead { margin-bottom: 48px; font-size: 19px; } }
 @media (max-width: 599px) { body.ed .ahero.ahero--short, html.ck body.ed .ahero.ahero--short { height: clamp(380px, 56svh, 520px); min-height: 0; } }
+
+/* ==== v6 round 6 (3 Dec 2026, look only) ==== */
+/* (A) the centred menu is always one line: shown from 1440px (13px, 1px tracking, tighter gaps); 1200-1439px keeps
+   logo + Book Appointment / WhatsApp us + menu button (the drawer has the full menu) */
+.ahdr.vh .vmenu .mnav__top { white-space: nowrap !important; max-width: none !important; text-wrap: nowrap; line-height: 1 !important; }
+@media (min-width: 1440px) {
+  .ahdr.vh .vmenu .mnav__top { font-size: 13px !important; letter-spacing: 1px !important; }
+  .ahdr.vh .vmenu .mnav__list { gap: 18px; }
+  .ahdr.vh .vh__book { font-size: 13px; }
+  .ahdr.vh .vh__end { gap: 20px; }
+  .ahdr.vh .ahdr__in { padding: 0 32px; column-gap: 16px; }
+}
+@media (min-width: 1680px) {
+  .ahdr.vh .vmenu .mnav__top { font-size: 14px !important; letter-spacing: 1.2px !important; }
+  .ahdr.vh .vmenu .mnav__list { gap: 28px; }
+  .ahdr.vh .vh__book { font-size: 14px; }
+  .ahdr.vh .vh__end { gap: 24px; }
+  .ahdr.vh .ahdr__in { padding: 0 40px; column-gap: 24px; }
+}
+@media (max-width: 1439px) { .ahdr.vh .vmenu { display: none !important; } .ahdr.vh .vh__book { font-size: 14px; } .ahdr.vh .vh__end { gap: 24px; } }
+/* (B) the home H1 breaks into two even lines */
+.ahero__h, .vhome1 .ahero--home .ahero__h { text-wrap: balance; }
+@media (min-width: 600px) { .vhome1 .ahero--home .ahero__h { max-width: 720px; } }
+/* (C) the 360 band's own treatment-room photo, graded warm like the hero */
+.v360__poster img { filter: sepia(.12) saturate(.9) brightness(.96); }
+/* (D) founder split: text left-aligned and vertically centred in a taller band; the quote rule and attribution get room */
+@media (min-width: 768px) {
+  .ed .afounder { min-height: clamp(720px, 58vw, 900px); }
+  .ed .afounder__text { align-self: center; text-align: left; padding-top: 112px; padding-bottom: 112px; }
+  .ed .afounder__text .alinks { justify-content: flex-start; }
+}
+.ed .afounder .ah2 { margin-bottom: 28px; }
+.ed .afounder__cred { margin-bottom: 36px; }
+.ed .afounder__quote { margin: 48px 0 44px; }
+.ed .afounder__quote::before { width: 48px; margin-bottom: 28px; }
+.ed .afounder__quote figcaption { margin-top: 18px; }
+@media (max-width: 767px) { .ed .afounder__text { text-align: left; } .ed .afounder__text .alinks { justify-content: flex-start; } .ed .afounder__quote { margin: 36px 0 32px; } }

@@ -3343,7 +3343,7 @@
   },
   "v6-360": {
    "kind": "real",
-   "alt": "Reception at Arha Dental Care, Peddar Road",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
    "widths": [
     960,
     1440,
@@ -3353,11 +3353,11 @@
     16,
     9
    ],
-   "src": "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg"
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
   },
   "v6-360-m": {
    "kind": "real",
-   "alt": "Reception at Arha Dental Care, Peddar Road",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
    "widths": [
     480,
     800
@@ -3366,7 +3366,7 @@
     4,
     5
    ],
-   "src": "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg"
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
   }
  },
  "videos": {
