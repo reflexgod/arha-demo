@@ -74,7 +74,8 @@
   </div>
 </section>
 
-<div class="vrevslide">{% include "_reviews.html" %}</div>
+{# the review slider only (the card row is on the home page and /reviews/), keeps this page in budget #}
+{% set reviews_spot_only = true %}<div class="vrevslide">{% include "_reviews.html" %}</div>
 
 <section class="afaq ewhy" id="technology" aria-labelledby="tech-h">
   <div class="awrap afaq__in">

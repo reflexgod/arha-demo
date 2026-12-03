@@ -4603,3 +4603,4 @@ body.ed { background: #FAFAF4; color: #1A1A1A; font-family: var(--a-body); font-
 .page-doctor .eprof__grid { max-width: none; }
 @media (min-width: 992px) { .page-doctor .eprof__bio { columns: 2; column-gap: 72px; } .page-doctor .eprof__bio > .ah2 { column-span: all; } .page-doctor .eprof__bio p, .page-doctor .eprof__bio h3 { break-inside: avoid; } }
 .vdocs .edoc__img { aspect-ratio: 3 / 2; }
+.rspot__in { margin: 0; }
