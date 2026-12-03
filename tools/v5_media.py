@@ -38,6 +38,20 @@ def stock_grade(im):
     return Image.fromarray(np.clip(x * 255, 0, 255).astype(np.uint8))
 
 
+def cine_grade(im, warmth=1.0):
+    """v6 look (Dec 2026): cohesive, slightly desaturated, warm highlights. Saturation -25%, highlights pushed towards a
+    soft gold (split-toned by luminance), shadows kept neutral-warm and slightly lifted, a gentle S-curve. Used by slots
+    with `look: cine` (the city and sea-face photos) instead of the studio stock grade."""
+    x = np.asarray(im.convert("RGB")).astype(np.float32) / 255
+    lum = (x @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+    x = lum + (x - lum) * 0.75
+    hi = np.clip((lum - 0.35) / 0.65, 0, 1) * warmth
+    x = x * (1 + hi * np.array([0.07, 0.015, -0.09], np.float32)) + (1 - hi) * np.array([0.012, 0.004, -0.008], np.float32)
+    x = 0.5 + (x - 0.5) * 1.04
+    x = 0.03 + np.clip(x, 0, 1) * 0.955
+    return Image.fromarray(np.clip(x * 255, 0, 255).astype(np.uint8))
+
+
 def crop_to(im, ratio, focus, zoom=1.0, place=(0.5, 0.5)):
     """Largest crop of ratio (w, h) that puts the focus point at `place` in the frame (centre by default), as far as
     the edges allow. zoom > 1 takes a tighter crop, which leaves room to move the subject (e.g. clear of a text card)."""
@@ -138,7 +152,9 @@ def do_image(spec):
         spec = {**spec, "focus": [focus[0], (focus[1] * im.height + t) / tall.height]}  # focus stays in source fractions
         im = tall
     im = crop_to(im, spec["ratio"], spec.get("focus", [0.5, 0.5]), spec.get("zoom", 1.0), spec.get("place", [0.5, 0.5]))
-    if spec["kind"] == "stock":
+    if spec.get("look") == "cine":
+        im = cine_grade(im, spec.get("warmth", 1.0))
+    elif spec["kind"] == "stock":
         im = stock_grade(im)
     if spec.get("grade"):
         im = ffmpeg_grade(im, spec["grade"])

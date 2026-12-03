@@ -96,8 +96,7 @@ related: [teeth-whitening, aligners, crowns-and-bridges]
 # this block only names the images (stock, never patients or cases).
 template: treatment-editorial.html
 editorial:
-  hero: hero-smile-design
-  flip: true            # mirror on desktop so the face sits right, clear of the title (stock, no lettering)
+  hero: v6-hero-smile
   related:
     - {slug: teeth-whitening, image: a-rel-teeth-whitening}
     - {slug: aligners, image: a-rel-aligners}

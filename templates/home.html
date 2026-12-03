@@ -10,45 +10,71 @@
 {% block main %}
 {% set w = home.why %}
 {% set pv = pano("clinic-360") %}
-<section class="ahome-hero" aria-labelledby="hero-h">
-  {# 360: the poster fills the hero; Pannellum (self-hosted, MIT) loads only when the visitor presses the 360 link. #}
-  <div class="ahero ahero--home pano" id="clinic-360" data-pano{% if pv and pv.src %} data-pano-cfg='{{ {"files": pv.files, "title": pv.title, "hfov": pv.hfov, "yaw": pv.yaw} | tojson }}'{% endif %}>
-    <div class="ahero__img">{{ picture("a-home-hero", "100vw", eager=True, mobile="a-home-hero-m") }}</div>
-    <div class="pano__viewer" hidden></div>
-    <div class="ahero__text">
-      <p class="alinks">
-        <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>
-        <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
-      </p>
-    </div>
-    <div class="ahero__aside">
-      <h2 class="ahero__aside-h">Visit the clinic in 360°</h2>
-      {% if pv and pv.src %}
-      <p class="ahero__aside-p">Drag, swipe or use the arrow keys to look around.</p>
-      <button class="alink" type="button" data-pano-start>Start the 360° tour</button>
-      {% else %}
-      <!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->
-      <p class="ahero__aside-p">Our 360° tour is on its way. Until then, take a look around in photos and a short walk-through film.</p>
-      <a class="alink" href="/gallery/">See the clinic</a>
-      {% endif %}
-    </div>
+{% set lead2 = w.lead.rsplit(". ", 1) %}
+{% set np = fp.new_patients %}
+{# v6 home (Dec 2026): the same words, in the editorial rhythm: hero (the page H1, one line, the two links) -> centred intro
+   -> the four facts as pillars -> the interior band (the 360 / See the clinic block, moved out of the hero) -> the warm
+   grey first-visit band (for-patients.yaml, word for word) -> three first-visit steps on clinic photos -> Dr. Nikhil ->
+   reviews -> the problem tiles -> location. #}
+<section class="ahero ahero--home vhome" aria-labelledby="hero-h">
+  <div class="ahero__img">{{ picture("a-home-hero", "100vw", eager=True, mobile="a-home-hero-m") }}</div>
+  <div class="ahero__text">
+    <h1 id="hero-h" class="ahero__h">{{ w.h1 }}</h1>
+    <p class="ahero__p">{{ lead2[1] }}</p>
+    <p class="alinks">
+      <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
+      <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>
+    </p>
   </div>
-  <div class="aintro aintro--home">
-    <div class="awrap">
-      {# owner (2 Dec 2026): the page title moved out of the hero; it heads the intro band and stays the page H1 #}
-      <h1 id="hero-h" class="aintro__h">{{ w.h1 }}</h1>
-      <p class="alead" data-reveal>{{ w.lead }}</p>
-      {# phones: a 2x2 grid with a small gold line icon over each fact (the desktop row has no icons) #}
-      {% set why_ico = [
-        '<path d="M7.6 3.5c-2.3 0-4.1 1.8-4.1 4.3 0 2.2.9 3.6 1.6 5.4.6 1.6.8 3.4 1.2 5.3.3 1.5.9 2.5 1.9 2.5 1.2 0 1.5-1.4 1.8-3 .3-1.5.6-3 2-3s1.7 1.5 2 3c.3 1.6.6 3 1.8 3 1 0 1.6-1 1.9-2.5.4-1.9.6-3.7 1.2-5.3.7-1.8 1.6-3.2 1.6-5.4 0-2.5-1.8-4.3-4.1-4.3-1.8 0-2.7 1-4.4 1s-2.6-1-4.4-1z"/>',
-        '<path d="M12 3.6l2.6 5.3 5.8.9-4.2 4.1 1 5.8L12 16.9l-5.2 2.8 1-5.8-4.2-4.1 5.8-.9z"/>',
-        '<path d="M12 21s-6.5-6.1-6.5-11.1a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/>',
-        '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'] %}
-      <ul class="awhy">
-        {% for pt in w.points %}<li data-reveal><svg class="awhy__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ why_ico[loop.index0 % 4] | safe }}</svg>{{ pt.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}</li>{% endfor %}
-      </ul>
-    </div>
+</section>
+
+<section class="vintro" aria-labelledby="intro-h">
+  <div class="awrap vintro__in" data-reveal>
+    <h2 id="intro-h" class="ah2">{{ site.name }}</h2>
+    <p>{{ lead2[0] }}.</p>
   </div>
+  <div class="awrap">
+    <ul class="vpillars">
+      {% for pt in w.points %}<li data-reveal>{{ pt.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# interior band = the 360 block: the poster fills the band; Pannellum (self-hosted, MIT) loads only on "Start the 360° tour" #}
+<section class="vband pano" id="clinic-360" data-pano aria-labelledby="band-h"{% if pv and pv.src %} data-pano-cfg='{{ {"files": pv.files, "title": pv.title, "hfov": pv.hfov, "yaw": pv.yaw} | tojson }}'{% endif %}>
+  <div class="vband__img">{{ picture("a-home-band", "100vw", mobile="a-home-band-m") }}</div>
+  <div class="pano__viewer" hidden></div>
+  <div class="awrap vband__text" data-reveal>
+    <h2 id="band-h" class="ah2">Visit the clinic in 360°</h2>
+    {% if pv and pv.src %}
+    <p>Drag, swipe or use the arrow keys to look around.</p>
+    <p class="alinks"><button class="alink" type="button" data-pano-start>Start the 360° tour</button><a class="alink" href="/the-practice/">The practice</a></p>
+    {% else %}
+    <!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->
+    <p>Our 360° tour is on its way. Until then, take a look around in photos and a short walk-through film.</p>
+    <p class="alinks"><a class="alink" href="/gallery/">See the clinic</a><a class="alink" href="/the-practice/">The practice</a></p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="vstate" aria-labelledby="state-h">
+  <div class="awrap vstate__in" data-reveal>
+    <h2 id="state-h" class="ah2">{{ np.heading }}</h2>
+    <p>{{ np.lead }}</p>
+    <p class="alinks"><a class="alink alink--ink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a></p>
+  </div>
+</section>
+
+{% set jr = [("a-jr-talk", np.steps[1]), ("a-jr-exam", np.steps[2]), ("a-jr-plan", np.steps[3])] %}
+<section class="vjourney" aria-label="Your first visit">
+  <ul class="vjourney__list">
+    {% for img, st in jr %}
+    <li class="vjourney__tile" data-reveal>
+      <div class="vjourney__img">{{ picture(img, "(min-width: 768px) 34vw, 100vw") }}</div>
+      <div class="vjourney__text"><h3 class="ah3">{{ st.h }}</h3><p>{{ st.p }}</p></div>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
 {# Introducing Dr. Nikhil (owner, Dec 2026): an editorial split. Left, on the site grid: heading, name, credentials,
@@ -76,6 +102,9 @@
   </div>
 </section>
 
+{# Google reviews (word for word, content/google-reviews.json) #}
+{% include "_reviews.html" %}
+
 {# Common dental problems: greyscale 3x2 grid, centred heading, subhead and a "see all" link #}
 <section class="agrid" aria-labelledby="probs-h">
   <div class="awrap">
@@ -97,9 +126,6 @@
     </ul>
   </div>
 </section>
-
-{# Google reviews (word for word, content/google-reviews.json) #}
-{% include "_reviews.html" %}
 
 {# Map / location band #}
 {% include "_location.html" %}

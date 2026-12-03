@@ -120,7 +120,7 @@ related: [full-mouth-rehabilitation, dentures, missing-teeth]
 # only names the images (stock, never patients or cases).
 template: treatment-editorial.html
 editorial:
-  hero: a-imp-hero
+  hero: v6-hero-implants
   band: a-imp-band
   related:
     - {slug: full-mouth-rehabilitation, image: a-rel-full-mouth-rehabilitation}

@@ -10,22 +10,29 @@
 {% block main %}
 {% call ed_hero(x.hero, x.h1, x.intro) %}<a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a> <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone }}</a>{% endcall %}
 <div class="ecrumbs">{{ crumbs(page.crumbs) }}</div>
-<section class="aintro" aria-labelledby="intro-h">
-  <div class="awrap aintro__grid aintro__grid--solo">
+{% set last = x.statement[-1] | trim %}{% set sents = last.split(". ") %}{% set pq = sents[-1] if sents | length > 1 and "[[" not in sents[-1] else "" %}
+<section class="aintro vtwo" aria-labelledby="intro-h">
+  <div class="awrap vtwo__grid">
     <div data-reveal>
       <h2 id="intro-h" class="ah2">{{ x.statement_h2 }}</h2>
       {% for p in x.statement %}<p>{{ p }}</p>{% endfor %}
     </div>
+    {% if pq %}<blockquote class="vquote" aria-hidden="true" data-reveal><p>{{ pq }}</p></blockquote>{% endif %}
   </div>
 </section>
-<section class="eghere earea" aria-labelledby="route-h">
+{# v6: the walking route on a near-black band #}
+<section class="vdark vdark--plain earea" aria-labelledby="route-h">
+  <div class="awrap vdark__in" data-reveal>
+    <h2 id="route-h" class="ah2">{{ x.route.heading }}</h2>
+    <dl class="edl vdl">
+      {% for it in x.route["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p | tbc }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+</section>
+<section class="eghere earea" aria-labelledby="visit-h">
   <div class="awrap eghere__grid">
     <div>
-      <h2 id="route-h" class="ah2" data-reveal>{{ x.route.heading }}</h2>
-      <dl class="edl" data-reveal>
-        {% for it in x.route["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p | tbc }}</dd></div>{% endfor %}
-      </dl>
-      <h2 class="ah2" data-reveal>{{ x.visit.heading }}</h2>
+      <h2 id="visit-h" class="ah2" data-reveal>{{ x.visit.heading }}</h2>
       <dl class="edl" data-reveal>
         <div><dt>Address</dt><dd>{{ site.name }}, {{ site.address.line1 }}, {{ site.address.line2 }} ({{ site.address.road }}), opposite {{ site.address.landmark.removeprefix("Opposite ") }}, Mumbai {{ site.address.postcode }}</dd></div>
         <div><dt>Hours</dt><dd>{{ hours_short() }}. Closed on Sunday.</dd></div>
@@ -33,11 +40,11 @@
         <div><dt>Parking</dt><dd>Parking is available for patients.</dd></div>
         <div><dt>Access</dt><dd>The clinic is on the first floor, with a lift, and is wheelchair accessible.</dd></div>
       </dl>
+      <h2 class="ah2" data-reveal>{{ x.team.heading }}</h2>
+      {% for p in x.team.text %}<p data-reveal>{{ p }}</p>{% endfor %}
     </div>
     <div>
       <figure class="eghere__door" data-reveal>{{ picture("visit-door", "(min-width: 992px) 40vw, 100vw") }}<figcaption>Our door at 107, Doctor House</figcaption></figure>
-      <h2 class="ah2" data-reveal>{{ x.team.heading }}</h2>
-      {% for p in x.team.text %}<p data-reveal>{{ p }}</p>{% endfor %}
     </div>
   </div>
 </section>

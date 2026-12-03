@@ -24,17 +24,32 @@
   </div>
 </section>
 
-<section class="aintro" aria-labelledby="intro-h">
+{# v6 (Dec 2026): ivory two columns. Left: the statement (h2 + paragraph). Right: the paragraph's own closing sentence
+   set large in italic as a pull-quote (a visual repeat, so aria-hidden; no attribution, it is not a quote from a person). #}
+{% set sp = t.statement_p | trim %}{% set sents = sp.split(". ") %}{% set pq = sents[-1] if sents | length > 1 and "[[" not in sents[-1] else "" %}
+<section class="aintro vtwo" aria-labelledby="intro-h">
   {% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
-  <div class="awrap aintro__grid aintro__grid--solo">
+  <div class="awrap vtwo__grid">
     <div data-reveal>
       <h2 id="intro-h" class="ah2">{{ t.statement_h2 }}</h2>
       <p>{{ t.statement_p | tbc }}</p>
     </div>
+    {% if pq %}<blockquote class="vquote" aria-hidden="true" data-reveal><p>{{ pq }}</p></blockquote>{% endif %}
   </div>
 </section>
 
-{% if a.get("band") %}<div class="aphoto">{{ picture(a.band, "100vw", mobile=a.band ~ "-m", alt="") }}</div>{% endif %}
+{# v6: the page's "benefits" section, word for word, as a dark photographic band (white h2 + its bullets) #}
+{% set bl = t.sections | selectattr("label", "equalto", "benefits") | list %}{% set bsec = bl[0] if bl and t.get("layout") != "article" else none %}
+{% set bimg = a.get("band") or ("v6-band-" ~ t.slug) %}
+{% if bsec %}
+<section class="vdark" aria-labelledby="ben-h">
+  <div class="vdark__img">{{ picture(bimg, "100vw", mobile=bimg ~ "-m", alt="") }}</div>
+  <div class="awrap vdark__in" data-reveal>
+    <h2 id="ben-h" class="ah2">{{ bsec.heading }}</h2>
+    <div class="vdark__body">{{ bsec.body | tbc }}</div>
+  </div>
+</section>
+{% elif a.get("band") %}<div class="aphoto">{{ picture(a.band, "100vw", mobile=a.band ~ "-m", alt="") }}</div>{% endif %}
 
 <section class="tbody2">
   <div class="awrap tbody2__grid">
@@ -47,7 +62,7 @@
       </div>
       {% endif %}
       <div class="afaq__list" data-reveal>
-        {% for s in t.sections if t.get("layout") != "article" or s.get("faqs") %}
+        {% for s in t.sections if (t.get("layout") != "article" or s.get("faqs")) and s is not sameas bsec %}
         <details class="afaq__item"{% if loop.first %} open{% endif %}>
           <summary><h3 class="afaq__q">{{ s.heading }}</h3><span class="afaq__ico" aria-hidden="true"></span></summary>
           <div class="afaq__a">

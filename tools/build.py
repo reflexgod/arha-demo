@@ -344,7 +344,7 @@ def static_pages():
         {"path": "/", "template": "home.html", "title": "Dentist on Peddar Road, South Mumbai | Arha Dental Care",
          "description": "Arha Dental Care, 107 Doctor House, Peddar Road: implants, crowns, root canal, children's dentistry. Founded and led by prosthodontist Dr. Nikhil V. Jain.",
          "crumbs": None, "schema": [org_node(), website_node(), *person_nodes()], "og_image": "/static/img/home-360-918.jpg",
-         "home": load("home.yaml")},
+         "home": load("home.yaml"), "fp": load("for-patients.yaml")},
         {"path": "/the-practice/", "template": "practice.html", "title": "About Arha Dental Care | Our Story and Team",
          "description": "Arha Dental Care is Dr. Nikhil V. Jain's practice at 107 Doctor House, Peddar Road, Mumbai, founded and led by the prosthodontist and ITI Scholar (London).",
          "crumbs": [("Home", "/"), ("The practice", "/the-practice/")], "og_image": "/static/img/practice-hero-800.jpg", "fp": load("for-patients.yaml"),
