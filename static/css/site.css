@@ -5075,3 +5075,5 @@ a.atile:hover .atile__img img, a.atile:focus-visible .atile__img img, li:focus-w
   .epost:hover .epost__img img, .epost:focus-within .epost__img img, a.atile:hover .atile__img img, a.atile:focus-visible .atile__img img,
   .ework__a:hover .ework__img img, .ework__a:focus-visible .ework__img img, .csmore a:hover .csmore__media img, .csmore a:focus-visible .csmore__media img { transform: none !important; }
 }
+@media (min-width: 1200px) and (max-width: 1439px) { .ahdr.vh .ahdr__in { row-gap: 0 !important; align-content: start; } }
+@media (min-width: 1200px) and (max-width: 1439px) { .ahdr.vh .vmenu { justify-self: stretch; width: auto !important; max-width: none; } }
