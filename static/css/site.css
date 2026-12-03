@@ -2749,3 +2749,62 @@ html:not(.js) .rspot__nav { display: none; }
 .page-intl2 .planner__nav:not(:has(.pbtn:not([hidden]))) { display: none; }
 .page-intl2 .presult__time { margin-top: 8px; font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { .page-intl2 .pstep.is-leaving { transition: none; } }
+
+/* ================================================================ v7 (Dec 2026): the Chess House chrome restored
+   ec38284's navy header (wordmark + bronze seal), the light blush menu row and its ink dropdowns, carrying the later
+   content (top bar with call back, live open/closed line, six grouped menu items). Everything below overrides the
+   owner's-change-list layer above, so the earlier wordmark-only header and near-black menu never show. */
+.logo { width: var(--logo-w); transform: none; }
+.logo__word { width: 77.7%; }
+.logo__seal { width: 24.2%; margin-left: -1.9%; }
+.ftr__logo { width: var(--logo-w); }
+@media (max-width: 991px) { .logo { transform: none; } }
+
+/* top bar: links left, live status right (shown at every width; phones get the short form) */
+.ubar__status { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.ubar__status small { font: inherit; opacity: .82; }
+@media (max-width: 1279px) { .ubar__status { display: inline-flex; } }
+@media (max-width: 991px) {
+  .ubar__in { justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; }
+  .ubar__links { justify-content: flex-start; }
+}
+@media (max-width: 767px) {
+  .ubar__in { justify-content: center; min-height: 0; padding-top: 6px; padding-bottom: 8px; }
+  .ubar__status { width: 100%; justify-content: center; font-size: .9rem; letter-spacing: 1.1px; }
+}
+
+/* header links row (address, email, emergencies) above the two buttons, as on ec38284 */
+.hdr__right { gap: 28px; }
+.hdr__links { margin: 0; }
+.hdr__links li { margin: 0; }
+@media (max-width: 1199px) { .hdr__links { gap: 22px; } }
+
+/* light menu row (blush, ink type, sea hover) with the grouped dropdowns in ink */
+.navstrip.mnav { background: var(--blush); border-top: 0; border-bottom: 2px solid var(--sand); }
+.navstrip > .mnav__list { gap: 0 clamp(22px, 2.6vw, 48px); padding: 0 var(--pad); }
+.mnav__top { min-height: calc(var(--nav-h) - 2px); color: var(--ink); font: 500 var(--nav)/var(--body-lh) var(--sans); letter-spacing: 0; text-transform: none; }
+.mnav__top::after { bottom: calc(50% - .95em); background: var(--gold); }
+.mnav__top:hover, .mnav__top:focus-visible, .mnav__item.is-open > .mnav__top { color: var(--sea-dark); }
+.mnav__top[aria-current="page"], .mnav__top.is-current { color: var(--sea-dark); }
+.mnav__top:focus-visible { outline-color: var(--gold); }
+.mnav__chev { color: var(--gold); }
+.mnav__panel { background: var(--ink); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); padding: 18px 0; box-shadow: 0 18px 40px rgba(15, 27, 39, .22); }
+.mnav__link { color: #FDFDFD; font: 400 1rem/1.3 var(--sans); padding: 10px 28px; }
+.mnav__link:hover, .mnav__link:focus-visible { color: var(--gold-light); }
+@media (max-width: 1199px) { .mnav__top { font-size: .95rem; } }
+/* Chess House proportions (links row above the buttons, seal lockup at full size), a little shorter than ec38284 so a
+   1280x640 laptop still shows the page (the owner's 1 Dec note): 40 + 128 + 52 at 992-1439. */
+@media (min-width: 992px) {
+  :root { --ubar-h: 40px; --hdr-h: 128px; --logo-w: 250px; --nav-h: 54px; }
+  .hdr .logo { width: var(--logo-w); transform: none; }
+  .hdr__right { flex-direction: column; align-items: flex-end; gap: 18px; }
+  .hdr__btns { gap: 16px; }
+  .hdr__btns .btn { padding: 12px 24px; }
+  .navstrip.mnav, .navstrip.mnav > .mnav__list { min-height: var(--nav-h); }
+  .navstrip.mnav .mnav__top { min-height: var(--nav-h); }
+}
+@media (min-width: 1440px) { :root { --ubar-h: 46px; --hdr-h: 150px; --logo-w: 290px; --nav-h: 60px; } .hdr__right { gap: 22px; } .hdr__btns .btn { padding: 14px 28px; } }
+@media (min-width: 1920px) { :root { --ubar-h: 56px; --hdr-h: 176px; --logo-w: 340px; --nav-h: 72px; } }
+@media (min-width: 992px) and (max-width: 1199px) { :root { --logo-w: 210px; } .hdr__links { gap: 16px; } .hdr__links a { font-size: .8rem; } .hdr__btns .btn { padding: 10px 16px; } }
+@media (max-width: 991px) { :root { --hdr-h: 84px; } .hdr .logo { width: 172px; } .ubar__status small { display: inline; } }
+@media (max-width: 359px) { .hdr .logo { width: 150px; } }

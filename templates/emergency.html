@@ -10,7 +10,7 @@
     <p class="ehero__sub">{{ t.answer | tbc }}</p>
     <div class="btns">
       <a class="btn btn--sand" href="{{ tel(site.phone) }}">Call {{ site.phone_display }} {{ icon("arrow") }}</a>
-      <a class="btn btn--light" href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a>
+      <a class="btn btn--light" href="{{ wa_here() }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a>
     </div>
   </div>
 </section>

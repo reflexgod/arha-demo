@@ -107,15 +107,15 @@
     return { dow: DAYS.indexOf(parts.weekday), day: parts.day, month: parts.month, h: +parts.hour, m: +parts.minute, wd: parts.weekday };
   }
   function toMin(t) { var x = t.split(":"); return +x[0] * 60 + +x[1]; }
-  function fmt(t) { var x = t.split(":"), h = +x[0], m = +x[1]; return (h % 12 || 12) + (m ? ":" + (m < 10 ? "0" : "") + m : "") + (h < 12 ? " am" : " pm"); }
+  function fmt(t) { var x = t.split(":"), h = +x[0], m = +x[1]; return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " AM" : " PM"); }
   function status(n) {
     var hours = cfg.hours || [], mins = n.h * 60 + n.m, today = hours[n.dow];
-    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, text: "Open now", sub: "until " + fmt(today[1]) };
+    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, text: "Open now", sub: "closes " + fmt(today[1]) };
     for (var i = 0; i < 8; i++) {
       var d = (n.dow + i) % 7, h = hours[d];
       if (!h) continue;
       if (i === 0 && mins >= toMin(h[0])) continue;
-      return { open: false, text: "Closed", sub: "opens " + (i === 0 ? "" : i === 1 ? "tomorrow " : LONG[d] + " ") + fmt(h[0]) };
+      return { open: false, text: "Closed", sub: "opens " + (i === 0 ? "today " : i === 1 ? "tomorrow " : LONG[d] + " ") + fmt(h[0]) };
     }
     return { open: false, text: "Closed", sub: "" };
   }
@@ -124,7 +124,8 @@
     if (!st) return;
     var s = status(clinicNow());
     st.classList.toggle("is-closed", !s.open);
-    $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " <small>· " + s.sub + "</small>" : "");
+    $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " · <small>" + s.sub + "</small>" : "");
+    $$("[data-status-copy]").forEach(function (el) { el.textContent = s.text + (s.sub ? " · " + s.sub : ""); el.classList.toggle("is-closed", !s.open); });
   }
   tick(); setInterval(tick, 30000);
 

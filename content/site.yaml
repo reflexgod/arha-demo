@@ -100,6 +100,7 @@ google_reviews_url: "https://share.google/PzhwgJ9QJMErZnk9R"
 # the featured reviews shown large, one at a time, in a calm carousel above the cards (names exactly as in
 # google-reviews.json, in this order; the quote shown is each review's own `pull` excerpt, word for word). [] = none
 reviews_spotlight: ["Varsha Jain", "Shefali Mehta", "Suchita Kothari", "Rajnikant Shah", "Prerit Jain"]
+show_our_work: false                        # v7: before/after pages OFF until the clinic confirms written patient consent (notes/TO-CONFIRM.md)
 show_reviews: true                          # ON 13 Nov 2026 (Viraaj approved): homepage reviews band from content/google-reviews.json
 established: ""                             # TBC: year Arha opened. Empty = no year shown.
 

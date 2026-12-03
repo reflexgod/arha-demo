@@ -47,7 +47,7 @@
     </div>
     <div class="postcta__btns">
       <a class="btn btn--sand" href="{{ book_href(post.related[0] if post.get('related') else '') }}" data-event="booking_click">Book an appointment {{ icon("arrow") }}</a>
-      <a class="btn btn--light" href="{{ wa(site.whatsapp) }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us {{ icon("arrow") }}</a>
+      <a class="btn btn--light" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us {{ icon("arrow") }}</a>
       <a class="btn btn--light" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone_display }} {{ icon("arrow") }}</a>
     </div>
   </div>

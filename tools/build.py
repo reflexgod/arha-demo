@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import yaml
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -188,6 +188,35 @@ def tel(n):
 def wa(n, text=None):
     digits = re.sub(r"\D", "", n)
     return f"https://wa.me/{digits}" + (f"?text={quote(text)}" if text else "")
+
+
+WA_TOPICS = {  # smart WhatsApp (v7): what each page's "WhatsApp us" pre-fills
+    "/": "Hi, I'd like to book an appointment at Arha Dental Care.",
+    "/international-patients/": "Hi, I'm planning dental treatment in Mumbai from abroad and would like to know more.",
+    "/childrens-dentistry/": "Hi, I'd like to book my child's dental visit at Arha Dental Care.",
+    "/technology-and-innovation/": "Hi, I'd like to know more about the technology at Arha Dental Care.",
+    "/getting-here/": "Hi, I'd like directions to Arha Dental Care, Doctor House, Peddar Road.",
+    "/emergency-dentist-south-mumbai/": "Hi, I have a dental emergency and would like to be seen at Arha Dental Care.",
+    "/first-visit/": "Hi, I'd like to book my first visit at Arha Dental Care.",
+    "/contact/": "Hi, I'd like to book an appointment at Arha Dental Care.",
+}
+
+
+def wa_text_for(p):
+    """Pre-filled WhatsApp message for a page: its own topic, a treatment, a doctor, else the clinic default."""
+    if p.get("wa_text"):
+        return p["wa_text"]
+    if p["path"] in WA_TOPICS:
+        return WA_TOPICS[p["path"]]
+    if "t" in p:
+        return f"Hi, I'd like to know about {strip_tbc(p['t']['nav_label']).lower()} at Arha Dental Care."
+    if "doc" in p:
+        return f"Hi, I'd like to book an appointment with {p['doc']['name']}."
+    if "post" in p:
+        return f"Hi, I've read your article \"{strip_tbc(p['post']['title'])}\" and have a question."
+    if p["path"].startswith("/dentist-"):
+        return "Hi, I'd like to book an appointment at Arha Dental Care on Peddar Road."
+    return SITE["whatsapp_text"]
 
 
 def fmt_time(t):
@@ -456,6 +485,11 @@ def owner_pages():
                  "face": {}, "closeups": [{"label": "Front teeth"}, {"label": "Left side"}, {"label": "Right side"}]} for n in range(1, 5)]
     for c in real:
         c["path"] = f"/our-work/{c['slug']}/"
+    # v7 (Dec 2026): "Our work" (before/after) stays OFF until the clinic confirms patient consent in writing:
+    # site.yaml show_our_work: false = no /our-work/ pages at all (menu item and home tab hidden too).
+    # ARHA_CASES_DEMO=1 builds it locally for review.
+    if not (SITE.get("show_our_work") or os.environ.get("ARHA_CASES_DEMO") == "1"):
+        return pages
     pages.append({"path": "/our-work/", "template": "our_work.html", "title": cases["title"], "description": cases["description"],
                   "crumbs": [("Home", "/"), ("Our work", "/our-work/")], "x": cases, "cases": real,
                   "og_image": "/static/img/practice-hero-800.jpg", "schema_fn": basic})
@@ -670,6 +704,12 @@ def main():
     env.globals["has_image"] = lambda name: name in MEDIA["images"]
     env.globals["pano"] = lambda name: (MEDIA.get("panos") or {}).get(name)
     env.globals["hours_short"] = hours_short
+
+    @pass_context
+    def wa_here(ctx, text=None):
+        """Smart WhatsApp link: pre-fills the current page's own message (wa_text_for) unless a text is given."""
+        return wa(SITE["whatsapp"], text or wa_text_for(ctx.get("page") or {"path": "/"}))
+    env.globals["wa_here"] = wa_here
 
     blog = blog_pages()
     pages = (static_pages() + treatment_pages() + more_pages() + blog

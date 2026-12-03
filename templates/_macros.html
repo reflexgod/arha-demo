@@ -13,9 +13,10 @@
 {% macro book_href(treatment="", reason="") %}/contact/{% if treatment or reason %}?{% endif %}{% if treatment %}treatment={{ treatment }}{% endif %}{% if treatment and reason %}&amp;{% endif %}{% if reason %}reason={{ reason }}{% endif %}#book{% endmacro %}
 
 {% macro logo(cls="logo", href="/") %}
-{# Wordmark only (owner's change list, Dec 2026: no seal). Left-aligned lockup from tools/logo.py --header-only. #}
+{# Chess House lockup (v7): the ARHA wordmark with the bronze address seal touching the final A, inline on the navy band. #}
 <a class="{{ cls }}" href="{{ href }}">
-  <img class="logo__word" src="/static/brand/logo-header-light.svg" width="1791" height="586" alt="{{ site.name }}">
+  <img class="logo__word" src="/static/brand/logo-wordmark-light.svg" width="1791" height="586" alt="{{ site.name }}">
+  <img class="logo__seal" src="/static/brand/logo-seal-bronze.svg" width="200" height="200" alt="">
 </a>
 {% endmacro %}
 

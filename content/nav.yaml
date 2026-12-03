@@ -56,7 +56,7 @@ main:
       - {href: "/childrens-dentistry/", label: "Pediatric dentistry"}
       - {href: "/understanding-your-treatment/", label: "Understanding your treatment"}
   - {href: "/technology-and-innovation/", label: "Technology & innovation"}
-  - {href: "/our-work/", label: "Our work", match: ["/our-work/"]}
+  - {href: "/our-work/", label: "Our work", match: ["/our-work/"], hidden: true}   # v7: off until written patient consent (site.yaml show_our_work)
   - {href: "/international-patients/", label: "Dental tourism"}
   - {href: "/getting-here/", label: "Getting here & parking"}
 

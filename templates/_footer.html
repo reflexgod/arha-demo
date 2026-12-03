@@ -6,7 +6,7 @@
       <ul class="ftr__contact">
         <li><a href="{{ tel(site.phone) }}">{{ icon("phone") }}{{ site.phone_display }}</a></li>
         <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}{{ site.email }}</a>{% else %}<a href="/contact/#enquiry">{{ icon("mail") }}Send us an enquiry</a>{% endif %}</li>
-        <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">{{ icon("wa") }}WhatsApp us</a></li>
+        <li><a href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}WhatsApp us</a></li>
         <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ address_full() }}</a></li>
         {% if site.instagram %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener">{{ icon("insta") }}Instagram</a></li>
         {% else %}<!-- TODO owner: Instagram profile URL in content/site.yaml (instagram). Hidden on public pages until then. --><li class="tbc-only">{{ "[[TBC: Instagram handle]]" | tbc }}</li>{% endif %}
