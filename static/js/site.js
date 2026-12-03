@@ -682,6 +682,18 @@
     }
   }
 
+  /* ---------------------------------------------------------- v7: treatment-room hotspots (tap, hover or the list) */
+  $$("[data-hotspots]").forEach(function (box) {
+    var pick = function (id) {
+      $$(".hspot__pt", box).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-hs") === id ? "true" : "false"); });
+      $$(".hspot__item", box).forEach(function (li) { li.classList.toggle("is-on", li.id === "hs-" + id); });
+    };
+    $$("[data-hs]", box).forEach(function (b) {
+      b.addEventListener("click", function () { pick(b.getAttribute("data-hs")); });
+      if (b.classList.contains("hspot__pt")) b.addEventListener("mouseenter", function () { pick(b.getAttribute("data-hs")); });
+    });
+  });
+
   /* ---------------------------------------------------------- accordions opened by a link to them (#id) */
   var openHash = function () {
     var id = location.hash.slice(1), d = id && document.getElementById(id);

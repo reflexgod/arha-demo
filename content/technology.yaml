@@ -85,3 +85,16 @@ find:
   heading: "Find us on Peddar Road"
   text: "Arha Dental Care is at 107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital, a short drive from Kemps Corner, Breach Candy and Malabar Hill."
   link: {label: "Getting here & parking", href: "/getting-here/"}
+
+# v7 (Step 3B): one real treatment-room photo with tap/hover points on equipment that is confirmed above and visible in
+# the photo. x/y = percent of the photo (tx-feature, 4:3). Nothing here that the clinic has not confirmed.
+hotspots:
+  heading: "Inside a treatment room"
+  intro: "Tap or hover over a point to see what it is and why it matters to you."
+  image: tx-feature
+  points:
+    - {id: chair, x: 72, y: 55, h: "An adjustable chair", p: "The chair moves to suit you and the treatment, which makes longer appointments easier."}
+    - {id: unit, x: 62, y: 31, h: "Everything within reach", p: "Each chair has its own unit with the instruments for your treatment laid out beside it."}
+    - {id: light, x: 68, y: 6, h: "Good light", p: "A treatment light above the chair, so your dentist sees each tooth clearly."}
+    - {id: screen, x: 40, y: 26, h: "Your images on screen", p: "Images of your teeth are shown in the room, so each step can be explained as it happens."}
+    - {id: window, x: 88, y: 17, h: "Daylight and space", p: "Rooms with windows and room to move, so longer appointments feel less closed in."}

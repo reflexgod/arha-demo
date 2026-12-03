@@ -77,6 +77,22 @@
   </div>
 </section>
 
+{% set hs = x.hotspots %}
+<section class="hspot" aria-labelledby="hspot-h">
+  <div class="wrap">
+    <div class="hspot__head" data-reveal><h2 id="hspot-h">{{ hs.heading }}</h2><p>{{ hs.intro }}</p></div>
+    <div class="hspot__grid" data-hotspots data-reveal>
+      <div class="hspot__fig">
+        {{ picture(hs.image, "(min-width: 992px) 62vw, 100vw") }}
+        {% for p in hs.points %}<button class="hspot__pt" type="button" style="left: {{ p.x }}%; top: {{ p.y }}%" data-hs="{{ p.id }}" aria-controls="hs-{{ p.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="sr-only">{{ p.h }}</span></button>{% endfor %}
+      </div>
+      <ul class="hspot__list" aria-live="polite">
+        {% for p in hs.points %}<li id="hs-{{ p.id }}" class="hspot__item{{ ' is-on' if loop.first }}"><button type="button" data-hs="{{ p.id }}"><strong>{{ p.h }}</strong><span>{{ p.p }}</span></button></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
 {{ group(x.groups.diagnosis, "diagnosis") }}
 
 <section class="t2touch" id="touch" aria-labelledby="touch-h">
