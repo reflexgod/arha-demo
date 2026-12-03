@@ -47,6 +47,27 @@
   </div>
 </section>
 
+{% if d.id == site.doctors[0].id %}
+{# Founder intro film (Step 3B), 60-90 s. Shows once content/media.yaml videos has "founder-intro"; until it is
+   filmed the slot is visible only in review mode (?review=1), so the public page has no empty placeholder. #}
+{% if has_video("founder-intro") %}
+<section class="dvideo" aria-labelledby="dvideo-h">
+  <div class="wrap dvideo__grid">
+    <div data-reveal><h2 id="dvideo-h">Meet {{ d.name }}</h2><p>A short introduction, filmed at the clinic.</p></div>
+    <div data-reveal>{{ embed("founder-intro", "Meet " ~ d.name, "(min-width: 992px) 50vw, 100vw") }}</div>
+  </div>
+</section>
+{% else %}
+<!-- TODO owner: founder intro film, 60-90 s (content/media.yaml videos: founder-intro). -->
+<section class="dvideo tbc-block" aria-label="Founder video (review only)">
+  <div class="wrap dvideo__grid">
+    <div><h2>Meet {{ d.name }}</h2><p>{{ "[[TBC: a 60-90 second introduction film of Dr. Nikhil, landscape, filmed at the clinic]]" | tbc }}</p></div>
+    <div class="dvideo__poster">{{ picture("tx-consult", "(min-width: 992px) 50vw, 100vw") }}<span class="dvideo__play" aria-hidden="true"></span></div>
+  </div>
+</section>
+{% endif %}
+{% endif %}
+
 {% if d.treatments %}
 <section class="relt relt--stone" aria-labelledby="treat-h">
   <div class="wrap">

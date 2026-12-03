@@ -1,7 +1,54 @@
 # To confirm with the clinic
 
 Everything on the site that is a placeholder, a sample or an unconfirmed fact. Tick items off as the clinic answers. Updated 3 Nov 2026, after v4-polish was merged into v4 and v4 was pushed.
-Contact details and hours are changed in one place: `SITE` in `tools/pages.py`, then run `tools/pages.py` and `tools/cases_markup.py`.
+Contact details and hours are changed in one place: `content/site.yaml`, then rebuild with `tools/build.py` (v4 used `tools/pages.py`).
+
+## v7 (3 Dec 2026, branch `v7`, preview only): waiting on the clinic
+
+Everything below is hidden on the public preview. Open any page with `?review=1` to see the yellow tags. Contact
+details and hours live in `content/site.yaml`; rebuild with `tools/build.py`.
+
+**Photos and film**
+- [ ] **Portrait of Dr. Nikhil V. Jain**: slots `doctor-dr-nikhil-jain-card` (4:3.1, team cards) and
+  `doctor-dr-nikhil-jain-portrait` (profile hero). Until then the clinic sign stands in.
+- [ ] **Portrait of Dr. Vasant P. Jain** (his father): slots `doctor-dr-vasant-jain-card` and `doctor-dr-vasant-jain-portrait`.
+- [ ] **Both doctors at work** for the home "The doctors" section: slots `doctor-dr-nikhil-jain-work` and
+  `doctor-dr-vasant-jain-work` (4:3, landscape). Until then a real treatment room / the reception stands in.
+- [ ] **Founder intro film**, 60-90 s, landscape, filmed at the clinic (media.yaml `videos: founder-intro`). The slot on
+  /doctors/dr-nikhil-v-jain/ shows only in review mode until the film exists.
+- [ ] **360° photo of the clinic** (media.yaml `panos: clinic-360`). Until then the home tour shows the real walk-through film.
+- [ ] **Parking photo** (slot `parking-photo`) for /getting-here/.
+- [ ] **Reception / waiting photos** are used on /first-visit/ (real); send a better reception photo if there is one.
+
+**Facts and offers**
+- [ ] **Both consult offers are current**: "Book a free Invisalign consult" and "Book a complimentary consult" (home CTAs,
+  right-side floating tabs, phone Book sheet).
+- [ ] **Left-side floating WhatsApp + call icons** (desktop): the Word file lists them; the clinic to confirm it wants both.
+- [ ] **Comfort extras** for "For a comfortable visit, we offer": headphones, refreshments, sedation etc., only what is true.
+- [ ] **Dental affiliations & positions**: memberships, hospital/teaching posts, logos, with proof. Only the confirmed
+  credentials (ITI Scholar London, M.D.S., B.D.S., founder) show now.
+- [ ] **Instagram handle** (`content/site.yaml instagram`) and, optionally, 6 posts. The home section stays off until then.
+- [ ] **Equipment**: the technology hotspots and pages show only what Arha's photos and notes confirm (panoramic X-ray,
+  images on screen, chairs and units, treatment light, steriliser, handpiece cleaner, distiller). Two Google reviews
+  mention an iTero scan and an in-house CT scan: confirm before either appears.
+- [ ] **Visits and time per treatment**: the treatment journey and the implant/bridge/denture comparison hold the number of
+  visits as TBC ("set out in your written plan" publicly). Draft lines are in `content/compare.yaml`.
+- [ ] **Consultation fee and first-visit length** (/first-visit/).
+- [ ] **Prices**: none published. The dental tourism currency switcher (INR/GBP/USD/AED) was not built because there is no
+  confirmed price to convert; it is a small addition once the clinic confirms from-prices.
+- [ ] **EMI**: not mentioned anywhere. UPI, debit and credit cards are shown: confirm.
+- [ ] **Hotels near the clinic** for international patients: OpenStreetMap's list near Peddar Road is incomplete (mostly
+  small lodges), so no hotel is named. Send the hotels the clinic is happy to mention.
+- [ ] **Where to park** and whether parking is paid.
+- [ ] **Home heading (H1)**: option 1 is live (see the owner's change list below for options 2 and 3).
+- [ ] **Our work (before & after)**: built but OFF (`content/site.yaml show_our_work: false`) until written patient consent.
+
+**Not done in v7 (time)**
+- [ ] Hindi toggle for home, treatments hub and contact: not built. Needs a native-speaker review of the Hindi copy anyway.
+
+**Checked, nothing needed from the clinic**
+- Driving directions on /getting-here/ (Kemps Corner, Breach Candy, Marine Drive, airport) were checked against
+  OpenStreetMap routes on 3 Dec 2026. Distances only; no drive times, because they depend on traffic.
 
 ## Fidelity pass (1 Dec 2026, branch `v5`, committed locally, NOT pushed)
 - [ ] **Doctor portraits**: real photos of Dr. Nikhil V. Jain and Dr. Vasant P. Jain. Until then the cards show the clinic
