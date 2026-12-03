@@ -229,6 +229,22 @@ def address_full():
     return f"{a['line1']}, {a['line2']}{road}{near}, {a['locality']} {a['postcode']}"
 
 
+def steps_of(body):
+    """v6 process band: split a section body made of an optional intro, one <ol> of steps that each start with a
+    <strong>Title.</strong>, and an optional closing paragraph. Returns None when the body has no such list, so the
+    section stays in the accordion. Words are never changed; the title's closing full stop moves out of the label."""
+    m = re.search(r"<ol>(.*?)</ol>", body or "", flags=re.S)
+    if not m:
+        return None
+    items = []
+    for li in re.findall(r"<li>(.*?)</li>", m.group(1), flags=re.S):
+        t = re.match(r"\s*<strong>(.*?)</strong>\s*(.*)", li, flags=re.S)
+        if not t:
+            return None
+        items.append({"title": re.sub(r"\s+", " ", t.group(1)).strip().rstrip("."), "text": re.sub(r"\s+", " ", t.group(2)).strip()})
+    return {"before": body[:m.start()].strip(), "items": items, "after": body[m.end():].strip()} if len(items) >= 2 else None
+
+
 def maps_dir():
     return "https://www.google.com/maps/dir/?api=1&destination=" + quote(SITE["maps_query"])
 
@@ -659,6 +675,7 @@ def main():
                        client_config=client_config, css_v=asset_version("css/site.css"), js_v=asset_version("js/site.js"), planner_v=asset_version("js/planner.js"),
                        year=TODAY.year, updated=TODAY.strftime("%-d %B %Y") if sys.platform != "win32" else TODAY.strftime("%#d %B %Y"))
     env.filters["tbc"] = tbc
+    env.filters["steps"] = steps_of
     env.filters["strip_tbc"] = strip_tbc
     env.filters["nicedate"] = lambda d: f"{d.day} {d.strftime('%B %Y')}"
 

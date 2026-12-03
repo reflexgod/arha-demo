@@ -41,15 +41,33 @@
 {# v6: the page's "benefits" section, word for word, as a dark photographic band (white h2 + its bullets) #}
 {% set bl = t.sections | selectattr("label", "equalto", "benefits") | list %}{% set bsec = bl[0] if bl and t.get("layout") != "article" else none %}
 {% set bimg = a.get("band") or ("v6-band-" ~ t.slug) %}
-{% if bsec %}
-<section class="vdark" aria-labelledby="ben-h">
-  <div class="vdark__img">{{ picture(bimg, "100vw", mobile=bimg ~ "-m", alt="") }}</div>
-  <div class="awrap vdark__in" data-reveal>
-    <h2 id="ben-h" class="ah2">{{ bsec.heading }}</h2>
-    <div class="vdark__body">{{ bsec.body | tbc }}</div>
+{# v6 process band (Dec 2026): the page's "process" section, word for word: white caps h2, its intro, then each step as
+   an accordion row (thin +/- icon, the step title in gold caps, the step text in muted ivory), its closing line; right, a
+   tall black-and-white photo of a real Arha treatment room. No numbers. Pages whose process has no step list keep it in
+   the accordion below. #}
+{% set pl = t.sections | selectattr("label", "equalto", "process") | list %}
+{% set psec = pl[0] if pl and t.get("layout") != "article" else none %}
+{% set pst = (psec.body | steps) if psec else none %}
+{% if pst %}
+<section class="vproc" aria-labelledby="proc-h">
+  <div class="vproc__grid">
+    <div class="vproc__text" data-reveal>
+      <h2 id="proc-h" class="ah2">{{ psec.heading }}</h2>
+      {% if pst.before %}<div class="vproc__intro">{{ pst.before | tbc }}</div>{% endif %}
+      <div class="vproc__list">
+        {% for it in pst["items"] %}
+        <details class="vproc__item"{% if loop.first %} open{% endif %}>
+          <summary><span class="vproc__t">{{ it.title }}</span><span class="vproc__ico" aria-hidden="true"></span></summary>
+          <p>{{ it.text | tbc }}</p>
+        </details>
+        {% endfor %}
+      </div>
+      {% if pst.after %}<div class="vproc__intro">{{ pst.after | tbc }}</div>{% endif %}
+    </div>
+    <div class="vproc__img" data-reveal>{{ picture("a-proc", "(min-width: 992px) 45vw, 100vw") }}</div>
   </div>
 </section>
-{% elif a.get("band") %}<div class="aphoto">{{ picture(a.band, "100vw", mobile=a.band ~ "-m", alt="") }}</div>{% endif %}
+{% endif %}
 
 <section class="tbody2">
   <div class="awrap tbody2__grid">
@@ -62,7 +80,7 @@
       </div>
       {% endif %}
       <div class="afaq__list" data-reveal>
-        {% for s in t.sections if (t.get("layout") != "article" or s.get("faqs")) and s is not sameas bsec %}
+        {% for s in t.sections if (t.get("layout") != "article" or s.get("faqs")) and s is not sameas bsec and not (pst and s is sameas psec) %}
         <details class="afaq__item"{% if loop.first %} open{% endif %}>
           <summary><h3 class="afaq__q">{{ s.heading }}</h3><span class="afaq__ico" aria-hidden="true"></span></summary>
           <div class="afaq__a">
@@ -111,6 +129,17 @@
     </aside>
   </div>
 </section>
+
+{% if bsec %}
+<section class="vdark" aria-labelledby="ben-h">
+  <div class="vdark__img">{{ picture(bimg, "100vw", mobile=bimg ~ "-m", alt="") }}</div>
+  <div class="awrap vdark__in" data-reveal>
+    <h2 id="ben-h" class="ah2">{{ bsec.heading }}</h2>
+    <div class="vdark__body">{{ bsec.body | tbc }}</div>
+  </div>
+</section>
+{% elif a.get("band") %}<div class="aphoto">{{ picture(a.band, "100vw", mobile=a.band ~ "-m", alt="") }}</div>{% endif %}
+
 
 {% include "_visit.html" %}
 {% endblock %}

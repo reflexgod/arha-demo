@@ -11,6 +11,18 @@
 {% call ed_hero("a-h-gh", x.h1, x.intro) %}{% endcall %}
 <div class="ecrumbs">{{ crumbs(page.crumbs) }}</div>
 {% include "_location.html" %}
+{# v6 (Dec 2026): the four area pages as a dark title band and a 2x2 grid of full-bleed photo tiles (licensed South Mumbai
+   photos, the same ones as each area page's hero), the name centred in white caps; each tile links to its page. #}
+{% set areas = [("/dentist-on-peddar-road/", "Peddar Road", "a-h-peddar"), ("/dentist-in-cumballa-hill/", "Cumballa Hill", "a-h-cumballa"),
+                ("/dentist-near-breach-candy/", "Breach Candy", "a-h-breach"), ("/dentist-near-kemps-corner/", "Kemps Corner", "a-h-kemps")] %}
+<section class="vareas" aria-labelledby="areas-h">
+  <div class="vareas__band"><div class="awrap"><h2 id="areas-h" class="ah2" data-reveal>Coming from nearby</h2></div></div>
+  <ul class="vareas__grid">
+    {% for href, name, img in areas %}
+    <li><a class="vareas__tile" href="{{ href }}"><span class="vareas__img">{{ picture(img, "(min-width: 768px) 50vw, 100vw", alt="") }}</span><span class="vareas__name">{{ name }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
 <section class="eghere" aria-labelledby="dir-h">
   <div class="awrap eghere__grid">
     <div>

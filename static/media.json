@@ -3279,6 +3279,20 @@
     4
    ],
    "src": "assets/img/arha-dental-care-operatory-chair-1080.jpg"
+  },
+  "a-proc": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, seen through its glass door",
+   "widths": [
+    480,
+    800,
+    1080
+   ],
+   "ratio": [
+    3,
+    4
+   ],
+   "src": "assets/img/arha-dental-care-operatory-glass-door-1080.jpg"
   }
  },
  "videos": {
