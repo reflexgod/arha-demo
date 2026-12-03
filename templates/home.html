@@ -16,9 +16,12 @@
       block as a large inset stage; 2) Introducing Dr. Nikhil; 3) the six problem tiles; 4) Google reviews; 5) location. #}
 {% macro fill(x) %}{{ x.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}{% endmacro %}
 <section class="vhome1" aria-labelledby="hero-h">
+  {# v6 round 5: the page's only H1 (the why heading, v5's words) sits bottom-left in the hero with Call us now / Book an
+     appointment, inside the first screen; the lead and the four points follow on ivory. #}
   <div class="ahero ahero--home vhome">
     <div class="ahero__img">{{ picture("a-home-hero", "(max-width: 599px) calc(100vw - 48px), 100vw", eager=True, mobile="a-home-hero-m") }}</div>
     <div class="ahero__text">
+      <h1 id="hero-h" class="ahero__h">{{ w.h1 }}</h1>
       <p class="alinks">
         <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>
         <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
@@ -26,33 +29,29 @@
     </div>
   </div>
   <div class="vwhyh">
-    <div class="awrap vintro__in" data-reveal>
-      <h1 id="hero-h" class="ah2 vwhyh__h">{{ w.h1 }}</h1>
-      <p>{{ w.lead }}</p>
+    <div class="awrap">
+      <p class="vwhyh__lead" data-reveal>{{ w.lead }}</p>
+      <ul class="vpill3">
+        {% for pt in w.points %}<li data-reveal><p>{{ fill(pt) }}</p></li>{% endfor %}
+      </ul>
     </div>
-    <ul class="awrap vpill3">
-      {% for pt in w.points %}<li data-reveal><p>{{ fill(pt) }}</p></li>{% endfor %}
-    </ul>
   </div>
-  {# the 360 block (v5's words): poster = a real reception photo (lazy, fixed ratio, so CLS 0). Pannellum (self-hosted,
-     MIT) and the panorama load only on "Start the 360° tour" (site.js, fires pano_open). Until Arha's own 360 photo is set
-     in media.yaml (panos: clinic-360 src) it shows v5's line and "See the clinic". #}
+  {# the 360 block (v5's words) as a full-bleed photo band: a real reception photo (lazy, fixed height, so CLS 0) with the
+     heading, line and link bottom-left over a soft scrim. Pannellum (self-hosted, MIT) and the panorama load only on
+     "Start the 360° tour" (site.js, fires pano_open) and then fill the band. Until Arha's own 360 photo is set in
+     media.yaml (panos: clinic-360 src) it shows v5's line and "See the clinic". #}
   <div class="v360 pano" id="clinic-360" data-pano{% if pv and pv.src %} data-pano-cfg='{{ {"files": pv.files, "title": pv.title, "hfov": pv.hfov, "yaw": pv.yaw} | tojson }}'{% endif %}>
-    <div class="awrap v360__head" data-reveal>
+    <div class="v360__poster">{{ picture("v6-360", "100vw", mobile="v6-360-m") }}</div>
+    <div class="pano__viewer" hidden></div>
+    <div class="awrap v360__text" data-reveal>
       <h2 class="ah2">Visit the clinic in 360°</h2>
       {% if pv and pv.src %}<p>Drag, swipe or use the arrow keys to look around.</p>
       {% else %}<!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->
       <p>Our 360° tour is on its way. Until then, take a look around in photos and a short walk-through film.</p>{% endif %}
-    </div>
-    <div class="awrap">
-      <div class="v360__stage">
-        <div class="v360__poster">{{ picture("v6-360", "(max-width: 599px) calc(100vw - 48px), calc(100vw - 160px)", mobile="v6-360-m") }}</div>
-        <div class="pano__viewer" hidden></div>
-        <p class="alinks v360__cta">
-          {% if pv and pv.src %}<button class="alink" type="button" data-pano-start>Start the 360° tour</button>
-          {% else %}<a class="alink" href="/gallery/">See the clinic</a>{% endif %}
-        </p>
-      </div>
+      <p class="alinks">
+        {% if pv and pv.src %}<button class="alink" type="button" data-pano-start>Start the 360° tour</button>
+        {% else %}<a class="alink" href="/gallery/">See the clinic</a>{% endif %}
+      </p>
     </div>
   </div>
 </section>

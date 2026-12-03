@@ -4873,3 +4873,104 @@ body.ed, body { padding-top: var(--a-hdr); }
 .vhome1 .ahero--home .ahero__text { z-index: 2; }
 .ahdr.vh .vmenu { max-width: none; width: 100%; margin: 0; }
 .v360__stage { background: #1A1A1A; }
+
+/* ==== v6 round 5 (3 Dec 2026, look only): one ivory header row, heroes inside the first screen, full-bleed 360 band,
+   hairline fact columns, soft gold on dark accordion titles ==== */
+/* header: the charcoal strip (v5's strip links, the address, the status) over ONE ivory row: logo left, the 6-item menu
+   centred, Book Appointment / WhatsApp us + menu button right. The strip still slides away on scroll. */
+:root { --v-top: 36px; --v-row: 90px; --v-menu: 0px; --a-hdr: calc(var(--v-top) + var(--v-row)); }
+@media (max-width: 599px) { :root { --v-top: 34px; --v-row: 64px; } }
+.ahdr.vh .ahdr__in { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 32px; height: var(--v-row) !important; padding: 0 40px; }
+.ahdr.vh .ahdr__logo { margin: 0 !important; grid-column: 1; }
+.ahdr.vh .vmenu { grid-column: 2; height: auto; border: 0; width: auto; min-width: 0; }
+.ahdr.vh .vmenu .mnav__list { height: auto; justify-content: center; gap: 30px; padding: 0; flex-wrap: nowrap; }
+.ahdr.vh .vmenu .mnav__top { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+.ahdr .vmenu .mnav__panel { top: calc(100% + (var(--v-row) - 44px) / 2); }
+.vh__end { grid-column: 3; display: flex; align-items: center; gap: 28px; }
+.ahdr.vh .vh__end .aburger { margin: 0 -10px 0 0; }
+.vtop__in { gap: 28px; }
+.vtop .vh__addr { margin-left: auto; color: #FAFAF4; font: 700 12px/1 var(--a-head); letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; }
+.vtop .vh__addr:hover { text-decoration: underline; text-underline-offset: 4px; }
+.vtop .vh__addr:focus-visible { outline: 1px solid #FAFAF4; outline-offset: 3px; }
+.vtop__mob { display: none !important; }
+@media (max-width: 1439px) { .ahdr.vh .vmenu .mnav__list { gap: 22px; } .ahdr.vh .vmenu .mnav__top { font-size: 13px !important; letter-spacing: 1px !important; } .ahdr.vh .vh__book { font-size: 14px; } .vh__end { gap: 22px; } .ahdr.vh .ahdr__in { column-gap: 24px; padding: 0 32px; } }
+@media (max-width: 1279px) { .ahdr.vh .vmenu .mnav__list { gap: 18px; } .ahdr.vh .vmenu .mnav__top { font-size: 12px !important; letter-spacing: .6px !important; } .ahdr.vh .vh__book { font-size: 13px; } .vh__end { gap: 18px; } .ahdr.vh .ahdr__in { column-gap: 20px; padding: 0 24px; } }
+@media (max-width: 1099px) { .ahdr.vh .vmenu { display: none !important; } }
+@media (max-width: 991px) { .vtop__status { display: none; } }
+@media (max-width: 767px) {
+  .ahdr.vh .ahdr__in { grid-template-columns: 44px minmax(0, 1fr) 44px; column-gap: 8px; padding: 0 16px; }
+  .ahdr.vh .ahdr__logo { grid-column: 2; justify-self: center; }
+  .vh__end { grid-column: 3; justify-self: end; }
+  .ahdr.vh .vh__end .vh__book { display: none; }
+  .vtop .vh__addr { display: none; }
+  .vtop__mob { display: flex !important; }
+  .vtop__in { justify-content: center; }
+}
+
+/* heroes: fill the first screen under the header (and above the cookie bar while it is open), title + links bottom-left */
+@media (min-width: 600px) {
+  body.ed .ahero, body.ed .ahero.ahero--home { display: block; padding: 0; height: calc(100svh - var(--a-hdr)); min-height: 440px; max-height: 1000px; }
+  html.ck body.ed .ahero, html.ck body.ed .ahero.ahero--home { height: calc(100svh - var(--a-hdr) - var(--ck-res, 0px)); min-height: 400px; }
+  body.ed .ahero .ahero__text, body.ed .ahero.ahero--home .ahero__text { position: absolute; left: var(--a-pad); right: auto; bottom: 56px; max-width: 760px; padding: 0; }
+  body.ed .ahero--short { height: clamp(400px, calc(100svh - var(--a-hdr)), 620px); }
+}
+@media (min-width: 600px) and (max-height: 700px) { body.ed .ahero .ahero__text { bottom: 36px; } body.ed .ahero .ahero__p { font-size: 17px; line-height: 1.4; } }
+@media (max-width: 599px) {
+  body.ed .ahero, body.ed .ahero.ahero--home { display: block; padding: 0; height: calc(100svh - var(--a-hdr) - 24px); min-height: 460px; max-height: 760px; }
+  html.ck body.ed .ahero, html.ck body.ed .ahero.ahero--home { height: calc(100svh - var(--a-hdr) - var(--ck-res, 0px) - 24px); min-height: 420px; }
+  body.ed .ahero .ahero__text, body.ed .ahero.ahero--home .ahero__text { position: absolute; left: 24px; right: 24px; bottom: 28px; max-width: none; padding: 0; }
+}
+.vhome1 .ahero--home .ahero__h { max-width: 640px; }
+.vhome1 .ahero--home .ahero__img::after { background: linear-gradient(to top, rgba(18, 15, 12, .74) 0%, rgba(18, 15, 12, .4) 32%, rgba(18, 15, 12, 0) 58%); }
+
+/* home: the lead + the four points as restrained fact columns (left-aligned, a short hairline over each) */
+.vwhyh { padding: 96px 0; }
+.vwhyh__lead { max-width: 760px; margin: 0 0 64px; }
+.vpill3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 72px; margin: 0; padding: 0; list-style: none; max-width: none; }
+.vpill3 li { text-align: left; margin: 0; padding-top: 24px; position: relative; }
+.vpill3 li::before { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 1px; background: #1A1A1A; }
+.vpill3 li p { margin: 0; max-width: 30ch; }
+@media (max-width: 1199px) { .vpill3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; } }
+@media (max-width: 599px) { .vwhyh { padding: 64px 0; } .vwhyh__lead { margin-bottom: 44px; } .vpill3 { grid-template-columns: minmax(0, 1fr); gap: 36px; } .vpill3 li p { max-width: none; } }
+
+/* home: the 360 block as a full-bleed photo band (fixed height, so no shift), text bottom-left over a soft scrim */
+.v360 { position: relative; padding: 0; height: clamp(560px, 52vw, 900px); overflow: hidden; background: #1A1A1A; color: #FFFFFF; }
+.v360__poster, .v360__poster picture { position: absolute; inset: 0; }
+.v360__poster img { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.v360::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(18, 15, 12, .72) 0%, rgba(18, 15, 12, .42) 30%, rgba(18, 15, 12, 0) 60%); }
+.v360__text { position: absolute; left: 0; right: 0; bottom: 72px; z-index: 2; }
+.v360__text .ah2, .v360__text p { color: #FFFFFF; max-width: 640px; }
+.v360__text p { margin: 12px 0 0; }
+.v360__text .alinks { margin-top: 24px; }
+.v360__text .alink { color: #FFFFFF; border-bottom: 1px solid #FFFFFF; background: none; font-size: 16px; }
+.v360.is-live::after, .v360.is-live .v360__poster, .v360.is-live .v360__text { display: none; }
+.v360 .pano__viewer, .v360 .pano__viewer.pnlm-container { position: absolute !important; inset: 0; z-index: 3; width: 100% !important; height: 100% !important; }
+@media (max-width: 599px) { .v360 { height: 600px; } .v360__text { bottom: 40px; } }
+
+/* soft gold accent on dark bands only: process step titles and sub-heads (#C9A27A on #1A1A1A = 7.4:1) */
+:root { --v-accent: #C9A27A; }
+.vproc .vproc__t { color: var(--v-accent); }
+.vproc__item summary:focus-visible { outline-color: var(--v-accent); }
+.vdark .vdark__body strong, .vdark .vdark__body h3, .vdark .vdark__body h4, .vdark .vdl dt { color: var(--v-accent); }
+/* the seal hangs off the wordmark: the logo box makes room for it, so the menu never runs under it and the phone logo
+   centres as one piece; under 1680px the longer menu labels break onto two balanced lines (the row is 90px tall) */
+.ahdr.vh .ahdr__logo { position: relative; padding-right: 80px !important; }
+@media (max-width: 991px) { .ahdr.vh .ahdr__logo { padding-right: 54px !important; } }
+@media (max-width: 479px) { .ahdr.vh .ahdr__logo { padding-right: 0 !important; } }
+@media (max-width: 1679px) {
+  .ahdr.vh .vmenu .mnav__top { white-space: normal; text-align: center; max-width: 8.6em; line-height: 1.25 !important; text-wrap: balance; }
+  .ahdr.vh .vmenu .mnav__list { gap: 26px; }
+}
+@media (max-width: 1279px) { .ahdr.vh .vmenu .mnav__list { gap: 20px; } }
+@media (max-width: 1679px) { .ahdr.vh .vmenu .mnav__list { gap: 22px; } }
+@media (max-width: 1279px) { .ahdr.vh .vmenu .mnav__list { gap: 14px; } }
+@media (max-width: 1199px) { .ahdr.vh .vmenu { display: none !important; } }
+@media (max-width: 1279px) { .ahdr.vh .vmenu .mnav__top { letter-spacing: .3px !important; } .ahdr.vh .ahdr__in { column-gap: 16px; } .ahdr.vh .vh__end { gap: 16px; } }
+@media (max-width: 1339px) { .ahdr.vh .vmenu .mnav__list { gap: 16px; } .ahdr.vh .vmenu .mnav__top { font-size: 12px !important; letter-spacing: .3px !important; } .ahdr.vh .ahdr__in { column-gap: 16px; padding: 0 24px; } .ahdr.vh .vh__end { gap: 16px; } .ahdr.vh .vh__book { font-size: 13px; } }
+@media (max-width: 479px) { .ahdr.vh .ahdr__logo { padding-right: 52px !important; } }
+.ahdr.vh.is-stuck .ahdr__in > * { transform: none !important; }
+.ahdr.vh .logo__lock { box-shadow: none !important; background: none !important; }
+.vwhyh .vwhyh__lead { max-width: 760px; margin: 0 0 72px; font-size: 20px; line-height: 1.5; }
+@media (max-width: 599px) { .vwhyh .vwhyh__lead { margin-bottom: 48px; font-size: 19px; } }
+@media (max-width: 599px) { body.ed .ahero.ahero--short, html.ck body.ed .ahero.ahero--short { height: clamp(380px, 56svh, 520px); min-height: 0; } }
