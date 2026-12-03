@@ -16,12 +16,11 @@
 {% block crumbs %}{% endblock %}
 {% block main %}
 <!-- TODO owner: a real portrait of {{ d.name }} for this page (content/media.yaml doctor-{{ d.id }}-portrait). -->
-{% call ed_hero(hero, d.name, d.role) %}<a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a><a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>{% endcall %}
+{% call ed_hero(hero, d.name, d.role ~ " · " ~ d.credentials) %}<a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a><a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>{% endcall %}
 
 <section class="aintro" aria-label="Introduction">
   {{ crumbs(page.crumbs) }}
   <div class="awrap">
-    <p class="ecred" data-reveal>{{ d.credentials }}</p>
     <p class="estatement" data-reveal>{{ d.intro }}</p>
   </div>
 </section>
@@ -37,8 +36,17 @@
       <p data-reveal>That is why implant and full-mouth treatment at Arha starts from the final teeth. Dr. Nikhil plans how they should look, bite and be cleaned, and the treatment is planned to support them.</p>
       {% endif %}
     </div>
-    <aside class="eprof__card" aria-labelledby="qual-h" data-reveal>
-      <h2 id="qual-h" class="ah3">Qualifications</h2>
+
+  </div>
+</section>
+
+
+{# v6 (Dec 2026): qualifications on a black band over a muted clinic photo (no portrait of the doctors exists yet) #}
+<section class="vdark vdoc" aria-labelledby="qual-h">
+  <div class="vdark__img" aria-hidden="true">{{ picture("a-h-doctors", "100vw", mobile="a-h-doctors-m", alt="") }}</div>
+  <div class="awrap vdark__in vdoc__in" data-reveal>
+    <div class="vdoc__q">
+      <h2 id="qual-h" class="ah2">Qualifications</h2>
       <dl>
         {% for q in d.qualifications %}
         <div><dt>{{ q.name }}</dt><dd>{{ q.full if q.full != q.name else "" }}</dd></div>
@@ -47,8 +55,8 @@
         {% else %}<div class="tbc-only"><dt>Registration</dt><dd>{{ "[[TBC: State Dental Council registration no.]]" | tbc }}</dd></div>{% endif %}
         <div class="tbc-only"><dt>Languages</dt><dd>{{ "[[TBC: languages spoken]]" | tbc }}</dd></div>
       </dl>
-      <p class="alinks"><a class="alink alink--ink" href="/the-practice/#meet-the-team">Meet the whole team</a></p>
-    </aside>
+      <p class="alinks"><a class="alink" href="/the-practice/#meet-the-team">Meet the whole team</a></p>
+    </div>
   </div>
 </section>
 

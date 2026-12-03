@@ -4,7 +4,7 @@
    Introducing Dr. Nikhil, Common dental problems, Google reviews, the map band, the footer.
    editorial rebuild (Dec 2026): full-bleed hero with the title bottom-left, a quiet intro under it, a black-and-white
    founder band (a real clinic photo, never stock), a greyscale 3x2 grid, then the shared reviews and map bands. #}
-{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-home-hero-m-480.avif 480w, /static/img/a-home-hero-m-800.avif 800w, /static/img/a-home-hero-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-home-hero-960.avif 960w, /static/img/a-home-hero-1440.avif 1440w, /static/img/a-home-hero-1920.avif 1920w, /static/img/a-home-hero-2400.avif 2400w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
+{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-home-hero-m-480.avif 480w, /static/img/a-home-hero-m-640.avif 640w, /static/img/a-home-hero-m-800.avif 800w, /static/img/a-home-hero-m-1080.avif 1080w" imagesizes="calc(100vw - 48px)" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-home-hero-960.avif 960w, /static/img/a-home-hero-1440.avif 1440w, /static/img/a-home-hero-1920.avif 1920w, /static/img/a-home-hero-2400.avif 2400w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
 {% block body_class %}page-home ed{% endblock %}
 {% block oldfonts %}{% endblock %}
 {% block main %}
@@ -17,7 +17,7 @@
    grey first-visit band (for-patients.yaml, word for word) -> three first-visit steps on clinic photos -> Dr. Nikhil ->
    reviews -> the problem tiles -> location. #}
 <section class="ahero ahero--home vhome" aria-labelledby="hero-h">
-  <div class="ahero__img">{{ picture("a-home-hero", "100vw", eager=True, mobile="a-home-hero-m") }}</div>
+  <div class="ahero__img">{{ picture("a-home-hero", "(max-width: 599px) calc(100vw - 48px), 100vw", eager=True, mobile="a-home-hero-m") }}</div>
   <div class="ahero__text">
     <h1 id="hero-h" class="ahero__h">{{ w.h1 }}</h1>
     <p class="ahero__p">{{ lead2[1] }}</p>

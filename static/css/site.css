@@ -4526,3 +4526,80 @@ body.ed { background: #FAFAF4; color: #1A1A1A; font-family: var(--a-body); font-
   .ed .vpillars li, .vjourney__text p, .page-home .atile__p { font-size: 17px; }
   .vf p, .vf li { font-size: 16px !important; }
 }
+
+/* ---- v6: blog header band + caps card titles ---- */
+.vhead { background: #1A1A1A; color: #FAFAF4; padding: 120px 0 96px; }
+.vhead .ahero__h { color: #FAFAF4; }
+.vhead p { max-width: 720px; margin: 16px 0 0; font-size: 20px; line-height: 1.4; color: rgba(250, 250, 244, .82); }
+.vhead__crumbs { padding-top: 24px; }
+@media (max-width: 599px) { .vhead { padding: 80px 0 64px; } .vhead p { font-size: 18px; } }
+.ed .epost .ah3, .ed .epost .ah3 a { font: 700 18px/1.25 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: #1A1A1A; text-decoration: none; }
+.ed .efilter { border-radius: 0; }
+
+/* ---- v6: contact / booking as a dark section, hairline fields ---- */
+.page-contact .ebook { background: #1A1A1A; color: #FAFAF4; padding: var(--a-sec) 0; }
+.page-contact .ebook__grid { display: block; max-width: 760px; margin: 0 auto; }
+.page-contact .ebook .ah2 { color: #FAFAF4; text-align: center; margin-bottom: 40px; }
+.page-contact .ebook .tform { background: none; border: 0; padding: 0; color: #FAFAF4; }
+.page-contact .ebook .tform h2, .page-contact .ebook .tform h3, .page-contact .ebook .tform p, .page-contact .ebook .tform label, .page-contact .ebook .tform legend { color: #FAFAF4; }
+.page-contact .ebook .tform a { color: #FAFAF4; }
+.page-contact .ebook input:not([type="checkbox"]):not([type="radio"]), .page-contact .ebook textarea, .page-contact .ebook select {
+  background: transparent; color: #FAFAF4; border: 0; border-bottom: 1px solid rgba(250, 250, 244, .45); border-radius: 0; box-shadow: none; padding-left: 0; }
+.page-contact .ebook select option { color: #1A1A1A; }
+.page-contact .ebook input:focus, .page-contact .ebook textarea:focus, .page-contact .ebook select:focus { outline: none; border-bottom-color: var(--v-gold); }
+.page-contact .ebook .tform button[type="submit"], .page-contact .ebook .tform .btn { color: #FAFAF4; border-bottom-color: #FAFAF4; }
+.page-contact .ebook .lab, .page-contact .ebook label { letter-spacing: 1.5px; }
+/* forms everywhere: hairline inputs, square corners */
+.ed .tform input:not([type="checkbox"]):not([type="radio"]), .ed .tform textarea, .ed .tform select { border-radius: 0; box-shadow: none; }
+
+/* ---- v6: reviews page as a 3-column tile grid in black and white ---- */
+.page-reviews .reviews--grid .reviews__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.page-reviews .reviews--grid .rcard { padding: 40px 36px; border: 1px solid rgba(26, 26, 26, .12); margin: 0 -1px -1px 0; background: #FAFAF4; }
+.page-reviews .reviews--grid .rcard:nth-child(4n+2), .page-reviews .reviews--grid .rcard:nth-child(4n+3) { background: #1A1A1A; border-color: #1A1A1A; }
+.page-reviews .reviews--grid .rcard:nth-child(4n+2) *, .page-reviews .reviews--grid .rcard:nth-child(4n+3) * { color: #FAFAF4; }
+.page-reviews .reviews--grid .rcard:nth-child(4n+2) .rcard__meta, .page-reviews .reviews--grid .rcard:nth-child(4n+3) .rcard__meta { color: rgba(250, 250, 244, .75); }
+.page-reviews .reviews--grid .rcard:nth-child(4n+2) .stars, .page-reviews .reviews--grid .rcard:nth-child(4n+3) .stars { color: var(--v-gold); }
+@media (max-width: 991px) { .page-reviews .reviews--grid .reviews__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .page-reviews .reviews--grid .rcard:nth-child(n) { background: #FAFAF4; border-color: rgba(26, 26, 26, .12); } .page-reviews .reviews--grid .rcard:nth-child(n) * { color: #1A1A1A; } .page-reviews .reviews--grid .rcard:nth-child(4n+1), .page-reviews .reviews--grid .rcard:nth-child(4n+4) { background: #1A1A1A; } .page-reviews .reviews--grid .rcard:nth-child(4n+1) *, .page-reviews .reviews--grid .rcard:nth-child(4n+4) * { color: #FAFAF4; } }
+@media (max-width: 599px) { .page-reviews .reviews--grid .reviews__list { grid-template-columns: minmax(0, 1fr); } .page-reviews .reviews--grid .rcard:nth-child(n) { background: #FAFAF4; } .page-reviews .reviews--grid .rcard:nth-child(n) * { color: #1A1A1A; } .page-reviews .reviews--grid .rcard:nth-child(even) { background: #1A1A1A; } .page-reviews .reviews--grid .rcard:nth-child(even) * { color: #FAFAF4; } }
+
+/* ---- v6: practice facts row, photo slider, reviews slider ---- */
+.vfacts { background: #FAFAF4; padding: 0 0 var(--a-sec); }
+.vfacts__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; list-style: none; margin: 0 auto; border-top: 1px solid rgba(26, 26, 26, .15); }
+.vfacts__row li { margin: 0; padding: 32px 28px 0 0; }
+.vfacts__row li + li { padding-left: 28px; border-left: 1px solid rgba(26, 26, 26, .15); }
+.vfacts__h { margin: 0 0 10px; font: 700 16px/1.3 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: #1A1A1A; }
+.vfacts__row p { margin: 0; font-size: 17px; }
+@media (max-width: 991px) { .vfacts__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vfacts__row li:nth-child(3) { padding-left: 0; border-left: 0; } .vfacts__row li { padding-bottom: 28px; } }
+@media (max-width: 599px) { .vfacts__row { grid-template-columns: minmax(0, 1fr); } .vfacts__row li, .vfacts__row li + li { padding: 24px 0; border-left: 0; border-bottom: 1px solid rgba(26, 26, 26, .15); } }
+.page-practice .egal__grid.vslider { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 32%); grid-template-columns: none; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; scrollbar-width: thin; }
+.page-practice .vslider > figure { scroll-snap-align: start; margin: 0; }
+.page-practice .vslider img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; height: auto; }
+.page-practice .vslider:focus-visible { outline: 2px solid var(--v-gold); outline-offset: 4px; }
+@media (max-width: 599px) { .page-practice .egal__grid.vslider { grid-auto-columns: 82%; } }
+.vrevslide .reviews__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 32%); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; }
+.vrevslide .rcard { scroll-snap-align: start; }
+@media (max-width: 599px) { .vrevslide .reviews__list { grid-auto-columns: 86%; } }
+
+/* ---- v6: doctor page qualifications band, doctors index in two large columns ---- */
+.vdoc .vdoc__in { position: relative; z-index: 2; }
+.vdoc dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; margin: 32px 0; }
+.vdoc dt { font: 700 16px/1.3 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: var(--v-gold); }
+.vdoc dd { margin: 6px 0 0; color: rgba(250, 250, 244, .85); }
+.vdoc .ah2 { color: #FAFAF4; }
+@media (max-width: 599px) { .vdoc dl { grid-template-columns: minmax(0, 1fr); } }
+.page-doctor .eprof__grid { grid-template-columns: minmax(0, 1fr); max-width: 820px; }
+.vdocs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #FAFAF4; }
+.vdocs > .edoc { display: block; padding: 0; background: #FAFAF4; color: #1A1A1A; }
+.vdocs > .edoc + .edoc { border-left: 1px solid rgba(26, 26, 26, .12); }
+.vdocs .edoc__img { aspect-ratio: 4 / 5; overflow: hidden; }
+.vdocs .edoc__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); }
+.vdocs .edoc__img .member__photo + .member__photo { display: none; }
+.vdocs .edoc__text { padding: 48px var(--a-pad) var(--a-sec); max-width: 640px; }
+.vdocs .edoc__text, .vdocs .edoc__text * { color: #1A1A1A; }
+.vdocs .ecred { color: #6B5A45; }
+.vdocs .alink { color: #1A1A1A; border-bottom-color: #1A1A1A; }
+@media (max-width: 767px) { .vdocs { grid-template-columns: minmax(0, 1fr); } .vdocs > .edoc + .edoc { border-left: 0; border-top: 1px solid rgba(26, 26, 26, .12); } }
+/* doctor page: the bio as a 2-column intro; doctors index photos shorter (clinic stand-ins until real portraits exist) */
+.page-doctor .eprof__grid { max-width: none; }
+@media (min-width: 992px) { .page-doctor .eprof__bio { columns: 2; column-gap: 72px; } .page-doctor .eprof__bio > .ah2 { column-span: all; } .page-doctor .eprof__bio p, .page-doctor .eprof__bio h3 { break-inside: avoid; } }
+.vdocs .edoc__img { aspect-ratio: 3 / 2; }

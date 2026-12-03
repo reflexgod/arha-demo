@@ -17,6 +17,7 @@
   </div>
 </section>
 
+<div class="vdocs">
 {% for d in site.doctors %}
 <section class="edoc{{ ' edoc--dark' if loop.first else ' edoc--flip' }}" id="{{ d.id }}" aria-labelledby="{{ d.id }}-h">
   <div class="edoc__img" data-reveal>
@@ -36,6 +37,7 @@
   </div>
 </section>
 {% endfor %}
+</div>
 
 {% include "_visit.html" %}
 {% endblock %}

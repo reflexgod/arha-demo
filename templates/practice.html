@@ -27,6 +27,17 @@
   </div>
 </section>
 
+
+{# v6 (Dec 2026): four short facts, each already on the site (address, access, parking, doctors) #}
+<section class="vfacts" aria-label="The practice at a glance">
+  <ul class="awrap vfacts__row">
+    <li data-reveal><h3 class="vfacts__h">Peddar Road</h3><p>At 107, Doctor House, 14 Peddar Road, Cumballa Hill, opposite Jaslok Hospital.</p></li>
+    <li data-reveal><h3 class="vfacts__h">Access</h3><p>The clinic is on the first floor, with a lift, and is wheelchair accessible.</p></li>
+    <li data-reveal><h3 class="vfacts__h">Parking</h3><p>Parking is available for patients.</p></li>
+    <li data-reveal><h3 class="vfacts__h">Our doctors</h3><p>Dr. Nikhil V. Jain, prosthodontist and implantologist. Dr. Vasant P. Jain, dental surgeon.</p></li>
+  </ul>
+</section>
+
 <section class="etext etext--dark" id="why-choose-us" aria-labelledby="why-h">
   <div class="awrap">
     <h2 id="why-h" class="ah2" data-reveal>Why patients choose Arha</h2>
@@ -54,14 +65,16 @@
       <p>Photos and a short walk-through filmed at Arha Dental Care, 107 Doctor House, Peddar Road.</p>
     </div>
     {% set g_sizes = "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw" %}
-    <div class="egal__grid">
+    <div class="egal__grid vslider" tabindex="0" role="region" aria-label="Photos of the practice, scroll sideways">
       <figure class="egal__tour gallery__tour" data-reveal>{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw") }}<figcaption>Walk-through (1:24)</figcaption></figure>
       {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-scan", "Digital scans"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-glass-door", "Treatment room"), ("gallery-steriliser", "Steriliser"), ("gallery-sterilisation", "Sterilisation area"), ("gallery-unit", "Dental unit")] %}
-      <figure data-reveal>{{ picture(name, g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
+      <figure>{{ picture(name, g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
       {% endfor %}
     </div>
   </div>
 </section>
+
+<div class="vrevslide">{% include "_reviews.html" %}</div>
 
 <section class="afaq ewhy" id="technology" aria-labelledby="tech-h">
   <div class="awrap afaq__in">

@@ -8,7 +8,7 @@
   dark bands, greyscale photos, uppercase underlined links instead of buttons, an accordion for "Why it matters to you",
   slow fades. Photos: Arha's own throughout.
 #}
-{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tech-hero-m-480.avif 480w, /static/img/a-tech-hero-m-800.avif 800w" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tech-hero-960.avif 960w, /static/img/a-tech-hero-1440.avif 1440w, /static/img/a-tech-hero-1920.avif 1920w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
+{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tech-hero-m-480.avif 480w, /static/img/a-tech-hero-m-800.avif 800w" imagesizes="calc(100vw - 48px)" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-tech-hero-960.avif 960w, /static/img/a-tech-hero-1440.avif 1440w, /static/img/a-tech-hero-1920.avif 1920w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
 {% block body_class %}page-tech ed{% endblock %}
 {% block oldfonts %}{% endblock %}
 {% block crumbs %}{% endblock %}
@@ -59,7 +59,7 @@
 {% endmacro %}
 {% block main %}
 <section class="ahero" aria-labelledby="hero-h">
-  <div class="ahero__img">{{ picture("a-tech-hero", "100vw", eager=True, mobile="a-tech-hero-m") }}</div>
+  <div class="ahero__img">{{ picture("a-tech-hero", "(max-width: 599px) calc(100vw - 48px), 100vw", eager=True, mobile="a-tech-hero-m") }}</div>
   <div class="ahero__text">
     <h1 id="hero-h" class="ahero__h">{{ x.h1 }}</h1>
     <p class="ahero__p">{{ x.tagline }}</p>
