@@ -3109,3 +3109,88 @@ html:not(.js) .h7tabs__panel + .h7tabs__panel { margin-top: 48px; }
 .fl--left { left: 12px; bottom: 16px; }
 .fl__round { width: 46px; height: 46px; }
 .fl__round svg { width: 20px; height: 20px; }
+
+/* ================================================================ v7 treatment pages: journey, comparison, implant drawing */
+.tjour { padding: var(--vpad) 0; background: var(--blush); }
+.tjour h2 { margin-bottom: 44px; }
+.tjour__list { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.tjour__list::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: var(--gold); opacity: .55; }
+.tjour__step { position: relative; margin: 0; padding-top: 34px; }
+.tjour__dot { position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--blush); border: 1px solid var(--gold); }
+.tjour__step:first-child .tjour__dot { background: var(--gold); }
+.tjour__step h3 { font: 400 calc(var(--h3) * .58)/1.15 var(--serif); color: var(--navy); }
+.tjour__step p { margin-top: 10px; font: 300 .95rem/1.5 var(--sans); }
+.rv.is-in .tjour__dot { animation: tjdot .6s var(--ease) both; }
+.rv.is-in .tjour__step:nth-child(2) .tjour__dot { animation-delay: .12s; }
+.rv.is-in .tjour__step:nth-child(3) .tjour__dot { animation-delay: .24s; }
+.rv.is-in .tjour__step:nth-child(4) .tjour__dot { animation-delay: .36s; }
+.rv.is-in .tjour__step:nth-child(5) .tjour__dot { animation-delay: .48s; }
+@keyframes tjdot { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 991px) {
+  .tjour__list { grid-template-columns: 1fr; gap: 0; }
+  .tjour__list::before { left: 6px; right: auto; top: 8px; bottom: 8px; width: 1px; height: auto; }
+  .tjour__step { padding: 0 0 26px 36px; }
+}
+
+.cmp { padding: var(--vpad) 0; }
+.cmp__head { max-width: 46em; }
+.cmp__head p { margin-top: 14px; }
+.cmp__pick { display: inline-flex; gap: 4px; margin: 32px 0 24px; padding: 4px; border: 1px solid var(--sand); border-radius: 500px; }
+.cmp__btn { min-height: 44px; padding: 8px 22px; border: 0; border-radius: 500px; background: none; cursor: pointer; color: var(--slate);
+  font: 500 var(--lab)/1 var(--label); letter-spacing: 1.4px; text-transform: uppercase; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.cmp__btn:hover { color: var(--ink); }
+.cmp__btn[aria-pressed="true"] { background: var(--navy); color: #FDFDFD; }
+html:not(.js) .cmp__pick { display: none; }
+.cmp__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cmp__table th, .cmp__table td { padding: 16px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--sand); font: 300 .95rem/1.45 var(--sans); }
+.cmp__table thead th { border-top: 0; font: 400 calc(var(--h3) * .6)/1.1 var(--serif); color: var(--navy); }
+.cmp__table tbody th { width: 18%; font: 500 var(--lab)/var(--lab-lh) var(--label); letter-spacing: 1.3px; text-transform: uppercase; color: var(--slate); }
+.cmp__table thead td { border-top: 0; }
+.cmp__table [data-o] { transition: background-color .35s var(--ease); }
+.cmp__ui[data-pick="implant"] [data-o="implant"], .cmp__ui[data-pick="bridge"] [data-o="bridge"], .cmp__ui[data-pick="denture"] [data-o="denture"] { background: var(--blush); }
+.cmp__ui[data-pick="implant"] thead [data-o="implant"], .cmp__ui[data-pick="bridge"] thead [data-o="bridge"], .cmp__ui[data-pick="denture"] thead [data-o="denture"] { box-shadow: inset 0 2px 0 var(--gold); }
+.cmp__lbl { display: none; }
+.cmp__here { font: 400 .85rem/1.3 var(--sans); color: var(--slate); }
+@media (max-width: 767px) {
+  .js .cmp__table thead { display: none; }
+  .js .cmp__table tbody th { width: 34%; padding-left: 0; }
+  .js .cmp__ui[data-pick="implant"] td:not([data-o="implant"]), .js .cmp__ui[data-pick="bridge"] td:not([data-o="bridge"]), .js .cmp__ui[data-pick="denture"] td:not([data-o="denture"]) { display: none; }
+  .js .cmp__ui [data-o] { background: none !important; }
+  .cmp__pick { display: flex; width: 100%; }
+  .cmp__btn { flex: 1; padding: 8px 6px; }
+  html:not(.js) .cmp__scroll { overflow-x: auto; }
+  html:not(.js) .cmp__table { min-width: 640px; }
+}
+
+.ianim { padding: var(--vpad) 0; background: var(--stone); }
+.ianim__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 80px; align-items: center; }
+.ianim__text > p { margin-top: 14px; }
+.ianim__steps { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--sand); }
+.ianim__steps li { margin: 0; border-bottom: 1px solid var(--sand); }
+.ianim__steps button { position: relative; display: grid; gap: 4px; width: 100%; min-height: 48px; padding: 16px 0 16px 20px; border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink); }
+.ianim__steps button::before { content: ""; position: absolute; left: 0; top: 23px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold); transition: background-color .3s var(--ease); }
+.ianim__steps button[aria-pressed="true"]::before { background: var(--gold); }
+.ianim__steps strong { font: 400 calc(var(--h3) * .55)/1.2 var(--serif); color: var(--navy); }
+.ianim__steps span { font: 300 .95rem/1.45 var(--sans); color: var(--slate); }
+.ianim__fig { margin: 0; padding: 24px; background: var(--paper); border-radius: var(--radius); }
+.ianim__fig svg { display: block; width: 100%; height: auto; }
+.ianim__fig figcaption { margin-top: 8px; font: 400 .8rem/1.3 var(--sans); color: var(--slate); text-align: center; }
+.ianim__imp, .ianim__abut, .ianim__crown, .ianim__tag { transition: transform .9s var(--ease), opacity .6s var(--ease); }
+.ianim__imp { transform: translateY(-150px); opacity: 0; }
+.ianim__abut { transform: translateY(-80px); opacity: 0; }
+.ianim__crown { transform: translateY(-60px); opacity: 0; }
+.ianim__tag { opacity: 0; }
+.ianim__fig.is-s1 .ianim__imp, .ianim__fig.is-s2 .ianim__imp, .ianim__fig.is-s3 .ianim__imp,
+.ianim__fig.is-s2 .ianim__abut, .ianim__fig.is-s3 .ianim__abut, .ianim__fig.is-s3 .ianim__crown { transform: none; opacity: 1; }
+.ianim__fig.is-s1 .ianim__tag--1, .ianim__fig.is-s2 .ianim__tag--2, .ianim__fig.is-s3 .ianim__tag--3 { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ianim__imp, .ianim__abut, .ianim__crown, .ianim__tag { transition: none; } }
+@media (max-width: 991px) { .ianim__grid { grid-template-columns: 1fr; } .ianim__fig { order: -1; } }
+
+/* v7 comparison on phones: each row = label over the chosen option's text */
+@media (max-width: 767px) {
+  .js .cmp__table, .js .cmp__table tbody { display: block; }
+  .js .cmp__table tr { display: block; padding: 14px 0; border-top: 1px solid var(--sand); }
+  .js .cmp__table tbody th, .js .cmp__table td { display: block; width: auto; padding: 0; border: 0; }
+  .js .cmp__table td { margin-top: 6px; }
+  .js .cmp__links th { display: none !important; }
+}

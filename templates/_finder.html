@@ -30,7 +30,7 @@
       {% endif %}
       <button class="finder__back" type="button" data-finder-back>{{ icon("back") }}Start again</button>
     </div>
-    {% for a in s.answers %}{% set tr = built_treatments[a.slug] %}{% set href = tr.get("path") or "/treatments/" ~ a.slug ~ "/" %}
+    {% for a in s.answers %}{% set tr = built_treatments[a.slug] %}{% set href = tr_href(a.slug) %}
     <div class="finder__step finder__res" data-finder-step="3" data-finder-res="{{ s.id }}-{{ loop.index }}"{% if s.answers | length == 1 %} data-finder-direct="{{ s.id }}"{% endif %} hidden>
       <p class="finder__q">{{ tr.nav_label }}</p>
       <p class="finder__why">{{ a.why }}</p>
@@ -48,7 +48,7 @@
   <noscript>
     <ul class="finder__plain">
       {% for s in f.start %}{% for a in s.answers %}{% set tr = built_treatments[a.slug] %}
-      <li><a href="{{ tr.get('path') or '/treatments/' ~ a.slug ~ '/' }}">{{ s.label }}: {{ a.label | lower }}</a></li>
+      <li><a href="{{ tr_href(a.slug) }}">{{ s.label }}: {{ a.label | lower }}</a></li>
       {% endfor %}{% endfor %}
     </ul>
   </noscript>

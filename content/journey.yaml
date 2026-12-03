@@ -1,0 +1,71 @@
+# Treatment journey (v7, Step 3B): the same five steps on every treatment page, with the treatment and aftercare
+# lines written per treatment. Visits and durations are NOT shown: none are confirmed (notes/TO-CONFIRM.md).
+# Equipment named here is only what technology.yaml confirms (in-house panoramic X-ray, images on screen).
+heading: "Your treatment, step by step"
+steps:
+  - {id: consult, h: "Consultation", p: "You tell us what is bothering you, and your dentist examines your teeth and gums."}
+  - {id: images, h: "X-rays and photographs", p: "If they are needed, X-rays are taken here in our own X-ray room and shown to you on screen."}
+  - {id: plan, h: "Your plan", p: "Your options are explained in plain words, with a written estimate before anything begins."}
+  - {id: treat, h: "Treatment", p: "Your treatment is carried out in a private room, with each step explained as it happens."}
+  - {id: after, h: "Aftercare", p: "You go home with clear instructions, and we see you again for a review."}
+tbc: "[[TBC: number of visits and typical time for each treatment, per treatment page]]"
+# per treatment: replace any step's text (keys = step ids)
+by_treatment:
+  dental-implants:
+    images: "X-rays, and a 3D scan where the plan needs one, show how much bone there is where the implant will go."
+    plan: "The tooth you will see is planned first, then the implant is planned around it. You receive a written estimate."
+    treat: "The implant is placed under local anaesthetic. Once it has healed into the bone, your crown, bridge or denture is fitted."
+    after: "Healing reviews, then regular check-ups and professional cleaning to look after the implant for the long term."
+  missing-teeth:
+    plan: "We explain each way to replace the gap (an implant, a bridge or a denture) and what each means for you."
+    treat: "Your chosen replacement is made to match your own teeth and fitted at the clinic."
+    after: "You learn how to clean around your new tooth or teeth, and we review the fit at your check-ups."
+  crowns-and-bridges:
+    treat: "The tooth is shaped under local anaesthetic, a temporary is fitted, and your permanent crown or bridge is fitted at a later visit."
+    after: "Clean around the crown or bridge as carefully as your own teeth, and keep your regular check-ups."
+  full-mouth-rehabilitation:
+    images: "X-rays and photographs of all your teeth and your bite give the plan a complete starting point."
+    plan: "Dr. Nikhil V. Jain plans the whole mouth together, in stages, with a written estimate for each stage."
+    treat: "Treatment is carried out stage by stage, so you are never left without teeth you can use."
+    after: "Regular reviews keep the whole result comfortable and working, with professional cleaning in between."
+  maxillofacial-prosthetics:
+    plan: "Your prosthesis is planned with you, and with your surgeon or other specialists where needed."
+    treat: "Impressions are taken and your custom prosthesis is made and fitted, with adjustments until it is comfortable."
+    after: "We review the fit and comfort over time, and adjust or remake the prosthesis as things change."
+  dentures:
+    treat: "Impressions and bite records are taken, then your dentures are tried in and adjusted before they are finished."
+    after: "We check the fit after you start wearing them and adjust any sore spots. Clean them daily and keep your reviews."
+  root-canal-treatment:
+    treat: "Under local anaesthetic, the infected inside of the tooth is cleaned and sealed. Many teeth then need a crown."
+    after: "Some tenderness for a few days is common. We review the tooth and, if it needs one, fit a crown."
+  gum-care:
+    treat: "Professional cleaning removes plaque and tartar at and below the gum line; deeper cleaning where gums need it."
+    after: "Better brushing and cleaning between the teeth at home, and regular follow-up cleans to keep gums healthy."
+  teeth-whitening:
+    images: "We check that your teeth and gums are healthy enough for whitening, and note your starting shade."
+    treat: "Whitening is carried out as planned, with your gums protected throughout."
+    after: "Some sensitivity for a short time is common. Avoiding strong stains for a while helps the result last."
+  smile-design:
+    images: "Photographs and X-rays of your smile show what can change and what should stay."
+    plan: "Your new smile is planned with you before any tooth is touched, so you can see the direction first."
+    treat: "Your smile is built as planned, with crowns, veneers, whitening or a combination of them."
+    after: "Regular check-ups and cleaning keep your new smile healthy and looking as planned."
+  aligners:
+    images: "Photographs, X-rays and impressions or a scan of your teeth show how they need to move."
+    treat: "You wear a series of clear aligners, changing to a new set as planned, with check visits along the way."
+    after: "Retainers hold your teeth in their new position. Wear them as advised to keep the result."
+  childrens-orthodontics:
+    consult: "We check how your child's teeth and jaws are growing, and whether treatment is needed yet."
+    treat: "If treatment is needed, your child wears braces or clear aligners, with regular check visits."
+    after: "Retainers hold the teeth in place once treatment ends."
+  kids-dentistry:
+    consult: "A short, calm visit. We let your child get used to the chair before anything else."
+    images: "X-rays are taken only if they are needed, and we explain why first."
+    treat: "Cleaning, check-ups and any treatment your child needs, explained in words they understand."
+    after: "You learn how to look after your child's teeth at home, and we see them again for regular check-ups."
+  emergency-dentistry:
+    consult: "Call us in opening hours. We ask what happened and try to see you as soon as we can."
+    images: "An X-ray, if needed, shows what is causing the pain."
+    plan: "We relieve the pain first, then explain the options for fixing the problem."
+    treat: "Urgent treatment to ease pain or protect the tooth, with any further treatment planned for later."
+    after: "A review visit to complete treatment or check that the problem has settled."

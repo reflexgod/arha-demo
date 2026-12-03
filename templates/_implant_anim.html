@@ -1,0 +1,42 @@
+{# How an implant is built (v7, Step 3B): implant -> abutment -> crown, drawn for Arha in SVG (no photos of people).
+   Plays once when it scrolls into view; the three buttons replay a stage. Reduced motion: the finished tooth, labelled. #}
+<section class="ianim" aria-labelledby="ianim-h">
+  <div class="wrap ianim__grid">
+    <div class="ianim__text" data-reveal>
+      <h2 id="ianim-h">How an implant is built</h2>
+      <p>An implant tooth has three parts. Choose a part to see where it goes.</p>
+      <ol class="ianim__steps">
+        <li><button type="button" data-ianim-go="1" aria-pressed="false"><strong>The implant</strong><span>A small titanium post placed in the jawbone, where the root used to be. It heals into the bone over time.</span></button></li>
+        <li><button type="button" data-ianim-go="2" aria-pressed="false"><strong>The abutment</strong><span>A short connector fixed to the implant once it has healed, rising just above the gum.</span></button></li>
+        <li><button type="button" data-ianim-go="3" aria-pressed="true"><strong>The crown</strong><span>The tooth you see, made to match your own teeth in shape and colour, fixed onto the abutment.</span></button></li>
+      </ol>
+    </div>
+    <figure class="ianim__fig is-s3" data-ianim data-reveal>
+      <svg viewBox="0 8 360 296" role="img" aria-labelledby="ianim-t">
+        <title id="ianim-t">A cross-section of the jaw: an implant in the bone, an abutment on top of it, and a crown between two natural teeth.</title>
+        <defs>
+          <linearGradient id="ia-ti" x1="0" x2="1"><stop offset="0" stop-color="#8E98A3"/><stop offset=".5" stop-color="#CDD3D9"/><stop offset="1" stop-color="#8E98A3"/></linearGradient>
+          <linearGradient id="ia-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EADFCB"/><stop offset="1" stop-color="#DCCCB1"/></linearGradient>
+        </defs>
+        <path d="M0 178c40-6 80-8 120-6s70 6 120 4 80-6 120-2v126H0z" fill="url(#ia-bone)"/>
+        <path d="M0 150c30-8 60-10 90-6 20 3 28 12 50 14h80c22-2 30-11 50-14 30-4 60-2 90 6v32c-40-4-80 0-120 2s-80 0-120-2-80 2-120 6z" fill="#E7B9B1"/>
+        <g fill="#FCFAF5" stroke="#C7B79D" stroke-width="1.5">
+          <path d="M36 70c10-10 26-10 36-4 10-6 28-6 36 4 8 12 6 40 0 64-4 18-2 56-12 88-4 12-14 12-16 0-2-14-4-36-8-36s-6 22-8 36c-2 12-12 12-16 0-10-32-8-70-12-88-6-24-8-52 0-64z"/>
+          <path d="M252 70c10-10 26-10 36-4 10-6 28-6 36 4 8 12 6 40 0 64-4 18-2 56-12 88-4 12-14 12-16 0-2-14-4-36-8-36s-6 22-8 36c-2 12-12 12-16 0-10-32-8-70-12-88-6-24-8-52 0-64z"/>
+        </g>
+        <g class="ianim__imp">
+          <path d="M166 172h28v76c0 10-6 18-14 18s-14-8-14-18z" fill="url(#ia-ti)" stroke="#6F7983" stroke-width="1"/>
+          <path d="M164 186h32M164 200h32M164 214h32M165 228h30M167 242h26M170 254h20" stroke="#6F7983" stroke-width="1.2"/>
+        </g>
+        <path class="ianim__abut" d="M170 172l3-30h14l3 30z" fill="#B9C1C9" stroke="#6F7983" stroke-width="1"/>
+        <path class="ianim__crown" d="M142 74c12-12 26-12 38-5 12-7 26-7 38 5 10 12 8 44 2 62-3 8-10 12-20 12h-40c-10 0-17-4-20-12-6-18-8-50 2-62z" fill="#FFFFFF" stroke="#C7B79D" stroke-width="1.5"/>
+        <g class="ianim__tags" font-family="Barlow Condensed, sans-serif" font-size="14" letter-spacing="1.5" fill="#1E2C44">
+          <g class="ianim__tag ianim__tag--1"><path d="M180 270v8" stroke="#B08B5A"/><text x="180" y="293" text-anchor="middle">IMPLANT</text></g>
+          <g class="ianim__tag ianim__tag--2"><path d="M180 112v24" stroke="#B08B5A"/><text x="180" y="104" text-anchor="middle">ABUTMENT</text></g>
+          <g class="ianim__tag ianim__tag--3"><path d="M180 36v22" stroke="#B08B5A"/><text x="180" y="28" text-anchor="middle">CROWN</text></g>
+        </g>
+      </svg>
+      <figcaption>An illustration, not to scale.</figcaption>
+    </figure>
+  </div>
+</section>

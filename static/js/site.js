@@ -649,6 +649,39 @@
     document.addEventListener("click", function (e) { if (!sheet.hidden && !mbar.contains(e.target)) setSheet(false); });
   }
 
+  /* ---------------------------------------------------------- v7: implant vs bridge vs denture */
+  $$("[data-compare]").forEach(function (ui) {
+    var btns = $$("[data-compare-pick]", ui);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        ui.setAttribute("data-pick", b.getAttribute("data-compare-pick"));
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        track("compare_pick", { option: b.getAttribute("data-compare-pick") });
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------- v7: how an implant is built (implant -> abutment -> crown) */
+  var ia = $("[data-ianim]");
+  if (ia) {
+    var iaBtns = $$("[data-ianim-go]"), iaTimers = [];
+    var iaSet = function (n) {
+      ia.classList.toggle("is-s1", n === 1); ia.classList.toggle("is-s2", n === 2); ia.classList.toggle("is-s3", n === 3);
+      iaBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ianim-go") === String(n) ? "true" : "false"); });
+    };
+    var iaStop = function () { iaTimers.forEach(clearTimeout); iaTimers = []; };
+    iaBtns.forEach(function (b) { b.addEventListener("click", function () { iaStop(); iaSet(+b.getAttribute("data-ianim-go")); }); });
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      iaSet(0);
+      var iao = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        iao.disconnect();
+        [1, 2, 3].forEach(function (n, i) { iaTimers.push(setTimeout(function () { iaSet(n); }, 250 + i * 1300)); });
+      }, { threshold: 0.4 });
+      iao.observe(ia);
+    }
+  }
+
   /* ---------------------------------------------------------- accordions opened by a link to them (#id) */
   var openHash = function () {
     var id = location.hash.slice(1), d = id && document.getElementById(id);

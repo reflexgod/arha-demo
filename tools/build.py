@@ -716,6 +716,9 @@ def main():
     env.globals["wa_here"] = wa_here
     env.globals["finder"] = load("finder.yaml")              # treatment finder (home, /treatments/)
     env.globals["understanding"] = load("understanding.yaml")  # home teaser
+    env.globals["tr_href"] = lambda slug: next((n["href"] for n in NAV["treatments"] if n["slug"] == slug), f"/treatments/{slug}/")
+    env.globals["journey"] = load("journey.yaml")            # treatment journey (every treatment page)
+    env.globals["compare"] = load("compare.yaml")            # implant vs bridge vs denture
 
     blog = blog_pages()
     pages = (static_pages() + treatment_pages() + more_pages() + blog

@@ -1,0 +1,29 @@
+{# Implant vs bridge vs denture (v7, Step 3B): content/compare.yaml. Without JavaScript: the full table. With it: pick an
+   option to highlight its column (desktop) or show only that column (phones). No prices or visit counts until confirmed. #}
+{% from "_macros.html" import icon %}
+{% set mine = compare.options | selectattr("slug", "equalto", t.slug) | list %}{% set cur = mine[0] if mine else compare.options[0] %}
+<section class="cmp" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="cmp__head" data-reveal>
+      <h2 id="cmp-h">{{ compare.heading }}</h2>
+      <p>{{ compare.intro }}</p>
+    </div>
+    <div class="cmp__ui" data-compare data-pick="{{ cur.id }}" data-reveal>
+      <div class="cmp__pick" role="group" aria-label="Choose an option to compare">
+        {% for o in compare.options %}<button type="button" class="cmp__btn" data-compare-pick="{{ o.id }}" aria-pressed="{{ 'true' if o.id == cur.id else 'false' }}">{{ o.label }}</button>{% endfor %}
+      </div>
+      <div class="cmp__scroll">
+        <table class="cmp__table">
+          <caption class="sr-only">{{ compare.heading }}: how each option compares</caption>
+          <thead><tr><td></td>{% for o in compare.options %}<th scope="col" data-o="{{ o.id }}">{{ o.label }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for r in compare.rows %}
+            <tr><th scope="row">{{ r.h }}</th>{% for o in compare.options %}<td data-o="{{ o.id }}"><span class="cmp__lbl" aria-hidden="true">{{ o.label }}</span>{{ o.rows[r.id] | tbc }}</td>{% endfor %}</tr>
+            {% endfor %}
+            <tr class="cmp__links"><th scope="row"><span class="sr-only">More</span></th>{% for o in compare.options %}<td data-o="{{ o.id }}">{% if o.slug != t.slug %}<a class="tlink" href="{{ tr_href(o.slug) }}">{{ built_treatments[o.slug].nav_label }} {{ icon("right") }}</a>{% else %}<span class="cmp__here">You are on this page</span>{% endif %}</td>{% endfor %}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

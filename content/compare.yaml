@@ -1,0 +1,43 @@
+# Implant vs bridge vs denture (v7, Step 3B): shown on dental implants, missing teeth, crowns & bridges and dentures.
+# General facts only; no prices, visit counts or lifespans in years (none confirmed: notes/TO-CONFIRM.md).
+heading: "Implant, bridge or denture?"
+intro: "Three ways to replace a missing tooth. Choose one to see how it compares. Your dentist will tell you which suit you once your teeth have been examined."
+options:
+  - id: implant
+    label: "Implant"
+    slug: dental-implants
+    rows:
+      how: "A small titanium post placed in the jawbone replaces the tooth root, and a crown is fixed on top."
+      neighbours: "The teeth beside the gap are left untouched."
+      removable: "Fixed. It stays in, like your own tooth."
+      visits: "[[TBC: clinic to confirm, draft: Several visits over a few months, because the implant needs time to heal into the bone. || Set out in your written plan, after your consultation.]]"
+      lasts: "A long-term replacement when it is cleaned well and reviewed regularly."
+      care: "Brush and clean between the teeth as you would your own, and keep your check-ups."
+  - id: bridge
+    label: "Bridge"
+    slug: crowns-and-bridges
+    rows:
+      how: "A false tooth is held between crowns placed on the teeth either side of the gap."
+      neighbours: "The teeth either side are shaped to carry the crowns."
+      removable: "Fixed. It is cemented in place."
+      visits: "[[TBC: clinic to confirm, draft: Usually fewer visits than an implant, with a temporary bridge in between. || Set out in your written plan, after your consultation.]]"
+      lasts: "Lasts for years with good cleaning; the supporting teeth need to stay healthy."
+      care: "Clean under the false tooth every day with floss threaders or small brushes."
+  - id: denture
+    label: "Denture"
+    slug: dentures
+    rows:
+      how: "A removable plate carries one or more false teeth and rests on the gums."
+      neighbours: "Nothing is drilled; a partial denture may clip gently to nearby teeth."
+      removable: "Removable. You take it out to clean it and at night."
+      visits: "[[TBC: clinic to confirm, draft: A few visits for impressions, a try-in and adjustments. || Set out in your written plan, after your consultation.]]"
+      lasts: "Needs relining or remaking over time as the gums and bone change."
+      care: "Clean it daily, out of the mouth, and have the fit checked at your reviews."
+rows:
+  - {id: how, h: "How it works"}
+  - {id: neighbours, h: "Neighbouring teeth"}
+  - {id: removable, h: "Fixed or removable"}
+  - {id: visits, h: "Visits"}
+  - {id: lasts, h: "How long it lasts"}
+  - {id: care, h: "Day-to-day care"}
+show_on: [dental-implants, missing-teeth, crowns-and-bridges, dentures]

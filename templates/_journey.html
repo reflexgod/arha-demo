@@ -1,0 +1,13 @@
+{# Treatment journey (v7, Step 3B): content/journey.yaml. Five calm steps joined by a fine gold line; no numbering. #}
+{% set jt = journey.by_treatment.get(t.slug, {}) %}
+<section class="tjour" aria-labelledby="tjour-h">
+  <div class="wrap">
+    <h2 id="tjour-h" data-reveal>{{ journey.heading }}</h2>
+    <ol class="tjour__list" data-reveal>
+      {% for s in journey.steps %}
+      <li class="tjour__step"><span class="tjour__dot" aria-hidden="true"></span><h3>{{ s.h }}</h3><p>{{ jt.get(s.id, s.p) }}</p></li>
+      {% endfor %}
+    </ol>
+    <p class="tbc-only">{{ journey.tbc | tbc }}</p>
+  </div>
+</section>

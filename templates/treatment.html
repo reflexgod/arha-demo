@@ -24,6 +24,10 @@
   </div>
 </section>
 
+{% include "_journey.html" %}
+{% if t.slug == "dental-implants" %}{% include "_implant_anim.html" %}{% endif %}
+{% if t.slug in compare.show_on %}{% include "_compare.html" %}{% endif %}
+
 <section class="tbody">
   <div class="wrap tbody__grid">
     <div>
