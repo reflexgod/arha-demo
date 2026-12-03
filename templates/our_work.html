@@ -35,7 +35,7 @@
     </div>
     <h2 class="ah2 ework__h" data-reveal>Treatments our patients ask about most</h2>
     <ul class="ework__grid">
-      {% for slug, img in [("dental-implants", "work-implants"), ("smile-design", "work-smile"), ("crowns-bridges-full-mouth-rehabilitation", "work-fmr")] %}
+      {% for slug, img in [("dental-implants", "work-implants"), ("smile-design", "work-smile"), ("full-mouth-rehabilitation", "work-fmr")] %}
       {% set tr = nav.treatments | selectattr("slug", "equalto", slug) | first %}
       <li class="ework__card" data-reveal><a class="ework__a" href="{{ tr.href }}"><span class="ework__img">{{ picture(img, "(min-width: 992px) 30vw, 100vw") }}</span><h3 class="ah3">{{ tr.label }}</h3><span class="alink alink--ink">About this treatment</span></a></li>
       {% endfor %}

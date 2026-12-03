@@ -1,7 +1,8 @@
 # Menus. Treatments are listed in menu order; the first four are the headline treatments (home grid, footer).
 treatments:
   - {slug: dental-implants, label: "Dental implants"}
-  - {slug: crowns-bridges-full-mouth-rehabilitation, label: "Crowns, bridges & full-mouth rehabilitation", short: "Crowns, bridges & FMR"}
+  - {slug: full-mouth-rehabilitation, label: "Full-mouth rehabilitation"}
+  - {slug: crowns-and-bridges, label: "Crowns & bridges"}
   - {slug: root-canal-treatment, label: "Root canal treatment"}
   - {slug: kids-dentistry, label: "Pediatric dentistry", href: /childrens-dentistry/}
   - {slug: dentures, label: "Dentures"}
@@ -62,4 +63,4 @@ main:
 treatment_groups:
   - {id: general-dentistry, heading: "General dentistry", slugs: [root-canal-treatment, gum-care, kids-dentistry, dentures, emergency-dentistry]}
   - {id: cosmetic-dentistry, heading: "Cosmetic dentistry", slugs: [teeth-whitening, smile-design, aligners]}
-  - {id: dental-implants, heading: "Dental implants", slugs: [dental-implants, missing-teeth, crowns-bridges-full-mouth-rehabilitation]}
+  - {id: dental-implants, heading: "Dental implants", slugs: [dental-implants, missing-teeth, full-mouth-rehabilitation, crowns-and-bridges]}

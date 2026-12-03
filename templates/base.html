@@ -56,7 +56,7 @@
 <div class="ubar">
   <div class="wrap ubar__in">
     <ul class="ubar__links">
-      <li><a href="{{ tel(site.phone) }}" data-event="call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
+      <li><a href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
       <li><button type="button" data-callback>{{ icon("chat") }}<span class="ubar__long">Arrange a call back</span><span class="ubar__short">Call back</span></button></li>
       <li class="ubar__opt">{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<!-- TODO owner: clinic email (site.yaml email). Until then Email opens the enquiry form. --><a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
     </ul>

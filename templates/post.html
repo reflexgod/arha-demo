@@ -40,7 +40,7 @@
         </div>
       </section>
       {% endif %}
-      <p class="epostpg__note">This article is general information and doesn't replace an examination. If you're worried about your teeth, <a href="{{ book_href() }}" data-event="booking_click">book an appointment</a> or call <a href="{{ tel(site.phone) }}" data-event="call_click">{{ site.phone_display }}</a>.</p>
+      <p class="epostpg__note">This article is general information and doesn't replace an examination. If you're worried about your teeth, <a href="{{ book_href() }}" data-event="booking_click">book an appointment</a> or call <a href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ site.phone_display }}</a>.</p>
     </div>
   </div>
 </article>
@@ -52,7 +52,7 @@
     <p class="alinks" data-reveal>
       <a class="alink" href="{{ book_href(post.related[0] if post.get('related') else '') }}" data-event="booking_click">Book an appointment</a>
       <a class="alink" href="{{ wa(site.whatsapp) }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a>
-      <a class="alink" href="{{ tel(site.phone) }}" data-event="call_click">Call {{ site.phone_display }}</a>
+      <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone_display }}</a>
     </p>
   </div>
 </section>

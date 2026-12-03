@@ -16,7 +16,7 @@
 {% block crumbs %}{% endblock %}
 {% block main %}
 <!-- TODO owner: a real portrait of {{ d.name }} for this page (content/media.yaml doctor-{{ d.id }}-portrait). -->
-{% call ed_hero(hero, d.name, d.role) %}<a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a><a class="alink" href="{{ tel(site.phone) }}" data-event="call_click">Call us now</a>{% endcall %}
+{% call ed_hero(hero, d.name, d.role) %}<a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a><a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>{% endcall %}
 
 <section class="aintro" aria-label="Introduction">
   {{ crumbs(page.crumbs) }}

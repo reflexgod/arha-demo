@@ -16,22 +16,37 @@
     "#appointment": "/contact/#book", "#faq": "/for-patients/" };
   if (location.pathname === "/" && legacy[location.hash]) { location.replace(legacy[location.hash]); return; }
 
-  /* ---------------------------------------------------------- analytics (GA4 only after consent) */
+  /* ---------------------------------------------------------- analytics (only after consent, only on the live domain)
+     SEO build (Dec 2026): nothing loads unless the page is served from cfg.liveHosts (arhadentalcare.com), so previews
+     and local builds never send data. With cfg.gtm set, Google Tag Manager loads and every event is a dataLayer push
+     ({event: name, ...params}) for GTM to forward to GA4 (cfg.ga4); without it, gtag.js sends straight to GA4. */
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  var gaLoaded = false;
+  var gaLoaded = false, viaGTM = false;
+  var liveHost = (cfg.liveHosts || []).indexOf(location.hostname) > -1;
   function loadGA() {
-    if (gaLoaded || !cfg.ga4) return;
+    if (gaLoaded || !liveHost || !(cfg.gtm || cfg.ga4)) return;
     gaLoaded = true;
     gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
     gtag("consent", "update", { analytics_storage: "granted" });
-    gtag("js", new Date());
-    gtag("config", cfg.ga4, { anonymize_ip: true });
     var s = document.createElement("script");
-    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga4);
+    s.async = true;
+    if (cfg.gtm) {
+      viaGTM = true;
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(cfg.gtm);
+    } else {
+      gtag("js", new Date());
+      gtag("config", cfg.ga4, { anonymize_ip: true });
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.ga4);
+    }
     document.head.appendChild(s);
   }
-  function track(name, params) { if (gaLoaded) gtag("event", name, params || {}); }
+  function track(name, params) {
+    if (!gaLoaded) return;
+    if (viaGTM) { var o = { event: name }; for (var k in params || {}) o[k] = params[k]; window.dataLayer.push(o); }
+    else gtag("event", name, params || {});
+  }
   window.arhaTrack = track; // used by planner.js on the international page
 
   document.addEventListener("click", function (e) {
@@ -39,7 +54,7 @@
     if (!a) return;
     var href = a.getAttribute("href") || "";
     var where = { link_text: (a.textContent || "").trim().slice(0, 60), page_path: location.pathname };
-    if (href.indexOf("tel:") === 0) track("call_click", where);
+    if (href.indexOf("tel:") === 0) track("phone_call_click", where);
     else if (href.indexOf("wa.me") > -1) track("whatsapp_click", where);
     else if (a.hasAttribute("data-event") || href.indexOf("#book") > -1) track("booking_click", where);
   });
@@ -462,7 +477,7 @@
       new FormData(f).forEach(function (v, key) { if (typeof v === "string") data.append(key, v); });
       if (!cfg.formsEndpoint && kind === "xray") {
         // Preview without a forms backend: files can't travel over WhatsApp links, so ask for a secure link instead.
-        track("form_submit", { form: kind, method: "whatsapp_fallback" });
+        track("whatsapp_click", { form_type: kind, method: "form_fallback", page_path: location.pathname });
         say("Secure uploads aren't switched on in this preview. Opening WhatsApp so we can send you a secure upload link.", true);
         window.open("https://wa.me/" + cfg.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hello Arha Dental Care, I'd like to send my X-rays before my visit. Name: " + name), "_blank", "noopener");
         return;
@@ -473,7 +488,7 @@
           "Patient: " + f.elements.patient_name.value.trim(),
           "Referral for: " + f.elements.treatment.options[f.elements.treatment.selectedIndex].text, "Urgency: " + f.elements.urgent.value]
           .concat(files.length ? ["I'll send the X-rays and reports separately."] : []).join(String.fromCharCode(10));
-        track("form_submit", { form: kind, method: "whatsapp_fallback" });
+        track("whatsapp_click", { form_type: kind, method: "form_fallback", page_path: location.pathname });
         say("Opening WhatsApp with the referral details. If it doesn't open, please call us on " + cfg.phone + ".", true);
         window.open("https://wa.me/" + cfg.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent(rmsg), "_blank", "noopener");
         return;
@@ -484,7 +499,7 @@
         var msg = "Hello Arha Dental Care, I'd like to " + (kind === "booking" ? "request an appointment" : kind === "callback" ? "arrange a call back" : "ask a question") +
           ".\nName: " + name + "\nPhone: " + phone + (f.elements.concern && f.elements.concern.value ? "\nQuery: " + f.elements.concern.value : "") + (t ? "\nAbout: " + t : "") + (f.elements.when && f.elements.when.value ? "\nPreferred time: " + f.elements.when.value : "") +
           (f.elements.message.value.trim() ? "\n" + f.elements.message.value.trim() : "");
-        track("form_submit", { form: f.getAttribute("data-form"), method: "whatsapp_fallback" });
+        track("whatsapp_click", { form_type: f.getAttribute("data-form"), method: "form_fallback", page_path: location.pathname });
         say("Opening WhatsApp with your message. If it doesn't open, please call us on " + cfg.phone + ".", true);
         window.open("https://wa.me/" + cfg.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
         return;
@@ -506,7 +521,8 @@
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || !j.ok) throw new Error((j && j.error) || "failed");
-          track("form_submit", { form: f.getAttribute("data-form") });
+          // the only lead event: the forms backend confirmed it received the request (j.ok)
+          track("generate_lead", { form_type: f.getAttribute("data-form"), page_path: location.pathname });
           if (kind === "xray") track("xray_upload_submit", { files: files.length });
           f.reset(); started = Date.now();
           say(kind === "referral" ? "Thank you. We've received the referral and will confirm by email or phone." :

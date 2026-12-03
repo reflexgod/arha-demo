@@ -13,7 +13,7 @@ why:
   points:
     - "A prosthodontist, the specialist in restoring and replacing teeth, plans every implant, crown and full-mouth treatment."
     - "Rated {rating} on Google from {count} reviews."
-    - "At 107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital."
+    - "At 107, Doctor House, 14 Peddar Road, Cumballa Hill, opposite Jaslok Hospital."
     - "Open {hours}."
 
 founder:
@@ -27,10 +27,10 @@ problems:
   heading: "Common dental problems we fix"
   intro: "Six of the most common reasons patients come to see us. Choose one to see how it can be treated."
   tiles:
-    - {image: prob-chipped, heading: "Broken or chipped teeth", text: "Small chips can often be repaired in tooth-coloured material; a larger break may need a crown.", slug: crowns-bridges-full-mouth-rehabilitation}
+    - {image: prob-chipped, heading: "Broken or chipped teeth", text: "Small chips can often be repaired in tooth-coloured material; a larger break may need a crown.", slug: crowns-and-bridges}
     - {image: prob-yellow, heading: "Yellow or discoloured teeth", text: "A professional clean lifts surface stains; whitening lightens deeper colour.", slug: teeth-whitening}
     - {image: prob-gaps, heading: "Gaps between teeth", text: "Gaps can be closed by gently moving the teeth with clear aligners.", slug: aligners}
-    - {image: prob-fillings, heading: "Silver fillings", text: "Old metal fillings can crack or leak at the edges, and can be replaced in tooth-coloured material or with a crown.", slug: crowns-bridges-full-mouth-rehabilitation}
+    - {image: prob-fillings, heading: "Silver fillings", text: "Old metal fillings can crack or leak at the edges, and can be replaced in tooth-coloured material or with a crown.", slug: crowns-and-bridges}
     - {image: prob-gums, heading: "Gum disease", text: "Gums that bleed when you brush are usually inflamed, and that is treatable.", slug: gum-care}
     - {image: prob-crowns, heading: "Old or fake-looking crowns and veneers", text: "Crowns and veneers that look dark, bulky or flat can be replaced as part of a planned smile.", slug: smile-design}
 

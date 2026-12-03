@@ -71,7 +71,7 @@ sections:
     heading: "Read more about each option"
     body: |
       <p>See <a href="/treatments/dental-implants/">dental implants</a>,
-      <a href="/treatments/crowns-bridges-full-mouth-rehabilitation/">crowns and bridges</a> and
+      <a href="/treatments/crowns-and-bridges/">crowns and bridges</a> and
       <a href="/treatments/dentures/">dentures</a>. If you are choosing between the two fixed options, our guide to
       <a href="/blog/dental-implant-vs-bridge/">dental implant vs bridge</a> sets out the pros and cons of each.</p>
   - label: faqs
@@ -92,7 +92,7 @@ cta:
   heading: "Not sure which option is right for you?"
   text: "Book a consultation and compare them with us."
 form_heading: "Ask us about replacing a tooth."
-related: [dental-implants, crowns-bridges-full-mouth-rehabilitation, dentures]
+related: [dental-implants, crowns-and-bridges, dentures]
 # editorial look (stage 2, Dec 2026, templates/treatment-editorial.html): same content and order as treatment.html;
 # this block only names the images (stock, never patients or cases).
 template: treatment-editorial.html
@@ -101,5 +101,5 @@ editorial:
   flip: true            # mirror on desktop so the face sits right, clear of the title (stock, no lettering)
   related:
     - {slug: dental-implants, image: a-rel-dental-implants}
-    - {slug: crowns-bridges-full-mouth-rehabilitation, image: a-rel-crowns}
+    - {slug: crowns-and-bridges, image: a-rel-crowns}
     - {slug: dentures, image: a-rel-dentures}

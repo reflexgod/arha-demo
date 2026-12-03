@@ -3050,7 +3050,7 @@ body.ed { background: var(--a-bg); color: var(--a-ink); font: 400 18px/1.4 var(-
 .ed .loc--dark address { font: 400 18px/1.45 var(--a-body); font-style: normal; color: var(--a-ink); }
 .ed .loc--dark address strong { color: var(--a-ink); font-weight: 500; }
 .ed .loc--dark .loc__facts { color: var(--a-ink); }
-.ed .loc--dark .loc__facts dt { font: 700 15px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: var(--gold-text); }
+.ed .loc--dark .loc__facts dt { font: 700 15px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; color: #86603D; }  /* 4.49:1 -> 4.8:1 on the tone band (Dec 2026) */
 .ed .loc--dark .loc__facts dd { font: 400 17px/1.4 var(--a-body); color: var(--a-ink); }
 .ed .loc--dark .loc__facts a { color: var(--a-ink); }
 .ed .loc--dark .btns { gap: 14px 36px; }
@@ -4225,3 +4225,17 @@ html.ck body { padding-bottom: var(--ck-res); }
   .ahdr__logo .logo__lock { background: var(--a-bg); box-shadow: 0 0 0 6px var(--a-bg); }
   .ahdr.is-stuck .ahdr__logo .logo__lock { transform: translateY(-8px) scale(.56); }
 }
+
+/* ---- SEO build (Dec 2026): area pages (/dentist-near-*/) */
+.ed .aintro + .earea { padding-top: 0; }
+.ed .earea + .earea__tx { padding-top: 0; }
+.ed .earea__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--a-line); }
+.ed .earea__list li { margin: 0; border-bottom: 1px solid var(--a-line); }
+.ed .earea__list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 16px 0; color: var(--a-ink); text-decoration: none; font-size: 17px; line-height: 1.35; }
+.ed .earea__list a:hover span, .ed .earea__list a:focus-visible span { text-decoration: underline; text-underline-offset: 4px; }
+.ed .earea__list .ico { flex: none; width: 16px; height: 16px; }
+.ed .earea__more { margin: 32px 0 0; }
+.ed .earea__more a { color: var(--a-ink); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 991px) { .ed .earea__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .ed .earea__list { grid-template-columns: minmax(0, 1fr); } }
+.ed .ecrumbs + .aintro { padding-top: calc(var(--a-sec) + 40px); }   /* area pages: room for a two-line breadcrumb on phones */

@@ -1,0 +1,105 @@
+slug: crowns-and-bridges
+nav_label: Crowns & bridges
+# SEO plan (Dec 2026): main keyword "dental crowns South Mumbai"; split from the old combined crowns/FMR page.
+# Clinic facts used: ceramic, zirconia and PFM crowns (the clinic's own site, notes/ADDITION-treatments.md).
+title: "Dental Crowns and Bridges in South Mumbai | Arha Dental Care"
+description: "Ceramic, zirconia and PFM crowns and bridges on Peddar Road, planned by a prosthodontist: when a crown helps, how it is made and fitted, and aftercare."
+h1: "Dental crowns and bridges in South Mumbai"
+answer: >-
+  A crown is a tooth-shaped cap that covers and protects a weakened tooth. A bridge replaces a missing tooth with a
+  false tooth held by the teeth on either side. At Arha, both are planned by a prosthodontist.
+hero: hero-crowns
+statement_h2: "Crowns and bridges on Peddar Road, made to fit your bite."
+statement_p: >-
+  A tooth that is cracked, heavily filled, worn down or treated with root canal treatment can break if it is left
+  unprotected. A crown covers it completely and lets it work again. Where a tooth is missing, a bridge can fill the gap
+  using the teeth beside it. Arha offers ceramic, zirconia and PFM (porcelain fused to metal) crowns. Dr. Nikhil V. Jain
+  is a prosthodontist, a specialist in restoring and replacing teeth, so the shape, colour and bite of each crown are
+  planned with the teeth around it.
+procedure:
+  type: TherapeuticProcedure
+  body_location: Teeth
+  how_performed: "The tooth is shaped under local anaesthetic, an impression or scan is taken, a temporary crown is fitted, and the final crown or bridge is fixed in place."
+  preparation: "Examination and X-rays to check the tooth, its root and the gum."
+  followup: "A bite check after fitting, then regular check-ups and cleaning."
+sections:
+  - label: about
+    heading: "What are dental crowns and bridges?"
+    body: |
+      <p>A <strong>crown</strong> covers the whole visible part of a tooth, down to the gum line. It holds a weakened
+      tooth together, protects it when you bite, and can improve its shape and colour.</p>
+      <p>A <strong>bridge</strong> replaces one or more missing teeth. The false tooth is joined to crowns on the teeth
+      either side of the gap, and the whole bridge is fixed in place, so it does not come out like a denture. A bridge
+      can also be held by <a href="/treatments/dental-implants/">dental implants</a> instead of natural teeth.</p>
+  - label: materials
+    heading: "Ceramic, zirconia or PFM crowns?"
+    body: |
+      <ul>
+        <li><strong>Ceramic</strong> crowns are tooth-coloured and metal-free, and are often chosen where appearance
+        matters most.</li>
+        <li><strong>Zirconia</strong> crowns are a strong, tooth-coloured, metal-free ceramic, often used where the bite
+        is heavy.</li>
+        <li><strong>PFM</strong> (porcelain fused to metal) crowns have a metal inner layer with porcelain on the
+        outside.</li>
+      </ul>
+      <p>The right material depends on where the tooth is, how much of it is left, your bite and how it should look.
+      Dr. Nikhil explains the options for your tooth before anything is made.</p>
+  - label: who is it for?
+    heading: "When is a crown or bridge recommended?"
+    body: |
+      <p>A crown is usually considered for a tooth that is cracked or broken, has a large filling, is badly worn, or has
+      had <a href="/treatments/root-canal-treatment/">root canal treatment</a>, especially a back tooth. A bridge is one
+      way to replace a missing tooth when the teeth beside the gap are healthy enough to support it. If you are
+      comparing a bridge with an implant or a denture, see <a href="/treatments/missing-teeth/">implant, bridge or
+      denture</a>.</p>
+      <p>When many teeth are worn or broken and the bite has changed, single crowns may not be enough on their own. That
+      is when <a href="/treatments/full-mouth-rehabilitation/">full-mouth rehabilitation</a> is considered.</p>
+  - label: process
+    heading: "How a crown or bridge is made and fitted"
+    body: |
+      <ol>
+        <li><strong>Check.</strong> An examination and X-rays to make sure the tooth, its root and the gum are healthy
+        enough.</li>
+        <li><strong>Preparation.</strong> Under local anaesthetic, the tooth is shaped so the crown can fit over it.</li>
+        <li><strong>Impression or scan.</strong> A record of the prepared tooth and your bite is sent to the dental
+        laboratory, and a temporary crown protects the tooth meanwhile.</li>
+        <li><strong>Fitting.</strong> The final crown or bridge is checked for fit, colour and bite, then fixed in
+        place.</li>
+      </ol>
+      <p>[[TBC: Arha's usual number of visits and lab time for a crown || The number of visits is confirmed at your consultation.]]</p>
+  - label: aftercare
+    heading: "Caring for your crowns and bridges"
+    body: |
+      <p>Brush twice a day and clean between your teeth. Under a bridge, use floss threaders or small interdental
+      brushes, because food can collect beneath the false tooth. If you grind your teeth, ask about a night guard to
+      protect the new work. Regular check-ups let small problems be found early.</p>
+  - label: faqs
+    heading: "Find answers to popular questions about crowns and bridges"
+    faqs:
+      - q: "How long do crowns last?"
+        a: "Crowns are designed to last many years. How long depends on the tooth underneath, your bite, grinding and how well the area is cleaned."
+      - q: "Does getting a crown hurt?"
+        a: "The tooth is numbed with local anaesthetic before it is shaped, so you should feel pressure rather than pain. It can feel a little sensitive for a few days afterwards."
+      - q: "Which crown material is right for me?"
+        a: "It depends on the tooth, how much of it is left, your bite and how it should look. Ceramic, zirconia and PFM crowns each suit different situations, and the dentist explains the options after examining you."
+      - q: "Will a crown match my other teeth?"
+        a: "Tooth-coloured crowns are shade-matched to the teeth beside them. Whitening does not change the colour of a crown, so if you plan to whiten your teeth, it is usually done first."
+      - q: "What do crowns and bridges cost?"
+        a: "The cost depends on the material, how many teeth are involved and any treatment the tooth needs first. You receive a written estimate after your consultation."
+glance:
+  time: "[[TBC: typical number of visits for a crown || Confirmed at your consultation]]"
+  fee: "[[TBC: from-price, or \"on consultation\" || Written estimate after your consultation]]"
+  payment: "UPI, debit and credit cards [[TBC: payment methods]]"
+cta:
+  image: cta-crowns
+  heading: "Protect a weakened tooth, or fill a gap."
+  text: "Book a consultation with Dr. Nikhil V. Jain."
+form_heading: "Ask us about crowns and bridges."
+related: [root-canal-treatment, full-mouth-rehabilitation, dental-implants]
+template: treatment-editorial.html
+editorial:
+  hero: hero-crowns
+  related:
+    - {slug: root-canal-treatment, image: a-rel-root-canal-treatment}
+    - {slug: full-mouth-rehabilitation, image: a-rel-full-mouth-rehabilitation}
+    - {slug: dental-implants, image: a-rel-dental-implants}

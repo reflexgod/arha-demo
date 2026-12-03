@@ -13,8 +13,9 @@
 /before-after/                 /our-work/                                          301
 /problems/*                    /treatments/                                        301
 /dental-implants/              /treatments/dental-implants/                        301
-/crowns-bridges/               /treatments/crowns-bridges-full-mouth-rehabilitation/   301
-/full-mouth-rehabilitation/    /treatments/crowns-bridges-full-mouth-rehabilitation/   301
+/crowns-bridges/               /treatments/crowns-and-bridges/                     301
+/full-mouth-rehabilitation/    /treatments/full-mouth-rehabilitation/              301
+/treatments/crowns-bridges-full-mouth-rehabilitation/   /treatments/full-mouth-rehabilitation/   301
 /root-canal-treatment/         /treatments/root-canal-treatment/                   301
 /kids-dentistry/               /childrens-dentistry/                               301
 /treatments/kids-dentistry/    /childrens-dentistry/                               301
@@ -23,5 +24,5 @@
 /invisalign/                   /treatments/aligners/                               301
 /orthodontics/                 /treatments/aligners/                               301
 /general-dentistry/            /treatments/                                        301
-/maxillofacial-prosthetics/    /treatments/                                        301
+/maxillofacial-prosthetics/    /treatments/maxillofacial-prosthetics/              301
 /dental-tourism/               /international-patients/                                                   301

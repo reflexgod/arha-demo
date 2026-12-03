@@ -1,0 +1,43 @@
+slug: maxillofacial-prosthetics
+nav_label: Maxillofacial prosthetics
+# SHELL ONLY (Dec 2026). Maxillofacial prosthetics is in the clinic's own treatment list (notes/ADDITION-treatments.md,
+# "Specialist care"), but which cases Dr. Nikhil V. Jain takes is NOT written anywhere we can use. Every body below is a
+# placeholder until his 3-4 lines arrive. Do not fill these with guessed cases (cleft palate, cancer surgery, etc.).
+# placeholder: true -> noindex, out of the sitemap, no MedicalProcedure or FAQPage schema, not in menus or the hub.
+placeholder: true
+noindex: true
+title: "Maxillofacial Prosthetics in Mumbai | Arha Dental Care"
+description: "Maxillofacial prosthetics with prosthodontist Dr. Nikhil V. Jain at Arha Dental Care, 107 Doctor House, Peddar Road, Mumbai."
+h1: "Maxillofacial prosthetics in Mumbai"
+answer: "[[TBC: Dr. Nikhil's one-line summary of maxillofacial prosthetics at Arha || Placeholder: a short introduction from Dr. Nikhil V. Jain will appear here.]]"
+hero: hero-maxfac
+statement_h2: "Maxillofacial prosthetics on Peddar Road, with a prosthodontist."
+statement_p: "[[TBC: Dr. Nikhil's 3-4 lines: which cases he treats and how || Placeholder: Dr. Nikhil V. Jain's description of the maxillofacial cases he treats will appear here.]]"
+procedure: null
+sections:
+  - label: about
+    heading: "What are maxillofacial prosthetics?"
+    body: "<p>[[TBC: from Dr. Nikhil || Placeholder: text from Dr. Nikhil V. Jain to follow.]]</p>"
+  - label: who is it for?
+    heading: "Who maxillofacial prosthetics can help"
+    body: "<p>[[TBC: the cases Dr. Nikhil takes, in his words || Placeholder: text from Dr. Nikhil V. Jain to follow.]]</p>"
+  - label: process
+    heading: "How a maxillofacial prosthesis is planned and made"
+    body: "<p>[[TBC: from Dr. Nikhil || Placeholder: text from Dr. Nikhil V. Jain to follow.]]</p>"
+glance:
+  time: "[[TBC: typical timeline || Confirmed at your consultation]]"
+  fee: "[[TBC: from-price, or \"on consultation\" || Written estimate after your consultation]]"
+  payment: "UPI, debit and credit cards [[TBC: payment methods]]"
+cta:
+  image: cta-maxfac
+  heading: "Ask about maxillofacial prosthetics."
+  text: "Book a consultation with Dr. Nikhil V. Jain."
+form_heading: "Ask us about maxillofacial prosthetics."
+related: [dental-implants, dentures, full-mouth-rehabilitation]
+template: treatment-editorial.html
+editorial:
+  hero: hero-maxfac
+  related:
+    - {slug: dental-implants, image: a-rel-dental-implants}
+    - {slug: dentures, image: a-rel-dentures}
+    - {slug: full-mouth-rehabilitation, image: a-rel-full-mouth-rehabilitation}

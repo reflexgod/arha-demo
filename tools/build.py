@@ -239,7 +239,8 @@ def maps_embed():
 
 def client_config():
     cfg = {"phone": SITE["phone"], "timeZone": SITE["time_zone"], "hours": SITE["hours"],
-           "formsEndpoint": SITE["forms_endpoint"], "turnstile": SITE["turnstile_site_key"], "ga4": SITE["ga4_id"]}
+           "formsEndpoint": SITE["forms_endpoint"], "turnstile": SITE["turnstile_site_key"], "ga4": SITE["ga4_id"],
+           "gtm": SITE.get("gtm_id", ""), "liveHosts": SITE["live_hosts"]}
     return Markup(json.dumps(cfg, separators=(",", ":")))
 
 
@@ -252,15 +253,20 @@ def org_node():
         if d:
             spec.append({"@type": "OpeningHoursSpecification", "dayOfWeek": DAYS[i], "opens": d[0], "closes": d[1]})
     node = {
-        "@type": ["Dentist", "LocalBusiness"], "@id": SITE["domain"] + "/#clinic", "name": SITE["name"],
+        "@type": "Dentist", "@id": SITE["domain"] + "/#clinic", "name": SITE["name"],
         "url": SITE["domain"] + "/", "telephone": SITE["phone"].replace(" ", ""),
-        "image": SITE["domain"] + "/static/img/practice-hero-1440.jpg",
+        # Arha's own photos (the clinic's Drive set): reception, the door at 107, a treatment room
+        "image": [SITE["domain"] + "/static/img/practice-hero-1440.jpg", SITE["domain"] + "/static/img/visit-door-800.jpg",
+                  SITE["domain"] + "/static/img/gallery-operatory-800.jpg"],
         "logo": SITE["domain"] + "/static/brand/logo-lockup-dark.svg",
         "address": {"@type": "PostalAddress", "streetAddress": address_full().rsplit(", " + a["locality"], 1)[0], "addressLocality": a["locality"],
                     "addressRegion": a["region"], "postalCode": a["postcode"], "addressCountry": a["country"]},
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"]["lat"], "longitude": SITE["geo"]["lng"]},
-        "hasMap": "https://www.google.com/maps?q=" + quote(SITE["maps_query"]),
+        # the Google Business Profile itself (cid), not a search URL
+        "hasMap": f"https://www.google.com/maps?cid={SITE['maps_cid']}",
         "openingHoursSpecification": spec,
+        "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": f["name"], "value": True} for f in SITE["amenities"]],
+        "knowsLanguage": SITE["languages"],
         "areaServed": ["Peddar Road", "Kemps Corner", "Breach Candy", "Malabar Hill", "Cumballa Hill", "Tardeo", "South Mumbai"],
         # founder = Dr. Nikhil V. Jain only (owner, Dec 2026): the first doctor in site.yaml; the others are employees, never founders or partners
         "founder": {"@type": "Person", "@id": person_id(SITE["doctors"][0]), "name": SITE["doctors"][0]["name"], "url": SITE["domain"] + doctor_path(SITE["doctors"][0])},
@@ -320,14 +326,16 @@ def treatment_pages():
         crumbs = ([("Home", "/"), (t["nav_label"], path)] if t.get("path") else
                   [("Home", "/"), ("Explore treatments", "/treatments/"), (t["nav_label"], path)])
         faqs = [qa for s in t["sections"] for qa in s.get("faqs", [])]
-        proc = {"@type": "MedicalProcedure", "name": strip_tbc(t["h1"]), "url": SITE["domain"] + path,
+        # placeholder pages (content still to come from the doctor): no MedicalProcedure, no FAQPage, always noindex
+        proc = None if t.get("placeholder") or not t.get("procedure") else {
+                "@type": "MedicalProcedure", "name": strip_tbc(t["h1"]), "url": SITE["domain"] + path,
                 "description": strip_tbc(t["answer"]), "procedureType": "https://schema.org/" + t["procedure"]["type"],
                 "bodyLocation": t["procedure"]["body_location"], "howPerformed": t["procedure"]["how_performed"],
                 "preparation": t["procedure"]["preparation"], "followup": t["procedure"]["followup"]}
-        faq = faq_node(faqs)
+        faq = None if t.get("placeholder") else faq_node(faqs)
         pages.append({"path": path, "template": t.get("template", "treatment.html"), "title": t["title"], "description": t["description"],
                       "crumbs": crumbs, "t": t, "schema": [org_node(), breadcrumb_node(crumbs), proc, faq],
-                      "og_image": f"/static/img/{t['hero']}-1080.jpg", "noindex": t.get("noindex", False)})
+                      "og_image": f"/static/img/{t['hero']}-1080.jpg", "noindex": t.get("noindex", False) or t.get("placeholder", False)})
     return pages
 
 
@@ -433,6 +441,12 @@ def owner_pages():
          "crumbs": [("Home", "/"), ("Getting here & parking", "/getting-here/")], "x": gh,
          "og_image": "/static/img/visit-door-800.jpg", "schema_fn": basic},
     ]
+    # area pages (SEO build, Dec 2026): one per nearby neighbourhood, content/areas/*.yaml
+    for f in sorted((CONTENT / "areas").glob("*.yaml")):
+        ar = load(f"areas/{f.name}")
+        pages.append({"path": f"/{ar['slug']}/", "template": "area.html", "title": ar["title"], "description": ar["description"],
+                      "crumbs": [("Home", "/"), ("Getting here & parking", "/getting-here/"), (ar["crumb"], f"/{ar['slug']}/")],
+                      "x": ar, "og_image": f"/static/img/{ar['hero']}-960.jpg", "schema_fn": basic})
     cases = load("cases.yaml")
     # Real, consented cases only. ARHA_CASES_DEMO=1 (local review builds only, never deployed) renders the layout with
     # neutral "photograph to follow" frames so the owner can see the structure before the first case arrives.
@@ -541,7 +555,47 @@ def check(pages, rendered):
         for pat in BANNED:
             if re.search(pat, visible, re.I):
                 errors.append(f"{p['path']}: banned word /{pat}/")
+        errors += faq_check(p["path"], out)
     return errors
+
+
+def _plain(h):
+    """Visible text of an HTML fragment: no scripts, no review-only [[TBC]] marks, tags out, entities decoded, one space."""
+    h = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<mark class=\"tbc\"[^>]*>.*?</mark>", " ", h, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def faq_check(path, out):
+    """SEO build (Dec 2026): FAQPage markup only where the questions are visible. Fails the build when
+    (a) a schema question or its answer is not in the page's visible text, or
+    (b) the page has FAQPage markup and a visible FAQ question with a real answer is missing from it."""
+    errs, schema_qs = [], []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', out, flags=re.S):
+        data = json.loads(block)
+        for node in (data.get("@graph", [data]) if isinstance(data, dict) else data):
+            if isinstance(node, dict) and node.get("@type") == "FAQPage":
+                schema_qs += node.get("mainEntity", [])
+    if not schema_qs:
+        return errs
+    vis = _plain(out)
+    names = set()
+    for q in schema_qs:
+        name = re.sub(r"\s+", " ", q["name"]).strip()
+        ans = _plain(q["acceptedAnswer"]["text"])
+        names.add(name)
+        if name not in vis:
+            errs.append(f"{path}: FAQ schema question not visible on the page: {name[:70]}")
+        elif ans not in vis:
+            errs.append(f"{path}: FAQ schema answer not visible on the page: {name[:70]}")
+    # visible questions: the FAQ sub-questions on treatment pages, else the accordion questions (FAQ-only pages)
+    cls = "afaq__sub" if 'class="afaq__sub"' in out else "afaq__q"
+    parts = re.split(rf'(<h[34] class="{cls}">.*?</h[34]>)', out, flags=re.S)
+    for i in range(1, len(parts), 2):
+        q = _plain(parts[i])
+        answer = _plain(re.split(r'<h[2-4][\s>]|</details>', parts[i + 1] if i + 1 < len(parts) else "")[0])
+        if q not in names and answer:
+            errs.append(f"{path}: visible FAQ question missing from the FAQ schema: {q[:70]}")
+    return errs
 
 
 # ------------------------------------------------------------------------------------------------ main

@@ -22,7 +22,15 @@ address:
   postcode: "400026"
   country: "IN"
   landmark: "Opposite Jaslok Hospital"      # confirmed 13 Nov 2026 ("Opp. Jaslok Hospital")
-geo: {lat: 18.97211, lng: 72.80920}         # Doctor House building on OpenStreetMap (way 251084746), Dec 2026; TBC: confirm against the Google Business Profile pin
+geo: {lat: 18.9721175, lng: 72.8092013}     # the Google Business Profile pin (checked 3 Dec 2026; same building as OSM way 251084746)
+maps_cid: "14102714287196192950"             # the clinic's Google Business Profile (schema hasMap, "Open in Google Maps")
+# schema amenityFeature (Dec 2026). Parking: confirmed by Viraaj 3 Dec 2026 ("parking is available for patients").
+# Lift and wheelchair access: from the clinic's own website (first-floor clinic with elevator, wheelchair accessible).
+amenities:
+  - {name: "Parking available for patients"}
+  - {name: "Lift access"}
+  - {name: "Wheelchair accessible"}
+languages: ["English", "Hindi", "Gujarati", "Marathi"]   # the clinic's own website
 maps_query: "Arha Dental Care, Doctor House, 14 Peddar Road, Mumbai 400026"
 
 time_zone: Asia/Kolkata
@@ -48,7 +56,7 @@ doctors:
       - {name: "M.D.S.", full: "Master of Dental Surgery (Prosthodontics)", category: "degree"}
       - {name: "ITI Scholar (London)", full: "ITI Scholar (London)", category: "scholarship"}
     knows_about: ["Prosthodontics", "Dental implants", "Crowns and bridges", "Full-mouth rehabilitation", "Dentures"]
-    treatments: [dental-implants, crowns-bridges-full-mouth-rehabilitation, dentures, missing-teeth]
+    treatments: [dental-implants, full-mouth-rehabilitation, crowns-and-bridges, dentures, missing-teeth]
     intro: "Dr. Nikhil V. Jain founded and leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth, and plans every implant, crown and full-mouth treatment at the practice."
     page_title: "Dr. Nikhil V. Jain, Prosthodontist | Arha Dental Care"
     description: "Dr. Nikhil V. Jain, B.D.S., M.D.S., prosthodontist and implantologist and ITI Scholar (London), founded and leads Arha Dental Care on Peddar Road, Mumbai."
@@ -101,3 +109,5 @@ turnstile_site_key: "0x4AAAAAAF-qTg8zUDYYxTkC"   # live site key (public by desi
 
 # Analytics: GA4 loads only after the visitor accepts cookies. Empty = no GA4 at all.
 ga4_id: "G-J6TW5GWFYL"
+gtm_id: ""                                  # TODO Viraaj: the GTM-XXXXXXX container (under viraaj.automates). Empty = gtag.js straight to GA4.
+live_hosts: ["arhadentalcare.com", "www.arhadentalcare.com"]   # analytics load only on these hosts (never previews)

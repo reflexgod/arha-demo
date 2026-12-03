@@ -18,11 +18,12 @@
       <dl class="edl" data-reveal>
         {% for it in x.directions["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p | tbc }}</dd></div>{% endfor %}
       </dl>
+      {% if x.nearby %}<h2 class="ah2" data-reveal>{{ x.nearby.heading }}</h2>
+      <p data-reveal>{{ x.nearby.text }}</p>{% endif %}
     </div>
     <div>
       <figure class="eghere__door" data-reveal>{{ picture("visit-door", "(min-width: 992px) 40vw, 100vw") }}<figcaption>Our door at 107, Doctor House</figcaption></figure>
       <h2 class="ah2" data-reveal>{{ x.parking.heading }}</h2>
-      <!-- TODO owner: confirmed parking details (content/getting-here.yaml parking) -->
       <p data-reveal>{{ x.parking.text | tbc }}</p>
     </div>
   </div>
