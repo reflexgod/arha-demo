@@ -56,7 +56,7 @@ doctors:
       - {name: "M.D.S.", full: "Master of Dental Surgery (Prosthodontics)", category: "degree"}
       - {name: "ITI Scholar (London)", full: "ITI Scholar (London)", category: "scholarship"}
     knows_about: ["Prosthodontics", "Dental implants", "Crowns and bridges", "Full-mouth rehabilitation", "Dentures"]
-    treatments: [dental-implants, full-mouth-rehabilitation, crowns-and-bridges, dentures, missing-teeth]
+    treatments: [dental-implants, full-mouth-rehabilitation, crowns-and-bridges, maxillofacial-prosthetics, dentures, missing-teeth]
     intro: "Dr. Nikhil V. Jain founded and leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth, and plans every implant, crown and full-mouth treatment at the practice."
     page_title: "Dr. Nikhil V. Jain, Prosthodontist | Arha Dental Care"
     description: "Dr. Nikhil V. Jain, B.D.S., M.D.S., prosthodontist and implantologist and ITI Scholar (London), founded and leads Arha Dental Care on Peddar Road, Mumbai."

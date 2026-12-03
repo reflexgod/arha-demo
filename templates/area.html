@@ -23,7 +23,7 @@
     <div>
       <h2 id="route-h" class="ah2" data-reveal>{{ x.route.heading }}</h2>
       <dl class="edl" data-reveal>
-        {% for it in x.route["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p }}</dd></div>{% endfor %}
+        {% for it in x.route["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p | tbc }}</dd></div>{% endfor %}
       </dl>
       <h2 class="ah2" data-reveal>{{ x.visit.heading }}</h2>
       <dl class="edl" data-reveal>

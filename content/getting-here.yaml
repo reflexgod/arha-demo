@@ -11,8 +11,8 @@ directions:
   heading: "Finding us"
   items:
     - {h: "Opposite Jaslok Hospital", p: "Doctor House stands on Peddar Road, across the road from Jaslok Hospital. If you can see the hospital entrance, you are a few steps away."}
-    - {h: "On Peddar Road", p: "Peddar Road is officially Dr Gopalrao Deshmukh Marg, running between Kemps Corner and Haji Ali in South Mumbai."}
-    - {h: "In Cumballa Hill", p: "Doctor House is in Cumballa Hill. From around Sophia College it is about an 11-minute walk."}
+    - {h: "On Peddar Road", p: "Peddar Road is officially Dr Gopalrao Deshmukh Marg, running between Kemps Corner and Haji Ali in South Mumbai. <a href=\"/dentist-on-peddar-road/\">The entrance, parking and what is nearby</a>."}
+    - {h: "In Cumballa Hill", p: "Doctor House is in Cumballa Hill. From around Sophia College it is about an 11-minute walk. <a href=\"/dentist-in-cumballa-hill/\">Dentist in Cumballa Hill</a>."}
     - {h: "From Breach Candy", p: "About a 13-minute walk, via Warden Road and Navroji Gamadia Road. <a href=\"/dentist-near-breach-candy/\">Walking directions from Breach Candy</a>."}
     - {h: "From Kemps Corner", p: "About a 16-minute walk straight down Peddar Road. <a href=\"/dentist-near-kemps-corner/\">Walking directions from Kemps Corner</a>."}
     - {h: "From Haji Ali", p: "About a 19-minute walk up Peddar Road, or a short drive."}

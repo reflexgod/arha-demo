@@ -35,6 +35,8 @@ team:
 treatments:
   heading: "Treatments at Arha Dental Care"
   intro: "Every treatment is planned at the clinic on Peddar Road. Choose one to read how it works."
-  slugs: [dental-implants, crowns-and-bridges, full-mouth-rehabilitation, root-canal-treatment, dentures, smile-design, aligners, gum-care, kids-dentistry, emergency-dentistry]
+  slugs: [dental-implants, crowns-and-bridges, full-mouth-rehabilitation, root-canal-treatment, dentures, maxillofacial-prosthetics, smile-design, aligners, gum-care, kids-dentistry, emergency-dentistry]
 other:
+  - {href: "/dentist-on-peddar-road/", label: "Our clinic on Peddar Road"}
+  - {href: "/dentist-in-cumballa-hill/", label: "Cumballa Hill"}
   - {href: "/dentist-near-kemps-corner/", label: "From Kemps Corner"}

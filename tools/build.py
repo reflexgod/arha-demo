@@ -709,6 +709,9 @@ def main():
         headers.append("  X-Robots-Tag: noindex, nofollow")
     # every /static file name carries its content hash (hash_assets), so all of it can be cached for a year
     headers += ["", "/static/*", "  Cache-Control: public, max-age=31536000, immutable", ""]
+    # the Cloudflare Pages preview hosts are never indexable, even once preview is false for arhadentalcare.com
+    headers += ["https://arha-v5.pages.dev/*", "  X-Robots-Tag: noindex, nofollow", "",
+                "https://:branch.arha-v5.pages.dev/*", "  X-Robots-Tag: noindex, nofollow", ""]
     (DIST / "_headers").write_text("\n".join(headers), encoding="utf-8")
     (DIST / "_redirects").write_text((CONTENT / "redirects.txt").read_text(encoding="utf-8"), encoding="utf-8")
 
