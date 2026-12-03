@@ -91,3 +91,19 @@ All from Unsplash under the Unsplash License (free for commercial use, no waterm
 | `static/img/v6-hero-smile-*` | Sarahí Rivera | https://unsplash.com/photos/a-close-up-of-a-persons-mouth-ShDiBFScqH4 |  |
 | `static/img/v6-cta-*` | Andriyko Podilnyk | https://unsplash.com/photos/grayscale-photo-of-smiling-woman-pZP0XIl7k5g |  |
 | `static/img/v6-cta-m-*` | Alexander Krivitskiy | https://unsplash.com/photos/a-woman-with-long-hair-SS69QR0zdu0 |  |
+
+### Photography round 2 (Viraaj approved, 3 Dec 2026)
+
+Atmosphere only, replacing clinic phone photos. Graded with the stock grade in tools/v5_media.py. The clinician is never captioned or placed as Dr Nikhil, and the lounge is never presented as Arha's clinic.
+
+| Files | Photographer | Source |
+|---|---|---|
+| `static/img/a-proc-*` | ONUR KURT | https://unsplash.com/photos/man-working-intently-at-a-cluttered-workbench-esa_C0Z3_ok |
+| `static/img/hero-maxfac-*`, `static/img/hero-maxfac-m-*` | mouad bouallayel | https://unsplash.com/photos/a-person-holding-a-pencil-and-writing-on-a-piece-of-paper-lkw1Gm1_2C8 |
+| `static/img/a-h-blog-*`, `static/img/a-h-blog-m-*` | ThisisEngineering | https://unsplash.com/photos/person-writing-on-white-paper-4b49qpzz-eU |
+| `static/img/a-tx-hero-*`, `static/img/a-tx-hero-m-*` | Alexander Krivitskiy | https://unsplash.com/photos/grayscale-photo-of-smiling-woman-KeU6C3NTz4E |
+| `static/img/a-grp-general-*` | José Pablo Domínguez | https://unsplash.com/photos/man-in-black-crew-neck-shirt-wearing-white-bandana-8p7FwErWszM |
+| `static/img/hero-emergency-*`, `static/img/hero-emergency-m-*`, `static/img/a-rel-emergency-dentistry-*` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-some-food-UFu-ZRUdNds |
+| `static/img/a-h-und-*`, `static/img/a-h-und-m-*` | Anderson Rian | https://unsplash.com/photos/grayscale-photo-of-woman-smiling-7Fi8JF1ci8k |
+| `static/img/a-h-legal-*`, `static/img/a-h-legal-m-*` | Ritupon Baishya | https://unsplash.com/photos/cream-armchair-in-sunlit-lobby-Y3Y_zBY0qT4 |
+| `static/img/v6-area-band-*`, `static/img/v6-area-band-m-*` | Yash Bhardwaj | https://unsplash.com/photos/silhouette-of-island-during-sunset-gS1Q6fze6p0 |
