@@ -5011,3 +5011,4 @@ body.ed, body { padding-top: var(--a-hdr); }
 .ed .afounder__quote::before { width: 48px; margin-bottom: 28px; }
 .ed .afounder__quote figcaption { margin-top: 18px; }
 @media (max-width: 767px) { .ed .afounder__text { text-align: left; } .ed .afounder__text .alinks { justify-content: flex-start; } .ed .afounder__quote { margin: 36px 0 32px; } }
+.ed .ah2, .ed .ah3 { text-wrap: balance; }
