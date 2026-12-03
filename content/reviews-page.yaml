@@ -1,0 +1,11 @@
+# Reviews & affiliations (/reviews/). Reviews come word for word from content/google-reviews.json.
+# Affiliations: TODO owner. Logos (SVG or PNG, transparent background) and the exact role for each, e.g.
+#  - {name: "Indian Prosthodontic Society", role: "Member", logo: src-assets/affiliations/ips.svg, url: "https://..."}
+# Nothing is guessed: while the list is empty the row shows neutral placeholders (visible only with ?review=1).
+title: "Patient Reviews | Arha Dental Care, Peddar Road"  # back to "...and Affiliations" once affiliations are listed
+description: "What patients say about Arha Dental Care on Google, rated 5.0 from 33 reviews, and the dental associations our dentists belong to."
+h1: "Patient reviews"  # back to "Reviews & affiliations" once affiliations are listed
+intro: "What our patients say on Google, in their own words."
+affiliations_heading: "Dental affiliations & positions"
+affiliations: []
+placeholders: 4

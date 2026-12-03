@@ -22,7 +22,15 @@ address:
   postcode: "400026"
   country: "IN"
   landmark: "Opposite Jaslok Hospital"      # confirmed 13 Nov 2026 ("Opp. Jaslok Hospital")
-geo: {lat: 18.9647, lng: 72.8089}           # TBC: check against the Google Business Profile pin
+geo: {lat: 18.9721175, lng: 72.8092013}     # the Google Business Profile pin (checked 3 Dec 2026; same building as OSM way 251084746)
+maps_cid: "14102714287196192950"             # the clinic's Google Business Profile (schema hasMap, "Open in Google Maps")
+# schema amenityFeature (Dec 2026). Parking: confirmed by Viraaj 3 Dec 2026 ("parking is available for patients").
+# Lift and wheelchair access: from the clinic's own website (first-floor clinic with elevator, wheelchair accessible).
+amenities:
+  - {name: "Parking available for patients"}
+  - {name: "Lift access"}
+  - {name: "Wheelchair accessible"}
+languages: ["English", "Hindi", "Gujarati", "Marathi"]   # the clinic's own website
 maps_query: "Arha Dental Care, Doctor House, 14 Peddar Road, Mumbai 400026"
 
 time_zone: Asia/Kolkata
@@ -48,10 +56,10 @@ doctors:
       - {name: "M.D.S.", full: "Master of Dental Surgery (Prosthodontics)", category: "degree"}
       - {name: "ITI Scholar (London)", full: "ITI Scholar (London)", category: "scholarship"}
     knows_about: ["Prosthodontics", "Dental implants", "Crowns and bridges", "Full-mouth rehabilitation", "Dentures"]
-    treatments: [dental-implants, crowns-bridges-full-mouth-rehabilitation, dentures, missing-teeth]
-    intro: "Dr. Nikhil V. Jain leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth, and plans every implant, crown and full-mouth treatment at the practice."
+    treatments: [dental-implants, full-mouth-rehabilitation, crowns-and-bridges, maxillofacial-prosthetics, dentures, missing-teeth]
+    intro: "Dr. Nikhil V. Jain founded and leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth, and plans every implant, crown and full-mouth treatment at the practice."
     page_title: "Dr. Nikhil V. Jain, Prosthodontist | Arha Dental Care"
-    description: "Dr. Nikhil V. Jain, B.D.S., M.D.S., prosthodontist and implantologist and ITI Scholar (London), leads Arha Dental Care on Peddar Road, Mumbai."
+    description: "Dr. Nikhil V. Jain, B.D.S., M.D.S., prosthodontist and implantologist and ITI Scholar (London), founded and leads Arha Dental Care on Peddar Road, Mumbai."
     registration: ""                        # TBC: State Dental Council registration number
     bio:
       - "Dr. Nikhil V. Jain is a prosthodontist: a dental specialist in restoring and replacing teeth with crowns, bridges, dentures and implants. He holds an MDS in prosthodontics and is an ITI Scholar (London)."
@@ -81,10 +89,17 @@ team_tbc:
   - {id: team-assistant, name: "[[TBC: name]]", role: "[[TBC: dental assistant?]]", hidden: true, bio: ["[[TBC: short bio]]"]}
   - {id: team-reception, name: "[[TBC: name]]", role: "[[TBC: practice manager / reception?]]", hidden: true, bio: ["[[TBC: short bio]]"]}
 
-same_as: []                                 # TBC: [{label: Instagram, url: "https://..."}, Google Business Profile, Facebook]. Shown in the menus + schema sameAs
+# schema sameAs + footer links. The Google Business Profile is the clinic's own Maps listing (cid from content/google-reviews.json).
+same_as:
+  - {label: Google, url: "https://maps.google.com/?cid=14102714287196192950"}
+instagram: ""                               # TODO owner: Instagram profile URL (e.g. https://www.instagram.com/<handle>/). Empty = the footer item is a TBC tag (hidden on public pages, shown with ?review=1); filled = footer link + schema sameAs.
+address_short: "14 Peddar Road, Opp. Jaslok Hospital"   # the header line (owner's change list, Dec 2026)
 google_reviews_url: "https://share.google/PzhwgJ9QJMErZnk9R"
 
 # Switches
+# the featured reviews shown large, one at a time, in a calm carousel above the cards (names exactly as in
+# google-reviews.json, in this order; the quote shown is each review's own `pull` excerpt, word for word). [] = none
+reviews_spotlight: ["Varsha Jain", "Shefali Mehta", "Suchita Kothari", "Rajnikant Shah", "Prerit Jain"]
 show_reviews: true                          # ON 13 Nov 2026 (Viraaj approved): homepage reviews band from content/google-reviews.json
 established: ""                             # TBC: year Arha opened. Empty = no year shown.
 
@@ -94,3 +109,5 @@ turnstile_site_key: "0x4AAAAAAF-qTg8zUDYYxTkC"   # live site key (public by desi
 
 # Analytics: GA4 loads only after the visitor accepts cookies. Empty = no GA4 at all.
 ga4_id: "G-J6TW5GWFYL"
+gtm_id: "GTM-WD9SW5ZC"                     # GTM container (account 6410084881, container 301090159): GA4 G-J6TW5GWFYL + event tags live inside it; site.js then never loads gtag.js
+live_hosts: ["arhadentalcare.com", "www.arhadentalcare.com"]   # analytics load only on these hosts (never previews)

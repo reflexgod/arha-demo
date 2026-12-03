@@ -74,7 +74,7 @@ sections:
       <p>A lower denture in particular can move when you eat. Two or more implants placed in the jaw can hold it firmly
       in place, and the denture still comes out for cleaning. Read about
       <a href="/treatments/dental-implants/">dental implants</a>, or about
-      <a href="/treatments/crowns-bridges-full-mouth-rehabilitation/">full-mouth rehabilitation</a> if you are
+      <a href="/treatments/full-mouth-rehabilitation/">full-mouth rehabilitation</a> if you are
       considering fixed teeth.</p>
   - label: faqs
     heading: "Find answers to popular denture questions below"
@@ -96,4 +96,4 @@ cta:
   heading: "Dentures that look natural and stay comfortable."
   text: "Book a denture consultation."
 form_heading: "Ask us about dentures."
-related: [dental-implants, missing-teeth, crowns-bridges-full-mouth-rehabilitation]
+related: [dental-implants, missing-teeth, full-mouth-rehabilitation]

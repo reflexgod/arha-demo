@@ -1,9 +1,11 @@
 # Menus. Treatments are listed in menu order; the first four are the headline treatments (home grid, footer).
 treatments:
   - {slug: dental-implants, label: "Dental implants"}
-  - {slug: crowns-bridges-full-mouth-rehabilitation, label: "Crowns, bridges & full-mouth rehabilitation", short: "Crowns, bridges & FMR"}
+  - {slug: full-mouth-rehabilitation, label: "Full-mouth rehabilitation"}
+  - {slug: crowns-and-bridges, label: "Crowns & bridges"}
+  - {slug: maxillofacial-prosthetics, label: "Maxillofacial prosthetics"}
   - {slug: root-canal-treatment, label: "Root canal treatment"}
-  - {slug: kids-dentistry, label: "Kids' dentistry"}
+  - {slug: kids-dentistry, label: "Pediatric dentistry", href: /childrens-dentistry/}
   - {slug: dentures, label: "Dentures"}
   - {slug: missing-teeth, label: "Missing teeth"}
   - {slug: teeth-whitening, label: "Teeth whitening"}
@@ -35,3 +37,31 @@ legal:
   - {href: "/policies/terms/", label: "Terms of use"}
   - {href: "/policies/cookies/", label: "Cookie policy"}
   - {href: "/policies/accessibility/", label: "Accessibility"}
+
+# Main menu (owner feedback, 1 Dec 2026): 6 calm top-level items; the groups open a dropdown (desktop) or an
+# expandable section (drawer). Only the grouping lives here: every page keeps its URL. `match` = URL prefixes that mark
+# the item as the current section.
+main:
+  - id: about
+    label: "About"
+    children:
+      - {href: "/doctors/dr-nikhil-v-jain/", label: "About the founder"}
+      - {href: "/our-doctors/", label: "Our doctors", match: ["/doctors/"]}
+      - {href: "/the-practice/", label: "The practice"}
+      - {href: "/gallery/", label: "Gallery"}
+  - id: treatments
+    label: "Explore treatments"
+    children:
+      - {href: "/treatments/", label: "All treatments", match: ["/treatments/"]}
+      - {href: "/childrens-dentistry/", label: "Pediatric dentistry"}
+      - {href: "/understanding-your-treatment/", label: "Understanding your treatment"}
+  - {href: "/technology-and-innovation/", label: "Technology & innovation"}
+  - {href: "/our-work/", label: "Our work", match: ["/our-work/"]}
+  - {href: "/international-patients/", label: "Dental tourism"}
+  - {href: "/getting-here/", label: "Getting here & parking"}
+
+# Treatments page: every treatment under three headings (slugs from `treatments` above).
+treatment_groups:
+  - {id: general-dentistry, heading: "General dentistry", slugs: [root-canal-treatment, gum-care, kids-dentistry, dentures, emergency-dentistry]}
+  - {id: cosmetic-dentistry, heading: "Cosmetic dentistry", slugs: [teeth-whitening, smile-design, aligners]}
+  - {id: dental-implants, heading: "Dental implants", slugs: [dental-implants, missing-teeth, full-mouth-rehabilitation, crowns-and-bridges, maxillofacial-prosthetics]}

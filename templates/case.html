@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href %}
+{% block body_class %}page-case{% endblock %}
+{#
+  One before/after case (fidelity pass, 1 Dec 2026). Layout after the owner's reference: a small "Patient" label and the
+  name line with a short story, a tall full-face drag slider beside it, then the close-ups as a stacked BEFORE / AFTER
+  pair with arrows to step through the pairs, then a black "See more transformations" band with three greyscale
+  thumbnails and an underlined "See all" link. Real, consented cases only (content/cases.yaml); never stock.
+#}
+{% macro frame(slot, label, sizes) %}{% if has_image(slot) %}{{ picture(slot, sizes, alt=label) }}{% else %}<!-- TODO owner: {{ label }} photograph --><span class="ph-frame"><span>Photograph to follow</span></span>{% endif %}{% endmacro %}
+{# Full face: a drag slider when both photos exist (range input = keyboard and screen-reader control); otherwise the
+   two frames side by side. #}
+{% macro compare(c, key, label, sizes) %}{% set b = "case-" ~ c.slug ~ "-" ~ key ~ "-before" %}{% set a = "case-" ~ c.slug ~ "-" ~ key ~ "-after" %}
+{% if has_image(b) and has_image(a) %}
+<div class="baslider" data-ba style="--pos: 50%">
+  <div class="baslider__img baslider__before">{{ picture(b, sizes, alt=label ~ ", before") }}</div>
+  <div class="baslider__img baslider__after">{{ picture(a, sizes, alt=label ~ ", after") }}</div>
+  <span class="baslider__lab baslider__lab--b" aria-hidden="true">Before</span><span class="baslider__lab baslider__lab--a" aria-hidden="true">After</span>
+  <span class="baslider__handle" aria-hidden="true"></span>
+  <input class="baslider__range" type="range" min="0" max="100" value="50" aria-label="{{ label }}: drag to compare before and after">
+</div>
+{% else %}
+<!-- TODO owner: {{ label }} before and after photographs (the slider works as soon as both exist) -->
+<div class="baslider baslider--empty" data-ba style="--pos: 50%">
+  <div class="baslider__img baslider__before"><span class="ph-frame"><span>Before photograph to follow</span></span></div>
+  <div class="baslider__img baslider__after"><span class="ph-frame"><span>After photograph to follow</span></span></div>
+  <span class="baslider__lab baslider__lab--b" aria-hidden="true">Before</span><span class="baslider__lab baslider__lab--a" aria-hidden="true">After</span>
+  <span class="baslider__handle" aria-hidden="true"></span>
+  <input class="baslider__range" type="range" min="0" max="100" value="50" aria-label="{{ label }}: drag to compare before and after">
+</div>
+{% endif %}
+{% endmacro %}
+{% block main %}
+{% set c = case %}
+<section class="cs" aria-labelledby="cs-h">
+  <div class="wrap cs__grid">
+    <div class="cs__text">
+      <p class="cs__lab">Patient</p>
+      <h1 id="cs-h">{{ (c.get("patient") or c.title) | tbc }}</h1>
+      {% if c.treatment %}{% set tr = nav.treatments | selectattr("slug", "equalto", c.treatment) | first %}<p class="cs__tr"><a class="tlink" href="{{ tr.href }}">{{ tr.label }} {{ icon("right") }}</a></p>{% endif %}
+      <p class="cs__story">{{ c.story | tbc }}</p>
+      <p class="case__note">Shared with the patient's written consent. Every patient is different, and results vary.</p>
+      <a class="btn" href="{{ book_href(c.treatment or '') }}" data-event="booking_click">Book a consultation {{ icon("right") }}</a>
+    </div>
+    <div class="cs__face">{{ compare(c, "face", "Full face", "(min-width: 992px) 560px, 100vw") }}</div>
+  </div>
+</section>
+
+{% if c.closeups %}
+<section class="csc" aria-labelledby="csc-h" data-pairs>
+  <div class="wrap csc__in">
+    <div class="csc__head">
+      <h2 id="csc-h">Close-ups</h2>
+      {% if c.closeups | length > 1 %}
+      <div class="csc__nav">
+        <button class="csc__arrow" type="button" data-pair-prev aria-label="Previous close-up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <span class="csc__count" aria-live="polite"><span data-pair-n>1</span> / {{ c.closeups | length }}</span>
+        <button class="csc__arrow" type="button" data-pair-next aria-label="Next close-up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </div>
+      {% endif %}
+    </div>
+    {% for cu in c.closeups %}{% set k = "close" ~ loop.index %}
+    <div class="csc__pair" data-pair{% if not loop.first %} data-pair-rest{% endif %}>
+      <p class="csc__label">{{ cu.label }}</p>
+      <figure class="csc__fig">{{ frame("case-" ~ c.slug ~ "-" ~ k ~ "-before", cu.label ~ ", before", "(min-width: 992px) 900px, 100vw") }}<figcaption>Before</figcaption></figure>
+      <figure class="csc__fig">{{ frame("case-" ~ c.slug ~ "-" ~ k ~ "-after", cu.label ~ ", after", "(min-width: 992px) 900px, 100vw") }}<figcaption>After</figcaption></figure>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if cases %}
+<section class="csmore" aria-labelledby="more-h">
+  <div class="wrap">
+    <div class="csmore__head">
+      <h2 id="more-h">See more transformations</h2>
+      <a class="csmore__all" href="/our-work/">See all</a>
+    </div>
+    <ul class="csmore__grid">
+      {% for o in cases %}
+      <li data-reveal><a class="csmore__a" href="{{ o.path }}"><span class="csmore__media">{{ frame("case-" ~ o.slug ~ "-face-after", "", "(min-width: 992px) 380px, 100vw") }}</span><span class="csmore__t">{{ (o.get("patient") or o.title) | tbc }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

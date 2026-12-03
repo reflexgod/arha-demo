@@ -20,13 +20,12 @@
     <div class="story__top" style="padding-top:64px">
       <div class="story__media">
         {{ picture("practice-story", "(min-width: 992px) 616px, 100vw") }}
-        <img class="story__seal" src="/static/brand/logo-seal-bronze.svg" width="200" height="200" alt="">
       </div>
       <div>
         <h2 id="story-h">Our story</h2>
         <p class="story__lead">Arha Dental Care is at 107 Doctor House, {{ site.address.line2 }}, {{ landmark() }}.{% if site.established %} We opened in {{ site.established }}.{% endif %}</p>
         <div class="story__cols">
-          <p>The practice is led by Dr. Nikhil V. Jain, who holds an MDS in prosthodontics, the specialty that restores and replaces teeth, and is an ITI Scholar (London). Dr. Vasant P. Jain, a dental surgeon, is part of the team.</p>
+          <p>Arha Dental Care is Dr. Nikhil V. Jain's practice. He founded it and leads it; he holds an MDS in prosthodontics, the specialty that restores and replaces teeth, and is an ITI Scholar (London). Dr. Vasant P. Jain, a dental surgeon, also sees patients at the practice.</p>
           <p>Our patients range from young children at their first visit to adults who need crowns, root canal treatment, implants or a full-mouth rehabilitation. Whatever the treatment, we start with a proper examination and explain the options before anything is done.</p>
           <p>{{ "[[TBC: the clinic's own story: how Arha began, what the name means, what matters most to the doctors]]" | tbc }}</p>
         </div>
@@ -71,7 +70,6 @@
 
 <section class="tech" id="technology" aria-labelledby="tech-h">
   <div class="wrap">
-    <img class="tech__mark" src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="">
     <h2 id="tech-h" data-reveal>{{ fp.technology.heading }}</h2>
     <p class="tech__intro" data-reveal>{{ fp.technology.intro }}</p>
     <div class="tech__list" data-reveal>
@@ -87,21 +85,20 @@
 
 <section class="team" id="meet-the-team" aria-labelledby="team-h" style="background:var(--stone)">
   <div class="wrap">
-    <img class="team__mark" src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="">
     <h2 id="team-h" data-reveal>Meet the team at your Peddar Road dental practice</h2>
     <div class="team__grid">
       {% for d in site.doctors + site.team_tbc %}
       <article class="member" id="{{ d.id }}"{% if d.get("hidden") %} hidden{% endif %} data-reveal>
         {{ member_photo(d) }}
         <h3>{{ d.name | tbc }}</h3>
-        <h4 class="pill">{{ d.role | tbc }}</h4>
+        <p class="member__role">{{ d.role | tbc }}</p>
         {% if d.get("credentials") %}<p class="member__cred">{{ d.credentials }}</p>{% endif %}
         {% if d.get("registration") is not none %}<p class="member__reg">{% if d.registration %}Reg. no. {{ d.registration }}{% else %}{{ "[[TBC: registration no.]]" | tbc }}{% endif %}</p>{% endif %}
         <button class="btn" type="button" data-dialog="bio-{{ d.id }}">Learn more<span class="sr-only"> about {{ d.name | strip_tbc }}</span> {{ icon("right") }}</button>
         <dialog class="bio" id="bio-{{ d.id }}" aria-labelledby="bio-{{ d.id }}-h">
           <button class="bio__close" type="button" aria-label="Close" data-dialog-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
-          <p class="label">{{ d.role | tbc }}</p>
           <h3 id="bio-{{ d.id }}-h">{{ d.name | tbc }}</h3>
+          <p class="bio__role">{{ d.role | tbc }}</p>
           {% if d.get("credentials") %}<p class="member__cred">{{ d.credentials }}</p>{% endif %}
           {% for para in d.bio %}<p>{{ para | tbc }}</p>{% endfor %}
           <div class="bio__btns">

@@ -1,0 +1,43 @@
+# Area page (3 Dec 2026). Angle: the clinic's own road (landmarks, the Doctor House entrance, parking, what is nearby),
+# so it does not compete with the home page ("Dentist on Peddar Road, South Mumbai"). Main keyword "Doctor House Peddar
+# Road dentist". Facts: site.yaml address; first floor, lift, wheelchair access from the clinic's own site; parking
+# confirmed by Viraaj 3 Dec 2026; door 107 sign with both doctors' names (clinic photo); OSM walking times.
+slug: dentist-on-peddar-road
+title: "Dentist at Doctor House, Peddar Road | Arha Dental Care"
+description: "Arha Dental Care is at 107, Doctor House on Peddar Road, opposite Jaslok Hospital: the entrance, the first-floor clinic, parking and what is nearby."
+h1: "Our clinic on Peddar Road"
+hero: a-h-peddar
+crumb: "Peddar Road"
+intro: "Arha Dental Care is at 107, Doctor House, 14 Peddar Road, directly opposite Jaslok Hospital."
+statement_h2: "Doctor House, opposite Jaslok Hospital."
+statement:
+  - >-
+    Peddar Road, officially Dr Gopalrao Deshmukh Marg, runs between Kemps Corner and Haji Ali in South Mumbai. Arha
+    Dental Care is on it, in Doctor House, across the road from Jaslok Hospital. If you can see the hospital entrance,
+    you are a few steps away.
+  - >-
+    The practice is led by Dr. Nikhil V. Jain, a prosthodontist, the dental specialist who restores and replaces teeth.
+    People on and around Peddar Road come to us for check-ups and cleaning, root canal treatment, crowns and bridges,
+    dental implants, smile design and children's dentistry.
+route:
+  heading: "Finding Doctor House"
+  items:
+    - {h: "Opposite Jaslok Hospital", p: "Doctor House stands across Peddar Road from Jaslok Hospital, the easiest landmark to look for."}
+    - {h: "The entrance", p: "The clinic is on the first floor, at door 107, with a lift from the ground floor. The door carries the Arha Dental Care sign and both doctors' names."}
+    - {h: "Parking", p: "Parking is available for patients. If you are not sure where to go, call us before your visit."}
+    - {h: "Nearby", p: "About an 11-minute walk from Cumballa Hill, 13 minutes from Breach Candy, 16 minutes from Kemps Corner and 19 minutes from Haji Ali. Times are estimates from OpenStreetMap."}
+visit:
+  heading: "When you arrive"
+team:
+  heading: "Who you will see"
+  text:
+    - "Dr. Nikhil V. Jain (B.D.S., M.D.S., ITI Scholar, London) founded and leads Arha Dental Care. As a prosthodontist he plans implant, crown and full-mouth treatment, starting from the final teeth."
+    - "Dr. Vasant P. Jain (B.D.S.) is a dental surgeon at the practice, looking after patients' everyday dental care, from check-ups to fillings."
+treatments:
+  heading: "Treatments at Arha Dental Care"
+  intro: "Every treatment is planned at the clinic on Peddar Road. Choose one to read how it works."
+  slugs: [dental-implants, crowns-and-bridges, full-mouth-rehabilitation, root-canal-treatment, dentures, maxillofacial-prosthetics, smile-design, aligners, gum-care, kids-dentistry, emergency-dentistry]
+other:
+  - {href: "/dentist-in-cumballa-hill/", label: "Cumballa Hill"}
+  - {href: "/dentist-near-breach-candy/", label: "From Breach Candy"}
+  - {href: "/dentist-near-kemps-corner/", label: "From Kemps Corner"}

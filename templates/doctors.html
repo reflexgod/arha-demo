@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href, member_photo %}
+{% block body_class %}page-doctors{% endblock %}
+{% block main %}
+<section class="phead">
+  <div class="wrap">
+    <h1>Our doctors</h1>
+    <p>Arha Dental Care is Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by Dr. Nikhil V. Jain, prosthodontist and implantologist. Dr. Vasant P. Jain, dental surgeon, also sees patients at the practice.</p>
+  </div>
+</section>
+
+{% for d in site.doctors %}
+<section class="docrow{% if loop.index is even %} docrow--alt{% endif %}{% if not loop.first %} docrow--sub{% endif %}" id="{{ d.id }}" aria-labelledby="{{ d.id }}-h">
+  <div class="wrap docrow__grid">
+    <div class="docrow__photos">
+      {{ member_photo(d) }}
+      <!-- TODO owner: a photo of {{ d.name }} at work (slot doctor-{{ d.id }}-work in content/media.yaml, 4:3). -->
+      {% if has_image("doctor-" ~ d.id ~ "-work") %}<div class="member__photo">{{ picture("doctor-" ~ d.id ~ "-work", "(min-width: 992px) 25vw, 50vw", alt=d.name ~ " at work") }}</div>{% endif %}
+    </div>
+    <div class="docrow__text">
+      <h2 class="nameplate" id="{{ d.id }}-h">{{ d.name | upper }}</h2>
+      <p class="docrow__role">{{ d.role }}</p>
+      <p class="docrow__cred">{{ d.credentials }}</p>
+      {% for para in d.bio %}<p>{{ para | tbc }}</p>{% endfor %}
+      <div class="btns">
+        <a class="btn" href="{{ doctor_path(d) }}">{% if loop.first %}About the founder{% else %}Full profile{% endif %}<span class="sr-only">: {{ d.name }}</span> {{ icon("right") }}</a>
+        <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{% include "_visit.html" %}
+{% endblock %}

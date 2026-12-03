@@ -70,7 +70,7 @@ sections:
     heading: "Treatment that often follows"
     body: |
       <p>Severe toothache often needs <a href="/treatments/root-canal-treatment/">root canal treatment</a>; a broken
-      tooth may need a <a href="/treatments/crowns-bridges-full-mouth-rehabilitation/">crown</a>; a lost tooth can be
+      tooth may need a <a href="/treatments/crowns-and-bridges/">crown</a>; a lost tooth can be
       replaced: see <a href="/treatments/missing-teeth/">replacing missing teeth</a>.</p>
   - label: faqs
     heading: "Questions we are often asked about emergencies"
@@ -92,4 +92,4 @@ cta:
   heading: "In pain? Call us and we'll help."
   text: "During opening hours, call the clinic first."
 form_heading: "Not urgent? Send us a question."
-related: [root-canal-treatment, crowns-bridges-full-mouth-rehabilitation, missing-teeth]
+related: [root-canal-treatment, crowns-and-bridges, missing-teeth]

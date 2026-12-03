@@ -34,7 +34,7 @@ def credits():
 
 def credit_for(src, v5, people):
     stem = Path(src).stem
-    for folder in ("studio", "euro"):  # 20 Nov 2026: free studio portraits (euro = the Chess House lookalike set)
+    for folder in ("studio", "euro", "problems", "travel"):  # problems = Dec 2026 home problem tiles (v4 picks, credits copied from notes/credits.md); 20 Nov 2026: free studio portraits (euro = the Chess House lookalike set)
         f = ROOT / f"src-assets/stock/{folder}/credits.json"
         st = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         if f"/stock/{folder}/" in src and stem in st:
@@ -66,7 +66,9 @@ def main():
     stock = [s for s in slots if s["kind"] == "stock"]
     real = [s for s in slots if s["kind"] == "real"]
 
-    srcs = [s["src"] for s in stock]
+    # a "<slot>-m" slot is the art-directed phone crop of the same placement (picture(mobile=...)), not a second use
+    names = {s["name"]: s["src"] for s in stock}
+    srcs = [s["src"] for s in stock if not (s["name"].endswith("-m") and names.get(s["name"][:-2]) == s["src"])]
     dupes = sorted({x for x in srcs if srcs.count(x) > 1})
     if dupes:
         raise SystemExit(f"stock source used by more than one slot: {dupes}")

@@ -814,6 +814,1084 @@
     5
    ],
    "src": "assets/img/arha-dental-care-planning-room-1080.jpg"
+  },
+  "home-360": {
+   "kind": "real",
+   "alt": "Reception and waiting area at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    720,
+    918
+   ],
+   "ratio": [
+    1200,
+    1000
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg"
+  },
+  "prob-chipped": {
+   "kind": "stock",
+   "alt": "Close-up of front teeth with worn and chipped edges",
+   "widths": [
+    400,
+    640,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/problems/before-worn.jpg"
+  },
+  "prob-yellow": {
+   "kind": "stock",
+   "alt": "Close-up of a smile with yellowed teeth",
+   "widths": [
+    400,
+    640,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/problems/stained.jpg"
+  },
+  "prob-gaps": {
+   "kind": "stock",
+   "alt": "Close-up of upper front teeth with small gaps between them",
+   "widths": [
+    400,
+    640,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/problems/gaps.jpg"
+  },
+  "prob-fillings": {
+   "kind": "stock",
+   "alt": "Back teeth with old silver (amalgam) fillings",
+   "widths": [
+    400,
+    640,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/problems/metal-fillings.jpg"
+  },
+  "prob-gums": {
+   "kind": "stock",
+   "alt": "A dentist checking red, inflamed gums with a probe",
+   "widths": [
+    400,
+    640,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/problems/gum-check.jpg"
+  },
+  "prob-crowns": {
+   "kind": "stock",
+   "alt": "Metal-ceramic crowns on a dental model, with dark edges at the gum line",
+   "widths": [
+    400,
+    640,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "src-assets/stock/problems/pfm.jpg"
+  },
+  "tech-xray": {
+   "kind": "real",
+   "alt": "The panoramic X-ray unit in Arha's X-ray room",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-xray-room-1080.jpg"
+  },
+  "tech-chair": {
+   "kind": "real",
+   "alt": "A treatment room at Arha: the dental chair under its light, beside a window",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-chair-window-1080.jpg"
+  },
+  "tech-desk": {
+   "kind": "real",
+   "alt": "The consultation desk and screen in an Arha treatment room",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-consultation-desk-1080.jpg"
+  },
+  "tech-steriliser": {
+   "kind": "real",
+   "alt": "The steam steriliser in Arha's sterilisation room",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-steriliser-1080.jpg"
+  },
+  "tech-instruments": {
+   "kind": "real",
+   "alt": "The automatic handpiece cleaning unit and water distiller on the counter",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-equipment-counter-1080.jpg"
+  },
+  "standin-dr-nikhil-jain-card": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3.1
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
+  },
+  "standin-dr-vasant-jain-card": {
+   "kind": "real",
+   "alt": "The reception and waiting lounge at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3.1
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg"
+  },
+  "standin-dr-nikhil-jain-portrait": {
+   "kind": "real",
+   "alt": "The Arha Dental Care sign at 107, Doctor House",
+   "widths": [
+    640,
+    1080,
+    1440
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-sign-board-phone-1920.jpg"
+  },
+  "standin-dr-vasant-jain-portrait": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, Peddar Road",
+   "widths": [
+    640,
+    1080,
+    1440
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg"
+  },
+  "work-implants": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-operatory-chair-1080.jpg"
+  },
+  "work-smile": {
+   "kind": "real",
+   "alt": "A digital dental scan on the screen in a treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-scan-screen-1080.jpg"
+  },
+  "work-fmr": {
+   "kind": "real",
+   "alt": "The consultation desk and screen at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-consultation-desk-1080.jpg"
+  },
+  "tx-intro": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road, with the glass partition and the dental chair",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "tx-xray": {
+   "kind": "real",
+   "alt": "The panoramic X-ray unit at Arha Dental Care",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "tx-planning": {
+   "kind": "real",
+   "alt": "The planning desk with a large monitor at Arha Dental Care",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-04-1920.jpg"
+  },
+  "tx-screen": {
+   "kind": "real",
+   "alt": "A digital dental scan on the wall screen in a treatment room at Arha Dental Care",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-scan-screen-1080.jpg"
+  },
+  "tx-daylight": {
+   "kind": "real",
+   "alt": "A dental chair beside the window in a treatment room at Arha Dental Care",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-chair-window-1080.jpg"
+  },
+  "tx-unit": {
+   "kind": "real",
+   "alt": "Instruments on the dental unit beside the chair at Arha Dental Care",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-delivery-unit-1080.jpg"
+  },
+  "tx-steriliser": {
+   "kind": "real",
+   "alt": "The steam steriliser at Arha Dental Care",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-steriliser-1080.jpg"
+  },
+  "tx-sterile-room": {
+   "kind": "real",
+   "alt": "The separate sterilisation area at Arha Dental Care",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/autoclave-pantry-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "tx-instruments": {
+   "kind": "real",
+   "alt": "The automatic handpiece cleaner and the water distiller at Arha Dental Care",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-dentistry-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "tx-lounge": {
+   "kind": "real",
+   "alt": "The waiting lounge at Arha Dental Care, Peddar Road",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-lounge-peddar-road-1080.jpg"
+  },
+  "tx-touch": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, with the Arha logo on the marble wall",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg"
+  },
+  "tx-band": {
+   "kind": "real",
+   "alt": "The reception desk at Arha Dental Care, Peddar Road",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-reception-desk-1080.jpg"
+  },
+  "home-services": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road, with the dental chair beside the planning desk",
+   "widths": [
+    480,
+    720,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
+  },
+  "kids-row-first": {
+   "kind": "stock",
+   "alt": "A mother hugging her smiling young daughter outdoors",
+   "widths": [
+    480,
+    720,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/v5/ed-cta-kids.jpg"
+  },
+  "kids-row-ortho": {
+   "kind": "stock",
+   "alt": "A boy smiling and pointing to the gap where a baby tooth was",
+   "widths": [
+    480,
+    720,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/v5/in-kids-card.jpg"
+  },
+  "kids-row-tips": {
+   "kind": "stock",
+   "alt": "A little girl with curly hair laughing",
+   "widths": [
+    480,
+    720,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/v5/in-cta-kids.jpg"
+  },
+  "tx-intro-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road, with the glass partition and the dental chair",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "tx-xray-m": {
+   "kind": "real",
+   "alt": "The panoramic X-ray unit at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-implant-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "tx-planning-m": {
+   "kind": "real",
+   "alt": "The planning desk with a large monitor at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-04-1920.jpg"
+  },
+  "tx-screen-m": {
+   "kind": "real",
+   "alt": "A digital dental scan on the wall screen in a treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-scan-screen-1080.jpg"
+  },
+  "tx-touch-m": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, with the Arha logo on the marble wall",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg"
+  },
+  "tx-feature": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care with the dental chair beside the planning desk",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
+  },
+  "tx-feature-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care with the dental chair beside the planning desk",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-02-1920.jpg"
+  },
+  "tx-daylight-m": {
+   "kind": "real",
+   "alt": "A dental chair beside the window in a treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-chair-window-1080.jpg"
+  },
+  "tx-unit-m": {
+   "kind": "real",
+   "alt": "Instruments on the dental unit beside the chair at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-delivery-unit-1080.jpg"
+  },
+  "tx-glass": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care seen through its glass door",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-operatory-glass-door-1080.jpg"
+  },
+  "tx-glass-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care seen through its glass door",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-operatory-glass-door-1080.jpg"
+  },
+  "tx-band-m": {
+   "kind": "real",
+   "alt": "The reception desk at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-reception-desk-1080.jpg"
+  },
+  "tx-sterile-room-m": {
+   "kind": "real",
+   "alt": "The separate sterilisation area at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/autoclave-pantry-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "tx-steriliser-m": {
+   "kind": "real",
+   "alt": "The steam steriliser at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-steriliser-1080.jpg"
+  },
+  "tx-instruments-m": {
+   "kind": "real",
+   "alt": "The automatic handpiece cleaner and the water distiller at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/dental-dentistry-equipment-arha-dental-care-mumbai-1920.jpg"
+  },
+  "tx-consult": {
+   "kind": "real",
+   "alt": "The consultation desk at Arha Dental Care",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-consultation-desk-1080.jpg"
+  },
+  "tx-consult-m": {
+   "kind": "real",
+   "alt": "The consultation desk at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-consultation-desk-1080.jpg"
+  },
+  "tx-lounge-m": {
+   "kind": "real",
+   "alt": "The waiting lounge at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-lounge-peddar-road-1080.jpg"
+  },
+  "tx-door": {
+   "kind": "real",
+   "alt": "The entrance to Arha Dental Care at 107, Doctor House",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-entrance-door-1080.jpg"
+  },
+  "tx-door-m": {
+   "kind": "real",
+   "alt": "The entrance to Arha Dental Care at 107, Doctor House",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-entrance-door-1080.jpg"
+  },
+  "tx-band2": {
+   "kind": "real",
+   "alt": "The planning room at Arha Dental Care",
+   "widths": [
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-planning-room-1080.jpg"
+  },
+  "tx-band2-m": {
+   "kind": "real",
+   "alt": "The planning room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-planning-room-1080.jpg"
+  },
+  "tx-find": {
+   "kind": "real",
+   "alt": "The Arha Dental Care sign at 107, Doctor House",
+   "widths": [
+    800,
+    1200
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg"
+  },
+  "tx-find-m": {
+   "kind": "real",
+   "alt": "The Arha Dental Care sign at 107, Doctor House",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    3
+   ],
+   "src": "assets/img/arha-dental-care-exterior-dental-clinic-peddar-road-1920.jpg"
+  },
+  "intl-hero": {
+   "kind": "stock",
+   "alt": "The Mumbai skyline along Marine Drive at dusk",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    21,
+    9
+   ],
+   "src": "src-assets/stock/travel/marine-drive.jpg"
+  },
+  "intl-hero-m": {
+   "kind": "stock",
+   "alt": "The Mumbai skyline along Marine Drive at dusk",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/marine-drive.jpg"
+  },
+  "intl-suitcase": {
+   "kind": "stock",
+   "alt": "A blue suitcase on the floor by a softly lit window",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/arrival.jpg"
+  },
+  "intl-suitcase-m": {
+   "kind": "stock",
+   "alt": "A blue suitcase on the floor by a softly lit window",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/arrival.jpg"
+  },
+  "intl-call": {
+   "kind": "stock",
+   "alt": "A man on a video call at his laptop",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/virtual-call.jpg"
+  },
+  "intl-call-m": {
+   "kind": "stock",
+   "alt": "A man on a video call at his laptop",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/travel/virtual-call.jpg"
+  },
+  "intl-clinic": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, Peddar Road",
+   "widths": [
+    640,
+    960
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-reception-wide-1080.jpg"
+  },
+  "intl-clinic-m": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-reception-wide-1080.jpg"
+  },
+  "hero-fmr-m": {
+   "kind": "stock",
+   "alt": "A smiling older woman with short grey hair in a teal top",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-12644998.jpg"
+  },
+  "hero-crowns": {
+   "kind": "stock",
+   "alt": "A smiling older woman with white hair and round glasses, her hand resting on her cheek",
+   "widths": [
+    640,
+    1080,
+    1440,
+    1920
+   ],
+   "ratio": [
+    1440,
+    770
+   ],
+   "src": "src-assets/stock/euro/p-5330483.jpg",
+   "pos": "0% 25%"
+  },
+  "hero-crowns-m": {
+   "kind": "stock",
+   "alt": "A smiling older woman with white hair and round glasses, her hand resting on her cheek",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "src-assets/stock/euro/p-5330483.jpg"
+  },
+  "cta-crowns": {
+   "kind": "real",
+   "alt": "A dental chair by the window in a treatment room at Arha Dental Care",
+   "widths": [
+    400,
+    780
+   ],
+   "ratio": [
+    3,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-chair-window-1080.jpg"
+  },
+  "hero-maxfac": {
+   "kind": "real",
+   "alt": "The planning desk with a large monitor in a treatment room at Arha Dental Care",
+   "widths": [
+    640,
+    1080,
+    1440,
+    1920
+   ],
+   "ratio": [
+    1440,
+    770
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-04-1920.jpg"
+  },
+  "hero-maxfac-m": {
+   "kind": "real",
+   "alt": "The planning desk with a large monitor in a treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-04-1920.jpg"
+  },
+  "cta-maxfac": {
+   "kind": "real",
+   "alt": "The consultation room at Arha Dental Care",
+   "widths": [
+    400,
+    780
+   ],
+   "ratio": [
+    3,
+    5
+   ],
+   "src": "assets/img/arha-dental-care-planning-room-1080.jpg"
+  },
+  "a-h-breach": {
+   "kind": "real",
+   "alt": "Reception and waiting area at Arha Dental Care, Peddar Road",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg"
+  },
+  "a-h-breach-m": {
+   "kind": "real",
+   "alt": "Reception and waiting area at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg"
+  },
+  "a-h-kemps": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
+  },
+  "a-h-kemps-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
+  },
+  "a-h-peddar": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, Doctor House, Peddar Road",
+   "widths": [
+    960,
+    1440
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-lower-1920.jpg"
+  },
+  "a-h-peddar-m": {
+   "kind": "real",
+   "alt": "Reception at Arha Dental Care, Doctor House, Peddar Road",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-01-1920.jpg"
+  },
+  "a-h-cumballa": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, with the dental chair and glass partition",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    9
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "a-h-cumballa-m": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care, with the dental chair and glass partition",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    9,
+    16
+   ],
+   "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
   }
  },
  "videos": {
@@ -857,6 +1935,15 @@
    "src": "src-assets/IMG_2303.MOV",
    "audio": false,
    "alt": "A walk through Arha Dental Care, from reception to the treatment rooms"
+  }
+ },
+ "panos": {
+  "clinic-360": {
+   "src": "",
+   "poster": "home-360",
+   "title": "Reception, Arha Dental Care",
+   "hfov": 100,
+   "yaw": 0
   }
  }
 }

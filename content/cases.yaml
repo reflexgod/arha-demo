@@ -1,0 +1,29 @@
+# Our work / before & after (/our-work/ and one page per case: /our-work/<slug>/).
+# HARD RULE: only Arha's real cases, with the patient's written consent, photographed the same way before and after.
+# No stock, no simulated "before". Until real cases arrive, `cases` is empty and /our-work/ shows a short note.
+# Each case needs: a full-face before/after pair, three close-up before/after pairs, and a short story.
+#
+# TODO owner: send consented cases. One entry per case, e.g.:
+#  - slug: smile-design-veneers-1           # URL: /our-work/smile-design-veneers-1/
+#    title: "Smile design with veneers"       # the case heading
+#    treatment: smile-design                 # a slug from content/nav.yaml treatments
+#    consent: "2027-01-10"                   # date of the signed consent form (required, or the build refuses the case)
+#    story: "Two or three sentences in the clinic's words: what the patient wanted, what was done, over how long."
+#    closeups:
+#      - {label: "Front teeth"}
+#      - {label: "Left side"}
+#      - {label: "Right side"}
+# Photos go in content/media.yaml as `kind: real` slots (never stock), named by slug:
+#   case-<slug>-face-before / case-<slug>-face-after            (full face, 4:5)
+#   case-<slug>-close1-before / case-<slug>-close1-after ... close3   (close-ups, 3:2, same order as closeups)
+# then run `python tools/v5_media.py images case-<slug>-face-before ...` and the build.
+title: "Before and After Dental Treatment | Arha Dental Care"
+description: "Real before and after photographs of treatment at Arha Dental Care, Peddar Road, shared with each patient's written consent."
+h1: "Our work"
+intro: >-
+  Real results from patients treated at Arha Dental Care, shared with their written consent. Every patient is
+  different, so your own result will depend on your teeth and your treatment plan.
+empty: >-
+  We are preparing our first case studies with our patients' consent. In the meantime, our dentists are happy to
+  show you examples at your consultation.
+cases: []

@@ -1,26 +1,27 @@
-{% from "_macros.html" import icon, book_href, landmark %}
-{% if page.path == "/" %}{% include "_reviews.html" %}{% endif %}
+{% from "_macros.html" import icon, book_href, landmark, map_card %}
 <section class="visit" id="visit" aria-labelledby="visit-h">
   <div class="visit__panel" data-reveal>
     <h3 id="visit-h">Visit our Peddar Road dental practice</h3>
-    <p class="pill">Chat with us</p>
+    <h4 class="lab">Chat with us</h4>
     <ul>
       <li><a href="{{ tel(site.phone) }}">{{ icon("phone") }}Phone {{ site.phone_display }} {{ icon("right", "ico--after") }}</a></li>
       <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% else %}<a href="/contact/#enquiry">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% endif %}</li>
       <li><a href="/contact/#enquiry">{{ icon("chat") }}Make an enquiry {{ icon("right", "ico--after") }}</a></li>
       <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">{{ icon("wa") }}Start WhatsApp chat {{ icon("right", "ico--after") }}</a></li>
     </ul>
-    <p class="pill">Find us</p>
+    <h4 class="lab">Find us</h4>
     <ul>
       <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ site.address.line1 }}, {{ site.address.line2 }} {{ icon("right", "ico--after") }}</a></li>
     </ul>
+    {{ map_card("visit__map") }}
   </div>
   <div class="visit__acc" data-reveal>
     <details class="acc">
       <summary><h4>Getting here &amp; parking</h4><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
         <figure class="visit__door">{{ picture("visit-door", "(min-width: 992px) 360px, 100vw") }}<figcaption>Our door at 107, Doctor House</figcaption></figure>
-        <p>We are at {{ site.address.line1 }}, {{ site.address.line2 }}, {{ landmark() }}. Doctor House is a short drive from Kemps Corner, Breach Candy and Malabar Hill. {{ "[[TBC: floor, lift access and where patients can park]]" | tbc }}</p>
+        <p>We are at {{ site.address.line1 }}, {{ site.address.line2 }}, {{ landmark() }}. The clinic is on the first floor, with a lift, and parking is available for patients.</p>
+        <p>Coming from nearby: <a href="/dentist-on-peddar-road/">Peddar Road</a>, <a href="/dentist-in-cumballa-hill/">Cumballa Hill</a>, <a href="/dentist-near-breach-candy/">Breach Candy</a>, <a href="/dentist-near-kemps-corner/">Kemps Corner</a>.</p>
         <a class="tlink" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("right") }}</a>
       </div>
     </details>
@@ -63,6 +64,3 @@
     </details>
   </div>
 </section>
-<div class="map" data-map="{{ maps_embed() }}">
-  <a class="btn map__dir" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}</a>
-</div>

@@ -1,19 +1,21 @@
 {% macro icon(name, cls="") %}<svg class="ico {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>{% endmacro %}
 
-{# Doctor photo, or the logo placeholder until the clinic's photo arrives. The swap is one entry in content/media.yaml:
-   slot doctor-<id>-card (team cards, 4:3.1 box) or doctor-<id>-portrait (profile hero); see notes/NEXT-STEPS.md. #}
-{% macro member_photo(d) %}{% set slot = "doctor-" ~ d.id ~ "-card" %}<div class="member__photo">{% if has_image(slot) %}{{ picture(slot, "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw", alt="Portrait of " ~ (d.name | strip_tbc)) }}{% else %}<img class="member__ph" src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="Portrait of {{ d.name | strip_tbc or 'a team member' }} to follow">{% endif %}</div>{% endmacro %}
+{# Doctor photo. Real portrait first (content/media.yaml slot doctor-<id>-card / doctor-<id>-portrait); until it arrives,
+   a real clinic photo: a warm clinic room photo, different per doctor (standin-<id>-*; the founder profile shows the 107 sign once), or a
+   treatment room for anyone without a plate. Never a logo tile, never stock. #}
+{% macro member_photo(d) %}{% set slot = "doctor-" ~ d.id ~ "-card" %}{% set alt_slot = "standin-" ~ d.id ~ "-card" %}<div class="member__photo">{% if has_image(slot) %}{{ picture(slot, "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw", alt="Portrait of " ~ (d.name | strip_tbc)) }}{% elif has_image(alt_slot) %}<!-- TODO owner: real portrait of {{ d.name | strip_tbc }} (content/media.yaml {{ slot }}). -->{{ picture(alt_slot, "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw") }}{% else %}<!-- TODO owner: real portrait ({{ slot }}). -->{{ picture("gallery-chair-window", "(min-width: 992px) 33vw, (min-width: 600px) 50vw, 100vw") }}{% endif %}</div>{% endmacro %}
 
-{% macro doctor_portrait(d) %}{% set slot = "doctor-" ~ d.id ~ "-portrait" %}{% if has_image(slot) %}<div class="phero__media">{{ picture(slot, "(min-width: 992px) 50vw, 100vw", eager=True, alt="Portrait of " ~ d.name) }}</div>{% else %}<div class="phero__media dhero__ph"><img src="/static/brand/logo-icon-gold.svg" width="919" height="902" alt="Portrait of {{ d.name }} to follow"></div>{% endif %}{% endmacro %}
+{% macro doctor_portrait(d) %}{% set slot = "doctor-" ~ d.id ~ "-portrait" %}{% set alt_slot = "standin-" ~ d.id ~ "-portrait" %}{% if has_image(slot) %}<div class="phero__media">{{ picture(slot, "(min-width: 992px) 50vw, 100vw", eager=True, alt="Portrait of " ~ d.name) }}</div>{% elif has_image(alt_slot) %}<!-- TODO owner: real portrait of {{ d.name }} (content/media.yaml {{ slot }}). --><div class="phero__media phero__media--sign">{{ picture(alt_slot, "(min-width: 992px) 50vw, 100vw", eager=True) }}</div>{% else %}<div class="phero__media">{{ picture("gallery-chair-window", "(min-width: 992px) 50vw, 100vw", eager=True) }}</div>{% endif %}{% endmacro %}
 
 {% macro landmark() %}{% if site.address.landmark %}{{ site.address.landmark[0] | lower }}{{ site.address.landmark[1:] }}{% else %}{{ "[[TBC: landmark]]" | tbc }}{% endif %}{% endmacro %}
 
-{% macro book_href(treatment="") %}/contact/{% if treatment %}?treatment={{ treatment }}{% endif %}#book{% endmacro %}
+{# reason (optional): pre-fills the booking message, e.g. the floating "free Invisalign consult" button (site.js) #}
+{% macro book_href(treatment="", reason="") %}/contact/{% if treatment or reason %}?{% endif %}{% if treatment %}treatment={{ treatment }}{% endif %}{% if treatment and reason %}&amp;{% endif %}{% if reason %}reason={{ reason }}{% endif %}#book{% endmacro %}
 
 {% macro logo(cls="logo", href="/") %}
+{# Wordmark only (owner's change list, Dec 2026: no seal). Left-aligned lockup from tools/logo.py --header-only. #}
 <a class="{{ cls }}" href="{{ href }}">
-  <img class="logo__word" src="/static/brand/logo-wordmark-light.svg" width="1791" height="586" alt="{{ site.name }}">
-  <img class="logo__seal" src="/static/brand/logo-seal-bronze.svg" width="200" height="200" alt="">
+  <img class="logo__word" src="/static/brand/logo-header-light.svg" width="1791" height="586" alt="{{ site.name }}">
 </a>
 {% endmacro %}
 
@@ -88,4 +90,60 @@
   <p class="form__status" role="status" aria-live="polite"></p>
   {% if kind == "booking" %}<p class="form__note">This is a request, not a confirmed booking. We'll call or WhatsApp you to agree a time.</p>{% endif %}
 </form>
+{% endmacro %}
+
+{#
+  Call back request (top bar "Arrange a call back"). Same submission path as the enquiry forms (forms endpoint in
+  site.yaml -> Apps Script -> Sheet + email, with honeypot and Turnstile); form = "callback". The preferred time travels
+  in the message field, so the Apps Script needs no change.
+#}
+{% macro callback_form(id) %}
+<form class="form form--cbk" id="{{ id }}" data-form="callback" novalidate>
+  <input type="hidden" name="form" value="callback">
+  <input type="hidden" name="page" value="">
+  <input type="hidden" name="email" value="">
+  <input type="hidden" name="message" value="">
+  <div class="hp" aria-hidden="true"><label for="{{ id }}-company">Company</label><input type="text" id="{{ id }}-company" name="company" tabindex="-1" autocomplete="off"></div>
+  <div>
+    <label for="{{ id }}-name">Your name *</label>
+    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" required>
+  </div>
+  <div>
+    <label for="{{ id }}-phone">Phone number *</label>
+    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+  </div>
+  <div>
+    <label for="{{ id }}-when">Preferred time</label>
+    <select id="{{ id }}-when" name="when">
+      <option>Any time</option>
+      <option>Morning</option>
+      <option>Around midday</option>
+      <option>Afternoon</option>
+    </select>
+  </div>
+  <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>Arha Dental Care may call me about this request. <a href="/policies/privacy/">Privacy policy</a>. *</span></label>
+  <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}"></div>
+  <button class="btn btn--solid" type="submit">Request a call back {{ icon("arrow") }}</button>
+  <p class="form__status" role="status" aria-live="polite"></p>
+</form>
+{% endmacro %}
+
+{# Real map card (owner, Dec 2026; replaces the drawn map): a static OpenStreetMap snapshot of Peddar Road built by
+   tools/osm_map.py (soft warm greyscale, the clinic exactly at the image centre), one small pin on 107, Doctor House and a
+   small label kept inside the card. The whole card opens the clinic's real Google Maps place; nothing from Google loads
+   on the page. The OSM credit sits in the corner, outside the link. #}
+{% macro map_card(cls="") %}
+<div class="mapcard {{ cls }}">
+  <a class="mapcard__link" href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">
+    <picture>
+      <source type="image/avif" srcset="/static/img/map-peddar-720.avif 720w, /static/img/map-peddar-1440.avif 1440w" sizes="(min-width: 992px) 560px, 100vw">
+      <source type="image/webp" srcset="/static/img/map-peddar-720.webp 720w, /static/img/map-peddar-1440.webp 1440w" sizes="(min-width: 992px) 560px, 100vw">
+      <img src="/static/img/map-peddar-720.jpg" srcset="/static/img/map-peddar-720.jpg 720w, /static/img/map-peddar-1440.jpg 1440w" sizes="(min-width: 992px) 560px, 100vw" width="720" height="600" loading="lazy" decoding="async" alt="Map of Peddar Road: Arha Dental Care at 107, Doctor House, opposite Jaslok Hospital">
+    </picture>
+    <span class="mapcard__pin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 31c-1-2-10-11.5-10-19a10 10 0 0 1 20 0c0 7.5-9 17-10 19Z" fill="#1E2C44" stroke="#FDFDFD" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="#C4976A"/></svg></span>
+    <span class="mapcard__label" aria-hidden="true">{{ site.name }}<small>107, Doctor House</small></span>
+    <span class="sr-only"> (opens Google Maps)</span>
+  </a>
+  <small class="mapcard__credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small>
+</div>
 {% endmacro %}

@@ -71,7 +71,7 @@ sections:
     heading: "Read more about each option"
     body: |
       <p>See <a href="/treatments/dental-implants/">dental implants</a>,
-      <a href="/treatments/crowns-bridges-full-mouth-rehabilitation/">crowns and bridges</a> and
+      <a href="/treatments/crowns-and-bridges/">crowns and bridges</a> and
       <a href="/treatments/dentures/">dentures</a>. If you are choosing between the two fixed options, our guide to
       <a href="/blog/dental-implant-vs-bridge/">dental implant vs bridge</a> sets out the pros and cons of each.</p>
   - label: faqs
@@ -92,4 +92,4 @@ cta:
   heading: "Not sure which option is right for you?"
   text: "Book a consultation and compare them with us."
 form_heading: "Ask us about replacing a tooth."
-related: [dental-implants, crowns-bridges-full-mouth-rehabilitation, dentures]
+related: [dental-implants, crowns-and-bridges, dentures]

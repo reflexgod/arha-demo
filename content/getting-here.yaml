@@ -1,0 +1,26 @@
+# Getting here & parking (/getting-here/). Address facts from site.yaml only. SEO build (3 Dec 2026): main keyword
+# "dentist opposite Jaslok Hospital"; walking times from OpenStreetMap foot routes to Doctor House (3 Dec 2026);
+# parking confirmed by Viraaj 3 Dec 2026; first floor + lift + wheelchair access from the clinic's own website.
+title: "Directions: Opposite Jaslok Hospital | Arha Dental Care"
+description: "How to reach Arha Dental Care at 107, Doctor House, 14 Peddar Road, opposite Jaslok Hospital, Mumbai 400026: walking times, parking and access."
+h1: "Getting here & parking"
+intro: >-
+  Arha Dental Care is at 107, Doctor House, 14 Peddar Road (Dr Gopalrao Deshmukh Marg), directly opposite Jaslok
+  Hospital.
+directions:
+  heading: "Finding us"
+  items:
+    - {h: "Opposite Jaslok Hospital", p: "Doctor House stands on Peddar Road, across the road from Jaslok Hospital. If you can see the hospital entrance, you are a few steps away."}
+    - {h: "On Peddar Road", p: "Peddar Road is officially Dr Gopalrao Deshmukh Marg, running between Kemps Corner and Haji Ali in South Mumbai. <a href=\"/dentist-on-peddar-road/\">The entrance, parking and what is nearby</a>."}
+    - {h: "In Cumballa Hill", p: "Doctor House is in Cumballa Hill. From around Sophia College it is about an 11-minute walk. <a href=\"/dentist-in-cumballa-hill/\">Dentist in Cumballa Hill</a>."}
+    - {h: "From Breach Candy", p: "About a 13-minute walk, via Warden Road and Navroji Gamadia Road. <a href=\"/dentist-near-breach-candy/\">Walking directions from Breach Candy</a>."}
+    - {h: "From Kemps Corner", p: "About a 16-minute walk straight down Peddar Road. <a href=\"/dentist-near-kemps-corner/\">Walking directions from Kemps Corner</a>."}
+    - {h: "From Haji Ali", p: "About a 19-minute walk up Peddar Road, or a short drive."}
+    - {h: "At Doctor House", p: "The clinic is on the first floor, with a lift, and is wheelchair accessible. Look for door 107, Arha Dental Care."}
+nearby:
+  heading: "From Tardeo and Malabar Hill"
+  text: "From Tardeo or Malabar Hill, Arha Dental Care is about a 30-minute walk, or a short taxi ride. Ask for Doctor House, opposite Jaslok Hospital, Peddar Road. Walking times on this page are estimates from OpenStreetMap."
+parking:
+  heading: "Parking"
+  # confirmed by Viraaj 3 Dec 2026: parking is available for patients (no further detail yet: where, paid or free).
+  text: "Parking is available for patients. [[TBC: where to park and whether it is paid]] If you are not sure where to go, call us before your visit."

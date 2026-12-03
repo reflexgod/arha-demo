@@ -69,7 +69,8 @@ sections:
     body: |
       <p>See <a href="/treatments/teeth-whitening/">teeth whitening</a>,
       <a href="/treatments/aligners/">clear aligners</a> and
-      <a href="/treatments/crowns-bridges-full-mouth-rehabilitation/">crowns and full-mouth rehabilitation</a>.</p>
+      <a href="/treatments/crowns-and-bridges/">crowns</a> and
+      <a href="/treatments/full-mouth-rehabilitation/">full-mouth rehabilitation</a>.</p>
   - label: faqs
     heading: "Find answers to popular smile design questions below"
     faqs:
@@ -90,4 +91,4 @@ cta:
   heading: "A smile that suits your face and lasts."
   text: "Book a smile consultation."
 form_heading: "Ask us about smile design."
-related: [teeth-whitening, aligners, crowns-bridges-full-mouth-rehabilitation]
+related: [teeth-whitening, aligners, crowns-and-bridges]

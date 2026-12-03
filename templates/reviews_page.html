@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block body_class %}page-reviews{% endblock %}
+{% block main %}
+<section class="phead">
+  <div class="wrap">
+    <h1>{{ x.h1 }}</h1>
+    <p>{{ x.intro }}</p>
+  </div>
+</section>
+{% set reviews_layout = "grid" %}
+{% include "_reviews.html" %}
+
+{# Dental affiliations & positions: the whole section stays out of the page until the clinic sends real memberships and
+   roles (content/reviews-page.yaml `affiliations`). No placeholder text on the public site. #}
+{% if x.affiliations %}
+<section class="affil" aria-labelledby="affil-h">
+  <div class="wrap">
+    <h2 id="affil-h" data-reveal>{{ x.affiliations_heading }}</h2>
+    <ul class="affil__row">
+      {% for a in x.affiliations %}
+      <li class="affil__item"><img src="{{ a.logo }}" alt="{{ a.name }}" loading="lazy"><span class="affil__role">{{ a.role }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% else %}<!-- TODO owner: dental affiliations & positions, with proof (content/reviews-page.yaml affiliations, notes/TO-CONFIRM.md). -->
+{% endif %}
+{% include "_location.html" %}
+{% endblock %}

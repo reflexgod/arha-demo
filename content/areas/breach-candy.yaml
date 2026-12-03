@@ -1,0 +1,42 @@
+# Area page (SEO build, 3 Dec 2026). Main keyword "dentist Breach Candy". Facts: OSM foot route from Breach Candy (Warden
+# Road) to Doctor House = 976 m, 13 min (routing.openstreetmap.de, 3 Dec 2026); address, hours, phone from site.yaml;
+# parking confirmed by Viraaj 3 Dec 2026; first floor, lift, wheelchair access from the clinic's own website.
+slug: dentist-near-breach-candy
+title: "Dentist near Breach Candy, Mumbai | Arha Dental Care"
+description: "Arha Dental Care is about a 13-minute walk from Breach Candy, opposite Jaslok Hospital on Peddar Road. Parking available, open Monday to Saturday."
+h1: "A dentist near Breach Candy"
+hero: a-h-breach
+crumb: "Dentist near Breach Candy"
+intro: "Arha Dental Care is about a 13-minute walk from Breach Candy, at 107, Doctor House on Peddar Road, opposite Jaslok Hospital."
+statement_h2: "Dental care a short walk from Breach Candy."
+statement:
+  - >-
+    If you live or work around Breach Candy, Arha Dental Care is close by. The clinic is on Peddar Road (Dr Gopalrao
+    Deshmukh Marg), directly opposite Jaslok Hospital: about one kilometre from Breach Candy on foot, or a short drive.
+  - >-
+    The practice is led by Dr. Nikhil V. Jain, a prosthodontist, the dental specialist who restores and replaces teeth.
+    Patients come to us for check-ups and cleaning, root canal treatment, crowns and bridges, dental implants, smile
+    design and children's dentistry. Every treatment starts with an examination and a plan that is explained to you
+    before anything begins.
+route:
+  heading: "Walking from Breach Candy"
+  items:
+    - {h: "About 13 minutes on foot", p: "The walk is roughly one kilometre. Times are estimates from OpenStreetMap and depend on your starting point and the traffic at each crossing."}
+    - {h: "Along Warden Road", p: "From Breach Candy, walk along Warden Road (Bhulabhai Desai Marg) for about 450 metres, then turn right onto Navroji Gamadia Road."}
+    - {h: "Up to Peddar Road", p: "Navroji Gamadia Road brings you up to Peddar Road after about 300 metres. Turn right, and Doctor House is a short way along, opposite Jaslok Hospital."}
+    - {h: "By car or taxi", p: "Ask for Doctor House, opposite Jaslok Hospital, Peddar Road. Parking is available for patients."}
+visit:
+  heading: "When you arrive"
+team:
+  heading: "Who you will see"
+  text:
+    - "Dr. Nikhil V. Jain (B.D.S., M.D.S., ITI Scholar, London) founded and leads Arha Dental Care. As a prosthodontist he plans implant, crown and full-mouth treatment, starting from the final teeth."
+    - "Dr. Vasant P. Jain (B.D.S.) is a dental surgeon at the practice, looking after patients' everyday dental care, from check-ups to fillings."
+treatments:
+  heading: "Treatments at Arha Dental Care"
+  intro: "Every treatment is planned at the clinic on Peddar Road. Choose one to read how it works."
+  slugs: [dental-implants, crowns-and-bridges, full-mouth-rehabilitation, root-canal-treatment, dentures, maxillofacial-prosthetics, smile-design, aligners, gum-care, kids-dentistry, emergency-dentistry]
+other:
+  - {href: "/dentist-on-peddar-road/", label: "Our clinic on Peddar Road"}
+  - {href: "/dentist-in-cumballa-hill/", label: "Cumballa Hill"}
+  - {href: "/dentist-near-kemps-corner/", label: "From Kemps Corner"}

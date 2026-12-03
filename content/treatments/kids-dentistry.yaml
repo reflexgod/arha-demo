@@ -1,8 +1,12 @@
 slug: kids-dentistry
-nav_label: Kids' dentistry
+nav_label: Pediatric dentistry
+# Owner's change list (Dec 2026): its own page in the main menu, laid out as first visit / orthodontic check /
+# home care / FAQ (templates/children.html). /treatments/kids-dentistry/ redirects here (content/redirects.txt).
+path: /childrens-dentistry/
+template: children.html
 title: "Kids Dentist in South Mumbai | Arha Dental Care"
 description: "Children's dentistry on Peddar Road, Mumbai: first visits, check-ups, cleaning and protecting young teeth, with calm, unhurried appointments."
-h1: "Children's dentistry on Peddar Road"
+h1: "Pediatric dentistry on Peddar Road"
 answer: >-
   Children should see a dentist when their first tooth appears, or by their first birthday. At Arha, children's visits
   are short and calm: we check the teeth, keep them clean and show you how to protect them at home.
@@ -82,3 +86,38 @@ cta:
   text: "Book your child's check-up."
 form_heading: "Ask us about your child's teeth."
 related: [gum-care, root-canal-treatment, emergency-dentistry]
+
+# children.html only (the sections above still feed the MedicalProcedure + FAQ schema)
+children:
+  intro: >-
+    We love seeing children at Arha. Visits are short, calm and unhurried, and we explain everything in words your
+    child understands. Parents are part of every step.
+  first_visit:
+    heading: "Your child's first visit"
+    text: "Bring your child when the first tooth appears, or by their first birthday. The first visit is mostly about getting to know us."
+    points:
+      - "A friendly hello, and time to sit in the chair and look at the light."
+      - "A gentle look at the teeth and gums, counting the teeth that have come through."
+      - "Advice for you on brushing, toothpaste, food and drink, and habits such as thumb-sucking."
+      - "A plan for the next check-up."
+    tip: "Talk about the visit simply and positively beforehand, and choose a time of day when your child is usually rested."
+  ortho:
+    heading: "When to check your child's bite"
+    text: >-
+      Orthodontic associations advise a first orthodontic check by about age 7, when the first adult teeth are coming
+      in. Most children do not need treatment then, but an early look shows whether the jaws and teeth are developing
+      well, and whether anything is worth watching.
+    points:
+      - "Crowded, crooked or protruding teeth."
+      - "Teeth that do not meet properly when your child bites."
+      - "Baby teeth lost very early or very late."
+      - "Thumb-sucking that continues after the adult teeth come through."
+  tips:
+    heading: "Looking after young teeth at home"
+    items:
+      - {h: "Brush twice a day", p: "Morning and last thing at night, for about two minutes. Help your child until they can do it well on their own, usually around 7 or 8."}
+      - {h: "The right amount of toothpaste", p: "A smear of fluoride toothpaste for children under three, and a pea-sized amount after that. Spit, don't rinse."}
+      - {h: "Sweet things at mealtimes", p: "Keep sweets, juice and biscuits to mealtimes, and offer water or milk between meals."}
+      - {h: "No bottle at bedtime", p: "Avoid putting a child to bed with a bottle of milk or juice."}
+      - {h: "Regular check-ups", p: "Small problems are simplest to treat when they are found early."}
+  faq_heading: "Questions parents often ask"

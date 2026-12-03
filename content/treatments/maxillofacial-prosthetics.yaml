@@ -1,0 +1,89 @@
+# NEEDS DR. NIKHIL'S REVIEW (3 Dec 2026). General, factual copy about what maxillofacial prosthetics is and who it can
+# help, written by us (Viraaj's decision: publish now, the doctor confirms after). The "who it can help" groups come from
+# the clinic's own treatment list (notes/ADDITION-treatments.md). Nothing here states case numbers, outcomes, years of
+# experience or which specific cases Dr. Nikhil takes. When his 3-4 lines arrive, put them in statement_p / "about" and
+# remove this comment. No graphic or patient photos on this page.
+slug: maxillofacial-prosthetics
+nav_label: Maxillofacial prosthetics
+title: "Maxillofacial Prosthetics in Mumbai | Arha Dental Care"
+description: "Maxillofacial prosthetics on Peddar Road: custom replacements for missing parts of the palate, jaw or teeth after surgery, injury or from birth."
+h1: "Maxillofacial prosthetics in Mumbai"
+answer: >-
+  Maxillofacial prosthetics is the part of prosthodontics that replaces missing parts of the mouth, jaw or face with
+  custom-made replacements, called prostheses. At Arha, it is planned by Dr. Nikhil V. Jain, a prosthodontist.
+hero: hero-maxfac
+statement_h2: "Maxillofacial prosthetics on Peddar Road, planned by a prosthodontist."
+statement_p: >-
+  When part of the palate, the jaw or the teeth is missing because of surgery, an injury or a condition present from
+  birth, eating, speaking and appearance can all be affected. A maxillofacial prosthesis is made for one person, to
+  replace what is missing and to help with everyday life. It is designed by a prosthodontist, a dentist with a
+  specialist degree in restoring and replacing teeth, often together with the surgeon or other specialists looking after
+  the patient.
+procedure:
+  type: TherapeuticProcedure
+  body_location: "Mouth, jaw and face"
+  how_performed: "Impressions or scans of the area are taken, a custom prosthesis is designed and tried in, then fitted and adjusted over follow-up visits."
+  preparation: "A consultation and examination, with records of the area and, where relevant, information from the surgeon or other specialists."
+  followup: "Regular reviews to check the fit, as the tissues can change after surgery and healing."
+sections:
+  - label: about
+    heading: "What are maxillofacial prosthetics?"
+    body: |
+      <p>A maxillofacial prosthesis is a custom-made replacement for tissue that is missing from the mouth, the jaw or
+      the face. The most common examples inside the mouth are:</p>
+      <ul>
+        <li><strong>An obturator:</strong> a plate that closes an opening in the roof of the mouth (the palate), so that
+        food and air no longer pass into the nose when you eat, drink or speak.</li>
+        <li><strong>A jaw or dental prosthesis:</strong> replaces teeth together with the gum and bone that were lost
+        after surgery or an injury.</li>
+      </ul>
+      <p>The field also includes prostheses for parts of the face. Which kind of prosthesis is suitable depends on the
+      area involved and the treatment you have had, and is discussed at your consultation.</p>
+  - label: who is it for?
+    heading: "Who maxillofacial prosthetics can help"
+    body: |
+      <ul>
+        <li>People who have had surgery for oral cancer or another growth in the mouth, palate or jaw.</li>
+        <li>People born with a cleft palate.</li>
+        <li>People who have had an injury to the face or jaw.</li>
+        <li>People with other conditions, present from birth, that affect the mouth or jaw.</li>
+      </ul>
+      <p>If you are not sure whether a prosthesis could help, a consultation is the place to ask.</p>
+  - label: process
+    heading: "How a maxillofacial prosthesis is planned and made"
+    body: |
+      <ol>
+        <li><strong>Consultation.</strong> An examination of the area, and a conversation about eating, speaking and
+        what you would like to change.</li>
+        <li><strong>Records.</strong> Impressions or scans of the area. Where it helps, the plan is made with your
+        surgeon or other specialists.</li>
+        <li><strong>Design and trial.</strong> The prosthesis is designed for you and tried in before it is
+        finished.</li>
+        <li><strong>Fitting and reviews.</strong> It is fitted and adjusted, then checked at follow-up visits, because
+        the tissues can change as they heal.</li>
+      </ol>
+  - label: aftercare
+    heading: "Living with a maxillofacial prosthesis"
+    body: |
+      <p>You are shown how to put the prosthesis in, take it out and clean it every day. Regular reviews let the fit be
+      checked and adjusted over time. If it becomes loose or uncomfortable, call the clinic rather than adjusting it
+      yourself.</p>
+  - label: faqs
+    heading: "Find answers to popular questions about maxillofacial prosthetics"
+    faqs:
+      - q: "What is an obturator?"
+        a: "An obturator is a prosthesis that closes an opening in the roof of the mouth, for example after surgery or because of a cleft palate, so that food and air do not pass into the nose."
+      - q: "Can dental implants hold a maxillofacial prosthesis?"
+        a: "In some cases, dental implants can help hold a prosthesis in place. Whether this is suitable depends on the bone available and the treatment you have had, and is assessed at your consultation."
+      - q: "How is the cost decided?"
+        a: "Every prosthesis is made for one person, so the cost depends on the area involved and the work needed. You receive a written estimate after your consultation."
+glance:
+  time: "[[TBC: typical timeline || Confirmed at your consultation]]"
+  fee: "[[TBC: from-price, or \"on consultation\" || Written estimate after your consultation]]"
+  payment: "UPI, debit and credit cards [[TBC: payment methods]]"
+cta:
+  image: cta-maxfac
+  heading: "Ask about maxillofacial prosthetics."
+  text: "Book a consultation with Dr. Nikhil V. Jain."
+form_heading: "Ask us about maxillofacial prosthetics."
+related: [dental-implants, dentures, full-mouth-rehabilitation]

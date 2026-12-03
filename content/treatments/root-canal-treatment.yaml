@@ -63,7 +63,7 @@ sections:
     heading: "Crowns after root canal treatment"
     body: |
       <p>Back teeth in particular are protected with a crown after root canal treatment. Read about
-      <a href="/treatments/crowns-bridges-full-mouth-rehabilitation/">crowns and bridges</a>, or, if a tooth cannot be
+      <a href="/treatments/crowns-and-bridges/">crowns and bridges</a>, or, if a tooth cannot be
       saved, about <a href="/treatments/dental-implants/">dental implants</a>.</p>
   - label: faqs
     heading: "Find answers to popular root canal questions below"
@@ -85,4 +85,4 @@ cta:
   heading: "Toothache? Let us help you keep your tooth."
   text: "Book a consultation, or call us if it is urgent."
 form_heading: "Ask us about root canal treatment."
-related: [crowns-bridges-full-mouth-rehabilitation, emergency-dentistry, dental-implants]
+related: [crowns-and-bridges, emergency-dentistry, dental-implants]

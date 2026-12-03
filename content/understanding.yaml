@@ -1,0 +1,113 @@
+# Understanding your treatment (/understanding-your-treatment/): process, aftercare and things to consider for each
+# main treatment, in short plain bullets. General patient information only: no prices, timings or results promised.
+# Clinic-specific details (exact timings, materials, brands) stay on the treatment pages as [[TBC]] until confirmed.
+title: "Understanding Your Dental Treatment | Arha Dental Care"
+description: "What happens during implants, crowns, root canal treatment, aligners, whitening and veneers at Arha Dental Care, with aftercare and points to consider."
+h1: "Understanding your treatment"
+intro: >-
+  Knowing what to expect makes treatment easier. For each of our main treatments, here is what happens, how to look
+  after your teeth afterwards, and a few things to think about before you decide. Your dentist will explain your own
+  plan in detail at your consultation.
+
+treatments:
+  - id: dental-implants
+    heading: "Dental implants"
+    href: /treatments/dental-implants/
+    process:
+      - "A consultation, examination and X-rays to check your gums and bone."
+      - "A written plan, starting from how the final tooth should look and bite."
+      - "The implant is placed under local anaesthetic."
+      - "A healing period while the implant joins with the bone."
+      - "The final crown, bridge or denture is made and fitted on the implant."
+    aftercare:
+      - "Soft foods for the first few days, as advised."
+      - "Clean around the implant every day, as you would a natural tooth."
+      - "Regular check-ups so the gums and bone around the implant stay healthy."
+    consider:
+      - "Implants need healthy gums and enough bone; some people need bone grafting first."
+      - "Smoking and uncontrolled diabetes can affect healing."
+      - "Treatment takes several months from start to finish."
+  - id: crowns-bridges
+    heading: "Crowns, bridges and full-mouth rehabilitation"
+    href: /treatments/crowns-and-bridges/
+    process:
+      - "An examination of your teeth, gums and bite, with X-rays."
+      - "For several teeth, a plan for the whole bite, sometimes with trial teeth first."
+      - "The teeth are shaped and impressions or scans are taken."
+      - "Temporary crowns protect the teeth while the final ones are made."
+      - "The final crowns or bridge are checked for fit, colour and bite, then fixed."
+    aftercare:
+      - "Brush twice a day and clean between the teeth, including under a bridge."
+      - "Avoid biting very hard things such as ice or nut shells."
+      - "Tell us if your bite feels high or uneven."
+    consider:
+      - "A crowned tooth can still decay at the edges, so cleaning matters."
+      - "Full-mouth treatment is done in stages over several visits."
+      - "If you grind your teeth, a night guard may be advised."
+  - id: root-canal-treatment
+    heading: "Root canal treatment"
+    href: /treatments/root-canal-treatment/
+    process:
+      - "An X-ray to see the root and any infection."
+      - "Local anaesthetic, so the tooth is numb."
+      - "The infected pulp is removed and the canals are cleaned and shaped."
+      - "The canals are filled and sealed."
+      - "The tooth is protected afterwards, often with a crown."
+    aftercare:
+      - "Some tenderness for a few days is common."
+      - "Avoid chewing hard food on the tooth until it is fully restored."
+      - "Keep your appointment for the final filling or crown."
+    consider:
+      - "Treatment may take more than one visit."
+      - "Saving your own tooth is usually the first choice when it can be done."
+      - "A back tooth is usually crowned afterwards so it does not crack."
+  - id: aligners
+    heading: "Clear aligners (Invisalign)"
+    href: /treatments/aligners/
+    process:
+      - "An examination, photographs and records of your teeth."
+      - "A digital plan showing how your teeth will move."
+      - "A series of clear aligners, each worn for a set time."
+      - "Check-ups to make sure the teeth are moving as planned."
+      - "Retainers at the end to hold the teeth in place."
+    aftercare:
+      - "Wear the aligners for the hours advised each day, usually most of the day and night."
+      - "Take them out to eat, and brush before putting them back."
+      - "Wear your retainers as advised once treatment ends."
+    consider:
+      - "Results depend on wearing the aligners as advised."
+      - "Some bites are better treated with fixed braces."
+      - "Teeth can move back without retainers."
+  - id: teeth-whitening
+    heading: "Teeth whitening"
+    href: /treatments/teeth-whitening/
+    process:
+      - "A check-up first, to make sure the teeth and gums are healthy."
+      - "A record of your current shade."
+      - "Whitening in the clinic, at home with custom trays, or both."
+      - "A review of the new shade."
+    aftercare:
+      - "Teeth may feel sensitive for a few days; a sensitive toothpaste helps."
+      - "Go easy on tea, coffee and other strong colours for the first couple of days."
+      - "Occasional top-ups keep the shade."
+    consider:
+      - "Whitening does not change the colour of crowns, veneers or fillings."
+      - "Results vary from person to person."
+      - "Whitening is not advised during pregnancy."
+  - id: veneers
+    heading: "Veneers"
+    href: /treatments/smile-design/
+    process:
+      - "A smile design consultation, with photographs of your face and teeth."
+      - "A preview or trial of the new shape, where needed."
+      - "The front surface of the teeth is prepared, usually only a little."
+      - "Impressions or scans are taken and the veneers are made."
+      - "The veneers are checked, then bonded in place."
+    aftercare:
+      - "Brush and clean between the teeth as usual."
+      - "Avoid biting nails, pens or hard objects."
+      - "A night guard protects veneers if you grind your teeth."
+    consider:
+      - "Once teeth are prepared for veneers, the change is usually permanent."
+      - "Veneers can chip and may need replacing in time."
+      - "Whitening, if wanted, is done before the veneer shade is chosen."

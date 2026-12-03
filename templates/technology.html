@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href, form %}
+{% block body_class %}page-tech page-tech2{% endblock %}
+{#
+  Technology & innovation v2 (1 Dec 2026). The owner asked for the reference page's exact order and rhythm, with one
+  exception: nothing sticks and no section slides over another; everything scrolls normally with gentle fade-up reveals.
+  Order: hero, statement, intro, diagnosis group, Get in touch, feature row, treatment group, CTA band, feature row
+  (flipped), statement, care group, visit group, Why it matters, CTA band, find-us row, rating statement.
+  Photos: Arha's own, 4:3 throughout (intro and the contact card 4:5), each with a tighter phone crop (slot -m).
+  Only equipment documented in the repo and visible in the photos (content/technology.yaml).
+#}
+{% macro pic(slot, sizes, cls="") %}{{ picture(slot, sizes, cls=cls, mobile=slot ~ "-m") }}{% endmacro %}
+{% macro group(g, id) %}
+{# heading and intro full width on top, then the items as a 2-column grid of cards (photo first); an odd one out
+   (or a lone item) becomes a full-width image + text row so neither column is ever left empty #}
+{% set n = g["items"] | length %}
+<section class="t2group" id="{{ id }}" aria-labelledby="{{ id }}-h">
+  <div class="wrap t2wrap">
+    <div class="t2group__head">
+      <h2 id="{{ id }}-h" data-reveal>{{ g.heading }}</h2>
+      <p data-reveal>{{ g.text }}</p>
+    </div>
+    <ul class="t2cards">
+      {% for it in g["items"] %}
+      {% set wide = (n % 2 == 1 and loop.last) %}
+      <li class="t2card{{ ' t2card--wide' if wide }}" data-reveal>
+        <div class="t2card__media rv-mask">{{ pic(it.image, "(min-width: 1200px) 720px, (min-width: 992px) 58vw, 100vw" if wide else "(min-width: 1200px) 600px, (min-width: 768px) 48vw, 100vw") }}</div>
+        <div class="t2card__text"><h3>{{ it.heading }}</h3><p>{{ it.text }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endmacro %}
+{% macro band(img, id) %}
+<section class="t2band" aria-labelledby="{{ id }}">
+  <div class="wrap" data-reveal>
+    <div class="t2band__in">
+      <div class="t2band__img rv-mask">{{ pic(img, "(min-width: 992px) 260px, 100vw") }}</div>
+      <div class="t2band__panel">
+        <h2 id="{{ id }}">Discover a <em>calmer, clearer</em> approach to your care</h2>
+        <div class="btns">
+          <a class="btn btn--ghost" href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }} Call us</a>
+          <!-- TODO owner: confirm the complimentary consult is a current offer (notes/TO-CONFIRM.md). -->
+          <a class="btn btn--solid" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult {{ icon("right") }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+{% block main %}
+<section class="t2hero">
+  <div class="wrap">
+    <h1>{{ x.h1 }}</h1>
+    <div class="t2hero__row">
+      <p>{{ x.tagline }}</p>
+      <div class="btns">
+        <a class="btn btn--glass" href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }} {{ site.phone_display }}</a>
+        <a class="btn btn--ink" href="#touch">Send enquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="t2intro" aria-label="Introduction">
+  <div class="wrap">
+    <p class="t2statement" data-reveal>{{ x.statement }}</p>
+    <div class="t2intro__grid">
+      <div class="t2intro__media rv-mask" data-reveal>{{ pic(x.intro_image, "(min-width: 992px) 380px, 100vw") }}</div>
+      <div class="t2intro__text" data-reveal>
+        <p class="t2intro__lead">{{ x.intro_lead }}</p>
+        <p>{{ x.intro }}</p>
+        <a class="btn btn--ink" href="{{ book_href() }}" data-event="booking_click">Book online {{ icon("right") }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ group(x.groups.diagnosis, "diagnosis") }}
+
+<section class="t2touch" id="touch" aria-labelledby="touch-h">
+  <div class="wrap t2touch__grid">
+    <div class="t2touch__card" data-reveal>
+      <div class="t2touch__img">{{ pic(x.touch.image, "(min-width: 992px) 600px, 100vw") }}</div>
+      <div class="t2touch__over">
+        <h2 id="touch-h">{{ x.touch.heading }}</h2>
+        {% if site.show_reviews and reviews %}<p class="t2touch__rating"><span class="stars" aria-hidden="true">★★★★★</span> {{ "%.1f" | format(reviews.rating) }} from {{ reviews.count }} Google reviews</p>{% endif %}
+        <p>{{ x.touch.text }}</p>
+      </div>
+    </div>
+    <div class="t2touch__form" data-reveal>{{ form("f-tech", "enquiry") }}</div>
+  </div>
+</section>
+
+<section class="t2feature" aria-labelledby="feat1-h">
+  <div class="wrap t2grid t2grid--feature">
+    <div class="t2feature__text">
+      <h2 id="feat1-h" data-reveal>{{ x.feature1.heading }}</h2>
+      <p data-reveal>{{ x.feature1.text }}</p>
+    </div>
+    <div class="t2feature__media rv-mask" data-reveal>{{ pic(x.feature1.image, "(min-width: 1200px) 640px, (min-width: 992px) 52vw, 100vw") }}</div>
+  </div>
+</section>
+
+{{ group(x.groups.treatment, "treatment") }}
+
+{{ band(x.band.image, "band1-h") }}
+
+<section class="t2feature t2feature--flip" aria-labelledby="feat2-h">
+  <div class="wrap t2grid t2grid--feature">
+    <div class="t2feature__media rv-mask" data-reveal>{{ pic(x.feature2.image, "(min-width: 1200px) 560px, (min-width: 992px) 45vw, 100vw") }}</div>
+    <div class="t2feature__text">
+      <h2 id="feat2-h" data-reveal>{{ x.feature2.heading }}</h2>
+      <p data-reveal>{{ x.feature2.text }}</p>
+      <a class="btn btn--line" href="{{ x.feature2.link.href }}" data-reveal>{{ x.feature2.link.label }} {{ icon("right") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="t2bigline" aria-label="Behind the scenes">
+  <div class="wrap"><p class="t2statement" data-reveal>{{ x.statement2 }}</p></div>
+</section>
+
+{{ group(x.groups.care, "care") }}
+<!-- TODO owner: confirm the full equipment list (content/technology.yaml, notes/TO-CONFIRM.md) -->
+{{ group(x.groups.visit, "visit") }}
+
+<section class="t2why" aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h" data-reveal>{{ x.why.heading }}</h2>
+    <div class="t2why__list">
+      {% for b in x.why.blocks %}
+      <details class="t2why__item" data-reveal>
+        <summary><h3>{{ b.h }}</h3><span class="t2why__ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></summary>
+        <p>{{ b.p }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ band(x.band2.image, "band2-h") }}
+
+<section class="t2feature t2feature--flip t2find" aria-labelledby="find-h">
+  <div class="wrap t2grid t2grid--feature">
+    <div class="t2feature__media rv-mask" data-reveal>{{ pic(x.find.image, "(min-width: 1200px) 560px, (min-width: 992px) 45vw, 100vw") }}</div>
+    <div class="t2feature__text">
+      <h2 id="find-h" data-reveal>{{ x.find.heading }}</h2>
+      <p data-reveal>{{ x.find.text }}</p>
+      <a class="btn btn--line" href="{{ x.find.link.href }}" data-reveal>{{ x.find.link.label }} {{ icon("right") }}</a>
+    </div>
+  </div>
+</section>
+
+{% if site.show_reviews and reviews %}
+<section class="t2rating" aria-label="Google rating">
+  <div class="wrap t2grid">
+    <p class="t2rating__big" data-reveal>Rated {{ "%.1f" | format(reviews.rating) }} <em>by {{ reviews.count }} patients</em> on Google</p>
+    <div class="t2rating__side" data-reveal>
+      <p>Every review is in the patient's own words on Arha's Google Business Profile.</p>
+      <a class="btn btn--line" href="/reviews/">Read patient reviews {{ icon("right") }}</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
