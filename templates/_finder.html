@@ -1,0 +1,55 @@
+{#
+  Treatment finder (v7, Dec 2026): "What's bothering you?" -> one follow-up question -> the page that explains the
+  options + Book + a pre-filled WhatsApp. Data: content/finder.yaml. Plain links without JavaScript (every answer is a
+  real link); with JavaScript it becomes a calm two-step chooser (static/js/site.js [data-finder]). No diagnosis wording.
+#}
+{% from "_macros.html" import icon, book_href %}
+{% set f = finder %}
+<div class="finder" data-finder>
+  <div class="finder__head">
+    <h2 id="finder-h" class="finder__h">{{ f.heading }}</h2>
+    <p class="finder__intro">{{ f.intro }}</p>
+  </div>
+  <div class="finder__stage" aria-live="polite">
+    <div class="finder__step" data-finder-step="1">
+      <ul class="finder__opts" role="list">
+        {% for s in f.start %}
+        <li><button class="finder__opt" type="button" data-finder-pick="{{ s.id }}">{{ s.label }}{{ icon("right") }}</button></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% for s in f.start %}
+    <div class="finder__step" data-finder-step="2" data-finder-for="{{ s.id }}" hidden>
+      {% if s.answers | length > 1 %}
+      <p class="finder__q">{{ s.q }}</p>
+      <ul class="finder__opts" role="list">
+        {% for a in s.answers %}
+        <li><button class="finder__opt" type="button" data-finder-answer="{{ s.id }}-{{ loop.index }}">{{ a.label }}{{ icon("right") }}</button></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <button class="finder__back" type="button" data-finder-back>{{ icon("back") }}Start again</button>
+    </div>
+    {% for a in s.answers %}{% set tr = built_treatments[a.slug] %}{% set href = tr.get("path") or "/treatments/" ~ a.slug ~ "/" %}
+    <div class="finder__step finder__res" data-finder-step="3" data-finder-res="{{ s.id }}-{{ loop.index }}"{% if s.answers | length == 1 %} data-finder-direct="{{ s.id }}"{% endif %} hidden>
+      <p class="finder__q">{{ tr.nav_label }}</p>
+      <p class="finder__why">{{ a.why }}</p>
+      <div class="finder__btns">
+        <a class="btn btn--solid" href="{{ href }}">See your options {{ icon("right") }}</a>
+        <a class="btn" href="{{ book_href(a.slug) }}" data-event="booking_click">Book a visit {{ icon("right") }}</a>
+        <a class="btn btn--wa" href="{{ wa_here("Hi, I'd like to ask about " ~ (tr.nav_label | lower) ~ ".") }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp us</a>
+      </div>
+      <p class="finder__note">{{ f.note }}</p>
+      <button class="finder__back" type="button" data-finder-back>{{ icon("back") }}Start again</button>
+    </div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+  <noscript>
+    <ul class="finder__plain">
+      {% for s in f.start %}{% for a in s.answers %}{% set tr = built_treatments[a.slug] %}
+      <li><a href="{{ tr.get('path') or '/treatments/' ~ a.slug ~ '/' }}">{{ s.label }}: {{ a.label | lower }}</a></li>
+      {% endfor %}{% endfor %}
+    </ul>
+  </noscript>
+</div>

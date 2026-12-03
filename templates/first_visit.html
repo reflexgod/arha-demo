@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, book_href %}
+{% block body_class %}page-first-visit{% endblock %}
+{# Your first visit (v7, Dec 2026): content/first-visit.yaml. A calm vertical journey with a real clinic photo per step
+   (a fine gold line joins the steps; no numbering). #}
+{% block main %}
+<section class="phead">
+  <div class="wrap">
+    <h1>{{ x.h1 }}</h1>
+    <p>{{ x.intro }}</p>
+    <div class="btns">
+      <a class="btn btn--solid" href="{{ book_href() }}" data-event="booking_click">Book your first visit {{ icon("right") }}</a>
+      <a class="btn" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp us</a>
+    </div>
+  </div>
+</section>
+<section class="fv" aria-label="Your first visit, step by step">
+  <ol class="wrap fv__list">
+    {% for s in x.steps %}
+    <li class="fv__step{% if loop.index is even %} fv__step--flip{% endif %}" data-reveal>
+      <div class="fv__media">{{ picture(s.image, "(min-width: 992px) 44vw, 100vw") }}</div>
+      <div class="fv__text"><h2>{{ s.h }}</h2><p>{{ s.p }}</p></div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<section class="fvbring" aria-labelledby="bring-h">
+  <div class="wrap fvbring__in" data-reveal>
+    <h2 id="bring-h">{{ x.bring.heading }}</h2>
+    <ul>{% for it in x.bring["items"] %}<li>{{ it }}</li>{% endfor %}</ul>
+    <p class="tbc-only">{{ x.fee_tbc | tbc }}</p>
+  </div>
+</section>
+{% include "_visit.html" %}
+{% endblock %}

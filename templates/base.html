@@ -32,6 +32,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-right" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M14 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 14V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
@@ -162,25 +163,27 @@
     <button class="cookie__save" type="button" data-consent="save" hidden>Save choices</button>
   </div>
 </div>
-<button class="cookie-reopen" type="button" aria-label="Cookie settings" data-cookie-reopen hidden><svg aria-hidden="true"><use href="#i-cookie"></use></svg></button>
-<a class="callfab" href="{{ tel(site.phone) }}" data-callbar>{{ icon("phone") }}Call us <span class="callfab__num">{{ site.phone_display }}</span></a>
-
-{# Floating consult button (polish round, Dec 2026): one round calendar button, bottom right. It appears once the first
-   section has scrolled away, hides over the footer and while the cookie banner is open, and opens a small panel with the
-   two consult choices (each pre-fills the booking form's reason). Phones: it sits above the docked call bar. #}
-<div class="fab" data-fab>
-  <div class="fab__panel" id="fab-panel" role="group" aria-label="Book a consultation" hidden>
-    <p class="fab__title">Book a consultation</p>
-    <ul class="fab__list">
-      <li><a class="fab__opt" href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click"><span>Book a free Invisalign consult</span>{{ icon("right") }}</a></li>
-      <li><a class="fab__opt" href="{{ book_href('', 'complimentary') }}" data-event="booking_click"><span>Book a complimentary consult</span>{{ icon("right") }}</a></li>
-    </ul>
-    <!-- TODO owner: confirm both offers are current (notes/TO-CONFIRM.md). -->
+{# Floating menu (v7, the client's Word file): right side = Book a free Invisalign consult + Book a complimentary consult
+   (two quiet side tabs); left side = WhatsApp + call (round icons). Phones: one sticky bottom bar instead, with Call,
+   WhatsApp and Book (Book opens the three booking choices). Tap targets are 48px or more. #}
+<!-- TODO owner: the left-side floating icons (WhatsApp + call) and both consult offers are TBC for the clinic (notes/TO-CONFIRM.md). -->
+<nav class="fl fl--right" aria-label="Book a consultation">
+  <a class="fl__tab" href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click">Free Invisalign consult</a>
+  <a class="fl__tab" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Complimentary consult</a>
+</nav>
+<div class="fl fl--left">
+  <a class="fl__round fl__round--wa" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click" aria-label="WhatsApp us (opens WhatsApp)"><svg aria-hidden="true"><use href="#i-wa"></use></svg></a>
+  <a class="fl__round" href="{{ tel(site.phone) }}" data-event="phone_call_click" aria-label="Call us on {{ site.phone_display }}"><svg aria-hidden="true"><use href="#i-phone"></use></svg></a>
+</div>
+<div class="mbar" data-mbar>
+  <a class="mbar__a" href="{{ tel(site.phone) }}" data-event="phone_call_click"><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call</a>
+  <a class="mbar__a" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click"><svg aria-hidden="true"><use href="#i-wa"></use></svg>WhatsApp</a>
+  <button class="mbar__a mbar__a--book" type="button" aria-expanded="false" aria-controls="mbar-sheet" data-mbar-book><svg aria-hidden="true"><use href="#i-cal"></use></svg>Book</button>
+  <div class="mbar__sheet" id="mbar-sheet" role="group" aria-label="Booking choices" hidden>
+    <a href="{{ book_href() }}" data-event="booking_click">Book appointment {{ icon("right") }}</a>
+    <a href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click">Book a free Invisalign consult {{ icon("right") }}</a>
+    <a href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult {{ icon("right") }}</a>
   </div>
-  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="fab-panel" aria-label="Book a consultation" data-fab-toggle>
-    <svg class="fab__i fab__i--cal" aria-hidden="true"><use href="#i-cal"></use></svg>
-    <svg class="fab__i fab__i--x" aria-hidden="true"><use href="#i-close"></use></svg>
-  </button>
 </div>
 
 <dialog class="cbk" id="callback" aria-labelledby="callback-h">

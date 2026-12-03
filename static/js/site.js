@@ -592,6 +592,63 @@
     syncFab();
   }
 
+  /* ---------------------------------------------------------- v7: tabs (WAI-ARIA tabs: arrows, Home/End, click) */
+  $$("[data-tabs]").forEach(function (box) {
+    var tabs = $$("[role=tab]", box);
+    function pick(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t, panel = document.getElementById(x.getAttribute("aria-controls"));
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        x.tabIndex = on ? 0 : -1;
+        if (on) { panel.removeAttribute("data-hide"); panel.classList.remove("is-in"); void panel.offsetWidth; if (!reduceMotion) panel.classList.add("is-in"); }
+        else panel.setAttribute("data-hide", "");
+      });
+      if (focus) t.focus();
+      if (t.scrollIntoView && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(t); });
+      t.addEventListener("keydown", function (e) {
+        var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+        if (j === null) return;
+        e.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------- v7: treatment finder (2-3 taps, no diagnosis wording) */
+  $$("[data-finder]").forEach(function (box) {
+    var steps = $$("[data-finder-step]", box);
+    function show(el) {
+      steps.forEach(function (s) { s.hidden = s !== el; });
+      var f = $("button, a", el); if (f) f.focus({ preventScroll: true });
+      var top = box.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 90, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-finder-pick")) {
+        var id = b.getAttribute("data-finder-pick");
+        var direct = $('[data-finder-direct="' + id + '"]', box);
+        show(direct || $('[data-finder-for="' + id + '"]', box));
+        track("finder_pick", { choice: id });
+      } else if (b.hasAttribute("data-finder-answer")) {
+        show($('[data-finder-res="' + b.getAttribute("data-finder-answer") + '"]', box));
+        track("finder_result", { result: b.getAttribute("data-finder-answer") });
+      } else if (b.hasAttribute("data-finder-back")) show(steps[0]);
+    });
+  });
+
+  /* ---------------------------------------------------------- v7: phone bottom bar, Book opens the three choices */
+  var mbar = $("[data-mbar]");
+  if (mbar) {
+    var mb = $("[data-mbar-book]", mbar), sheet = $("#mbar-sheet");
+    var setSheet = function (open) { mb.setAttribute("aria-expanded", open ? "true" : "false"); sheet.hidden = !open; mbar.classList.toggle("is-open", open); if (open) { var a = $("a", sheet); if (a) a.focus(); } };
+    mb.addEventListener("click", function () { setSheet(sheet.hidden); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) { setSheet(false); mb.focus(); } });
+    document.addEventListener("click", function (e) { if (!sheet.hidden && !mbar.contains(e.target)) setSheet(false); });
+  }
+
   /* ---------------------------------------------------------- accordions opened by a link to them (#id) */
   var openHash = function () {
     var id = location.hash.slice(1), d = id && document.getElementById(id);

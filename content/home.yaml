@@ -1,26 +1,108 @@
-# Home page (owner's change list, Dec 2026): five sections only, in this order:
-# 360° view + why patients choose Arha · Introducing Dr. Nikhil · Common problems · Google reviews · Location.
-# Facts here are only the confirmed ones (site.yaml, google-reviews.json). Heading options for the owner: notes/TO-CONFIRM.md.
+# Home page (v7, Dec 2026). Sections follow the client's Word file (website.docx) in its own order:
+#  1 logo header (chrome) · 2 "For a comfortable visit, we offer" · 3 contact row · 4 three CTAs · 5 clinic tour ·
+#  6 main tabs · 7 doctors · 8 getting here & parking · 9 dark treatments banner · 10 Google reviews ·
+#  11 affiliations & positions · 12 treatment categories (+ treatment finder) · 13 common problems · 14 Instagram ·
+#  15 understanding your treatment · 16 children's dentistry · 17 floating menu (chrome).
+# Facts here are only confirmed ones (site.yaml, google-reviews.json, technology.yaml, getting-here.yaml).
+# [[TBC: ...]] items are hidden on the public site and shown with ?review=1.
 
 why:
-  # Option 1 of 3 (TO-CONFIRM.md). The page's only <h1>.
+  # Option 1 of 3 (notes/TO-CONFIRM.md). The page's only <h1>.
   h1: "Why patients choose Arha Dental Care on Peddar Road"
   lead: >-
-    Arha Dental Care is Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by Dr. Nikhil V. Jain,
-    prosthodontist and implantologist and an ITI Scholar (London). Every option is explained clearly, so you can decide at your own pace.
-  # Each point is a confirmed fact. {rating}, {count} and {hours} are filled from the data files by the template.
-  points:
-    - "A prosthodontist, the specialist in restoring and replacing teeth, plans every implant, crown and full-mouth treatment."
-    - "Rated {rating} on Google from {count} reviews."
-    - "At 107, Doctor House, 14 Peddar Road, Cumballa Hill, opposite Jaslok Hospital."
-    - "Open {hours}."
+    Dr. Nikhil V. Jain's practice, opposite Jaslok Hospital. A prosthodontist plans every implant, crown and
+    full-mouth treatment, and every option is explained clearly, so you can decide at your own pace.
 
-founder:
-  heading: "Introducing Dr. Nikhil"
-  # 2-3 sentences, from the approved profile copy (site.yaml bio).
-  text:
-    - "Dr. Nikhil V. Jain founded and leads Arha Dental Care. He is a prosthodontist, the dental specialist who restores and replaces teeth with crowns, bridges, dentures and implants, and an ITI Scholar (London)."
-    - "He plans the final teeth first and explains each option before any treatment begins."
+comfort:
+  heading: "For a comfortable visit, we offer:"
+  # Each line is a confirmed fact (site.yaml, getting-here.yaml, technology.yaml). Nothing about equipment or extras
+  # the clinic has not confirmed: those wait in notes/TO-CONFIRM.md.
+  items:
+    - {h: "Parking for patients", p: "so you are not looking for a space on Peddar Road before your appointment"}
+    - {h: "A lift to our first-floor clinic", p: "with wheelchair access"}
+    - {h: "Private treatment rooms", p: "with daylight and a glass door of their own"}
+    - {h: "In-house panoramic X-ray", p: "no trip to a separate imaging centre"}
+    - {h: "Your images on screen", p: "so each step is explained as it happens"}
+    - {h: "A written estimate first", p: "before any course of treatment begins"}
+    - {h: "Help on WhatsApp", p: "or a call back at a time that suits you"}
+  tbc: "[[TBC: any comfort extras the clinic offers, e.g. headphones, refreshments, sedation: only what is true]]"
+
+contact:
+  heading: "Talk to us"
+
+ctas:
+  heading: "Book a visit"
+  text: >-
+    Your first appointment is an examination with any X-rays you need, a clear explanation of your options, and a
+    written estimate before any treatment begins.
+  first_visit: {label: "What happens at your first visit", href: "/first-visit/"}
+
+tour:
+  heading: "Take a look around"
+  text: >-
+    Arha Dental Care is on the first floor of Doctor House, opposite Jaslok Hospital: a calm reception and lounge,
+    private treatment rooms with daylight, an X-ray room and a separate sterilisation area. Here is a short walk
+    through, filmed at the clinic.
+  rooms: ["Reception & lounge", "Treatment rooms", "X-ray room", "Sterilisation area"]
+  link: {label: "See the gallery", href: "/gallery/"}
+
+tabs:
+  heading: "Get to know Arha"
+  # one tab per page in the client's list; `hidden` items (Our work) stay off until written patient consent
+  items:
+    - {id: founder, label: "About the founder", image: tx-consult, href: "/doctors/dr-nikhil-v-jain/", link: "About Dr. Nikhil V. Jain",
+       text: "Dr. Nikhil V. Jain founded Arha Dental Care and leads it. He is a prosthodontist and implantologist, B.D.S., M.D.S., and an ITI Scholar (London)."}
+    - {id: treatments, label: "Explore treatments", image: hub-general, href: "/treatments/", link: "All treatments",
+       text: "General, cosmetic and implant dentistry under one roof, from check-ups and root canal treatment to crowns, implants and full-mouth rehabilitation."}
+    - {id: tourism, label: "Dental tourism", image: intl-hero, href: "/international-patients/", link: "Plan your visit",
+       text: "Coming to Mumbai for treatment? Plan your days with us, send your X-rays ahead for an opinion, and talk to us on WhatsApp before you travel."}
+    - {id: pediatric, label: "Pediatric dentistry", image: hub-children, href: "/childrens-dentistry/", link: "Children's dentistry",
+       text: "Calm, unhurried visits for children: a first visit when the first tooth appears or by the first birthday, check-ups, and protecting young teeth."}
+    - {id: technology, label: "Technology & innovation", image: tx-xray, href: "/technology-and-innovation/", link: "Our technology",
+       text: "An in-house panoramic X-ray, planning on screen and a separate steam sterilisation area, all photographed in the clinic."}
+    - {id: practice, label: "The practice", image: practice-hero, href: "/the-practice/", link: "About the practice",
+       text: "A practice at 107, Doctor House, Peddar Road, where every plan starts with an examination and a clear conversation."}
+    - {id: doctors, label: "The doctors", image: standin-dr-vasant-jain-card, href: "/our-doctors/", link: "Meet our doctors",
+       text: "Dr. Nikhil V. Jain, prosthodontist and implantologist, and Dr. Vasant P. Jain, dental surgeon."}
+    - {id: gallery, label: "Gallery", image: gallery-lounge, href: "/gallery/", link: "See the clinic",
+       text: "Reception, the lounge, the treatment rooms, the X-ray room and sterilisation: photos taken at the clinic."}
+    - {id: work, label: "Our work", image: tx-screen, href: "/our-work/", link: "Before & after", hidden: true,
+       text: "Before and after photographs, shared with each patient's written consent."}
+
+doctors:
+  heading: "The doctors"
+
+getting_here:
+  heading: "Getting here & parking"
+  items:
+    - {h: "Opposite Jaslok Hospital", p: "Doctor House is on Peddar Road, across the road from Jaslok Hospital."}
+    - {h: "First floor, with a lift", p: "Door 107. The clinic is wheelchair accessible."}
+    - {h: "Parking", p: "Parking is available for patients."}
+    - {h: "On foot", p: "About 13 minutes from Breach Candy and 16 minutes from Kemps Corner."}
+
+banner:
+  heading: "Comprehensive dental treatments on Peddar Road"
+  text: >-
+    From a child's first visit to replacing missing teeth, most of your care happens under one roof, with one team
+    that knows your history.
+
+affiliations:
+  heading: "Dental affiliations & positions"
+  # Confirmed only (site.yaml). Memberships, hospital posts and logos wait for proof (notes/TO-CONFIRM.md).
+  items:
+    - {h: "ITI Scholar", p: "London", who: "Dr. Nikhil V. Jain"}
+    - {h: "M.D.S., Prosthodontics", p: "Master of Dental Surgery", who: "Dr. Nikhil V. Jain"}
+    - {h: "Founder & lead dentist", p: "Arha Dental Care, Peddar Road", who: "Dr. Nikhil V. Jain"}
+    - {h: "Dental Surgeon, B.D.S.", p: "Arha Dental Care, Peddar Road", who: "Dr. Vasant P. Jain"}
+  tbc: "[[TBC: professional memberships, hospital or teaching positions and their logos, with proof]]"
+
+categories:
+  heading: "Our treatments"
+  # icons are Arha's own hairline drawings (templates/_icons.html)
+  groups:
+    - {id: general-dentistry, heading: "General dentistry", icon: chair, slugs: [root-canal-treatment, gum-care, kids-dentistry, dentures, emergency-dentistry]}
+    - {id: cosmetic-dentistry, heading: "Cosmetic dentistry", icon: smile, slugs: [teeth-whitening, smile-design, aligners]}
+    - {id: dental-implants, heading: "Dental implants", icon: implant, slugs: [dental-implants, missing-teeth, crowns-and-bridges, full-mouth-rehabilitation, maxillofacial-prosthetics]}
 
 problems:
   heading: "Common dental problems we fix"
@@ -32,6 +114,26 @@ problems:
     - {image: prob-fillings, heading: "Silver fillings", text: "Old metal fillings can crack or leak at the edges, and can be replaced in tooth-coloured material or with a crown.", slug: crowns-and-bridges}
     - {image: prob-gums, heading: "Gum disease", text: "Gums that bleed when you brush are usually inflamed, and that is treatable.", slug: gum-care}
     - {image: prob-crowns, heading: "Old or fake-looking crowns and veneers", text: "Crowns and veneers that look dark, bulky or flat can be replaced as part of a planned smile.", slug: smile-design}
+
+instagram:
+  heading: "Follow Arha on Instagram"
+  # shows only when site.yaml `instagram` is set; posts (optional) = images the clinic supplies, one line each:
+  # - {image: <media slot>, href: "https://www.instagram.com/p/<id>/", alt: "..."}
+  posts: []
+
+understanding:
+  heading: "Understanding your treatment"
+  text: >-
+    What happens, how to look after your teeth afterwards and what to think about before you decide, in plain
+    words, for each of our main treatments.
+
+children:
+  heading: "Children's dentistry"
+  text:
+    - "Calm, unhurried visits for children, explained in words a child understands."
+    - "Bring your child for a first visit when the first tooth appears, or by their first birthday. After that, regular check-ups keep small problems small."
+  link: {label: "Your child's first visit", href: "/childrens-dentistry/"}
+  image: fp-kids
 
 location:
   heading: "Find us on Peddar Road"

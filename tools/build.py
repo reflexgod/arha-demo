@@ -449,6 +449,7 @@ def owner_pages():
     per consented case), Reviews & affiliations, Understanding your treatment, Getting here & parking."""
     basic = lambda p: [org_node(), breadcrumb_node(p["crumbs"])]
     tech, und, gh, rv = load("technology.yaml"), load("understanding.yaml"), load("getting-here.yaml"), load("reviews-page.yaml")
+    fv = load("first-visit.yaml")
     pages = [
         {"path": "/our-doctors/", "template": "doctors.html", "title": "Our Dentists on Peddar Road | Arha Dental Care",
          "description": "Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by the prosthodontist and implantologist. Dr. Vasant P. Jain, B.D.S., also sees patients.",
@@ -466,6 +467,9 @@ def owner_pages():
         {"path": "/understanding-your-treatment/", "template": "understanding.html", "title": und["title"], "description": und["description"],
          "crumbs": [("Home", "/"), ("Understanding your treatment", "/understanding-your-treatment/")], "x": und,
          "og_image": "/static/img/hero-for-patients-1080.jpg", "schema_fn": basic},
+        {"path": "/first-visit/", "template": "first_visit.html", "title": fv["title"], "description": fv["description"],
+         "crumbs": [("Home", "/"), ("Your first visit", "/first-visit/")], "x": fv,
+         "og_image": "/static/img/tx-lounge-800.jpg", "schema_fn": basic},
         {"path": "/getting-here/", "template": "getting_here.html", "title": gh["title"], "description": gh["description"],
          "crumbs": [("Home", "/"), ("Getting here & parking", "/getting-here/")], "x": gh,
          "og_image": "/static/img/visit-door-800.jpg", "schema_fn": basic},
@@ -710,6 +714,8 @@ def main():
         """Smart WhatsApp link: pre-fills the current page's own message (wa_text_for) unless a text is given."""
         return wa(SITE["whatsapp"], text or wa_text_for(ctx.get("page") or {"path": "/"}))
     env.globals["wa_here"] = wa_here
+    env.globals["finder"] = load("finder.yaml")              # treatment finder (home, /treatments/)
+    env.globals["understanding"] = load("understanding.yaml")  # home teaser
 
     blog = blog_pages()
     pages = (static_pages() + treatment_pages() + more_pages() + blog

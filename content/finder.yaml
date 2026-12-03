@@ -1,0 +1,44 @@
+# Treatment finder (v7, Dec 2026): "What's bothering you?" -> one follow-up question -> the page that explains the
+# options, plus Book and a pre-filled WhatsApp. It points to information pages only: no diagnosis wording, no
+# promises. Every result says that only an examination can tell what suits you.
+heading: "What's bothering you?"
+intro: "Two taps to the page that explains your options. Only an examination can tell what suits you, so every answer ends with a visit."
+note: "This is a guide to our pages, not a diagnosis."
+start:
+  - id: missing
+    label: "A missing tooth"
+    q: "How many teeth are missing?"
+    answers:
+      - {label: "One tooth", slug: dental-implants, why: "A single missing tooth is often replaced with an implant, a bridge or a partial denture. This page explains implants and how they compare."}
+      - {label: "Several teeth", slug: missing-teeth, why: "Several missing teeth can be replaced in more than one way. This page sets the options side by side."}
+      - {label: "Most or all teeth in a jaw", slug: full-mouth-rehabilitation, why: "When many teeth are missing or failing, the whole bite is planned together. This page explains how."}
+  - id: pain
+    label: "Pain or sensitivity"
+    q: "What is it like?"
+    answers:
+      - {label: "Sharp pain, or pain with hot and cold", slug: root-canal-treatment, why: "Lingering pain with hot or cold can have several causes. This page explains one of them and what an examination checks."}
+      - {label: "Swelling or severe pain now", slug: emergency-dentistry, why: "If you have swelling or severe pain, call us today. This page explains what to do in the meantime."}
+      - {label: "Gums that bleed or feel sore", slug: gum-care, why: "Bleeding or sore gums are worth a check. This page explains gum care and what happens at a gum check-up."}
+  - id: yellow
+    label: "Yellow or stained teeth"
+    q: "What would you like to change?"
+    answers:
+      - {label: "Just the colour", slug: teeth-whitening, why: "A professional clean lifts surface stains, and whitening lightens deeper colour. This page explains both."}
+      - {label: "Colour and shape", slug: smile-design, why: "When colour, shape and size all matter, a smile is planned and previewed first. This page explains how."}
+  - id: crooked
+    label: "Crooked or gappy teeth"
+    q: "Who is it for?"
+    answers:
+      - {label: "An adult or a teenager", slug: aligners, why: "Teeth can be moved gently with clear aligners or braces. This page explains aligners and who they suit."}
+      - {label: "A child under 12", slug: childrens-orthodontics, why: "An early check shows whether anything needs doing now or later. This page explains children's orthodontics."}
+  - id: child
+    label: "My child's first visit"
+    answers:
+      - {label: "My child's first visit", slug: kids-dentistry, why: "A first visit when the first tooth appears, or by the first birthday, keeps it calm and simple. This page explains what happens."}
+  - id: full
+    label: "Problems with many teeth"
+    q: "What is happening?"
+    answers:
+      - {label: "Worn or broken teeth", slug: full-mouth-rehabilitation, why: "Worn or broken teeth across the mouth are restored as one plan for the whole bite. This page explains how."}
+      - {label: "Many missing teeth", slug: full-mouth-rehabilitation, why: "Many missing teeth are replaced as one planned bite, with implants, bridges or dentures. This page explains the options."}
+      - {label: "A loose or uncomfortable denture", slug: dentures, why: "A denture that moves or rubs can often be relined, remade or held with implants. This page explains the choices."}

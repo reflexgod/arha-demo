@@ -1,0 +1,35 @@
+# Your first visit (/first-visit/), v7 Dec 2026: what happens at a first appointment, in order, with Arha's own photos
+# of each place, so patients arrive relaxed. Facts only from site.yaml, getting-here.yaml and technology.yaml.
+# No durations or fees until the clinic confirms them (notes/TO-CONFIRM.md).
+title: "Your First Dental Visit | Arha Dental Care, Peddar Road"
+description: "What happens at your first appointment at Arha Dental Care on Peddar Road: arriving, the examination, X-rays if needed, and your options explained."
+h1: "Your first visit"
+intro: >-
+  Knowing what to expect makes a first appointment easier. Here is what happens at Arha Dental Care, from the door
+  at 107, Doctor House to the moment you leave with a clear plan.
+steps:
+  - image: visit-door
+    h: "Finding us"
+    p: "Doctor House is on Peddar Road, opposite Jaslok Hospital. Take the lift to the first floor and look for door 107. Parking is available for patients, and the clinic is wheelchair accessible."
+  - image: tx-lounge
+    h: "Arriving"
+    p: "You are welcomed at reception and can sit in the lounge for a moment. We ask about your health and any medicines you take, because they can matter for dental treatment."
+  - image: tx-consult
+    h: "Talking it through"
+    p: "Your dentist asks what is bothering you and what you would like to change, and answers any questions before anything is examined."
+  - image: tx-feature
+    h: "The examination"
+    p: "A careful look at your teeth, gums and bite in a private treatment room. If X-rays are needed, they are taken here, in our own X-ray room."
+  - image: tx-planning
+    h: "Your options, explained"
+    p: "Your images are shown on screen and your options explained in plain words. Before any course of treatment begins, you receive a written estimate."
+  - image: tx-band
+    h: "Next steps"
+    p: "You decide at your own pace. Book your treatment at reception, or take the plan home and call or WhatsApp us when you are ready."
+bring:
+  heading: "What to bring"
+  items:
+    - "A list of any medicines you take"
+    - "Earlier X-rays or dental reports, if you have them"
+    - "Your questions, written down if that helps"
+fee_tbc: "[[TBC: consultation fee and how long a first visit usually takes]]"
