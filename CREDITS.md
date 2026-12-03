@@ -75,3 +75,17 @@ Every other photograph and the clinic film are Arha Dental Care's own.
 | `assets/img/stock-zirconia-*` | [Ozkan Guner](https://unsplash.com/@dentistozkanguner) | https://unsplash.com/photos/a-group-of-white-eggs-yINtt2T-2kE |
 | `assets/img/stock-marine-drive-*` (still) and `assets/video/hero-city-*` | Pexels | https://www.pexels.com/video/mumbai-skyline-view-from-marine-drive-31000790/ |
 | `assets/video/hero-city-*` (shot 1) | Pexels | https://www.pexels.com/video/majestic-mumbai-skyline-across-ocean-39648416/ |
+
+## v6 additions (3 Dec 2026)
+
+All from Unsplash under the Unsplash License (free for commercial use, no watermark, not editorial-only), downloaded through the official API. City photos are atmosphere for the area pages and the home hero, never presented as the clinic. The dark benefit bands (`static/img/v6-band-*`) reuse the detail shots already credited above and in `notes/IMAGE-SOURCES.md` (porcelain, zirconia, laboratory and prosthesis photos).
+
+| Files | Photographer | Source | Location (Unsplash) |
+|---|---|---|---|
+| `static/img/a-home-hero-*` | Sushant Hembrom | https://unsplash.com/photos/the-sun-is-setting-over-the-city-skyline-07tEjjVQ_a8 | Mumbai, Maharashtra, India |
+| `static/img/a-h-breach-*` | Zoshua Colah | https://unsplash.com/photos/tall-buildings-rise-against-a-blue-sky-_LPq34yoVGs | Breach Candy, Cumballa Hill, Mumbai, Maharashtra, India |
+| `static/img/a-h-kemps-*` | Zoshua Colah | https://unsplash.com/photos/a-man-riding-a-motorcycle-down-a-street-next-to-tall-buildings-KVsaeYx_niE | Nepean Sea Road, Navshanti Nagar, Malabar Hill, Mumbai, Maharashtra, India |
+| `static/img/a-h-cumballa-*` | Ameya Khandekar | https://unsplash.com/photos/a-view-of-a-city-with-tall-buildings-b539ebDym90 | Mumbai, Mumbai, India |
+| `static/img/a-h-peddar-*` | Drone Master | https://unsplash.com/photos/an-aerial-view-of-a-highway-and-a-city-6HFzCSYD6QY | Haji Ali, Mumbai, Maharashtra, India |
+| `static/img/v6-hero-implants-*` | Ozkan Guner | https://unsplash.com/photos/a-persons-mouth-with-teeth-and-a-group-of-white-balls-hfzFOSO19Tk |  |
+| `static/img/v6-hero-smile-*` | Sarahí Rivera | https://unsplash.com/photos/a-close-up-of-a-persons-mouth-ShDiBFScqH4 |  |
