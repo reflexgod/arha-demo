@@ -109,5 +109,5 @@ turnstile_site_key: "0x4AAAAAAF-qTg8zUDYYxTkC"   # live site key (public by desi
 
 # Analytics: GA4 loads only after the visitor accepts cookies. Empty = no GA4 at all.
 ga4_id: "G-J6TW5GWFYL"
-gtm_id: ""                                  # TODO Viraaj: the GTM-XXXXXXX container (under viraaj.automates). Empty = gtag.js straight to GA4.
+gtm_id: "GTM-WD9SW5ZC"                     # GTM container (account 6410084881, container 301090159): GA4 G-J6TW5GWFYL + event tags live inside it; site.js then never loads gtag.js
 live_hosts: ["arhadentalcare.com", "www.arhadentalcare.com"]   # analytics load only on these hosts (never previews)
