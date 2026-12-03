@@ -31,6 +31,7 @@
     <span id="enquiry"></span>
     <div class="tform ebook__form">{{ form("f-book", "booking", "") }}</div>
   </div>
+  <div class="ebook__img" aria-hidden="true">{{ picture("gallery-lounge", "(min-width: 992px) 50vw, 100vw", alt="") }}</div>
 </section>
 
 <section class="egit" aria-labelledby="git-h">
@@ -94,3 +95,4 @@
 
 {% include "_visit.html" %}
 {% endblock %}
+{% block cta_band %}{% endblock %}

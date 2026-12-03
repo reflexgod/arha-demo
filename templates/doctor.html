@@ -61,7 +61,8 @@
 </section>
 
 {% if d.treatments %}
-<section class="etext etext--dark" aria-labelledby="treat-h">
+<section class="etext etext--dark vphoto" aria-labelledby="treat-h">
+  <div class="vphoto__img" aria-hidden="true">{{ picture("v6-band-full-mouth-rehabilitation", "100vw", mobile="v6-band-full-mouth-rehabilitation-m", alt="") }}</div>
   <div class="awrap">
     <h2 id="treat-h" class="ah2" data-reveal>Treatments Dr. {{ d.name.split()[1] }} leads</h2>
     <ul class="etext__list">

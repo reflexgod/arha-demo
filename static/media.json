@@ -3313,6 +3313,33 @@
     4
    ],
    "src": "assets/img/arha-dental-care-operatory-glass-door-1080.jpg"
+  },
+  "v6-cta": {
+   "kind": "stock",
+   "alt": "",
+   "widths": [
+    960,
+    1440,
+    1920
+   ],
+   "ratio": [
+    16,
+    7
+   ],
+   "src": "src-assets/stock/editorial/cta-smile-side.jpg"
+  },
+  "v6-cta-m": {
+   "kind": "stock",
+   "alt": "",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    4,
+    5
+   ],
+   "src": "src-assets/stock/editorial/cta-smile-bw.jpg"
   }
  },
  "videos": {

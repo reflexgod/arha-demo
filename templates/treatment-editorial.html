@@ -115,14 +115,6 @@
         </dl>
         <p class="alinks"><a class="alink alink--ink" href="/for-patients/#fee-guide">See the fee guide</a></p>
       </div>
-      <div class="actacard" data-reveal>
-        <div class="actacard__img">{{ picture(t.cta.image, "(min-width: 992px) 389px, 480px", alt="") }}</div>
-        <div class="actacard__in">
-          <h3 class="ah3">{{ t.cta.heading }}</h3>
-          <p>{{ t.cta.text }}</p>
-          <p class="alinks"><a class="alink" href="{{ book_href(t.slug) }}" data-event="booking_click">Book a consultation</a></p>
-        </div>
-      </div>
       <div class="tform" id="enquiry">
         {{ form("f-" ~ t.slug, "enquiry", t.slug, t.form_heading) }}
       </div>
@@ -142,4 +134,16 @@
 
 
 {% include "_visit.html" %}
+{% endblock %}
+
+{# v6 round 4: the page's own call to action (heading + line) as the full-width photo band before the footer #}
+{% block cta_band %}
+<section class="vcta" aria-labelledby="cta-band-h">
+  <div class="vcta__img" aria-hidden="true">{{ picture("v6-cta", "100vw", mobile="v6-cta-m", alt="") }}</div>
+  <div class="awrap vcta__in" data-reveal>
+    <h2 id="cta-band-h" class="ah2">{{ t.cta.heading }}</h2>
+    <p>{{ t.cta.text }}</p>
+    <p class="alinks"><a class="alink" href="{{ book_href(t.slug) }}" data-event="booking_click">Book a consultation</a></p>
+  </div>
+</section>
 {% endblock %}

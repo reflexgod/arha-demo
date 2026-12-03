@@ -69,19 +69,14 @@
 {% set bar_skip = ["/technology-and-innovation/", "/international-patients/"] %}
 <header class="ahdr vh" data-ahdr>
   <div class="ahdr__in">
-    {{ logo("logo ahdr__logo", tone="dark", seal=True) }}
+    {{ logo("logo ahdr__logo", tone="dark") }}
     <nav class="mnav anav" aria-label="Main">
     <ul class="mnav__list">
+      {# v6 round 4: plain top-level links only, no dropdowns; every sub-page is in the menu (burger) #}
+      {% set group_href = {"about": "/the-practice/", "treatments": "/treatments/"} %}
       {% for l in nav.main if l.get("href") not in bar_skip %}
       {% if l.get("children") %}{% set ns = namespace(on=false) %}{% for c in l.children %}{% if cur(c) == "True" %}{% set ns.on = true %}{% endif %}{% endfor %}
-      <li class="mnav__item mnav__item--group" data-mnav>
-        <button class="mnav__top{% if ns.on %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="mnav-{{ l.id }}" data-mnav-btn>{{ l.label }}<svg class="mnav__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
-        <div class="mnav__panel" id="mnav-{{ l.id }}">
-          <ul>
-            {% for c in l.children %}<li><a class="mnav__link" href="{{ c.href }}"{% if cur(c) == "True" %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}
-          </ul>
-        </div>
-      </li>
+      <li class="mnav__item"><a class="mnav__top{% if ns.on %} is-current{% endif %}" href="{{ group_href[l.id] }}"{% if ns.on %} aria-current="true"{% endif %}>{{ l.label }}</a></li>
       {% else %}
       <li class="mnav__item"><a class="mnav__top" href="{{ l.href }}"{% if cur(l) == "True" %} aria-current="page"{% endif %}>{{ l.label }}</a></li>
       {% endif %}
@@ -131,6 +126,17 @@
 {% block crumbs %}{{ crumbs(page.crumbs) }}{% endblock %}
 {% block main %}{% endblock %}
 </main>
+{# v6 round 4: every page ends with a full-width photo band (book a consultation), then the black pre-footer and footer.
+   Treatment pages fill it from their own cta (heading, line, image); the contact page and the 404 leave it out. #}
+{% block cta_band %}{% from "_macros.html" import book_href as _bk %}
+<section class="vcta" aria-labelledby="cta-band-h">
+  <div class="vcta__img" aria-hidden="true">{{ picture("v6-cta", "100vw", mobile="v6-cta-m", alt="") }}</div>
+  <div class="awrap vcta__in" data-reveal>
+    <h2 id="cta-band-h" class="ah2">Book a consultation</h2>
+    <p class="alinks"><a class="alink" href="{{ _bk() }}" data-event="booking_click">Book an appointment</a> <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone }}</a></p>
+  </div>
+</section>
+{% endblock %}
 
 {% include "_footer.html" %}
 

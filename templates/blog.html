@@ -1,20 +1,14 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, crumbs %}
 {% from "_ed.html" import ed_preload, ed_hero %}
-{% block preload %}{% endblock %}
+{% block preload %}{{ ed_preload("a-h-blog") }}{% endblock %}
 {% block body_class %}page-blog ed{% endblock %}
 {% block oldfonts %}{% endblock %}
 {% block crumbs %}{% endblock %}
 {# Blog index, editorial look (stage 2, Dec 2026). Same content and order: heading, intro, Filter by topic (same
    data-filter buttons, site.js), every article card (image, title, topic, minutes, excerpt, Read more), visit band. #}
 {% block main %}
-{# v6 (Dec 2026): a dark header band (the title and the intro line) instead of the photo hero #}
-<section class="vhead" aria-labelledby="hero-h">
-  <div class="awrap">
-    <h1 id="hero-h" class="ahero__h">{{ blog.h1 }}</h1>
-    <p>{{ blog.intro }}</p>
-  </div>
-</section>
+{% call ed_hero("a-h-blog", blog.h1, blog.intro) %}{% endcall %}
 <div class="awrap vhead__crumbs">{{ crumbs(page.crumbs) }}</div>
 <section class="eblog" aria-label="Articles">
   <div class="awrap">

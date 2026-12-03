@@ -1,11 +1,11 @@
 {% from "_macros.html" import icon, logo %}
-{# v6 footer (Dec 2026): ivory and minimal. One caps line, then thin columns: visit (address + Google Maps), call, hours
+{# v6 footer (Dec 2026; round 4: black pre-footer with visit / call / hours, then the black footer). One caps line, then thin columns: visit (address + Google Maps), call, hours
    (with the live open/closed status that used to sit in the top strip), connect (WhatsApp, Instagram once it is set) and
    Legal. The same small print and Back to top as before. No logo strip. #}
-<footer class="ftr vf">
+<section class="vpre" aria-label="Visit, call and hours">
   <div class="awrap">
     <p class="vf__line">Find us on Peddar Road</p>
-    <div class="vf__cols">
+    <div class="vf__cols vf__cols--pre">
       <div>
         <h2 class="vf__h">Visit</h2>
         <p>{{ address_full() }}</p>
@@ -21,6 +21,12 @@
         <p>{{ hours_short() }}. Closed on Sunday.</p>
         <p class="vf__status" data-status><i></i><span data-status-text>Opening hours</span></p>
       </div>
+    </div>
+  </div>
+</section>
+<footer class="ftr vf">
+  <div class="awrap">
+    <div class="vf__cols vf__cols--foot">
       <div>
         <h2 class="vf__h">Connect</h2>
         <ul>

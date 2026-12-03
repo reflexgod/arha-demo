@@ -166,7 +166,7 @@ def embed(name, title, sizes="(min-width: 768px) 45vw, 100vw", caption=""):
     return Markup(
         f'<div class="embed" data-embed="/static/video/{name}-{w}.mp4" data-name="{name}"{muted}>{picture_poster(name, False, sizes)}{cap}'
         f'<button class="embed__play" type="button" aria-label="Play video: {html.escape(title, quote=True)}">'
-        f'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(15,27,39,.55)" stroke="#FDFDFD" stroke-width="1.5"/>'
+        f'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(26,26,26,.55)" stroke="#FFFFFF" stroke-width="1.5"/>'
         f'<path d="M26 21v22l17-11z" fill="#FDFDFD"/></svg><span>{html.escape(title)}</span></button></div>')
 
 
@@ -243,6 +243,22 @@ def steps_of(body):
             return None
         items.append({"title": re.sub(r"\s+", " ", t.group(1)).strip().rstrip("."), "text": re.sub(r"\s+", " ", t.group(2)).strip()})
     return {"before": body[:m.start()].strip(), "items": items, "after": body[m.end():].strip()} if len(items) >= 2 else None
+
+
+def minify_css(s):
+    """Small, safe CSS minifier for the served copy (v6, Dec 2026): drops comments and collapses whitespace, leaving
+    quoted strings untouched. The source in static/css stays readable."""
+    keep = []
+
+    def stash(m):
+        keep.append(m.group(0))
+        return f"\x00{len(keep) - 1}\x00"
+    s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)  # comments first: they contain apostrophes
+    s = re.sub(r'"(?:[^"\\]|\\.)*"|' + r"'(?:[^'\\]|\\.)*'", stash, s)
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s*([{};,>])\s*", r"\1", s)
+    s = s.replace(";}", "}")
+    return re.sub("\x00(\\d+)\x00", lambda m: keep[int(m.group(1))], s).strip()
 
 
 def maps_dir():
@@ -651,7 +667,10 @@ def hash_assets(dist):
     # third-party files (static/vendor) first: site.js refers to them, and they refer to nothing of ours
     for f in sorted(files, key=lambda f: "vendor" not in f.parts):
         if f.suffix in (".css", ".js"):
-            f.write_text(rewrite(f.read_text(encoding="utf-8")), encoding="utf-8")
+            text = rewrite(f.read_text(encoding="utf-8"))
+            if f.name == "site.css":
+                text = minify_css(text)
+            f.write_text(text, encoding="utf-8")
             rename(f)
     for f in dist.rglob("*"):
         if f.is_file() and static not in f.parents and f.suffix in (".html", ".xml", ".txt", ".webmanifest", ".json"):

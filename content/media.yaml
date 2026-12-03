@@ -184,6 +184,8 @@ images:
   # v6 (Dec 2026): macro smile heroes (Unsplash, credits in src-assets/stock/editorial/credits.json), one warm "cine" grade
   - {name: v6-hero-implants, kind: stock, look: cine, src: src-assets/stock/editorial/macro-smile-dark.jpg, ratio: [16, 9], focus: [0.5, 0.55], place: [0.62, 0.5], widths: [960, 1440, 1920], alt: "Close-up of a natural smile in side profile against a dark background"}
   - {name: v6-hero-implants-m, kind: stock, look: cine, src: src-assets/stock/editorial/macro-smile-dark.jpg, ratio: [9, 16], focus: [0.5, 0.52], place: [0.5, 0.36], widths: [480, 800], alt: "Close-up of a natural smile in side profile against a dark background"}
+  - {name: v6-cta, kind: stock, look: cine, warmth: 0.5, src: src-assets/stock/editorial/cta-smile-side.jpg, ratio: [16, 7], focus: [0.4, 0.5], widths: [960, 1440, 1920], alt: ""}
+  - {name: v6-cta-m, kind: stock, look: cine, warmth: 0.5, src: src-assets/stock/editorial/cta-smile-bw.jpg, ratio: [4, 5], focus: [0.5, 0.3], widths: [480, 800], alt: ""}
   - {name: v6-hero-smile, kind: stock, look: cine, src: src-assets/stock/editorial/macro-smile-profile.jpg, ratio: [16, 9], focus: [0.6, 0.45], place: [0.62, 0.45], widths: [960, 1440, 1920], alt: "Close-up of a smile in profile, lit softly against a dark background"}
   - {name: v6-hero-smile-m, kind: stock, look: cine, src: src-assets/stock/editorial/macro-smile-profile.jpg, ratio: [9, 16], focus: [0.6, 0.45], place: [0.55, 0.36], widths: [480, 800], alt: "Close-up of a smile in profile, lit softly against a dark background"}
   # v6 (Dec 2026): the dark benefit band on each treatment page (licensed detail shots, warm cine grade, shown under a dark tint)
