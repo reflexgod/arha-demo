@@ -649,6 +649,7 @@
       if (callBar && callBar.classList.contains("is-shown")) h = Math.max(h, dock(callBar));
       h = Math.max(h, dock(cookieBox));
       fab.style.setProperty("--fab-lift", h + "px");
+      document.documentElement.style.setProperty("--fabl-lift", h + "px");
       fab.classList.toggle("is-lifted", h > 0);
     };
     if ("MutationObserver" in window) {
@@ -912,6 +913,14 @@
   var shut = [];
   addEventListener("beforeprint", function () { shut = $$("details:not([open])"); shut.forEach(function (d) { d.open = true; }); });
   addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
+
+  /* left floating buttons (proposed): appear once the hero is behind you, so they never sit on the hero's links */
+  var fabl = $(".fabl");
+  if (fabl) {
+    var fablSync = function () { fabl.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.7); };
+    window.addEventListener("scroll", fablSync, { passive: true });
+    fablSync();
+  }
 
   /* 404: type to narrow the treatment list (the list stays complete without JavaScript) */
   $$("[data-filter]").forEach(function (box) {

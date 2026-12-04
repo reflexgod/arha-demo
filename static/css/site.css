@@ -4541,3 +4541,22 @@ html.ck body { padding-bottom: var(--ck-res); }
 .ekidsbook .ah2 { color: #FAFAF4; }
 .ekidsbook p { max-width: 36em; font: 400 18px/1.6 var(--a-body); }
 @media (max-width: 991px) { .ekidsem__grid { grid-template-columns: 1fr; } }
+
+/* ---- floating menu, left (PROPOSED Dec 2026): WhatsApp + Call, tablet and desktop only; lifts with the cookie bar */
+.fabl { position: fixed; left: 24px; bottom: 24px; z-index: 72; display: flex; flex-direction: column; gap: 12px;
+  transform: translate3d(0, calc(-1 * var(--fabl-lift, 0px)), 0); transition: transform .3s var(--ease); }
+.fabl:not(.is-shown) { opacity: 0; visibility: hidden; pointer-events: none; }
+.fabl { transition: transform .3s var(--ease), opacity .4s var(--ease-out), visibility 0s linear .4s; }
+.fabl.is-shown { transition: transform .3s var(--ease), opacity .4s var(--ease-out), visibility 0s; }
+.fabl__btn { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid rgba(196, 151, 106, .55); border-radius: 50%;
+  background: var(--navy); color: var(--gold-light); box-shadow: 0 10px 28px rgba(15, 27, 39, .22), 0 2px 6px rgba(15, 27, 39, .14);
+  transition: transform .3s var(--ease-out), background-color .3s var(--ease); }
+.fabl__btn:hover { transform: translateY(-2px); background: var(--ink); }
+.fabl__btn .ico { width: 22px; height: 22px; }
+@media (max-width: 767px) { .fabl { display: none; } }
+@media print { .fabl { display: none !important; } }
+/* ---- doctors working together (slot; review placeholder until the photo exists) */
+.etogether { padding: 0 0 var(--a-sec); }
+.etogether__fig { margin: 0; }
+.etogether__fig figcaption { margin-top: 14px; font: 400 15px/1.5 var(--a-body); color: var(--a-ink); }
+.etogether__ph { display: grid; place-items: center; aspect-ratio: 16 / 7; background: var(--a-tone); border: 1px dashed rgba(26, 26, 26, .25); }

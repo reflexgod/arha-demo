@@ -1,0 +1,12 @@
+{# Dr. Nikhil and his father Dr. Vasant working together (owner brief, Dec 2026). Shows once a real photo is in
+   content/media.yaml as slot `doctors-together` (kind: real). Until then only a review-mode placeholder (?review=1). #}
+{% if has_image("doctors-together") %}
+<section class="etogether" aria-label="Our doctors at work">
+  <div class="awrap"><figure class="etogether__fig" data-reveal>{{ picture("doctors-together", "(min-width: 1200px) 1100px, 100vw") }}
+    <figcaption>{{ site.doctors[0].name }} and {{ site.doctors[1].name }} at Arha Dental Care</figcaption></figure></div>
+</section>
+{% else %}
+<section class="etogether tbc-block" aria-label="Our doctors at work (photo to follow)">
+  <div class="awrap"><div class="etogether__ph"><mark class="tbc">[[TBC: photo of Dr. Nikhil and Dr. Vasant working together (media slot doctors-together)]]</mark></div></div>
+</section>
+{% endif %}

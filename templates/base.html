@@ -46,7 +46,7 @@
   <symbol id="i-wa" viewBox="0 0 24 24"><mask id="i-wa-m"><rect width="24" height="24" fill="#fff"/><path fill="#000" transform="translate(6.6 6.6) scale(.45)" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></mask><path fill="currentColor" mask="url(#i-wa-m)" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-tour" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3"/></symbol>
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
@@ -63,6 +63,11 @@
       <li><a href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
       <li><button type="button" data-callback>{{ icon("chat") }}<span class="ubar__long">Arrange a call back</span><span class="ubar__short">Call back</span></button></li>
       <li class="ubar__opt">{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<!-- TODO owner: clinic email (site.yaml email). Until then Email opens the enquiry form. --><a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
+      <li class="ubar__opt"><a href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp chat<span class="sr-only"> (opens WhatsApp)</span></a></li>
+      {# Clinic tour: the 360 view on the home page once its panorama file exists (media.yaml panos), until then the
+         walk-through film on the gallery page #}
+      {% set pv = pano("clinic-360") %}<li class="ubar__opt"><a href="{{ '/#clinic-360' if pv and pv.src else '/gallery/' }}">{{ icon("tour") }}{{ 'Clinic tour 360°' if pv and pv.src else 'Clinic tour' }}</a></li>
+      {% if site.instagram %}<li class="ubar__opt"><a href="{{ site.instagram }}" target="_blank" rel="noopener">{{ icon("insta") }}Instagram<span class="sr-only"> (opens Instagram)</span></a></li>{% else %}<!-- TODO owner: Instagram URL (site.yaml instagram) shows an Instagram link here. -->{% endif %}
     </ul>
     <span class="ubar__status" data-status><i></i><span data-status-text>Opening hours</span></span>
   </div>
@@ -168,6 +173,12 @@
    moment the page loads on every page and width (a short fade-in only). It opens a small panel with the two consult
    choices (each pre-fills the booking form's reason). It lifts above the cookie banner while that is open and above the
    docked call bar on phones, so it never covers either (transforms only, no layout shift). #}
+{% if site.fab_left %}{# floating menu, left side (Dec 2026, PROPOSED: Viraaj to confirm; site.yaml fab_left) #}
+<nav class="fabl" aria-label="Chat or call">
+  <a class="fabl__btn" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}<span class="sr-only">WhatsApp us (opens WhatsApp)</span></a>
+  <a class="fabl__btn" href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}<span class="sr-only">Call {{ site.phone_display }}</span></a>
+</nav>
+{% endif %}
 <div class="fab" data-fab>
   <div class="fab__panel" id="fab-panel" role="group" aria-label="Book a consultation" hidden>
     <p class="fab__title">Book a consultation</p>
