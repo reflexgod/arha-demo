@@ -14,7 +14,11 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ site.domain }}{{ page.og_image }}">
+<meta property="og:image" content="{{ site.domain }}{{ page.og_image }}">{% if page.get("og_card") %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">{% endif %}
+<meta property="og:image:alt" content="{{ page.title | strip_tbc }}">
+<meta name="twitter:image" content="{{ site.domain }}{{ page.og_image }}">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E2C44">

@@ -100,23 +100,26 @@ def mark_tbc_only(out):
     return TBC_ONLY_RE.sub(rep, out)
 
 
-_LQIP = {}
+# Blur-up placeholders (Dec 2026): content/lqip.json maps each image slot to a 20px-wide WebP data URI. A local build
+# (with Pillow) adds any missing slot and rewrites the file; the Cloudflare build (no Pillow) only reads it, so commit it.
+LQIP_FILE = ROOT / "content" / "lqip.json"
+_LQIP = json.loads(LQIP_FILE.read_text(encoding="utf-8")) if LQIP_FILE.exists() else {}
+_LQIP_DIRTY = []
 
 
 def lqip(name):
-    """Blur-up placeholder (Dec 2026): a 20px-wide WebP of the image's smallest JPEG, inlined as the <img>'s background,
-    so a lazy image shows its own soft colours until the real file paints over it (no layout change, no extra request)."""
+    """The image's own soft colours as the <img> background until the real file paints over it (no request, no shift)."""
     if name not in _LQIP:
-        import base64, io
-        from PIL import Image
-        src = STATIC / "img" / f"{name}-{MEDIA['images'][name]['widths'][0]}.jpg"
         try:
-            im = Image.open(src).convert("RGB")
+            import base64, io
+            from PIL import Image
+            im = Image.open(STATIC / "img" / f"{name}-{MEDIA['images'][name]['widths'][0]}.jpg").convert("RGB")
             im.thumbnail((20, 20))
             buf = io.BytesIO(); im.save(buf, "WEBP", quality=30)
             _LQIP[name] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
-        except OSError:
-            _LQIP[name] = ""
+            _LQIP_DIRTY.append(name)
+        except (ImportError, OSError):
+            return ""
     return _LQIP[name]
 
 
@@ -345,8 +348,10 @@ def person_id(d):
 
 def person_node(d, full=False):
     """Person for a doctor. The full node (on the doctor's own page) adds credentials, description and specialties."""
-    n = {"@type": "Person", "@id": person_id(d), "name": d["name"], "jobTitle": d["role"], "honorificSuffix": d["credentials"],
-         "url": SITE["domain"] + doctor_path(d), "worksFor": {"@id": SITE["domain"] + "/#clinic"}}
+    # Dec 2026: each doctor is also an IndividualPhysician (schema.org's Physician for one practitioner) who practises at
+    # the clinic; only facts already on the site (name, role, credentials, registration when set)
+    n = {"@type": ["Person", "IndividualPhysician"], "@id": person_id(d), "name": d["name"], "jobTitle": d["role"], "honorificSuffix": d["credentials"],
+         "url": SITE["domain"] + doctor_path(d), "worksFor": {"@id": SITE["domain"] + "/#clinic"}, "practicesAt": {"@id": SITE["domain"] + "/#clinic"}}
     if d.get("registration"):
         n["identifier"] = d["registration"]
     if full:
@@ -740,9 +745,26 @@ def main():
     blog = blog_pages()
     pages = (static_pages() + treatment_pages() + more_pages() + blog
              + doctor_pages([p["post"] for p in blog if "post" in p]) + international_page() + owner_pages())
+    # Open Graph cards (Dec 2026): one per page from its title + hero photo (tools/og.py; drawn locally, committed)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import og
+    a = SITE["address"]
+    og_addr = f"{a['line1']}, {a['line2']}, {a['locality']}"
+    for p in pages:
+        src = STATIC / p.get("og_image", "").removeprefix("/static/")
+        if p.get("og_image") and src.exists():
+            url = og.card(p["path"], strip_tbc(p["title"]).split(" | ")[0], src, og_addr)
+            if url:
+                p["og_photo"], p["og_image"], p["og_card"] = p["og_image"], url, True
+                (DIST / url.lstrip("/")).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(STATIC / url.removeprefix("/static/"), DIST / url.lstrip("/"))
+    og.save()
     rendered = {}
     for p in pages:
         schema = p["schema_fn"](p) if "schema_fn" in p else p.get("schema", [])
+        # one Dentist entity, defined once (home); every other page points at it by @id (Viraaj, Dec 2026)
+        if p["path"] != "/":
+            schema = [n for n in schema if not (isinstance(n, dict) and n.get("@id") == SITE["domain"] + "/#clinic" and n.get("@type") == "Dentist")]
         ctx = {"page": p, "schema": jsonld(*schema) if schema else "", "canonical": SITE["domain"] + (p["path"] if p["path"] != "/404.html" else "/"),
                **{k: p[k] for k in ("t", "h", "fp", "pol", "blog", "post", "posts", "i", "plans", "plan_json", "doc", "doc_posts", "home", "x", "cases", "case") if k in p}}
         out = mark_tbc_only(env.get_template(p["template"]).render(**ctx))
@@ -753,6 +775,8 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(out, encoding="utf-8")
 
+    if _LQIP_DIRTY:
+        LQIP_FILE.write_text(json.dumps(dict(sorted(_LQIP.items())), indent=0), encoding="utf-8", newline="\n")
     errors = check(pages, rendered)
 
     # sitemap, robots, headers, redirects

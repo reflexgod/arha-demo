@@ -112,7 +112,8 @@ def main():
         for r in refs:
             if r not in ids and not r.startswith("http"):
                 errors.append(f"{url}: @id reference {r} is not defined on the page")
-            elif r not in ids:
+            elif r not in ids and not r.endswith("/#clinic"):
+                # the clinic (Dentist) is defined once, on the homepage (Viraaj, Dec 2026); other pages point at it
                 errors.append(f"{url}: @id reference {r} has no node on this page (Google can't join it)")
         for tl, n in nodes:
             def need(cond, what):
