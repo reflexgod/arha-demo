@@ -50,6 +50,23 @@
   </div>
 </section>
 
+{% if ch.emergencies %}{% set em = ch.emergencies %}
+{# reference: Smile Solutions (Dec 2026). Review-only (tbc-block) until Dr. Nikhil has checked the first-aid text. #}
+<section class="ekidsem{% if not em.reviewed %} tbc-block{% endif %}" aria-labelledby="em-h">
+  <div class="awrap ekidsem__grid">
+    <div>
+      {% if not em.reviewed %}<p><mark class="tbc">[[TBC: for Dr. Nikhil's review before publishing]]</mark></p>{% endif %}
+      <h2 id="em-h" class="ah2">{{ em.heading }}</h2>
+      <p class="ekidsem__p">{{ em.text }}</p>
+      <p class="alinks"><a class="alink alink--ink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone_display }}</a></p>
+    </div>
+    <dl class="edl">
+      {% for it in em["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+</section>
+{% endif %}
+
 <section class="afaq" aria-labelledby="faq-h">
   <div class="awrap afaq__in">
     <h2 id="faq-h" class="ah2" data-reveal>{{ ch.faq_heading }}</h2>
@@ -65,4 +82,15 @@
 </section>
 
 {% include "_journey.html" %}
+
+{# booking close (Dec 2026): the page's own CTA lines (t.cta), quiet, ink band #}
+{% if t.cta %}
+<section class="ekidsbook" aria-labelledby="kbook-h">
+  <div class="awrap">
+    <h2 id="kbook-h" class="ah2" data-reveal>{{ t.cta.heading }}</h2>
+    <p data-reveal>{{ t.cta.text }}</p>
+    <p class="alinks" data-reveal><a class="alink" href="{{ book_href(t.slug) }}" data-event="booking_click">Book your child's visit</a><a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone_display }}</a></p>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

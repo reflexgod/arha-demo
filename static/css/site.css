@@ -4532,3 +4532,12 @@ html.ck body { padding-bottom: var(--ck-res); }
 .eund__grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--a-line); }
 .eund__flag { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 767px) { .eund__grid--two { grid-template-columns: 1fr !important; } }
+
+/* ---- children: emergencies (review-only for now) + booking close (Dec 2026) */
+.ekidsem { padding: var(--a-sec) 0; background: var(--a-tone); }
+.ekidsem__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 96px; align-items: start; }
+.ekidsem__p { max-width: 30em; font: 400 18px/1.6 var(--a-body); }
+.ekidsbook { padding: var(--a-sec) 0; background: var(--a-ink); color: #FAFAF4; }
+.ekidsbook .ah2 { color: #FAFAF4; }
+.ekidsbook p { max-width: 36em; font: 400 18px/1.6 var(--a-body); }
+@media (max-width: 991px) { .ekidsem__grid { grid-template-columns: 1fr; } }

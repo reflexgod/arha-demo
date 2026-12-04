@@ -120,4 +120,15 @@ children:
       - {h: "Sweet things at mealtimes", p: "Keep sweets, juice and biscuits to mealtimes, and offer water or milk between meals."}
       - {h: "No bottle at bedtime", p: "Avoid putting a child to bed with a bottle of milk or juice."}
       - {h: "Regular check-ups", p: "Small problems are simplest to treat when they are found early."}
+  # Emergencies (reference: Smile Solutions, Dec 2026): widely accepted first-aid guidance for parents, NOT yet
+  # clinically reviewed. reviewed: false keeps it in ?review=1 mode only, marked for Dr. Nikhil; true publishes it.
+  emergencies:
+    reviewed: false
+    heading: "If your child hurts a tooth"
+    text: "Stay calm and call us straight away. After a hard knock to the head, or if your child is drowsy or being sick, go to a hospital emergency department first."
+    items:
+      - {h: "A knocked-out adult tooth", p: "Hold it by the white crown, not the root. If it is dirty, rinse it briefly in milk, then put it back in its socket if you can, or keep it in milk, and come in at once: the first hour matters most."}
+      - {h: "A knocked-out milk tooth", p: "Do not put it back, as this can harm the adult tooth growing underneath. Bring your child in to be checked."}
+      - {h: "A chipped or broken tooth", p: "Keep any pieces in milk or water and call us the same day."}
+      - {h: "Toothache or a swollen face", p: "Call us. Swelling with a fever needs to be seen the same day."}
   faq_heading: "Questions parents often ask"
