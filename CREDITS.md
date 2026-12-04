@@ -75,3 +75,34 @@ Every other photograph and the clinic film are Arha Dental Care's own.
 | `assets/img/stock-zirconia-*` | [Ozkan Guner](https://unsplash.com/@dentistozkanguner) | https://unsplash.com/photos/a-group-of-white-eggs-yINtt2T-2kE |
 | `assets/img/stock-marine-drive-*` (still) and `assets/video/hero-city-*` | Pexels | https://www.pexels.com/video/mumbai-skyline-view-from-marine-drive-31000790/ |
 | `assets/video/hero-city-*` (shot 1) | Pexels | https://www.pexels.com/video/majestic-mumbai-skyline-across-ocean-39648416/ |
+
+## Round 2 heroes and home tiles (Dec 2026)
+
+Licensed stock (Unsplash License), used as page heroes and home "Common dental problems" tiles. Never captioned or
+presented as Arha's clinic, patients, work or doctors. Files are in `static/img/<slot>-<width>.*`.
+
+| Slot (page) | Photographer | Source |
+|---|---|---|
+| `a-home-hero` (home, desktop) | Andriyko Podilnyk | https://unsplash.com/photos/grayscale-photo-of-smiling-woman-pZP0XIl7k5g |
+| `a-home-hero-m` (home, phones) | Anderson Rian | https://unsplash.com/photos/grayscale-photo-of-woman-smiling-7Fi8JF1ci8k |
+| `a-tx-hero` (/treatments/) | Ozkan Guner | https://unsplash.com/photos/a-group-of-white-objects-WvVW7mRaZE8 |
+| `hero-maxfac` (maxillofacial prosthetics) | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-tooth-model-on-a-table-qkx-vLxgF8Y |
+| `hero-emergency` (emergency) | Ozkan Guner | https://unsplash.com/photos/a-persons-mouth-with-teeth-and-a-group-of-white-balls-hfzFOSO19Tk |
+| `a-h-und` (understanding your treatment) | ThisisEngineering | https://unsplash.com/photos/person-writing-on-white-paper-4b49qpzz-eU |
+| `a-h-blog` (/blog/) | mouad bouallayel | https://unsplash.com/photos/a-person-holding-a-pencil-and-writing-on-a-piece-of-paper-lkw1Gm1_2C8 |
+| `a-h-legal` (policies, 404) | EZcurtain Life | https://unsplash.com/photos/close-up-of-beige-textured-fabric-folded-into-a-swirl-qUWPSUiw1rU |
+| `a-h-reviews` (/reviews/) | Yash Bhardwaj | https://unsplash.com/photos/silhouette-of-island-during-sunset-gS1Q6fze6p0 |
+| `a-h-peddar` (Peddar Road) | Drone Master | https://unsplash.com/photos/an-aerial-view-of-a-highway-and-a-city-6HFzCSYD6QY |
+| `a-h-breach` (Breach Candy) | Zoshua Colah | https://unsplash.com/photos/tall-buildings-rise-against-a-blue-sky-_LPq34yoVGs |
+| `a-h-kemps` (Kemps Corner) | Zoshua Colah | https://unsplash.com/photos/a-man-riding-a-motorcycle-down-a-street-next-to-tall-buildings-KVsaeYx_niE |
+| `a-h-cumballa` (Cumballa Hill) | Ameya Khandekar | https://unsplash.com/photos/a-view-of-a-city-with-tall-buildings-b539ebDym90 |
+| `prob-chipped` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-persons-feet-5Pm7ed-fSNM |
+| `prob-yellow` | Tony Litvyak | https://unsplash.com/photos/a-close-up-of-a-womans-mouth-with-white-teeth-glPVwPr1FKo |
+| `prob-gaps` | Kamal Hoseinianzade | https://unsplash.com/photos/a-close-up-of-a-womans-mouth-with-white-teeth-RCQnbyQsnUg |
+| `prob-fillings` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-hand-eflzixCX9Zg |
+| `prob-gums` | Otto Jonas | https://unsplash.com/photos/a-hand-holding-a-white-tube-of-toothpaste-LN1N5x8dICs |
+| `prob-crowns` | Ozkan Guner | https://unsplash.com/photos/a-group-of-white-pills-wUpkWr3dAv8 |
+
+The heroes of Contact, Getting here, The practice, Technology, Gallery, Our doctors, both doctor profiles, Our work, For
+patients and Referrals, and the footer photo, are Arha Dental Care's own photos. Treatment, children's, international and
+blog-post heroes are unchanged stock, credited above.
