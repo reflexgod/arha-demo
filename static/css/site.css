@@ -4827,3 +4827,14 @@ body.ed { font-size: 16px; line-height: 1.7; letter-spacing: .01em; }
 }
 .atile__img img { transition: filter .4s ease, transform .4s ease; }
 .atile:is(:hover, :focus-visible, :focus-within, .is-colour) .atile__img img, .xtile.is-colour .xtile__img img { filter: var(--a-grade, none); transform: scale(1.03); }
+
+/* ---- round 6 ---- */
+/* the hero title never splits "prosthodontist-led" at its hyphen; the line widens enough to keep it on line 1 */
+.nobr { white-space: nowrap; }
+.ahero--home .ahero__line { max-width: 24ch; text-wrap: balance; }
+/* Dr Nikhil band: about one screen tall (640-720 px at desktop widths), text centred against a calm real photo */
+@media (min-width: 768px) {
+  .xfounder { min-height: clamp(640px, 48vw, 720px); align-items: center; }
+  .xfounder__text { padding: 64px 48px; }
+  .xfounder__photo { align-self: stretch; }
+}

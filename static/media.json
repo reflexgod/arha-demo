@@ -844,7 +844,7 @@
   },
   "prob-chipped": {
    "kind": "stock",
-   "alt": "A thin porcelain veneer held on a fingertip",
+   "alt": "A natural smile, close up",
    "widths": [
     400,
     640,
@@ -854,7 +854,7 @@
     4,
     3
    ],
-   "src": "src-assets/stock/veneer-fingertip.jpg"
+   "src": "src-assets/stock/people/smile-wide.jpg"
   },
   "prob-yellow": {
    "kind": "stock",
@@ -1653,21 +1653,22 @@
   },
   "intl-hero": {
    "kind": "stock",
-   "alt": "The Mumbai skyline along Marine Drive at dusk",
+   "alt": "Soft white clouds seen from above",
    "widths": [
     960,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     21,
     9
    ],
-   "src": "src-assets/stock/travel/marine-drive.jpg"
+   "src": "src-assets/stock/r5/intl-clouds.jpg"
   },
   "intl-hero-m": {
    "kind": "stock",
-   "alt": "The Mumbai skyline along Marine Drive at dusk",
+   "alt": "Soft white clouds seen from above",
    "widths": [
     480,
     800
@@ -1676,7 +1677,7 @@
     4,
     5
    ],
-   "src": "src-assets/stock/travel/marine-drive.jpg"
+   "src": "src-assets/stock/r5/intl-clouds.jpg"
   },
   "intl-suitcase": {
    "kind": "stock",
@@ -2067,22 +2068,22 @@
    "src": "src-assets/stock/editorial/straight-smile.jpg"
   },
   "a-home-founder": {
-   "kind": "stock",
-   "alt": "Ceramic crowns being placed on a dental model",
+   "kind": "real",
+   "alt": "The waiting area and reception at Arha Dental Care, Peddar Road",
    "widths": [
     720,
     1080,
     1440
    ],
    "ratio": [
-    4,
-    5
+    1,
+    1
    ],
-   "src": "src-assets/stock/r5/work-fmr.jpg"
+   "src": "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg"
   },
   "a-home-founder-m": {
-   "kind": "stock",
-   "alt": "Ceramic crowns being placed on a dental model",
+   "kind": "real",
+   "alt": "The waiting area and reception at Arha Dental Care, Peddar Road",
    "widths": [
     480,
     800,
@@ -2092,7 +2093,7 @@
     4,
     3
    ],
-   "src": "src-assets/stock/r5/work-fmr.jpg"
+   "src": "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg"
   },
   "a-tech-hero": {
    "kind": "stock",
@@ -2323,21 +2324,22 @@
   },
   "a-h-reviews": {
    "kind": "stock",
-   "alt": "Sunset over the sea, with a city skyline in silhouette",
+   "alt": "A calm sea at dusk, with hills on the horizon",
    "widths": [
     960,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     16,
     9
    ],
-   "src": "src-assets/stock/r5/full/mumbai-sunset.jpg"
+   "src": "src-assets/stock/r5/reviews-dusk.jpg"
   },
   "a-h-reviews-m": {
    "kind": "stock",
-   "alt": "Sunset over the sea, with a city skyline in silhouette",
+   "alt": "A calm sea at dusk, with hills on the horizon",
    "widths": [
     480,
     800
@@ -2346,7 +2348,7 @@
     9,
     16
    ],
-   "src": "src-assets/stock/r5/full/mumbai-sunset.jpg"
+   "src": "src-assets/stock/r5/reviews-dusk.jpg"
   },
   "a-h-gh": {
    "kind": "real",
@@ -2408,21 +2410,22 @@
   },
   "a-h-legal": {
    "kind": "stock",
-   "alt": "Soft folds of natural linen",
+   "alt": "Soft folds of a white linen sheet",
    "widths": [
     960,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     16,
     9
    ],
-   "src": "src-assets/stock/people/detail-texture-linen.jpg"
+   "src": "src-assets/stock/r5/legal-linen.jpg"
   },
   "a-h-legal-m": {
    "kind": "stock",
-   "alt": "Soft folds of natural linen",
+   "alt": "Soft folds of a white linen sheet",
    "widths": [
     480,
     800
@@ -2431,7 +2434,7 @@
     9,
     16
    ],
-   "src": "src-assets/stock/people/detail-texture-linen.jpg"
+   "src": "src-assets/stock/r5/legal-linen.jpg"
   },
   "a-h-nikhil": {
    "kind": "stock",
@@ -3208,7 +3211,7 @@
   },
   "why-specialist": {
    "kind": "stock",
-   "alt": "Porcelain crowns on a dental model",
+   "alt": "A hand holding a tooth shade tab in daylight",
    "widths": [
     480,
     720,
@@ -3218,7 +3221,7 @@
     4,
     3
    ],
-   "src": "src-assets/stock/r5/full/zirconia.jpg"
+   "src": "src-assets/stock/r5/nikhil-hero.jpg"
   },
   "why-rated": {
    "kind": "stock",

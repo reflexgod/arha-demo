@@ -99,7 +99,7 @@ images:
   # the `panos:` entry at the end of this file.
   - {name: home-360, kind: real, src: assets/img/arha-dental-care-reception-south-mumbai-dental-clinic-02-1920.jpg, ratio: [1200, 1000], widths: [480, 720, 918], focus: [0.5, 0.5], alt: "Reception and waiting area at Arha Dental Care, Peddar Road"}
   # Common dental problems (home): close-up detail photos, no faces, each source used once (credits: src-assets/stock/problems/credits.json)
-  - {name: prob-chipped, kind: stock, src: "src-assets/stock/veneer-fingertip.jpg", ratio: [4, 3], widths: [400, 640, 800], focus: [0.5, 0.5], alt: "A thin porcelain veneer held on a fingertip"}
+  - {name: prob-chipped, kind: stock, src: "src-assets/stock/people/smile-wide.jpg", ratio: [4, 3], widths: [400, 640, 800], focus: [0.5, 0.55], alt: "A natural smile, close up"}
   - {name: prob-yellow, kind: stock, src: "src-assets/stock/natural-smile.jpg", ratio: [4, 3], widths: [400, 640, 800], focus: [0.5, 0.55], alt: "A natural, bright smile"}
   - {name: prob-gaps, kind: stock, src: "src-assets/stock/people/smile-side.jpg", ratio: [4, 3], widths: [400, 640, 800], focus: [0.62, 0.5], alt: "An even, natural smile in profile"}
   - {name: prob-fillings, kind: stock, src: "src-assets/stock/bridge-white.jpg", ratio: [4, 3], widths: [400, 640, 800], focus: [0.5, 0.5], alt: "A tooth-coloured ceramic bridge"}
@@ -168,8 +168,8 @@ images:
   - {name: tx-find, kind: stock, src: "src-assets/stock/editorial/south-bombay-aerial.jpg", ratio: [4, 3], focus: [0.5, 0.5], widths: [800, 1200, 1600], alt: "South Mumbai from above"}
   - {name: tx-find-m, kind: stock, src: "src-assets/stock/editorial/south-bombay-aerial.jpg", ratio: [4, 3], focus: [0.5, 0.5], zoom: 1.2, widths: [480, 800, 1080], alt: "South Mumbai from above"}
   # Dental tourism page (1 Dec 2026): licensed travel stock (credited in src-assets/stock/travel/credits.json), never shown as patients.
-  - {name: intl-hero, kind: stock, src: src-assets/stock/travel/marine-drive.jpg, ratio: [21, 9], focus: [0.5, 0.5], widths: [960, 1440, 1920], alt: "The Mumbai skyline along Marine Drive at dusk"}
-  - {name: intl-hero-m, kind: stock, src: src-assets/stock/travel/marine-drive.jpg, ratio: [4, 5], focus: [0.62, 0.5], widths: [480, 800], alt: "The Mumbai skyline along Marine Drive at dusk"}
+  - {name: intl-hero, kind: stock, src: "src-assets/stock/r5/intl-clouds.jpg", ratio: [21, 9], focus: [0.5, 0.55], widths: [960, 1440, 1920, 2880], alt: "Soft white clouds seen from above"}
+  - {name: intl-hero-m, kind: stock, src: "src-assets/stock/r5/intl-clouds.jpg", ratio: [4, 5], focus: [0.5, 0.5], widths: [480, 800], alt: "Soft white clouds seen from above"}
   - {name: intl-suitcase, kind: stock, src: src-assets/stock/travel/arrival.jpg, ratio: [4, 5], focus: [0.42, 0.5], widths: [640, 960], alt: "A blue suitcase on the floor by a softly lit window"}
   - {name: intl-suitcase-m, kind: stock, src: src-assets/stock/travel/arrival.jpg, ratio: [4, 5], focus: [0.42, 0.55], zoom: 1.15, widths: [480, 800], alt: "A blue suitcase on the floor by a softly lit window"}
   - {name: intl-call, kind: stock, src: src-assets/stock/travel/virtual-call.jpg, ratio: [4, 5], focus: [0.5, 0.45], widths: [640, 960], alt: "A man on a video call at his laptop"}
@@ -202,10 +202,10 @@ images:
   - {name: a-rel-dentures, kind: stock, src: src-assets/stock/editorial/prosthesis-hands.jpg, ratio: [1, 1], focus: [0.55, 0.45], widths: [400, 720], alt: "Hands showing a denture on a model of the jaw"}
   - {name: a-rel-missing, kind: stock, src: src-assets/stock/editorial/straight-smile.jpg, ratio: [1, 1], focus: [0.5, 0.5], widths: [400, 720], alt: "A close view of a smile with one tooth missing"}
   # home founder band (Dec 2026): the same real clinic photo as the stand-in card (never stock), framed on the chair and arm
-  - {name: a-home-founder, kind: stock, src: "src-assets/stock/r5/work-fmr.jpg", ratio: [4, 5], focus: [0.5, 0.5], widths: [720, 1080, 1440], alt: "Ceramic crowns being placed on a dental model"}
-  - {name: a-home-founder-m, kind: stock, src: "src-assets/stock/r5/work-fmr.jpg", ratio: [4, 3], focus: [0.5, 0.5], widths: [480, 800, 1080], alt: "Ceramic crowns being placed on a dental model"}
+  - {name: a-home-founder, kind: real, src: "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg", ratio: [1, 1], focus: [0.2, 0.6], widths: [720, 1080, 1440], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "The waiting area and reception at Arha Dental Care, Peddar Road"}
+  - {name: a-home-founder-m, kind: real, src: "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg", ratio: [4, 3], focus: [0.28, 0.6], widths: [480, 800, 1080], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "The waiting area and reception at Arha Dental Care, Peddar Road"}
   # home "why" tiles (round 4): edge-to-edge, desaturated in CSS; stock never captioned or implied as Arha
-  - {name: why-specialist, kind: stock, src: "src-assets/stock/r5/full/zirconia.jpg", ratio: [4, 3], focus: [0.5, 0.5], widths: [480, 720, 960], alt: "Porcelain crowns on a dental model"}
+  - {name: why-specialist, kind: stock, src: "src-assets/stock/r5/nikhil-hero.jpg", ratio: [4, 3], focus: [0.6, 0.4], widths: [480, 720, 960], alt: "A hand holding a tooth shade tab in daylight"}
   - {name: why-rated, kind: stock, src: "src-assets/stock/studio/p-8155031.jpg", ratio: [4, 3], focus: [0.55, 0.4], widths: [480, 720, 960], alt: "A young woman in a headscarf, smiling"}
   - {name: why-explained, kind: stock, src: "src-assets/stock/people/mother-daughter-laughing.jpg", ratio: [4, 3], focus: [0.6, 0.45], widths: [480, 720, 960], alt: "A mother and daughter laughing together"}
   # Technology & innovation, editorial look (Dec 2026): full-bleed hero from Arha's own treatment room
@@ -225,14 +225,14 @@ images:
   - {name: a-h-kids-m, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg, ratio: [9, 16], focus: [0.55, 0.6], widths: [480, 800], alt: "A treatment room at Arha Dental Care, Peddar Road"}
   - {name: a-h-und, kind: stock, src: "src-assets/stock/r5/full/consult-sketch.jpg", ratio: [16, 9], widths: [960, 1440, 1920, 2880], focus: [0.5, 0.5], alt: "A hand sketching a plan on paper"}
   - {name: a-h-und-m, kind: stock, src: "src-assets/stock/r5/full/consult-sketch.jpg", ratio: [9, 16], widths: [480, 800], focus: [0.58, 0.5], alt: "A hand sketching a plan on paper"}
-  - {name: a-h-reviews, kind: stock, src: "src-assets/stock/r5/full/mumbai-sunset.jpg", ratio: [16, 9], widths: [960, 1440, 1920, 2880], focus: [0.5, 0.62], alt: "Sunset over the sea, with a city skyline in silhouette"}
-  - {name: a-h-reviews-m, kind: stock, src: "src-assets/stock/r5/full/mumbai-sunset.jpg", ratio: [9, 16], widths: [480, 800], focus: [0.5, 0.55], alt: "Sunset over the sea, with a city skyline in silhouette"}
+  - {name: a-h-reviews, kind: stock, src: "src-assets/stock/r5/reviews-dusk.jpg", ratio: [16, 9], widths: [960, 1440, 1920, 2880], focus: [0.5, 0.6], alt: "A calm sea at dusk, with hills on the horizon"}
+  - {name: a-h-reviews-m, kind: stock, src: "src-assets/stock/r5/reviews-dusk.jpg", ratio: [9, 16], widths: [480, 800], focus: [0.5, 0.55], alt: "A calm sea at dusk, with hills on the horizon"}
   - {name: a-h-gh, kind: real, src: "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg", ratio: [16, 9], focus: [0.45, 0.6], widths: [960, 1440, 1920, 2880], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "The glass entrance and reception at Arha Dental Care, Peddar Road"}
   - {name: a-h-gh-m, kind: real, src: "src-assets/arha-dental-care-reception-south-mumbai-dental-clinic-01.jpg", ratio: [9, 16], focus: [0.3, 0.55], widths: [480, 800, 1080], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "The glass entrance and reception at Arha Dental Care, Peddar Road"}
   - {name: a-h-contact, kind: real, src: "src-assets/dental-operatory-arha-dental-care-peddar-road-01.jpeg", ratio: [16, 9], focus: [0.5, 0.55], widths: [960, 1440, 1920, 2880], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "A treatment room at Arha Dental Care, Peddar Road"}
   - {name: a-h-contact-m, kind: real, src: "src-assets/dental-operatory-arha-dental-care-peddar-road-01.jpeg", ratio: [9, 16], focus: [0.6, 0.55], widths: [480, 800, 1080], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "A treatment room at Arha Dental Care, Peddar Road"}
-  - {name: a-h-legal, kind: stock, src: "src-assets/stock/people/detail-texture-linen.jpg", ratio: [16, 9], widths: [960, 1440, 1920, 2880], focus: [0.5, 0.5], alt: "Soft folds of natural linen"}
-  - {name: a-h-legal-m, kind: stock, src: "src-assets/stock/people/detail-texture-linen.jpg", ratio: [9, 16], widths: [480, 800], focus: [0.5, 0.5], alt: "Soft folds of natural linen"}
+  - {name: a-h-legal, kind: stock, src: "src-assets/stock/r5/legal-linen.jpg", ratio: [16, 9], widths: [960, 1440, 1920, 2880], focus: [0.5, 0.5], alt: "Soft folds of a white linen sheet"}
+  - {name: a-h-legal-m, kind: stock, src: "src-assets/stock/r5/legal-linen.jpg", ratio: [9, 16], widths: [480, 800], focus: [0.5, 0.5], alt: "Soft folds of a white linen sheet"}
   - {name: a-h-nikhil, kind: stock, src: "src-assets/stock/r5/work-fmr.jpg", ratio: [16, 9], focus: [0.5, 0.5], widths: [960, 1440, 1920, 2880], alt: "Ceramic crowns being placed on a dental model"}
   - {name: a-h-nikhil-m, kind: stock, src: "src-assets/stock/r5/work-fmr.jpg", ratio: [9, 16], focus: [0.5, 0.5], widths: [480, 800, 1080], alt: "Ceramic crowns being placed on a dental model"}
   - {name: a-h-practice, kind: real, src: "src-assets/dental-operatory-arha-dental-care-peddar-road-02.jpeg", ratio: [16, 9], focus: [0.5, 0.5], widths: [960, 1440, 1920, 2880], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "A treatment room at Arha Dental Care, Peddar Road"}

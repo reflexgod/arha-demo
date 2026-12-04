@@ -103,7 +103,7 @@ presented as Arha's clinic, patients, work or doctors. Files are in `static/img/
 | `prob-gums` | Otto Jonas | https://unsplash.com/photos/a-hand-holding-a-white-tube-of-toothpaste-LN1N5x8dICs |
 | `prob-crowns` | Ozkan Guner | https://unsplash.com/photos/a-group-of-white-pills-wUpkWr3dAv8 |
 
-Round 5 (Dec 2026): Arha Dental Care's own photos are used only on pages about the place: the home hero, The practice,
+Round 5 (Dec 2026): Arha Dental Care's own photos are used only where the page shows the place: the home hero and the Dr Nikhil band, The practice,
 Gallery, Getting here, Contact and the visit-the-clinic block. Every other photo on the site is licensed stock, credited
 in the tables here; the slots waiting for the clinic shoot are listed in PLACEHOLDERS.md.
 
@@ -182,3 +182,6 @@ in the tables here; the slots waiting for the clinic shoot are listed in PLACEHO
 | `v5/in-cta-kids.jpg` | Mohammed Nabeel | https://unsplash.com/photos/a-little-girl-with-a-smile-on-her-face-fThGa5d1Ri0 |
 | `v5/in-kids-card.jpg` | setengah limasore | https://unsplash.com/photos/a-boy-shows-off-his-missing-tooth-DNKGiUUoVkc |
 | `v6/molar-macro.jpg` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-some-food-UFu-ZRUdNds |
+| `r5/intl-clouds.jpg` | Uta Scholl | https://unsplash.com/photos/white-clouds-and-blue-sky-5sY8AiqCu2A |
+| `r5/legal-linen.jpg` | Rita K | https://unsplash.com/photos/a-close-up-of-a-bed-with-a-white-sheet-Iea-uSWWfhs |
+| `r5/reviews-dusk.jpg` | Artem Stoliar | https://unsplash.com/photos/a-large-body-of-water-with-mountains-in-the-background-kKz_-p9Fmt0 |

@@ -9,7 +9,7 @@
 {% block oldfonts %}{% endblock %}
 {% block crumbs %}{% endblock %}
 {% block main %}
-{% call ed_hero("a-h-practice", "A prosthodontist-led practice on Peddar Road.", "Arha Dental Care looks after adults and children from across South Mumbai, with the time and planning that complex dentistry needs.") %}{% endcall %}
+{% call ed_hero("a-h-practice", "A <span class=\"nobr\">prosthodontist-led</span> practice on Peddar Road."|safe, "Arha Dental Care looks after adults and children from across South Mumbai, with the time and planning that complex dentistry needs.") %}{% endcall %}
 
 <section class="aintro" id="our-story" aria-labelledby="story-h">
   {{ crumbs(page.crumbs) }}

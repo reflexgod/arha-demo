@@ -11,7 +11,6 @@ Contact and the visit-the-clinic block), and only the sharp originals (`src-asse
 
 | Slot | Page(s) | Current stock file | Photographer / source | When the shoot happens |
 |---|---|---|---|---|
-| `a-home-founder` | / | `r5/work-fmr.jpg` | Ozkan Guner, https://unsplash.com/photos/a-model-of-a-tooth-with-a-toothbrush-in-it-1nJzcrGGktY | replace with real photo |
 | `why-explained` | / | `people/mother-daughter-laughing.jpg` | Vivek Kumar, https://unsplash.com/photos/woman-and-child-laughing-on-sofa-a-_1PPjnbUg | replace with real photo |
 | `a-h-nikhil` | /doctors/dr-nikhil-v-jain/ | `r5/work-fmr.jpg` | Ozkan Guner, https://unsplash.com/photos/a-model-of-a-tooth-with-a-toothbrush-in-it-1nJzcrGGktY | replace with real photo |
 | `standin-dr-vasant-jain-card` | /doctors/dr-nikhil-v-jain/, /our-doctors/, /the-practice/ | `teeth-shades.jpg` | engin akyurt, https://unsplash.com/photos/four-sets-of-artificial-teeth-in-black-cases-X0aedXQOvwk | replace with real photo |
