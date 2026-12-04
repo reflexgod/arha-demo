@@ -202,7 +202,7 @@ images:
   - {name: a-rel-dentures, kind: stock, src: src-assets/stock/editorial/prosthesis-hands.jpg, ratio: [1, 1], focus: [0.55, 0.45], widths: [400, 720], alt: "Hands showing a denture on a model of the jaw"}
   - {name: a-rel-missing, kind: stock, src: src-assets/stock/editorial/straight-smile.jpg, ratio: [1, 1], focus: [0.5, 0.5], widths: [400, 720], alt: "A close view of a smile with one tooth missing"}
   # home founder band (Dec 2026): the same real clinic photo as the stand-in card (never stock), framed on the chair and arm
-  - {name: a-home-founder, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg, ratio: [1, 1], focus: [0.5, 0.62], zoom: 1.08, widths: [720, 1080], alt: "A treatment room at Arha Dental Care, Peddar Road"}
+  - {name: a-home-founder, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg, ratio: [16, 9], focus: [0.5, 0.55], widths: [960, 1440, 1920], alt: "A treatment room at Arha Dental Care, Peddar Road"}
   - {name: a-home-founder-m, kind: real, src: assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg, ratio: [4, 3], focus: [0.5, 0.64], zoom: 1.3, widths: [480, 800], alt: "A treatment room at Arha Dental Care, Peddar Road"}
   # Technology & innovation, editorial look (Dec 2026): full-bleed hero from Arha's own treatment room
   - {name: a-tech-hero, kind: real, src: "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg", ratio: [16, 9], widths: [960, 1440, 1920], focus: [0.5, 0.5], grade: "colorbalance=rm=0.025:gm=0.008:bm=-0.03:rh=0.012:bh=-0.012,eq=saturation=1.03:contrast=1.02", alt: "A treatment room at Arha Dental Care, Peddar Road"}

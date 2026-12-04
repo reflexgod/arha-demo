@@ -4615,3 +4615,33 @@ html.ck body { padding-bottom: var(--ck-res); }
 }
 @media (max-width: 599px) { .efoot__h { font-size: 26px; letter-spacing: 2px; } .efoot__dl dd { font-size: 16px; } .efoot__ctas { gap: 14px 32px; } }
 @media print { .efoot__img { display: none; } .efoot { grid-template-columns: 1fr; } }
+
+/* ==== ROUND 3 (Viraaj, Dec 2026: "not Apa-like", "looks cheap") ==== */
+/* top strip: Apa has none, so ours goes quiet: ivory, one hairline, small tracked caps in warm grey, no icons on
+   desktop; the same items and links */
+.ubar { background: var(--a-bg); color: #4A4742; border-bottom: 1px solid var(--a-line); }
+.ubar a, .ubar button, .ubar span, .ubar__status { font: 500 11px/1 var(--a-body) !important; letter-spacing: 1.9px !important; color: #4A4742 !important; }
+.ubar__links { gap: 0 30px; }
+.ubar__links a:hover, .ubar__links button:hover { color: var(--a-ink) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.ubar .ico, .ubar svg { color: #85603D; }
+@media (min-width: 992px) { .ubar__links .ico { display: none; } }
+@media (max-width: 991px) { .ubar a, .ubar button, .ubar span { font-size: 12px !important; letter-spacing: 1.4px !important; } }
+
+/* Dr. Nikhil band, tablet and desktop: one full-bleed photo, the words centred in its left half over a soft shade */
+@media (min-width: 768px) {
+  .afounder { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 860px; background: #22201E; overflow: hidden; }
+  .afounder__photo { position: absolute; inset: 0; min-height: 0; grid-row: auto; }
+  .afounder__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to right, rgba(20, 18, 16, .92) 0%, rgba(20, 18, 16, .88) 40%, rgba(20, 18, 16, .5) 58%, rgba(20, 18, 16, .08) 78%, rgba(20, 18, 16, 0) 90%); }
+  .afounder__text { position: relative; z-index: 1; grid-column: 1; align-self: center; justify-self: center; max-width: 620px; padding: 112px 48px; text-align: center; }
+  .afounder__text > * { max-width: none; margin-left: auto; margin-right: auto; }
+  .ed .afounder__p { font-size: 18px; line-height: 1.65; }
+  .afounder__quote { margin: 30px auto 32px; }
+  .afounder__quote::before { display: none; }
+  .afounder .alinks { justify-content: center; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .afounder { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+  .afounder__text { padding: 88px 40px; }
+}
+@media (max-width: 767px) { .afounder__quote::before { display: none; } }

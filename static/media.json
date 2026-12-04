@@ -1998,12 +1998,13 @@
    "kind": "real",
    "alt": "A treatment room at Arha Dental Care, Peddar Road",
    "widths": [
-    720,
-    1080
+    960,
+    1440,
+    1920
    ],
    "ratio": [
-    1,
-    1
+    16,
+    9
    ],
    "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-01-1920.jpg"
   },
