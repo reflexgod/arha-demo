@@ -80,6 +80,23 @@ why:
     - {h: "Fewer trips", p: "Routine X-rays are taken here, so there is no separate visit to an imaging centre."}
     - {h: "Confidence in care", p: "Separate sterilisation and careful instrument care mean every visit starts with clean, checked equipment."}
 
+# "For a comfortable visit, we offer" (reference: dentalboutique, Dec 2026): name - what it means for you. ONLY items
+# already confirmed and photographed on this page. Equipment the clinic has not confirmed sits in `pending` with
+# confirmed: false and is never shown; set confirmed: true (with the model name) once the clinic confirms it.
+comfort:
+  heading: "For a comfortable visit, we offer"
+  items:
+    - {name: "In-house panoramic X-ray", benefit: "routine X-rays taken during your visit, with no trip to an imaging centre"}
+    - {name: "Planning on screen", benefit: "your own X-rays and photographs, explained before you decide"}
+    - {name: "Private treatment rooms", benefit: "each with its own glass door, so your appointment stays quiet"}
+    - {name: "Fully adjustable chairs", benefit: "so you lie back comfortably through longer appointments"}
+    - {name: "Steam sterilisation", benefit: "instruments cleaned and sterilised after every use, in a separate room"}
+    - {name: "A written estimate first", benefit: "your plan and its cost explained at the consultation desk"}
+    - {name: "A calm waiting lounge", benefit: "a quiet place to sit before your appointment"}
+  pending:
+    - {name: "iTero intraoral scanner", benefit: "digital impressions instead of impression putty", confirmed: false}   # TODO owner: confirm
+    - {name: "3D (CBCT) X-ray", benefit: "a three-dimensional view of the bone for implant planning", confirmed: false}  # TODO owner: confirm
+
 find:
   image: tx-find
   heading: "Find us on Peddar Road"

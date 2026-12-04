@@ -131,6 +131,17 @@
   </div>
 </section>
 
+{# "For a comfortable visit, we offer" (reference: dentalboutique): confirmed items only; unconfirmed equipment stays out #}
+<section class="ecomfort" aria-labelledby="comfort-h">
+  <div class="awrap ecomfort__grid">
+    <h2 id="comfort-h" class="ah2" data-reveal>{{ x.comfort.heading }}</h2>
+    <ul class="ecomfort__list" data-reveal>
+      {% for it in x.comfort["items"] + (x.comfort.pending | selectattr("confirmed") | list) %}<li><strong>{{ it.name }}</strong><span aria-hidden="true"> — </span><span class="sr-only">: </span>{{ it.benefit }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
 {# verified Google reviews (the shared strip: exact pull quotes, first name + initial, "Google review"), then Our work #}
 {% include "_reviews.html" %}
 <section class="ework2" aria-label="Our work">
