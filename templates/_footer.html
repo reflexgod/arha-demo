@@ -2,7 +2,12 @@
 {# owner (2 Dec 2026): the footer is only the logo (left) and the Legal column (right), one small line with the copyright
    and the short disclaimer, and Back to top. Contact details live in the top bar, header, Contact and Getting here pages
    and the home "Get ready to smile" band. #}
-<footer class="ftr ftr--min">
+{# Dec 2026 (Viraaj): the "Get ready to smile" band (_location.html, data from site.yaml) now sits at the top of the
+   footer on every page, directly above the black band. Getting here (own "Find us" block) and Contact (own Visit
+   panel) set show_footloc = false so the same details never show twice. #}
+<footer class="sitefoot">
+{% if show_footloc is not defined or show_footloc %}{% include "_location.html" %}{% endif %}
+<div class="ftr ftr--min">
   <div class="wrap">
     <div class="ftr__main">{{ logo("logo ftr__logo") }}</div>
     <div class="ftr__cols">
@@ -17,4 +22,5 @@
     <p class="ftr__small ftr__fine">© {{ year }} {{ site.legal_name }}. Information on this website is general and does not replace an examination. Photos of people, other than our dentists, are licensed stock images of models, not our patients or staff.</p>
     <a class="btn ftr__top" href="#top">Back to top {{ icon("up") }}</a>
   </div>
+</div>
 </footer>

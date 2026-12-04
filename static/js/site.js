@@ -280,7 +280,34 @@
       });
       li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) set(li, false); });
     });
-    document.addEventListener("click", function (e) { if (!e.target.closest("[data-mnav]")) closeAll(null); });
+    // Dec 2026 fix: close on any press outside (pointerdown, since iOS fires no click on plain text or images), on Esc
+    // from anywhere (a hover-opened panel holds no focus), and as soon as the page scrolls, so an open panel never rides
+    // down over the content with the sticky header
+    var outside = function (e) { if (!e.target.closest("[data-mnav]")) closeAll(null); };
+    document.addEventListener("pointerdown", outside, { passive: true });
+    document.addEventListener("click", outside);
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      groups.forEach(function (g) {
+        if (!g.classList.contains("is-open")) return;
+        var inside = g.contains(document.activeElement);
+        set(g, false); if (inside) $("[data-mnav-btn]", g).focus();
+      });
+    });
+    var y0 = window.scrollY;
+    groups.forEach(function (li) {
+      ["click", "mouseenter", "keydown"].forEach(function (ev) { li.addEventListener(ev, function () { y0 = window.scrollY; }); });
+    });
+    window.addEventListener("scroll", function () {
+      if (Math.abs(window.scrollY - y0) < 8) return;
+      y0 = window.scrollY;
+      groups.forEach(function (g) {
+        if (!g.classList.contains("is-open")) return;
+        var btn = $("[data-mnav-btn]", g);
+        if (g.contains(document.activeElement) && document.activeElement !== btn) btn.focus({ preventScroll: true });
+        set(g, false);
+      });
+    }, { passive: true });
   })();
 
   /* ---------------------------------------------------------- sticky menu bar (desktop) / navy header (phones): once the page

@@ -25,11 +25,8 @@
       <p class="loc__links">
         <a href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
         {% if page.path != "/getting-here/" %}<a href="/getting-here/">Getting here &amp; parking</a>{% endif %}
-        {% if page.path in ["/", "/getting-here/"] %}{# area pages (Dec 2026): linked from home and Getting here #}
-        <a href="/dentist-on-peddar-road/">Peddar Road</a>
-        <a href="/dentist-in-cumballa-hill/">Cumballa Hill</a>
-        <a href="/dentist-near-breach-candy/">Breach Candy</a>
-        <a href="/dentist-near-kemps-corner/">Kemps Corner</a>{% endif %}
+        {% for href, label in [("/dentist-on-peddar-road/", "Peddar Road"), ("/dentist-in-cumballa-hill/", "Cumballa Hill"), ("/dentist-near-breach-candy/", "Breach Candy"), ("/dentist-near-kemps-corner/", "Kemps Corner")] %}
+        <a href="{{ href }}"{% if page.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
       </p>
     </div>
     {# owner (2 Dec 2026): no map; the text block runs full width (address, hours and phone stay for local SEO) #}
