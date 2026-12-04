@@ -8,7 +8,10 @@
 #    title: "Smile design with veneers"       # the case heading
 #    treatment: smile-design                 # a slug from content/nav.yaml treatments
 #    consent: "2027-01-10"                   # date of the signed consent form (required, or the build refuses the case)
-#    story: "Two or three sentences in the clinic's words: what the patient wanted, what was done, over how long."
+#    concern: "One or two sentences: what the patient wanted to change."      # shown as "The concern"
+#    approach: "What was planned and done, and over how long."                # "Our approach"
+#    result: "The outcome, in the clinic's words (no promises for others)."  # "The result"
+#    (story: "..." still works for a case written as one paragraph)
 #    closeups:
 #      - {label: "Front teeth"}
 #      - {label: "Left side"}

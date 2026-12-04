@@ -41,7 +41,14 @@
       <p class="cs__lab">Patient</p>
       <h1 id="cs-h" class="ahero__h cs__h">{{ (c.get("patient") or c.title) | tbc }}</h1>
       {% if c.treatment %}{% set tr = nav.treatments | selectattr("slug", "equalto", c.treatment) | first %}<p class="cs__tr alinks"><a class="alink alink--ink" href="{{ tr.href }}">{{ tr.label }}</a></p>{% endif %}
+      {% if c.concern or c.approach or c.result %}
+      <dl class="cs__steps">
+        {% for key, lab in [("concern", "The concern"), ("approach", "Our approach"), ("result", "The result")] %}{% if c[key] %}
+        <div class="cs__step"><dt>{{ lab }}</dt><dd>{{ c[key] | tbc }}</dd></div>{% endif %}{% endfor %}
+      </dl>
+      {% else %}
       <p class="cs__story">{{ c.story | tbc }}</p>
+      {% endif %}
       <p class="case__note">Shared with the patient's written consent. Every patient is different, and results vary.</p>
       <p class="alinks"><a class="alink alink--ink" href="{{ book_href(c.treatment or '') }}" data-event="booking_click">Book a consultation</a></p>
     </div>

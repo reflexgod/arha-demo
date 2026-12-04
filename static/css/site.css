@@ -4499,3 +4499,11 @@ html.ck body { padding-bottom: var(--ck-res); }
   .edrive [role=tab]::before, .ecmp__pick button::before, .efind button::before, .rspot__dot::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 }
+
+/* ---- case page (reference: Apa, Dec 2026): concern / approach / result as three short labelled parts in a narrow
+   reading column beside the large full-face pair */
+.cs__steps { max-width: 30em; margin: 28px 0 0; }
+.cs__step { padding: 18px 0; border-top: 1px solid var(--a-line); }
+.cs__step:last-child { border-bottom: 1px solid var(--a-line); }
+.cs__step dt { margin: 0 0 6px; font: 500 13px/1.4 var(--a-body); letter-spacing: 1.6px; text-transform: uppercase; color: #85603D; }
+.cs__step dd { margin: 0; font: 400 18px/1.6 var(--a-body); color: var(--a-ink); }

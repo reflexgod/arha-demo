@@ -511,7 +511,8 @@ def owner_pages():
     # neutral "photograph to follow" frames so the owner can see the structure before the first case arrives.
     real = [c for c in cases["cases"] if c.get("consent")]
     if os.environ.get("ARHA_CASES_DEMO") == "1" and not real:
-        real = [{"slug": f"case-{n}", "title": f"Case {n}", "treatment": "", "consent": "", "story": "[[TBC: case story]]",
+        real = [{"slug": f"case-{n}", "title": f"Case {n}", "treatment": "", "consent": "", "story": "[[TBC: case story]]", "concern": "[[TBC: what the patient wanted to change]]",
+                 "approach": "[[TBC: what was planned and done, over how long]]", "result": "[[TBC: the outcome, in the clinic's words]]",
                  "face": {}, "closeups": [{"label": "Front teeth"}, {"label": "Left side"}, {"label": "Right side"}]} for n in range(1, 5)]
     for c in real:
         c["path"] = f"/our-work/{c['slug']}/"
