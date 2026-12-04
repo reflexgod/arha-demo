@@ -28,7 +28,10 @@
 
 <section class="ebook" id="book" aria-labelledby="book-h">
   <div class="awrap ebook__grid">
-    <h2 id="book-h" class="ah2">Request an appointment</h2>
+    <div class="ebook__head">
+      <h2 id="book-h" class="ah2">Request an appointment</h2>
+      {% if reviews %}<p class="etrust"><a href="/reviews/">Rated {{ "%.1f" | format(reviews.rating) }} by {{ reviews.count }} patients on Google</a></p>{% endif %}
+    </div>
     <span id="enquiry"></span>
     <div class="tform ebook__form">{{ form("f-book", "booking", "") }}</div>
   </div>

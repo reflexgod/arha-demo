@@ -90,6 +90,7 @@
           <p class="alinks"><a class="alink" href="{{ book_href(t.slug) }}" data-event="booking_click">Book a consultation</a></p>
         </div>
       </div>
+      {% if reviews %}<p class="etrust"><a href="/reviews/">Rated {{ "%.1f" | format(reviews.rating) }} by {{ reviews.count }} patients on Google</a></p>{% endif %}
       <div class="tform" id="enquiry">
         {{ form("f-" ~ t.slug, "enquiry", t.slug, t.form_heading) }}
       </div>
