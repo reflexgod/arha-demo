@@ -1,0 +1,13 @@
+{# Five-step treatment journey (ported from v7, Dec 2026; v5 editorial look): content/journey.yaml. Five calm steps on a
+   fine line, no numbering; per-treatment lines replace the general ones. No visit counts or durations (not confirmed). #}
+{% set jt = journey.by_treatment.get(t.slug, {}) %}
+<section class="ejour" aria-labelledby="jour-h">
+  <div class="awrap">
+    <h2 id="jour-h" class="ah2" data-reveal>{{ journey.heading }}</h2>
+    <ol class="ejour__list" data-reveal>
+      {% for s in journey.steps %}<li class="ejour__step"><span class="ejour__dot" aria-hidden="true"></span><h3 class="ejour__h">{{ s.h }}</h3><p>{{ jt.get(s.id, s.p) }}</p></li>
+      {% endfor %}
+    </ol>
+    <p class="tbc-only">{{ journey.tbc | tbc }}</p>
+  </div>
+</section>

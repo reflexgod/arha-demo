@@ -9,7 +9,7 @@
    the treatment room photo (now the hero itself), the statement, every section as an accordion (first open), We're here
    when you need us with Call / Book an appointment, the visit band. #}
 {% block main %}
-{% call ed_hero(t.hero, t.h1, t.answer | tbc) %}<a class="alink" href="{{ tel(site.phone) }}">Call {{ site.phone_display }}</a><a class="alink" href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us</a>{% endcall %}
+{% call ed_hero(t.hero, t.h1, t.answer | tbc) %}<a class="alink" href="{{ tel(site.phone) }}">Call {{ site.phone_display }}</a><a class="alink" href="{{ wa_here() }}" target="_blank" rel="noopener">WhatsApp us</a>{% endcall %}
 
 <section class="aintro" aria-labelledby="eabout-h">
   {{ crumbs(page.crumbs) }}
@@ -49,5 +49,6 @@
   </div>
 </section>
 
+{% include "_journey.html" %}
 {% include "_visit.html" %}
 {% endblock %}

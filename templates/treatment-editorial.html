@@ -97,5 +97,9 @@
   </div>
 </section>
 
+{# ported from v7 (Dec 2026): the implant drawing (implants), the comparison (4 pages), the five-step journey (all) #}
+{% if t.slug == "dental-implants" %}{% include "_implant_anim.html" %}{% endif %}
+{% if t.slug in compare.show_on %}{% include "_compare.html" %}{% endif %}
+{% include "_journey.html" %}
 {% include "_visit.html" %}
 {% endblock %}

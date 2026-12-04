@@ -24,3 +24,47 @@ parking:
   heading: "Parking"
   # confirmed by Viraaj 3 Dec 2026: parking is available for patients (no further detail yet: where, paid or free).
   text: "Parking is available for patients. [[TBC: where to park and whether it is paid]] If you are not sure where to go, call us before your visit."
+
+# v7 (Step 3B): driving directions, checked against OpenStreetMap routes (OSRM, 3 Dec 2026). Distances only: drive
+# times depend on Mumbai traffic, so none are given. The last stretch is the same from the south: north along Peddar
+# Road from Kemps Corner, about 900 m, Doctor House on the left, opposite Jaslok Hospital.
+drive:
+  heading: "Driving here"
+  intro: "Step-by-step directions by car or taxi. Times depend on traffic, so allow a little extra at busy hours."
+  routes:
+    - id: kemps
+      label: "From Kemps Corner"
+      origin: "Kemps Corner, Mumbai"
+      distance: "About 1.6 km by road"
+      steps:
+        - "From the Kemps Corner junction, join Peddar Road (Dr Gopalrao Deshmukh Marg) heading north, towards Haji Ali."
+        - "Stay on Peddar Road for about 900 m."
+        - "Doctor House is on your left, opposite Jaslok Hospital. Turn in at the entrance; the clinic is on the first floor, door 107."
+    - id: breach
+      label: "From Breach Candy"
+      origin: "Breach Candy, Mumbai"
+      distance: "About 2.2 km by road"
+      steps:
+        - "Drive along Warden Road (Bhulabhai Desai Road) towards Kemps Corner."
+        - "At Kemps Corner, turn onto Peddar Road (Dr Gopalrao Deshmukh Marg) heading north, towards Haji Ali."
+        - "Stay on Peddar Road for about 900 m."
+        - "Doctor House is on your left, opposite Jaslok Hospital. Turn in at the entrance; the clinic is on the first floor, door 107."
+    - id: marine
+      label: "From Marine Drive"
+      origin: "Girgaon Chowpatty, Mumbai"
+      distance: "About 2.6 km by road from Girgaon Chowpatty"
+      steps:
+        - "Drive north along Marine Drive to Girgaon Chowpatty."
+        - "Past Chowpatty, follow the road onto N S Patkar Marg and then Hughes Road, towards Kemps Corner."
+        - "Take the Kemps Corner flyover straight onto Peddar Road (Dr Gopalrao Deshmukh Marg)."
+        - "Stay on Peddar Road for about 900 m. Doctor House is on your left, opposite Jaslok Hospital."
+    - id: airport
+      label: "From the airport"
+      origin: "Chhatrapati Shivaji Maharaj International Airport, Mumbai"
+      distance: "About 22 km by road from Terminal 2, 19 km from Terminal 1"
+      steps:
+        - "Take the Western Express Highway south, towards Bandra."
+        - "Cross the Bandra–Worli Sea Link and continue on the Coastal Road."
+        - "Leave the Coastal Road at Haji Ali and join Peddar Road (Dr Gopalrao Deshmukh Marg)."
+        - "Doctor House is on Peddar Road, opposite Jaslok Hospital. Allow extra time at busy hours."
+parking_photo_tbc: "[[TBC: a photo of where patients park (media slot parking-photo)]]"

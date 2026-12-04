@@ -4239,3 +4239,114 @@ html.ck body { padding-bottom: var(--ck-res); }
 @media (max-width: 991px) { .ed .earea__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599px) { .ed .earea__list { grid-template-columns: minmax(0, 1fr); } }
 .ed .ecrumbs + .aintro { padding-top: calc(var(--a-sec) + 40px); }   /* area pages: room for a two-line breadcrumb on phones */
+
+/* ==== v5 world-class pass (Dec 2026): features ported from v7, drawn in v5's editorial language ==== */
+/* smooth page-to-page transitions (View Transitions API, same-origin navigations); off for reduced motion */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* treatment finder */
+.efind { padding: var(--a-sec) 0; background: var(--a-tone); color: var(--a-ink); }
+.efind__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 96px; align-items: start; }
+.efind__head p { margin: 0; max-width: 34em; font: 400 18px/1.5 var(--a-body); }
+.efind__opts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--a-line); }
+.efind__opts li { margin: 0; border-bottom: 1px solid var(--a-line); }
+.efind__opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 60px; padding: 14px 40px 14px 0;
+  border: 0; background: none; color: var(--a-ink); font: 400 19px/1.35 var(--a-body); letter-spacing: .3px; text-align: left; cursor: pointer; transition: padding .35s cubic-bezier(.2, .7, .2, 1), color .35s ease; }
+.efind__opt::after { content: ""; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: translateY(-50%) rotate(45deg); transition: right .35s cubic-bezier(.2, .7, .2, 1); }
+.efind__opt:hover { padding-left: 10px; }
+.efind__opt:hover::after { right: 0; border-color: var(--a-gold); }
+.efind__q { margin: 0 0 18px; font: 700 20px/1.25 var(--a-head); letter-spacing: 2px; text-transform: uppercase; }
+.efind__why { margin: 0; max-width: 36em; font: 400 18px/1.5 var(--a-body); }
+.efind__note { margin: 22px 0 0; font: 400 14px/1.45 var(--a-body); color: rgba(26, 26, 26, .72); }
+.efind__back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0; border: 0; background: none; color: var(--a-ink); cursor: pointer;
+  font: 500 13px/1.2 var(--a-body); letter-spacing: 1.5px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--a-gold); }
+.efind__step:not([hidden]) { animation: efade .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes efade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.efind__plain { margin: 0; padding: 0 0 0 1.1em; }
+.efind__plain a { color: var(--a-ink); }
+@media (max-width: 991px) { .efind__grid { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .efind__opt { font-size: 18px; min-height: 56px; } }
+
+/* five-step journey: a fine line with five small marks, no numbering */
+.ejour { padding: var(--a-sec) 0; background: var(--a-tone); color: var(--a-ink); }
+.ejour__list { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px; margin: 44px 0 0; padding: 0; list-style: none; }
+.ejour__list::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--a-line); }
+.ejour__step { position: relative; margin: 0; padding-top: 34px; }
+.ejour__dot { position: absolute; left: 0; top: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--a-tone); border: 1px solid var(--a-gold); box-sizing: border-box; }
+.ejour__step:last-child .ejour__dot { background: var(--a-gold); }
+.ejour__h { margin: 0 0 10px; font: 700 17px/1.25 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+.ejour__step p { margin: 0; font: 400 16px/1.5 var(--a-body); }
+@media (max-width: 991px) {
+  .ejour__list { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+  .ejour__list::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+  .ejour__step { padding: 0 0 0 36px; }
+}
+
+/* implant, bridge or denture */
+.ecmp { padding: var(--a-sec) 0; color: var(--a-ink); }
+.ecmp__head p { margin: 0; max-width: 46em; font: 400 18px/1.5 var(--a-body); }
+.ecmp__pick { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 36px 0 24px; }
+.ecmp__btn { min-height: 44px; padding: 6px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: rgba(26, 26, 26, .72); cursor: pointer;
+  font: 700 15px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; transition: color .3s ease, border-color .3s ease; }
+.ecmp__btn:hover { color: var(--a-ink); border-bottom-color: var(--a-line); }
+.ecmp__btn[aria-pressed="true"] { color: var(--a-ink); border-bottom-color: var(--a-ink); }
+.ecmp__table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 16px/1.5 var(--a-body); }
+.ecmp__table th, .ecmp__table td { padding: 18px 20px; border-top: 1px solid var(--a-line); text-align: left; vertical-align: top; }
+.ecmp__table thead th { padding-top: 0; border-top: 0; font: 700 15px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; }
+.ecmp__table tbody th { width: 18%; padding-left: 0; font: 700 13px/1.4 var(--a-head); letter-spacing: 1.6px; text-transform: uppercase; }
+.ecmp__table td, .ecmp__table thead th { transition: background-color .4s ease; }
+.ecmp__links td, .ecmp__links th { border-top: 0; padding-top: 8px; }
+.ecmp__here { font: 500 13px/1.3 var(--a-body); letter-spacing: 1.2px; text-transform: uppercase; color: rgba(26, 26, 26, .72); }
+.ecmp__lbl { display: none; }
+.ecmp__ui[data-pick="implant"] [data-o="implant"], .ecmp__ui[data-pick="bridge"] [data-o="bridge"], .ecmp__ui[data-pick="denture"] [data-o="denture"] { background: #FFFFFF; }
+@media (max-width: 767px) {
+  .ecmp__table, .ecmp__table tbody, .ecmp__table tr { display: block; }
+  .ecmp__table thead { display: none; }
+  .ecmp__table tbody th { display: block; width: auto; padding: 18px 0 6px; }
+  .ecmp__table td { display: none; padding: 0 0 18px; border-top: 0; background: none !important; }
+  .ecmp__ui[data-pick="implant"] td[data-o="implant"], .ecmp__ui[data-pick="bridge"] td[data-o="bridge"], .ecmp__ui[data-pick="denture"] td[data-o="denture"] { display: block; }
+  .ecmp__links th { display: none; }
+}
+
+/* how an implant is built */
+.ianim { padding: var(--a-sec) 0; background: var(--a-tone); color: var(--a-ink); }
+.ianim__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 96px; align-items: center; }
+.ianim__text > p { margin: 0; max-width: 34em; font: 400 18px/1.5 var(--a-body); }
+.ianim__steps { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--a-line); }
+.ianim__steps li { margin: 0; border-bottom: 1px solid var(--a-line); }
+.ianim__steps button { position: relative; display: grid; gap: 6px; width: 100%; min-height: 48px; padding: 18px 0 18px 26px; border: 0; background: none; text-align: left; cursor: pointer; color: var(--a-ink); }
+.ianim__steps button::before { content: ""; position: absolute; left: 0; top: 24px; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--a-gold); transition: background-color .3s ease; }
+.ianim__steps button[aria-pressed="true"]::before { background: var(--a-gold); }
+.ianim__steps strong { font: 700 15px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; }
+.ianim__steps span { font: 400 16px/1.5 var(--a-body); }
+.ianim__fig { margin: 0; padding: 28px; background: var(--a-bg); }
+.ianim__fig svg { display: block; width: 100%; height: auto; }
+.ianim__fig figcaption { margin-top: 10px; font: 400 13px/1.3 var(--a-body); color: rgba(26, 26, 26, .72); text-align: center; }
+.ianim__imp, .ianim__abut, .ianim__crown, .ianim__tag { transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .6s ease; }
+.ianim__fig:not([class*="is-s"]) .ianim__imp, .ianim__fig.is-s0 .ianim__imp { transform: translateY(-150px); opacity: 0; }
+.ianim__fig:not(.is-s2):not(.is-s3) .ianim__abut { transform: translateY(-80px); opacity: 0; }
+.ianim__fig:not(.is-s3) .ianim__crown { transform: translateY(-60px); opacity: 0; }
+.ianim__tag { opacity: 0; }
+.ianim__fig.is-s1 .ianim__tag--1, .ianim__fig.is-s2 .ianim__tag--2, .ianim__fig.is-s3 .ianim__tag--3 { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ianim__imp, .ianim__abut, .ianim__crown, .ianim__tag { transition: none; } }
+@media (max-width: 991px) { .ianim__grid { grid-template-columns: 1fr; } }
+
+/* driving here (Getting here) */
+.edrive { padding: 0 0 var(--a-sec); color: var(--a-ink); }
+.edrive__intro { margin: 0; max-width: 46em; font: 400 18px/1.5 var(--a-body); }
+.edrive__tabs { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 36px 0 0; border-bottom: 1px solid var(--a-line); }
+.edrive__tab { min-height: 48px; margin-bottom: -1px; padding: 10px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: rgba(26, 26, 26, .72); cursor: pointer;
+  font: 700 14px/1.2 var(--a-head); letter-spacing: 2px; text-transform: uppercase; transition: color .3s ease, border-color .3s ease; }
+.edrive__tab:hover { color: var(--a-ink); }
+.edrive__tab[aria-selected="true"] { color: var(--a-ink); border-bottom-color: var(--a-ink); }
+.edrive__panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 96px; padding: 40px 0 0; }
+.edrive__panel[hidden] { display: none; }
+.edrive__panel:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 6px; }
+.edrive__dist { margin: 0; font: 400 18px/1.45 var(--a-body); }
+.edrive__meta .alinks { margin-top: 18px; }
+.edrive__steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--a-line); }
+.edrive__steps li { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--a-line); font: 400 17px/1.5 var(--a-body); }
+.edrive__src { margin: 28px 0 0; font: 400 14px/1.45 var(--a-body); color: rgba(26, 26, 26, .72); }
+@media (max-width: 767px) { .edrive__panel { grid-template-columns: 1fr; } .edrive__tabs { gap: 0 24px; } }

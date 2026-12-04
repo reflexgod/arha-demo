@@ -51,7 +51,7 @@
     <p data-reveal>An article can explain the options; an examination tells you which one suits you. We explain what we find, the choices and the cost before anything begins.</p>
     <p class="alinks" data-reveal>
       <a class="alink" href="{{ book_href(post.related[0] if post.get('related') else '') }}" data-event="booking_click">Book an appointment</a>
-      <a class="alink" href="{{ wa(site.whatsapp) }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a>
+      <a class="alink" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a>
       <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone_display }}</a>
     </p>
   </div>

@@ -7,7 +7,7 @@
       <li><a href="{{ tel(site.phone) }}">{{ icon("phone") }}Phone {{ site.phone_display }} {{ icon("right", "ico--after") }}</a></li>
       <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% else %}<a href="/contact/#enquiry">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% endif %}</li>
       <li><a href="/contact/#enquiry">{{ icon("chat") }}Make an enquiry {{ icon("right", "ico--after") }}</a></li>
-      <li><a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">{{ icon("wa") }}Start WhatsApp chat {{ icon("right", "ico--after") }}</a></li>
+      <li><a href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}Start WhatsApp chat {{ icon("right", "ico--after") }}</a></li>
     </ul>
     <h4 class="lab">Find us</h4>
     <ul>

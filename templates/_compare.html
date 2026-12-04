@@ -1,0 +1,27 @@
+{# Implant, bridge or denture (ported from v7, Dec 2026; v5 editorial look): content/compare.yaml, on the pages listed in
+   compare.show_on. Without JavaScript: the full table. With it: choose an option to highlight its column (desktop) or show
+   only that column (phones). No prices, visit counts or lifespans in years until the clinic confirms them. #}
+{% set mine = compare.options | selectattr("slug", "equalto", t.slug) | list %}{% set cur = mine[0] if mine else compare.options[0] %}
+<section class="ecmp" aria-labelledby="cmp-h">
+  <div class="awrap">
+    <div class="ecmp__head" data-reveal>
+      <h2 id="cmp-h" class="ah2">{{ compare.heading }}</h2>
+      <p>{{ compare.intro }}</p>
+    </div>
+    <div class="ecmp__ui" data-compare data-pick="{{ cur.id }}" data-reveal>
+      <div class="ecmp__pick" role="group" aria-label="Choose an option to compare">
+        {% for o in compare.options %}<button type="button" class="ecmp__btn" data-compare-pick="{{ o.id }}" aria-pressed="{{ 'true' if o.id == cur.id else 'false' }}">{{ o.label }}</button>{% endfor %}
+      </div>
+      <table class="ecmp__table">
+        <caption class="sr-only">{{ compare.heading }}: how each option compares</caption>
+        <thead><tr><td></td>{% for o in compare.options %}<th scope="col" data-o="{{ o.id }}">{{ o.label }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for r in compare.rows %}
+          <tr><th scope="row">{{ r.h }}</th>{% for o in compare.options %}<td data-o="{{ o.id }}"><span class="ecmp__lbl" aria-hidden="true">{{ o.label }}</span>{{ o.rows[r.id] | tbc }}</td>{% endfor %}</tr>
+          {% endfor %}
+          <tr class="ecmp__links"><th scope="row"><span class="sr-only">More</span></th>{% for o in compare.options %}<td data-o="{{ o.id }}">{% if o.slug != t.slug %}<a class="alink alink--ink" href="{{ tr_href(o.slug) }}">{{ built_treatments[o.slug].nav_label }}</a>{% else %}<span class="ecmp__here">You are on this page</span>{% endif %}</td>{% endfor %}</tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

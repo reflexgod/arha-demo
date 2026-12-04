@@ -18,7 +18,7 @@
     <div class="eintro eintro--top">
       <div class="eintro__img" data-reveal>{{ picture("contact-photo", "(min-width: 992px) 560px, 100vw") }}</div>
       <div class="eintro__text econtact" data-reveal>
-        <p class="eintro__lead">Send us a request below and we'll call or WhatsApp you to agree a time. If you'd rather talk now, call <a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a> or <a href="{{ wa(site.whatsapp, site.whatsapp_text) }}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
+        <p class="eintro__lead">Send us a request below and we'll call or WhatsApp you to agree a time. If you'd rather talk now, call <a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a> or <a href="{{ wa_here() }}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p>
         <p>We're at {{ address_one_line() }}, {{ landmark() }}, within easy reach of Kemps Corner, Breach Candy and Malabar Hill.</p>
         <p>Open {% for day, text in hours_rows() %}{% if loop.first %}{{ day }}{% endif %}{% if loop.index == 6 %} to {{ day }}, {{ text }}{% endif %}{% endfor %}; closed on Sunday.</p>
       </div>

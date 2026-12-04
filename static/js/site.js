@@ -56,6 +56,7 @@
     var where = { link_text: (a.textContent || "").trim().slice(0, 60), page_path: location.pathname };
     if (href.indexOf("tel:") === 0) track("phone_call_click", where);
     else if (href.indexOf("wa.me") > -1) track("whatsapp_click", where);
+    else if (href.indexOf("google.com/maps/dir") > -1) track("directions_click", where);
     else if (a.hasAttribute("data-event") || href.indexOf("#book") > -1) track("booking_click", where);
   });
 
@@ -768,3 +769,107 @@
   stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
   restart();
 })();
+
+/* ============================================================ v5 world-class pass (Dec 2026)
+   Ported from v7 and matched to v5: treatment finder, implant / bridge / denture comparison, how an implant is built,
+   driving-route tabs. Plus analytics through the same consent-gated track(): scroll_depth (50 / 90), form_start,
+   treatment_finder_use. Nothing here moves layout after load (CLS 0). */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var track = function (n, p) { if (window.arhaTrack) window.arhaTrack(n, p || {}); };
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* treatment finder: one question, one follow-up, then the page (no diagnosis wording) */
+  $$("[data-finder]").forEach(function (box) {
+    var steps = $$("[data-finder-step]", box);
+    function show(el) {
+      steps.forEach(function (s) { s.hidden = s !== el; });
+      var f = $("button, a", el); if (f) f.focus({ preventScroll: true });
+      var top = box.getBoundingClientRect().top;
+      if (top < 80) window.scrollBy({ top: top - 120, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-finder-pick")) {
+        var id = b.getAttribute("data-finder-pick");
+        show($('[data-finder-direct="' + id + '"]', box) || $('[data-finder-for="' + id + '"]', box));
+        track("treatment_finder_use", { step: "pick", choice: id, page_path: location.pathname });
+      } else if (b.hasAttribute("data-finder-answer")) {
+        var r = b.getAttribute("data-finder-answer");
+        show($('[data-finder-res="' + r + '"]', box));
+        track("treatment_finder_use", { step: "result", choice: r, page_path: location.pathname });
+      } else if (b.hasAttribute("data-finder-back")) show(steps[0]);
+    });
+  });
+
+  /* implant vs bridge vs denture: highlight one column (desktop) or show only it (phones) */
+  $$("[data-compare]").forEach(function (ui) {
+    var btns = $$("[data-compare-pick]", ui);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        ui.setAttribute("data-pick", b.getAttribute("data-compare-pick"));
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+  });
+
+  /* how an implant is built: plays implant -> abutment -> crown once in view; the three buttons show one stage */
+  var ia = $("[data-ianim]");
+  if (ia) {
+    var iaBtns = $$("[data-ianim-go]"), iaTimers = [];
+    var iaSet = function (n) {
+      ia.classList.toggle("is-s1", n === 1); ia.classList.toggle("is-s2", n === 2); ia.classList.toggle("is-s3", n === 3);
+      iaBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ianim-go") === String(n) ? "true" : "false"); });
+    };
+    var iaStop = function () { iaTimers.forEach(clearTimeout); iaTimers = []; };
+    iaBtns.forEach(function (b) { b.addEventListener("click", function () { iaStop(); iaSet(+b.getAttribute("data-ianim-go")); }); });
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      iaSet(0);
+      var iao = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        iao.disconnect();
+        [1, 2, 3].forEach(function (n, i) { iaTimers.push(setTimeout(function () { iaSet(n); }, 250 + i * 1300)); });
+      }, { threshold: 0.4 });
+      iao.observe(ia);
+    }
+  }
+
+  /* tabs (driving routes): WAI-ARIA tabs with arrows, Home / End; without JavaScript every panel shows */
+  $$("[data-tabs]").forEach(function (ui) {
+    var list = $("[role=tablist]", ui), tabs = $$("[role=tab]", ui), panels = $$("[data-tabpanel]", ui);
+    if (!list || !tabs.length) return;
+    list.hidden = false;
+    panels.forEach(function (p, i) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", tabs[i].id); p.tabIndex = 0; });
+    var pick = function (i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute("aria-selected", i === j ? "true" : "false"); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(i); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = tabs.length, j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i - 1 + n) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+        if (j > -1) { e.preventDefault(); pick(j, true); }
+      });
+    });
+    pick(0);
+  });
+
+  /* scroll_depth: once per page at 50 % and 90 % of the document */
+  var marks = [50, 90], sent = {}, ticking = false;
+  var depth = function () {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - innerHeight; if (h <= 0) return;
+    var pct = (scrollY / h) * 100;
+    marks.forEach(function (m) { if (!sent[m] && pct >= m) { sent[m] = 1; track("scroll_depth", { percent: m, page_path: location.pathname }); } });
+  };
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(depth); } }, { passive: true });
+
+  /* form_start: the first time a visitor types into or changes a field of each form */
+  $$("form[data-form]").forEach(function (f) {
+    var done = false;
+    var go = function () { if (done) return; done = true; track("form_start", { form_type: f.getAttribute("data-form"), page_path: location.pathname }); };
+    f.addEventListener("input", go); f.addEventListener("change", go);
+  });
+})();
+

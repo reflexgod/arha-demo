@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import yaml
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -229,8 +229,39 @@ def address_full():
     return f"{a['line1']}, {a['line2']}{road}{near}, {a['locality']} {a['postcode']}"
 
 
-def maps_dir():
-    return "https://www.google.com/maps/dir/?api=1&destination=" + quote(SITE["maps_query"])
+def maps_dir(origin=""):
+    """Google Maps directions to the clinic; origin (optional, ported from v7) pre-fills the starting point."""
+    o = "&origin=" + quote(origin) if origin else ""
+    return "https://www.google.com/maps/dir/?api=1" + o + "&destination=" + quote(SITE["maps_query"])
+
+
+WA_TOPICS = {  # smart WhatsApp (ported from v7, Dec 2026): what each page's "WhatsApp us" pre-fills
+    "/": "Hi, I'd like to book an appointment at Arha Dental Care.",
+    "/childrens-dentistry/": "Hi, I'd like to book my child's dental visit at Arha Dental Care.",
+    "/technology-and-innovation/": "Hi, I'd like to know more about the technology at Arha Dental Care.",
+    "/getting-here/": "Hi, I'd like directions to Arha Dental Care, Doctor House, Peddar Road.",
+    "/emergency-dentist-south-mumbai/": "Hi, I have a dental emergency and would like to be seen at Arha Dental Care.",
+    "/contact/": "Hi, I'd like to book an appointment at Arha Dental Care.",
+}
+
+
+def wa_text_for(p):
+    """Pre-filled WhatsApp message for a page: its own topic, a treatment, a doctor, an article, else the clinic default."""
+    if p.get("wa_text"):
+        return p["wa_text"]
+    if p["path"] in WA_TOPICS:
+        return WA_TOPICS[p["path"]]
+    if "i" in p and p["i"].get("whatsapp_text"):  # dental tourism keeps its own message (content/international.yaml)
+        return p["i"]["whatsapp_text"]
+    if "t" in p:
+        return f"Hi, I'd like to ask about {strip_tbc(p['t']['nav_label']).lower()} at Arha Dental Care."
+    if "doc" in p:
+        return f"Hi, I'd like to book an appointment with {p['doc']['name']}."
+    if "post" in p:
+        return f"Hi, I've read your article \"{strip_tbc(p['post']['title'])}\" and have a question."
+    if p["path"].startswith("/dentist-"):
+        return "Hi, I'd like to book an appointment at Arha Dental Care on Peddar Road."
+    return SITE["whatsapp_text"]
 
 
 def maps_embed():
@@ -671,6 +702,17 @@ def main():
     env.globals["img_widths"] = lambda name: MEDIA["images"][name]["widths"]
     env.globals["pano"] = lambda name: (MEDIA.get("panos") or {}).get(name)
     env.globals["hours_short"] = hours_short
+
+    @pass_context
+    def wa_here(ctx, text=None):
+        """Smart WhatsApp link: pre-fills the current page's own message (wa_text_for) unless a text is given."""
+        return wa(SITE["whatsapp"], text or wa_text_for(ctx.get("page") or {"path": "/"}))
+    env.globals["wa_here"] = wa_here
+    # ported from v7 (Dec 2026): treatment finder, five-step journey, implant / bridge / denture comparison
+    env.globals["finder"] = load("finder.yaml")
+    env.globals["journey"] = load("journey.yaml")
+    env.globals["compare"] = load("compare.yaml")
+    env.globals["tr_href"] = lambda slug: next((n.get("href") or f"/treatments/{slug}/" for n in NAV["treatments"] if n["slug"] == slug), f"/treatments/{slug}/")
 
     blog = blog_pages()
     pages = (static_pages() + treatment_pages() + more_pages() + blog
