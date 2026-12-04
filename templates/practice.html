@@ -56,7 +56,7 @@
     {% set g_sizes = "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw" %}
     <div class="egal__grid">
       <figure class="egal__tour gallery__tour" data-reveal>{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw") }}<figcaption>Walk-through (1:24)</figcaption></figure>
-      {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-scan", "Digital scans"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-glass-door", "Treatment room"), ("gallery-steriliser", "Steriliser"), ("gallery-sterilisation", "Sterilisation area"), ("gallery-unit", "Dental unit")] %}
+      {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-steriliser", "Steriliser")] %}
       <figure data-reveal>{{ picture(name, g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
       {% endfor %}
     </div>

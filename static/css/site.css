@@ -4692,8 +4692,8 @@ html.ck body { padding-bottom: var(--ck-res); }
 .xtile__link { display: block; color: inherit; text-decoration: none; }
 .xtile__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--a-tone); }
 .xtile__img picture, .xtile__img img { display: block; width: 100%; height: 100%; }
-.xtile__img img { object-fit: cover; filter: grayscale(1) contrast(1.02); transition: filter .7s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
-.xtile:hover .xtile__img img, .xtile:focus-within .xtile__img img { filter: none; transform: scale(1.02); }
+.xtile__img img { object-fit: cover; filter: grayscale(1) contrast(1.02); transition: filter .4s ease, transform .4s ease; }
+.xtile:hover .xtile__img img, .xtile:focus-within .xtile__img img { filter: var(--a-grade, none); transform: scale(1.03); }
 .xtile__h { margin: 26px 32px 10px; font: 700 15px/1.3 var(--a-head); letter-spacing: .08em; text-transform: uppercase; color: var(--a-ink); }
 .xtile__p { display: block; max-width: 34em; margin: 0 32px; font: 400 15px/1.65 var(--a-body); color: var(--a-mute); }
 .xtile .xtile__go { display: inline-block; margin: 16px 32px 0; padding: 0 0 5px; border: 0; border-bottom: 1px solid currentColor; color: var(--a-ink);
@@ -4810,3 +4810,20 @@ body.ed { font-size: 16px; line-height: 1.7; letter-spacing: .01em; }
 .ed .epostpg__body h2 { font: 700 20px/1.3 var(--a-head); letter-spacing: .06em; }
 .ed .epost .ah3, .ed .postcard .ah3 { font-family: var(--a-head); font-weight: 700; letter-spacing: .07em; }
 .ed .btn--sand { background: var(--a-char); border-color: var(--a-char); color: #FAFAF4; border-radius: 0; }
+
+/* ---- round 5: every B&W image tile fades to full colour on hover and on keyboard focus of its card (400 ms, a
+   1.03 scale), and back on leave. Touch screens: site.js colours a tile while it is mostly in view (.is-colour).
+   Reduced motion: instant swap, no scale. Sources are colour files; the grey is only this CSS filter. ---- */
+:is(.xtile, .atile, .acard, .ework__card, .postcard, .epost, .edoc, .eperson, .eteam__card, .egal__grid figure) img {
+  filter: grayscale(1) contrast(1.03); transition: filter .4s ease, transform .4s ease; transform: none; }
+:is(.xtile__img, .atile__img, .acard__img, .ework__img, .epost__img, .edoc__img, .eperson__img, .eteam__card .member__photo) { overflow: hidden; }
+.egal__grid figure > :first-child { overflow: hidden; }
+:is(.xtile, .atile, .acard, .ework__card, .postcard, .epost, .edoc, .eperson, .eteam__card, .egal__grid figure):is(:hover, :focus-within, .is-colour) img {
+  filter: var(--a-grade, none); transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.xtile, .atile, .acard, .ework__card, .postcard, .epost, .edoc, .eperson, .eteam__card, .egal__grid figure) img { transition: none; }
+  :is(.xtile, .atile, .acard, .ework__card, .postcard, .epost, .edoc, .eperson, .eteam__card, .egal__grid figure):is(:hover, :focus-within, .is-colour) img,
+  .xtile:is(:hover, :focus-within, .is-colour) .xtile__img img, .atile:is(:hover, :focus-visible, :focus-within, .is-colour) .atile__img img { transform: none !important; transition: none !important; }
+}
+.atile__img img { transition: filter .4s ease, transform .4s ease; }
+.atile:is(:hover, :focus-visible, :focus-within, .is-colour) .atile__img img, .xtile.is-colour .xtile__img img { filter: var(--a-grade, none); transform: scale(1.03); }

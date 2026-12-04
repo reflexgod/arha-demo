@@ -103,6 +103,82 @@ presented as Arha's clinic, patients, work or doctors. Files are in `static/img/
 | `prob-gums` | Otto Jonas | https://unsplash.com/photos/a-hand-holding-a-white-tube-of-toothpaste-LN1N5x8dICs |
 | `prob-crowns` | Ozkan Guner | https://unsplash.com/photos/a-group-of-white-pills-wUpkWr3dAv8 |
 
-The heroes of Contact, Getting here, The practice, Technology, Gallery, Our doctors, both doctor profiles, Our work, For
-patients and Referrals, and the footer photo, are Arha Dental Care's own photos. Treatment, children's, international and
-blog-post heroes are unchanged stock, credited above.
+Round 5 (Dec 2026): Arha Dental Care's own photos are used only on pages about the place: the home hero, The practice,
+Gallery, Getting here, Contact and the visit-the-clinic block. Every other photo on the site is licensed stock, credited
+in the tables here; the slots waiting for the clinic shoot are listed in PLACEHOLDERS.md.
+
+## Round 5 stock (Dec 2026): placeholders for the clinic shoot, see PLACEHOLDERS.md
+
+| File | Photographer | Source |
+|---|---|---|
+| `editorial/marine-drive-sunset.jpg` | Sushant Hembrom | https://unsplash.com/photos/the-sun-is-setting-over-the-city-skyline-07tEjjVQ_a8 |
+| `editorial/straight-smile.jpg` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-a-persons-mouth-with-a-missing-tooth-WuwTeOLLMZ0 |
+| `euro/full/p-31863054.jpg` | Dennis Kemmerling | https://www.pexels.com/photo/31863054/ |
+| `euro/full/p-35696288.jpg` | bishenova | https://www.pexels.com/photo/35696288/ |
+| `euro/full/p-5330483.jpg` | Moe Magners | https://www.pexels.com/photo/5330483/ |
+| `euro/full/p-6182755.jpg` | RDNE Stock project | https://www.pexels.com/photo/6182755/ |
+| `euro/full/p-6625732.jpg` | Alex Green | https://www.pexels.com/photo/6625732/ |
+| `euro/full/p-8069910.jpg` | Jean-Paul Wright | https://www.pexels.com/photo/8069910/ |
+| `euro/full/p-9788575.jpg` | Marcus Aurelius | https://www.pexels.com/photo/9788575/ |
+| `euro/p-12644998.jpg` | BOOM 💥 Photography | https://www.pexels.com/photo/12644998/ |
+| `euro/p-12743818.jpg` | Bruno Curly | https://www.pexels.com/photo/12743818/ |
+| `euro/p-20759603.jpg` | Jessica Pope | https://www.pexels.com/photo/20759603/ |
+| `euro/p-23285900.jpg` | Maxwell Araujo | https://www.pexels.com/photo/23285900/ |
+| `euro/p-35696285.jpg` | bishenova | https://www.pexels.com/photo/35696285/ |
+| `euro/p-35696289.jpg` | bishenova | https://www.pexels.com/photo/35696289/ |
+| `euro/p-3905793.jpg` | Anna Shvets | https://www.pexels.com/photo/3905793/ |
+| `euro/p-40706578.jpg` | azra melek | https://www.pexels.com/photo/40706578/ |
+| `euro/p-4709845.jpg` | cottonbro studio | https://www.pexels.com/photo/4709845/ |
+| `euro/p-4928703.jpg` | Anna Tarazevich | https://www.pexels.com/photo/4928703/ |
+| `euro/p-5067133.jpg` | Andrea Piacquadio | https://www.pexels.com/photo/5067133/ |
+| `euro/p-5335290.jpg` | Moe Magners | https://www.pexels.com/photo/5335290/ |
+| `euro/p-5335295.jpg` | Moe Magners | https://www.pexels.com/photo/5335295/ |
+| `euro/p-5335401.jpg` | Moe Magners | https://www.pexels.com/photo/5335401/ |
+| `euro/p-6625720.jpg` | Alex Green | https://www.pexels.com/photo/6625720/ |
+| `euro/p-7225159.jpg` | cottonbro studio | https://www.pexels.com/photo/7225159/ |
+| `euro/p-7330622.jpg` | KoolShooters | https://www.pexels.com/photo/7330622/ |
+| `euro/p-8107620.jpg` | Kaboompics.com | https://www.pexels.com/photo/8107620/ |
+| `euro/p-8317653.jpg` | Mikhail Nilov | https://www.pexels.com/photo/8317653/ |
+| `euro/p-8558897.jpg` | Kaboompics.com | https://www.pexels.com/photo/8558897/ |
+| `euro/p-8727477.jpg` | Tima Miroshnichenko | https://www.pexels.com/photo/8727477/ |
+| `euro/u-0ZyDJJyzH14.jpg` | DIEGO SÁNCHEZ | https://unsplash.com/photos/woman-in-white-satin-halter-top-0ZyDJJyzH14 |
+| `euro/u-CEwGm-PCgOM.jpg` | Elena Golubeva | https://unsplash.com/photos/young-man-in-a-peach-polo-shirt-smiling-CEwGm-PCgOM |
+| `euro/u-DItYlc26zVI.jpg` | Christian Buehner | https://unsplash.com/photos/smiling-man-with-glasses-and-beard-portrait-DItYlc26zVI |
+| `euro/u-QuwQYDBI6sI.jpg` | Derick McKinney | https://unsplash.com/photos/man-in-gray-polo-shirt-smiling-QuwQYDBI6sI |
+| `euro/u-S4CXgCbs9BE.jpg` | Carlos Gil | https://unsplash.com/photos/a-man-with-his-arms-crossed-smiling-S4CXgCbs9BE |
+| `euro/u-jhIAP6Le4OY.jpg` | Lucas Calloch | https://unsplash.com/photos/a-man-with-a-beard-smiling-at-the-camera-jhIAP6Le4OY |
+| `euro/u-mXFcQsECFWw.jpg` | Ionela Mat | https://unsplash.com/photos/a-woman-posing-for-a-picture-in-a-white-shirt-mXFcQsECFWw |
+| `euro/u-pTHEQXiz0Ks.jpg` | George Dagerotip | https://unsplash.com/photos/a-person-smiling-for-the-camera-pTHEQXiz0Ks |
+| `euro/u-sNuQ3EhnfYQ.jpg` | PodMatch | https://unsplash.com/photos/a-smiling-man-poses-for-the-camera-sNuQ3EhnfYQ |
+| `euro/u-u7qidb2tNDA.jpg` | Wenny Chen | https://unsplash.com/photos/a-woman-holding-a-toothbrush-in-her-right-hand-u7qidb2tNDA |
+| `people/detail-laptop.jpg` | Clay Banks | https://unsplash.com/photos/a-laptop-computer-sitting-on-top-of-a-wooden-table-ZWfOEaNfelY |
+| `people/detail-mirror.jpg` | Katarzyna Zygnerska | https://unsplash.com/photos/dental-mirror-in-clinical-office-rubu_NvklJE |
+| `people/family-at-home.jpg` | Subash Than | https://unsplash.com/photos/a-family-posing-for-a-picture-yCAP8lEBjPw |
+| `people/grandparents-grandchild.jpg` | rajat sarki | https://unsplash.com/photos/man-in-blue-dress-shirt-and-woman-in-yellow-and-green-sari-dress-77ooeCGz8J4 |
+| `people/mother-daughter-laughing.jpg` | Vivek Kumar | https://unsplash.com/photos/woman-and-child-laughing-on-sofa-a-_1PPjnbUg |
+| `people/young-woman-at-table.jpg` | Arnab De | https://unsplash.com/photos/a-smiling-woman-sitting-at-a-table-with-a-laptop-s7PbPYb5w7k |
+| `r5/full/u-uHwT183HKSw.jpg` | Samuel Yongbo Kwon | https://unsplash.com/photos/a-man-with-a-beard-and-a-blue-shirt-uHwT183HKSw |
+| `r5/full/u-y3kC_7Qhmjk.jpg` | nrd | https://unsplash.com/photos/person-laughing-in-blue-shirt-y3kC_7Qhmjk |
+| `r5/instruments.jpg` | Ozkan Guner | https://unsplash.com/photos/a-group-of-dental-tools-sitting-on-top-of-a-table-t3Z9mIBv-kY |
+| `r5/marble.jpg` | Akbar Nemati | https://unsplash.com/photos/a-close-up-of-a-white-marble-surface-2yp6ICVr2VM |
+| `r5/nikhil-hero.jpg` | Rombo | https://unsplash.com/photos/a-person-holding-a-remote-control-in-their-hand-Np-_YDhYa_8 |
+| `r5/tech-hero.jpg` | Agata Create | https://unsplash.com/photos/the-shadow-of-a-palm-tree-on-the-ground-kGXST_-n36w |
+| `r5/tx-consult.jpg` | Markus Spiske | https://unsplash.com/photos/blue-book-beside-white-pen-RiSAjGsa0vg |
+| `r5/tx-daylight.jpg` | Victoria Strukovskaya | https://unsplash.com/photos/the-shadow-of-a-plant-on-a-wall-Q2v1cElixMw |
+| `r5/tx-feature.jpg` | Kadir Celep | https://unsplash.com/photos/closed-window-A8aJwJ49rVM |
+| `r5/tx-glass.jpg` | Katie Harp | https://unsplash.com/photos/grey-metallic-shimmering-texture-vdEXeB_hSCw |
+| `r5/tx-intro.jpg` | Sarah Dorweiler | https://unsplash.com/photos/green-plant-beside-white-wall-j_ICZ_TtTF0 |
+| `r5/tx-lounge.jpg` | Katja Ano | https://unsplash.com/photos/shadow-of-a-monstera-leaf-on-a-wall-hqBHulDHFpo |
+| `r5/tx-sterile.jpg` | Bernard Hermant | https://unsplash.com/photos/a-white-wall-with-water-drops-on-it-AKHh5Vie5AU |
+| `r5/tx-steriliser.jpg` | Lucas Doddema | https://unsplash.com/photos/water-drop-in-grayscale-photography-TGuk1nuXVRE |
+| `r5/vasant-hero.jpg` | Anna Evans | https://unsplash.com/photos/a-notebook-with-a-pen-and-pencils-next-to-it-CGaQ5V1ynX0 |
+| `r5/work-fmr.jpg` | Ozkan Guner | https://unsplash.com/photos/a-model-of-a-tooth-with-a-toothbrush-in-it-1nJzcrGGktY |
+| `r5/work-fmr2.jpg` | Ozkan Guner | https://unsplash.com/photos/a-group-of-white-objects-OltN2Eq7kDI |
+| `r5/work-hero.jpg` | Tahlia Doyle | https://unsplash.com/photos/person-holding-silver-and-black-hand-tool-Mr9m0tGdTIE |
+| `studio/p-8155030.jpg` | Cedric Fauntleroy | https://www.pexels.com/photo/8155030/ |
+| `studio/p-8155031.jpg` | Cedric Fauntleroy | https://www.pexels.com/photo/8155031/ |
+| `v5/blog-implant-aftercare.jpg` | Laura Mitulla | https://unsplash.com/photos/brown-toothbrush-in-jar-u6z027cJYmw |
+| `v5/ed-cta-kids.jpg` | Abhi Sathvik | https://unsplash.com/photos/a-mother-and-daughter-share-a-loving-embrace-rHbqGCFvzEY |
+| `v5/in-cta-kids.jpg` | Mohammed Nabeel | https://unsplash.com/photos/a-little-girl-with-a-smile-on-her-face-fThGa5d1Ri0 |
+| `v5/in-kids-card.jpg` | setengah limasore | https://unsplash.com/photos/a-boy-shows-off-his-missing-tooth-DNKGiUUoVkc |
+| `v6/molar-macro.jpg` | Ozkan Guner | https://unsplash.com/photos/a-close-up-of-some-food-UFu-ZRUdNds |

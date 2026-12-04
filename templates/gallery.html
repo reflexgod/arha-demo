@@ -17,8 +17,8 @@
     {% set g_sizes = "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw" %}
     <div class="egal__grid">
       <figure class="egal__tour gallery__tour" data-reveal>{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", g_sizes) }}<figcaption>Walk-through (1:24)</figcaption></figure>
-      {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-scan", "Digital scans"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-glass-door", "Treatment room"), ("gallery-steriliser", "Steriliser"), ("gallery-sterilisation", "Sterilisation area"), ("gallery-unit", "Dental unit"), ("visit-door", "Our door at 107, Doctor House")] %}
-      <figure{% if name in ("gallery-reception", "visit-door") %} class="egal__wide"{% elif name == "gallery-unit" %} class="egal__wide4"{% endif %} data-reveal>{{ picture(name, "(min-width: 992px) 700px, 100vw" if name in ("gallery-reception", "visit-door") else g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
+      {% for name, cap in [("gallery-reception", "Reception"), ("gallery-lounge", "Waiting lounge"), ("gallery-operatory", "Treatment room"), ("gallery-chair-window", "Treatment room"), ("gallery-xray", "X-ray room"), ("gallery-steriliser", "Steriliser"), ("visit-door", "Our door at 107, Doctor House")] %}
+      <figure{% if name in ("gallery-reception", "gallery-steriliser", "visit-door") %} class="egal__wide"{% endif %} data-reveal>{{ picture(name, "(min-width: 992px) 700px, 100vw" if name in ("gallery-reception", "gallery-steriliser", "visit-door") else g_sizes) }}<figcaption>{{ cap }}</figcaption></figure>
       {% endfor %}
     </div>
   </div>

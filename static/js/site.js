@@ -913,6 +913,19 @@
   addEventListener("beforeprint", function () { shut = $$("details:not([open])"); shut.forEach(function (d) { d.open = true; }); });
   addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
 
+  /* B&W tiles on touch screens (no hover): colour a tile while it is mostly in view (round 5) */
+  if ("IntersectionObserver" in window && window.matchMedia && matchMedia("(hover: none)").matches) {
+    var czio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var seen = e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, window.innerHeight));
+        e.target.classList.toggle("is-colour", e.isIntersecting && seen >= 0.6);
+      });
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    $$(".xtile, .atile, .acard, .ework__card, .postcard, .epost, .edoc, .eperson, .eteam__card, .egal__grid figure").forEach(function (t) {
+      if (t.querySelector("img")) czio.observe(t);
+    });
+  }
+
   /* 404: type to narrow the treatment list (the list stays complete without JavaScript) */
   $$("[data-filter]").forEach(function (box) {
     var q = $("[data-filter-q]", box), items = $$("[data-filter-list] li", box), none = $("[data-filter-none]", box);
