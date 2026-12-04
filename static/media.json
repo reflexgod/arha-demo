@@ -2928,6 +2928,97 @@
     16
    ],
    "src": "assets/img/dental-operatory-arha-dental-care-peddar-road-06-1920.jpg"
+  },
+  "blog-implant-timeline-m": {
+   "kind": "stock",
+   "alt": "A woman with a dark bob haircut and a wide smile",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "src": "src-assets/stock/euro/u-pTHEQXiz0Ks.jpg"
+  },
+  "blog-implant-vs-bridge-m": {
+   "kind": "stock",
+   "alt": "A smiling woman in her sixties with auburn hair and round glasses",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "src": "src-assets/stock/euro/p-8558897.jpg"
+  },
+  "blog-implant-aftercare-m": {
+   "kind": "stock",
+   "alt": "A smiling woman with sleek dark hair on a grey studio backdrop",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "src": "src-assets/stock/euro/u-0ZyDJJyzH14.jpg"
+  },
+  "blog-implants-right-for-me-m": {
+   "kind": "stock",
+   "alt": "Close portrait of a smiling older woman with short fair hair",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "src": "src-assets/stock/euro/p-8727477.jpg"
+  },
+  "blog-root-canal-m": {
+   "kind": "stock",
+   "alt": "A smiling woman with dark hair pulled back, on a light grey backdrop",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "src": "src-assets/stock/euro/p-23285900.jpg"
+  },
+  "blog-child-first-visit-m": {
+   "kind": "stock",
+   "alt": "A young girl laughing, showing a gap where a baby tooth was",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "src": "src-assets/stock/euro/p-4709845.jpg"
+  },
+  "blog-implant-cost-m": {
+   "kind": "stock",
+   "alt": "A smiling older woman in a cream roll-neck jumper, in soft window light",
+   "widths": [
+    480,
+    800
+   ],
+   "ratio": [
+    3,
+    2
+   ],
+   "src": "src-assets/stock/euro/p-7225159.jpg"
   }
  },
  "videos": {

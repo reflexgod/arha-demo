@@ -4409,3 +4409,20 @@ html.ck body { padding-bottom: var(--ck-res); }
 .form.is-sent .form__status { max-width: 30em; padding: 28px 0 28px 22px; border-left: 2px solid var(--a-gold); font: 400 19px/1.5 var(--a-body); color: var(--a-ink); }
 .form button[type=submit] { min-height: 52px; }
 .form button[type=submit]:disabled { opacity: .6; cursor: progress; }
+
+/* ---- craft (Dec 2026): one premium focus ring for keyboard users everywhere (gold on light, light gold on dark), calm
+   hover on plain text links, and 44px touch targets for small text links on touch screens. Specific rules above still
+   win where a component draws its own ring. */
+:where(a, button, input, select, textarea, summary, [tabindex], [role="tab"]):focus-visible { outline: 2px solid var(--a-gold); outline-offset: 3px; }
+:where(.ftr, .afounder, .reviews, .ahero, .ahome-hero, .eclose, .visit__panel, .drawer, .cookie, .mbar__a--book, .aband, .actacard__in) :where(a, button, summary, [tabindex]):focus-visible { outline-color: var(--a-gold-l); }
+:where(a, button, summary):focus:not(:focus-visible) { outline: none; }
+.ed main :where(p, li, dd, td) > a:not([class]) { text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .25s ease, text-decoration-color .25s ease; }
+.ed main :where(p, li, dd, td) > a:not([class]):hover { text-decoration-color: var(--a-gold); }
+.ftr__cols a, .loc__links a, .ftr__cookie { transition: color .25s ease, text-decoration-color .25s ease; }
+@media (pointer: coarse) {
+  .ftr__cols li > a, .ftr__cols .ftr__cookie { display: inline-flex; align-items: center; min-height: 44px; }
+  .ftr__cols ul { gap: 0; }
+  .loc__links { gap: 0 24px; }
+  .loc__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+}

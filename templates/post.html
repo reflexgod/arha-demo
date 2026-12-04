@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, book_href, crumbs %}
-{% block preload %}{{ preload(post.image, "(min-width: 1440px) 1312px, 100vw", 1312) }}{% endblock %}
+{% block preload %}{% set mw = img_widths(post.image ~ "-m") %}{% set dw = img_widths(post.image) %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{% for w in mw %}/static/img/{{ post.image }}-m-{{ w }}.avif {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{% for w in dw %}/static/img/{{ post.image }}-{{ w }}.avif {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="(min-width: 1440px) 1312px, 100vw" media="(min-width: 600px)">{% endblock %}
 {% block body_class %}page-post ed{% endblock %}
 {% block oldfonts %}{% endblock %}
 {% block crumbs %}{% endblock %}
@@ -12,7 +12,7 @@
 <article class="epostpg">
   {{ crumbs(page.crumbs) }}
   <div class="awrap">
-    <div class="epostpg__img" data-callbar-first>{{ picture(post.image, "(min-width: 1440px) 1312px, 100vw", eager=True) }}</div>
+    <div class="epostpg__img" data-callbar-first>{{ picture(post.image, "(min-width: 1440px) 1312px, 100vw", eager=True, mobile=post.image ~ "-m") }}</div>
     <div class="epostpg__in">
       <h1 class="epostpg__h">{{ post.h1 }}</h1>
       <p class="epostpg__lead">{{ post.lead }}</p>

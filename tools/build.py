@@ -100,6 +100,26 @@ def mark_tbc_only(out):
     return TBC_ONLY_RE.sub(rep, out)
 
 
+_LQIP = {}
+
+
+def lqip(name):
+    """Blur-up placeholder (Dec 2026): a 20px-wide WebP of the image's smallest JPEG, inlined as the <img>'s background,
+    so a lazy image shows its own soft colours until the real file paints over it (no layout change, no extra request)."""
+    if name not in _LQIP:
+        import base64, io
+        from PIL import Image
+        src = STATIC / "img" / f"{name}-{MEDIA['images'][name]['widths'][0]}.jpg"
+        try:
+            im = Image.open(src).convert("RGB")
+            im.thumbnail((20, 20))
+            buf = io.BytesIO(); im.save(buf, "WEBP", quality=30)
+            _LQIP[name] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+        except OSError:
+            _LQIP[name] = ""
+    return _LQIP[name]
+
+
 def picture(name, sizes, cls="", eager=False, alt=None, pos=None, mobile=None):
     m = MEDIA["images"][name]
     ws = m["widths"]
@@ -108,7 +128,10 @@ def picture(name, sizes, cls="", eager=False, alt=None, pos=None, mobile=None):
     big = ws[-1]
     h = round(big * rh / rw)
     pos = pos or m.get("pos")  # media.yaml pos: the focal point when the box crops the file
-    style = f' style="object-position:{pos}"' if pos else ""
+    css = [f"object-position:{pos}"] if pos else []
+    if not eager and lqip(name):  # heroes are preloaded and paint at once: no placeholder there
+        css.append(f"background:url({lqip(name)}) {pos or '50% 50%'}/cover no-repeat")
+    style = f' style="{";".join(css)}"' if css else ""
     load_attr = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     alt_text = html.escape(alt if alt is not None else m["alt"], quote=True)
     # art direction: `mobile` = a second slot (same ratio, tighter crop) used on phones, below 600px wide
