@@ -10,9 +10,10 @@
 {% block main %}
 {% call ed_hero("a-h-gallery", "Gallery", "Photos and a short walk-through film of Arha Dental Care at 107, Doctor House, Peddar Road, all taken at the clinic.") %}<a class="alink" href="/#clinic-360">Visit the clinic in 360°</a>{% endcall %}
 
-<section class="egal egal--page" aria-label="Photos of the clinic">
+<section class="egal egal--page" aria-labelledby="egal-h">
   {{ crumbs(page.crumbs) }}
   <div class="awrap">
+    <h2 id="egal-h" class="sr-only">Photos of the clinic</h2>
     {% set g_sizes = "(min-width: 992px) 340px, (min-width: 768px) 33vw, 50vw" %}
     <div class="egal__grid">
       <figure class="egal__tour gallery__tour" data-reveal>{{ embed("practice-tour", "A walk through Arha Dental Care, 1 minute 24 seconds", g_sizes) }}<figcaption>Walk-through (1:24)</figcaption></figure>

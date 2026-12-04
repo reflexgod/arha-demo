@@ -34,8 +34,9 @@
   </div>
 </section>
 {% endmacro %}
-{% macro band(img, id) %}
-<section class="eband" aria-labelledby="{{ id }}">
+{# land=false: the second band repeats the first heading, so it is not exposed as a second, same-named landmark #}
+{% macro band(img, id, land=true) %}
+<section class="eband"{% if land %} aria-labelledby="{{ id }}"{% endif %}>
   <div class="eband__img">{{ pic(img, "(min-width: 768px) 50vw, 100vw") }}</div>
   <div class="eband__text" data-reveal>
     <h2 id="{{ id }}" class="ah2">Discover a <em>calmer, clearer</em> approach to your care</h2>
@@ -138,7 +139,7 @@
   </div>
 </section>
 
-{{ band(x.band2.image, "band2-h") }}
+{{ band(x.band2.image, "band2-h", false) }}
 
 {{ feature(x.find, "find-h", True) }}
 

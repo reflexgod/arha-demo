@@ -34,7 +34,7 @@
     <div class="rspot{% if spots | length > 1 %} rspot--multi{% endif %}" data-reveal{% if spots | length > 1 %} data-rspot role="region" aria-roledescription="carousel" aria-label="Featured Google reviews" tabindex="0"{% endif %}>
       <div class="rspot__stage" aria-live="off" data-rspot-stage>
         {% for r in spots %}{% set sp = r.name.split() %}
-        <figure class="rspot__slide{% if loop.first %} is-on{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ spots | length }}"{% if not loop.first %} aria-hidden="true"{% endif %} data-rspot-slide>
+        <figure class="rspot__slide{% if loop.first %} is-on{% endif %}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ spots | length }}"{% if not loop.first %} aria-hidden="true"{% endif %} data-rspot-slide>
           <blockquote class="rspot__q"><p>{{ r.pull or r.text }}</p></blockquote>
           <figcaption class="rspot__by"><span class="stars" aria-hidden="true">{{ "★" * r.stars }}</span><span class="sr-only">{{ r.stars }} out of 5 stars. </span><cite>{{ sp[0] | capitalize }}{% if sp | length > 1 %} {{ sp[-1][0] | upper }}.{% endif %}</cite>, Google review</figcaption>
         </figure>

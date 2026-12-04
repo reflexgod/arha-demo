@@ -4482,3 +4482,20 @@ html.ck body { padding-bottom: var(--ck-res); }
   main *, main *::before { color: #000000 !important; opacity: 1 !important; animation: none !important; transition: none !important; }
   details::details-content { content-visibility: visible; display: block; }
 }
+
+/* ---- accessibility pass (Dec 2026, WCAG 2.2 AA): small gold text uses a deeper gold (5.4:1 on ivory, 4.8:1 on
+   tone); FAQ sub-questions on the editorial pages are ink, not the old teal */
+.ed .ecred { color: #85603D; }
+.etext--dark .ecred, .edoc--dark .ecred { color: var(--a-gold-l); }
+.ed .afaq__sub { color: var(--a-ink); }
+
+/* ---- touch targets (Dec 2026): on touch screens every small control gets an invisible hit area of at least 44 x 44
+   px centred on it, so nothing moves visually and nothing shifts */
+@media (pointer: coarse) {
+  .alink, .tlink, .btn, .ahdr__btn, a.logo, .rspot__arrow, .rcard__more, .cookie__btns button, .visit__panel ul a, .ecrumbs a,
+  .itab, .rspot__dot, .loc a, .edrive [role=tab], .ecmp__pick button, .efind button { position: relative; }
+  .alink::before, .tlink::before, .btn::before, .ahdr__btn::before, a.logo::before, .rspot__arrow::before, .rcard__more::before,
+  .cookie__btns button::before, .visit__panel ul a::before, .ecrumbs a::before, .itab::before, .loc a::before,
+  .edrive [role=tab]::before, .ecmp__pick button::before, .efind button::before, .rspot__dot::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}
