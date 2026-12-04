@@ -30,6 +30,13 @@
           <div><h3 class="ah3">Aftercare</h3><ul class="elist">{% for b in tr.aftercare %}<li>{{ b }}</li>{% endfor %}</ul></div>
           <div><h3 class="ah3">Things to consider</h3><ul class="elist">{% for b in tr.consider %}<li>{{ b }}</li>{% endfor %}</ul></div>
         </div>
+        {% if tr.risks or tr.limits %}
+        <div class="eund__grid eund__grid--two{% if not x.clinical_reviewed %} tbc-block{% endif %}">
+          {% if not x.clinical_reviewed %}<p class="eund__flag"><mark class="tbc">[[TBC: for Dr. Nikhil's review before publishing]]</mark></p>{% endif %}
+          <div><h3 class="ah3">Sensitivity &amp; risks</h3><ul class="elist">{% for b in tr.risks %}<li>{{ b }}</li>{% endfor %}</ul></div>
+          <div><h3 class="ah3">Limitations</h3><ul class="elist">{% for b in tr.limits %}<li>{{ b }}</li>{% endfor %}</ul></div>
+        </div>
+        {% endif %}
         <p class="alinks"><a class="alink alink--ink" href="{{ tr.href }}">More about {{ tr.heading | lower }}</a></p>
       </div>
     </details>
