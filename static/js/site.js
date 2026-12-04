@@ -460,49 +460,86 @@
     document.head.appendChild(s);
   }
 
+  /* booking: the next twelve open days (closed days from site.yaml hours, via cfg) fill the Preferred day list */
+  $$("select[data-days]").forEach(function (sel) {
+    var d = new Date(), n = 0, guard = 0;
+    var fmt = function (x) { return x.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); };
+    while (n < 12 && guard++ < 30) {
+      d.setDate(d.getDate() + 1);
+      if (!cfg.hours || cfg.hours[d.getDay()]) { var o = document.createElement("option"); o.textContent = o.value = fmt(d); sel.appendChild(o); n++; }
+    }
+  });
+
   $$("form[data-form]").forEach(function (f) {
     var started = Date.now();
     var statusEl = $(".form__status", f);
     f.elements.page.value = location.pathname;
     f.addEventListener("focusin", loadTurnstile, { once: true });
     function say(msg, ok) { statusEl.textContent = msg; statusEl.className = "form__status " + (ok ? "is-ok" : "is-err"); }
+    /* inline validation (Dec 2026): the message sits under its own field (aria-invalid + aria-describedby), the field
+       gets focus, and nothing typed is ever cleared on an error; fields re-check as the visitor fixes them */
+    function fieldErr(el, msg) {
+      if (!el || !el.id) return;
+      var id = el.id + "-err", box = document.getElementById(id), host = el.closest(".check") || el;
+      if (!msg) { if (box) box.textContent = ""; el.removeAttribute("aria-invalid"); return; }
+      if (!box) { box = document.createElement("p"); box.className = "form__err"; box.id = id; host.insertAdjacentElement("afterend", box); }
+      box.textContent = msg; el.setAttribute("aria-invalid", "true");
+      var d = (el.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+      if (d.indexOf(id) < 0) { d.push(id); el.setAttribute("aria-describedby", d.join(" ")); }
+    }
+    function bad(el, msg) { fieldErr(el, msg); say(msg); if (el && el.focus) el.focus(); }
+    function recheck(el) {
+      if (!el || !el.getAttribute || el.getAttribute("aria-invalid") !== "true") return;
+      var v = (el.value || "").trim();
+      var ok = el.type === "checkbox" ? el.checked : el.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || (!v && !el.required) :
+        el.type === "tel" ? v.replace(/\D/g, "").length >= 8 : !!v;
+      if (ok) { fieldErr(el, ""); if (statusEl.classList.contains("is-err")) { statusEl.textContent = ""; statusEl.className = "form__status"; } }
+    }
+    f.addEventListener("input", function (e) { recheck(e.target); });
+    f.addEventListener("change", function (e) { recheck(e.target); });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (f.elements.company.value) return; // honeypot
       var name = f.elements.name.value.trim(), phone = f.elements.phone.value.trim();
-      if (!name) { say("Please tell us your name."); f.elements.name.focus(); return; }
-      if (phone.replace(/\D/g, "").length < 8) { say("Please enter a phone or WhatsApp number we can reach you on."); f.elements.phone.focus(); return; }
-      if (f.elements.email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value)) { say("Please check your email address."); f.elements.email.focus(); return; }
+      if (!name) { bad(f.elements.name, "Please tell us your name."); return; }
+      if (phone.replace(/\D/g, "").length < 8) { bad(f.elements.phone, "Please enter a phone or WhatsApp number we can reach you on."); return; }
+      if (f.elements.email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value)) { bad(f.elements.email, "Please check your email address."); return; }
       var kind = f.getAttribute("data-form"), files = [];
-      if (f.elements.concern && !f.elements.concern.value) { say("Please choose what your query is about."); f.elements.concern.focus(); return; }
+      if (f.elements.concern && !f.elements.concern.value) { bad(f.elements.concern, "Please choose what your query is about."); return; }
       if (kind === "referral") {
         var need = [["practice", "Please add the practice name."], ["email", "Please add your email address."], ["patient_name", "Please add the patient's name."],
           ["patient_dob", "Please add the patient's date of birth."], ["patient_phone", "Please add the patient's phone number."],
           ["treatment", "Please choose what the referral is for."], ["urgent", "Please say how urgent the treatment is."], ["history", "Please add a brief patient history."]];
         for (var n = 0; n < need.length; n++) {
           var el = f.elements[need[n][0]];
-          if (!el.value.trim()) { say(need[n][1]); el.focus(); return; }
+          if (!el.value.trim()) { bad(el, need[n][1]); return; }
         }
       }
-      if (kind === "xray" && !f.elements.email.value.trim()) { say("Please add your email address."); f.elements.email.focus(); return; }
+      if (kind === "xray" && !f.elements.email.value.trim()) { bad(f.elements.email, "Please add your email address."); return; }
       if (f.elements.files) {
         // limits come from the input: data-max (files), data-mb (MB each), data-ext (allowed extensions)
         var fin = f.elements.files, maxN = +fin.getAttribute("data-max") || 3, maxMb = +fin.getAttribute("data-mb") || 4;
         var extRe = new RegExp("\\.(" + (fin.getAttribute("data-ext") || "pdf|jpe?g|png") + ")$", "i");
         files = Array.prototype.slice.call(fin.files || []);
-        if (fin.required && !files.length) { say("Please choose at least one file to upload."); fin.focus(); return; }
-        if (files.length > maxN) { say("Please attach up to " + maxN + " files."); fin.focus(); return; }
+        if (fin.required && !files.length) { bad(fin, "Please choose at least one file to upload."); return; }
+        if (files.length > maxN) { bad(fin, "Please attach up to " + maxN + " files."); return; }
         for (var k = 0; k < files.length; k++) {
-          if (!extRe.test(files[k].name)) { say("That file type isn't accepted: " + files[k].name); fin.focus(); return; }
-          if (files[k].size > maxMb * 1024 * 1024) { say(files[k].name + " is larger than " + maxMb + " MB. Please attach a smaller file."); fin.focus(); return; }
+          if (!extRe.test(files[k].name)) { bad(fin, "That file type isn't accepted: " + files[k].name); return; }
+          if (files[k].size > maxMb * 1024 * 1024) { bad(fin, files[k].name + " is larger than " + maxMb + " MB. Please attach a smaller file."); return; }
         }
       }
-      if (!f.elements.consent.checked) { say(kind === "referral" ? "Please confirm the patient has agreed to this referral." : "Please tick the box so we can contact you about your request."); f.elements.consent.focus(); return; }
+      if (!f.elements.consent.checked) { bad(f.elements.consent, kind === "referral" ? "Please confirm the patient has agreed to this referral." : "Please tick the box so we can contact you about your request."); return; }
       if (Date.now() - started < 3000) { say("Please try again in a moment."); return; }
 
       if (kind === "callback") f.elements.message.value = "Please call me back. Preferred time: " + (f.elements.when.value || "Any time");
       var data = new URLSearchParams();
       new FormData(f).forEach(function (v, key) { if (typeof v === "string") data.append(key, v); });
+      var when = "";
+      if (kind === "booking" && f.elements.day) {
+        var dv = f.elements.day.value, sv = (f.querySelector("input[name=slot]:checked") || {}).value || "";
+        if (dv || sv) when = "Preferred day: " + (dv || "Any day") + ". Preferred time: " + (sv || "Either") + ".";
+        if (when) data.set("message", when + (f.elements.message.value.trim() ? "\n" + f.elements.message.value.trim() : ""));
+      }
       if (!cfg.formsEndpoint && kind === "xray") {
         // Preview without a forms backend: files can't travel over WhatsApp links, so ask for a secure link instead.
         track("whatsapp_click", { form_type: kind, method: "form_fallback", page_path: location.pathname });
@@ -525,7 +562,7 @@
         // Preview without a forms backend: hand the request over to WhatsApp instead of losing it.
         var t = f.elements.treatment && f.elements.treatment.value ? f.elements.treatment.options ? f.elements.treatment.options[f.elements.treatment.selectedIndex].text : f.elements.treatment.value : "";
         var msg = "Hello Arha Dental Care, I'd like to " + (kind === "booking" ? "request an appointment" : kind === "callback" ? "arrange a call back" : "ask a question") +
-          ".\nName: " + name + "\nPhone: " + phone + (f.elements.concern && f.elements.concern.value ? "\nQuery: " + f.elements.concern.value : "") + (t ? "\nAbout: " + t : "") + (f.elements.when && f.elements.when.value ? "\nPreferred time: " + f.elements.when.value : "") +
+          ".\nName: " + name + "\nPhone: " + phone + (f.elements.concern && f.elements.concern.value ? "\nQuery: " + f.elements.concern.value : "") + (t ? "\nAbout: " + t : "") + (f.elements.when && f.elements.when.value ? "\nPreferred time: " + f.elements.when.value : "") + (when ? "\n" + when : "") +
           (f.elements.message.value.trim() ? "\n" + f.elements.message.value.trim() : "");
         track("whatsapp_click", { form_type: f.getAttribute("data-form"), method: "form_fallback", page_path: location.pathname });
         say("Opening WhatsApp with your message. If it doesn't open, please call us on " + cfg.phone + ".", true);
@@ -552,11 +589,13 @@
           // the only lead event: the forms backend confirmed it received the request (j.ok)
           track("generate_lead", { form_type: f.getAttribute("data-form"), page_path: location.pathname });
           if (kind === "xray") track("xray_upload_submit", { files: files.length });
+          f.style.minHeight = f.offsetHeight + "px"; f.classList.add("is-sent");
           f.reset(); started = Date.now();
           say(kind === "referral" ? "Thank you. We've received the referral and will confirm by email or phone." :
             kind === "callback" ? "Thank you. We'll call you back during opening hours." :
             kind === "xray" ? "Thank you. Your files are with us securely; we'll be in touch on WhatsApp or by email." : "Thank you. We've received your request and will call or WhatsApp you during opening hours.", true);
           if (window.turnstile) try { turnstile.reset(); } catch (e) {}
+          statusEl.setAttribute("tabindex", "-1"); statusEl.focus();
         })
         .catch(function () { say("Sorry, that didn't go through. Please call us on " + cfg.phone + " or WhatsApp us."); })
         .then(function () { btn.disabled = false; });
@@ -854,6 +893,20 @@
     });
     pick(0);
   });
+
+  /* phone contact bar: out of the way while the on-screen keyboard is up (a text field has focus, or the visual
+     viewport is much shorter than the window) */
+  var mbar = $("[data-mbar]");
+  if (mbar) {
+    var typing = function (el) { return el && (el.tagName === "TEXTAREA" || el.tagName === "SELECT" || (el.tagName === "INPUT" && !/^(checkbox|radio|submit|button|hidden|range|file)$/.test(el.type))); };
+    var kbd = function () {
+      var vv = window.visualViewport, small = vv ? vv.height < window.innerHeight * 0.78 : false;
+      mbar.classList.toggle("is-kbd", typing(document.activeElement) || small);
+    };
+    document.addEventListener("focusin", kbd);
+    document.addEventListener("focusout", function () { setTimeout(kbd, 60); });
+    if (window.visualViewport) visualViewport.addEventListener("resize", kbd);
+  }
 
   /* scroll_depth: once per page at 50 % and 90 % of the document */
   var marks = [50, 90], sent = {}, ticking = false;

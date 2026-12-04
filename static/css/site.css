@@ -4350,3 +4350,62 @@ html.ck body { padding-bottom: var(--ck-res); }
 .edrive__steps li { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--a-line); font: 400 17px/1.5 var(--a-body); }
 .edrive__src { margin: 28px 0 0; font: 400 14px/1.45 var(--a-body); color: rgba(26, 26, 26, .72); }
 @media (max-width: 767px) { .edrive__panel { grid-template-columns: 1fr; } .edrive__tabs { gap: 0 24px; } }
+
+/* ---- phone contact bar (Dec 2026): Call · WhatsApp · Book under 768px. Reserved space from the first paint (body padding
+   and shorter heroes), so nothing sits under it and nothing shifts; hidden while the cookie bar is open (html.ck) and while
+   the keyboard is up (.is-kbd, transform only). The floating consult button rides above it. */
+.mbar { display: none; }
+@media (max-width: 767px) {
+  html:not(.ck) { --mbar-h: calc(60px + env(safe-area-inset-bottom)); }
+  html:not(.ck) body { padding-bottom: var(--mbar-h); }
+  html:not(.ck) .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 74; display: grid; grid-template-columns: 1fr 1fr 1.15fr;
+    height: var(--mbar-h); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; background: var(--a-bg); border-top: 1px solid var(--a-line);
+    transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .mbar.is-kbd { transform: translate3d(0, 110%, 0); }
+  .mbar__a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; color: var(--a-ink); text-decoration: none;
+    font: 500 13px/1 var(--a-body); letter-spacing: 1.6px; text-transform: uppercase; }
+  .mbar__a + .mbar__a { border-left: 1px solid var(--a-line); }
+  .mbar__a .ico { width: 16px; height: 16px; color: var(--a-gold); }
+  .mbar__a--book { background: var(--a-dark); color: #FAFAF4; border-left: 0 !important; }
+  .mbar__a--book .ico { color: var(--a-gold-l); }
+  .mbar__a:focus-visible { outline: 2px solid var(--a-gold); outline-offset: -4px; }
+  html:not(.ck) .fab { bottom: calc(16px + var(--mbar-h)); }
+  html:not(.ck) .ahero { height: calc(100svh - var(--a-ubar) - var(--a-hdr) - var(--mbar-h)); }
+  html:not(.ck) .ahero--home { height: auto; min-height: calc(100svh - var(--a-ubar) - var(--a-hdr) - var(--mbar-h)); }
+}
+@media print { .mbar { display: none !important; } }
+
+/* ---- forms (Dec 2026): bigger tap targets (52px fields, 16px+ text so phones never zoom, 22px checkboxes), the
+   preferred day + morning / afternoon row, inline errors under each field, and a calm confirmation that keeps the
+   form's height (no layout shift) */
+.form input[type=text], .form input[type=email], .form input[type=tel], .form select, .form textarea {
+  min-height: 52px; padding: 13px 14px; border: 1px solid rgba(26, 26, 26, .28); border-radius: 0; background: #FFFFFF; color: var(--a-ink);
+  font: 400 17px/1.35 var(--a-body); letter-spacing: .2px; transition: border-color .25s ease, box-shadow .25s ease; }
+.form textarea { min-height: 132px; }
+.form input:hover, .form select:hover, .form textarea:hover { border-color: rgba(26, 26, 26, .5); }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 0; border-color: var(--a-ink); box-shadow: 0 0 0 3px rgba(176, 129, 84, .35); }
+.form [aria-invalid="true"] { border-color: #9B2C2C; }
+.form [aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(155, 44, 44, .22); }
+.form label, .form legend { color: var(--a-ink); }
+.form .check { gap: 12px; padding: 4px 0; font: 400 15px/1.45 var(--a-body); cursor: pointer; }
+.form .check input { width: 22px; height: 22px; margin-top: 0; accent-color: var(--a-ink); cursor: pointer; }
+.form__err { margin: 8px 0 0; font: 500 14px/1.4 var(--a-body); color: #9B2C2C; }
+.form__err:empty { display: none; }
+.form__status { font: 400 16px/1.45 var(--a-body); }
+.form__status:focus { outline: 0; }
+.form__when { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+.form__slot { min-width: 0; margin: 0; padding: 0; border: 0; }
+.form__slot legend { display: block; padding: 0; margin-bottom: 8px; font: 500 .85rem/1.1 var(--label); letter-spacing: 1.5px; text-transform: uppercase; }
+.form__slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgba(26, 26, 26, .28); background: #FFFFFF; }
+.form__slots label { position: relative; display: block; margin: 0; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.form__slots label + label { border-left: 1px solid rgba(26, 26, 26, .18); }
+.form__slots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.form__slots span { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 6px; font: 400 15px/1.2 var(--a-body); color: var(--a-ink); transition: background-color .25s ease, color .25s ease; }
+.form__slots input:checked + span { background: var(--a-dark); color: #FAFAF4; }
+.form__slots input:focus-visible + span { box-shadow: inset 0 0 0 3px var(--a-gold); }
+@media (max-width: 479px) { .form__when { grid-template-columns: 1fr; } }
+.form.is-sent > :not(.form__status) { display: none; }
+.form.is-sent { align-content: center; justify-items: start; }
+.form.is-sent .form__status { max-width: 30em; padding: 28px 0 28px 22px; border-left: 2px solid var(--a-gold); font: 400 19px/1.5 var(--a-body); color: var(--a-ink); }
+.form button[type=submit] { min-height: 52px; }
+.form button[type=submit]:disabled { opacity: .6; cursor: progress; }

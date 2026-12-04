@@ -179,6 +179,15 @@
   </button>
 </div>
 
+{# Phone contact bar (Viraaj, Dec 2026; replaces the owner's 2 Dec "no docked bar" rule on phones only): Call, WhatsApp,
+   Book. Fixed to the bottom under 768px; the page reserves its height from the first paint (body padding, shorter
+   heroes), so it never covers content. It is hidden while the cookie bar is open and while the on-screen keyboard is up. #}
+<nav class="mbar" aria-label="Contact us" data-mbar>
+  <a class="mbar__a" href="{{ tel(site.phone) }}">{{ icon("phone") }}<span>Call</span></a>
+  <a class="mbar__a" href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}<span>WhatsApp</span><span class="sr-only"> (opens WhatsApp)</span></a>
+  <a class="mbar__a mbar__a--book" href="{{ book_href(t.slug if t is defined and t.slug != 'emergency-dentistry' else '') }}" data-event="booking_click">{{ icon("cal") }}<span>Book</span></a>
+</nav>
+
 <dialog class="cbk" id="callback" aria-labelledby="callback-h">
   <button class="cbk__close" type="button" aria-label="Close" data-dialog-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
   <h2 id="callback-h" class="h4">Arrange a call back</h2>

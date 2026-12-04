@@ -46,15 +46,15 @@
   <div class="hp" aria-hidden="true"><label for="{{ id }}-company">Company</label><input type="text" id="{{ id }}-company" name="company" tabindex="-1" autocomplete="off"></div>
   <div>
     <label for="{{ id }}-name">Full name *</label>
-    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" required>
+    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
   </div>
   <div>
     <label for="{{ id }}-email">Email address</label>
-    <input type="email" id="{{ id }}-email" name="email" autocomplete="email">
+    <input type="email" id="{{ id }}-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next">
   </div>
   <div>
     <label for="{{ id }}-phone">Contact number (phone or WhatsApp) *</label>
-    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="next" required>
   </div>
   {% if kind == "booking" %}
   <div>
@@ -76,6 +76,22 @@
       <option value="">A check-up, or I'm not sure</option>
       {% for t in nav.treatments %}<option value="{{ t.slug }}"{% if t.slug == treatment %} selected{% endif %}>{{ t.label }}</option>{% endfor %}
     </select>
+  </div>
+  {# preferred day + morning / afternoon (Dec 2026): site.js lists the next open days (Sunday closed, from site.yaml);
+     both travel in the message, so the forms backend needs no change #}
+  <div class="form__when">
+    <div>
+      <label for="{{ id }}-day">Preferred day</label>
+      <select id="{{ id }}-day" name="day" data-days><option value="">Any day</option></select>
+    </div>
+    <fieldset class="form__slot">
+      <legend>Preferred time</legend>
+      <div class="form__slots">
+        <label><input type="radio" name="slot" value="Morning"><span>Morning</span></label>
+        <label><input type="radio" name="slot" value="Afternoon"><span>Afternoon</span></label>
+        <label><input type="radio" name="slot" value="" checked><span>Either</span></label>
+      </div>
+    </fieldset>
   </div>
   {% else %}
   <input type="hidden" name="treatment" value="{{ treatment }}">
@@ -108,11 +124,11 @@
   <div class="hp" aria-hidden="true"><label for="{{ id }}-company">Company</label><input type="text" id="{{ id }}-company" name="company" tabindex="-1" autocomplete="off"></div>
   <div>
     <label for="{{ id }}-name">Your name *</label>
-    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" required>
+    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
   </div>
   <div>
     <label for="{{ id }}-phone">Phone number *</label>
-    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="next" required>
   </div>
   <div>
     <label for="{{ id }}-when">Preferred time</label>
