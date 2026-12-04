@@ -16,6 +16,13 @@ why:
     - "At 107, Doctor House, 14 Peddar Road, Cumballa Hill, opposite Jaslok Hospital."
     - "Open {hours}."
 
+  # round 4 (Viraaj): the one light line under the heading, and three tiles (title + two short lines), Apa style.
+  line: "Every option is explained clearly, so you can decide at your own pace."
+  tiles:
+    - {image: why-specialist, heading: "Prosthodontist-led", text: "A prosthodontist, the specialist in restoring and replacing teeth, plans every implant, crown and full-mouth treatment.", link: "Our doctors", href: "/our-doctors/"}
+    - {image: why-rated, heading: "Rated {rating} on Google", text: "From {count} Google reviews, copied word for word on our reviews page.", link: "Read the reviews", href: "/reviews/"}
+    - {image: why-explained, heading: "Every option explained", text: "Dr. Nikhil plans the final teeth first and explains each option before any treatment begins.", link: "Understanding your treatment", href: "/understanding-your-treatment/"}
+
 founder:
   heading: "Introducing Dr. Nikhil"
   # 2-3 sentences, from the approved profile copy (site.yaml bio).

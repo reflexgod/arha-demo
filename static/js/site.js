@@ -117,14 +117,14 @@
   function fmt(t) { var x = t.split(":"), h = +x[0], m = +x[1]; return (h % 12 || 12) + (m ? ":" + (m < 10 ? "0" : "") + m : "") + (h < 12 ? " am" : " pm"); }
   function status(n) {
     var hours = cfg.hours || [], mins = n.h * 60 + n.m, today = hours[n.dow];
-    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, text: "Open now", sub: "until " + fmt(today[1]) };
+    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, text: "Open today until " + fmt(today[1]), sub: "" };
     for (var i = 0; i < 8; i++) {
       var d = (n.dow + i) % 7, h = hours[d];
       if (!h) continue;
       if (i === 0 && mins >= toMin(h[0])) continue;
-      return { open: false, text: "Closed", sub: "opens " + (i === 0 ? "" : i === 1 ? "tomorrow " : LONG[d] + " ") + fmt(h[0]) };
+      return { open: false, text: "Closed now, opens " + (i === 0 ? "today at " : i === 1 ? "tomorrow at " : LONG[d] + " at ") + fmt(h[0]), sub: "" };
     }
-    return { open: false, text: "Closed", sub: "" };
+    return { open: false, text: "Closed now", sub: "" };
   }
   var st = $("[data-status]");  /* top bar: open / closed status (the date-and-time clock made way for the new links) */
   function tick() {
@@ -649,7 +649,6 @@
       if (callBar && callBar.classList.contains("is-shown")) h = Math.max(h, dock(callBar));
       h = Math.max(h, dock(cookieBox));
       fab.style.setProperty("--fab-lift", h + "px");
-      document.documentElement.style.setProperty("--fabl-lift", h + "px");
       fab.classList.toggle("is-lifted", h > 0);
     };
     if ("MutationObserver" in window) {
@@ -913,14 +912,6 @@
   var shut = [];
   addEventListener("beforeprint", function () { shut = $$("details:not([open])"); shut.forEach(function (d) { d.open = true; }); });
   addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
-
-  /* left floating buttons (proposed): appear once the hero is behind you, so they never sit on the hero's links */
-  var fabl = $(".fabl");
-  if (fabl) {
-    var fablSync = function () { fabl.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.7); };
-    window.addEventListener("scroll", fablSync, { passive: true });
-    fablSync();
-  }
 
   /* 404: type to narrow the treatment list (the list stays complete without JavaScript) */
   $$("[data-filter]").forEach(function (box) {

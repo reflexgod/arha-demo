@@ -59,17 +59,13 @@
 
 <div class="ubar" role="region" aria-label="Contact and opening hours">
   <div class="wrap ubar__in">
+    {# round 4 (Viraaj): three items only, dots between them, no icons; Email and Clinic tour live in the footer/nav #}
     <ul class="ubar__links">
-      <li><a href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
-      <li><button type="button" data-callback>{{ icon("chat") }}<span class="ubar__long">Arrange a call back</span><span class="ubar__short">Call back</span></button></li>
-      <li class="ubar__opt">{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<!-- TODO owner: clinic email (site.yaml email). Until then Email opens the enquiry form. --><a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
-      <li class="ubar__opt"><a href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp chat<span class="sr-only"> (opens WhatsApp)</span></a></li>
-      {# Clinic tour: the 360 view on the home page once its panorama file exists (media.yaml panos), until then the
-         walk-through film on the gallery page #}
-      {% set pv = pano("clinic-360") %}<li class="ubar__opt"><a href="{{ '/#clinic-360' if pv and pv.src else '/gallery/' }}">{{ icon("tour") }}{{ 'Clinic tour 360°' if pv and pv.src else 'Clinic tour' }}</a></li>
-      {% if site.instagram %}<li class="ubar__opt"><a href="{{ site.instagram }}" target="_blank" rel="noopener">{{ icon("insta") }}Instagram<span class="sr-only"> (opens Instagram)</span></a></li>{% else %}<!-- TODO owner: Instagram URL (site.yaml instagram) shows an Instagram link here. -->{% endif %}
+      <li><a href="{{ tel(site.phone) }}" data-event="phone_call_click">Call</a></li>
+      <li><a href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a></li>
+      <li><button type="button" data-callback>Arrange a call back</button></li>
     </ul>
-    <span class="ubar__status" data-status><i></i><span data-status-text>Opening hours</span></span>
+    <span class="ubar__status" data-status><span data-status-text>Opening hours</span></span>
   </div>
 </div>
 
@@ -83,11 +79,11 @@
    dropdown groups and links). Below 992px the menu button and drawer take over, as before. #}
 <header class="ahdr" data-ahdr>
   <div class="ahdr__in">
-    {{ logo("logo ahdr__logo", tone="dark", seal=True) }}
+    {{ logo("logo ahdr__logo", tone="dark") }}
     <div class="ahdr__right">
-      <a class="ahdr__addr" href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}<span class="sr-only">Address: </span>{{ site.address_short }}</a>
+      <a class="ahdr__addr" href="{{ maps_dir() }}" target="_blank" rel="noopener"><span class="sr-only">Address: </span>{{ site.address_short }}</a>
       <a class="ahdr__btn ahdr__btn--book" href="{{ book_href() }}" data-event="booking_click">Book Appointment</a>
-      <a class="ahdr__btn" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp us</a>
+      <a class="ahdr__wa" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
     </div>
     <button class="aburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
@@ -173,12 +169,6 @@
    moment the page loads on every page and width (a short fade-in only). It opens a small panel with the two consult
    choices (each pre-fills the booking form's reason). It lifts above the cookie banner while that is open and above the
    docked call bar on phones, so it never covers either (transforms only, no layout shift). #}
-{% if site.fab_left %}{# floating menu, left side (Dec 2026, PROPOSED: Viraaj to confirm; site.yaml fab_left) #}
-<nav class="fabl" aria-label="Chat or call">
-  <a class="fabl__btn" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}<span class="sr-only">WhatsApp us (opens WhatsApp)</span></a>
-  <a class="fabl__btn" href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}<span class="sr-only">Call {{ site.phone_display }}</span></a>
-</nav>
-{% endif %}
 <div class="fab" data-fab>
   <div class="fab__panel" id="fab-panel" role="group" aria-label="Book a consultation" hidden>
     <p class="fab__title">Book a consultation</p>
