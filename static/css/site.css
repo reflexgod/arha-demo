@@ -4516,3 +4516,14 @@ html.ck body { padding-bottom: var(--ck-res); }
 .ecomfort__list li:first-child { border-top: 1px solid rgba(26, 26, 26, .14); }
 .ecomfort__list strong { font: 500 14px/1.4 var(--a-body); letter-spacing: 1.6px; text-transform: uppercase; }
 @media (max-width: 991px) { .ecomfort__grid { grid-template-columns: 1fr; } .ecomfort__list li { font-size: 17px; } }
+
+/* ---- reviews: affiliations & positions as a quiet typographic list (Dec 2026); no logos until real, with proof */
+.eaffil2 { padding: var(--a-sec) 0; background: var(--a-bg); }
+.eaffil2__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 96px; align-items: start; }
+.eaffil2__list { margin: 0; padding: 0; list-style: none; }
+.eaffil2__list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin: 0; padding: 20px 0; border-top: 1px solid rgba(26, 26, 26, .14); border-bottom: 1px solid rgba(26, 26, 26, .14); }
+.eaffil2__list li + li { border-top: 0; }
+.eaffil2__list strong { font: 500 15px/1.4 var(--a-body); letter-spacing: 1.6px; text-transform: uppercase; color: var(--a-ink); }
+.eaffil2__list span, .eaffil2__list a { font: 400 17px/1.4 var(--a-body); color: var(--a-ink); }
+.eaffil2__list a { text-decoration: underline; text-decoration-color: var(--a-gold); text-underline-offset: 5px; }
+@media (max-width: 991px) { .eaffil2__grid { grid-template-columns: 1fr; } }

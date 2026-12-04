@@ -16,19 +16,20 @@
 {% set reviews_layout = "grid" %}
 {% include "_reviews.html" %}
 
-{# Dental affiliations & positions: the whole section stays out of the page until the clinic sends real memberships and
-   roles (content/reviews-page.yaml `affiliations`). No placeholder text on the public site. #}
-{% if x.affiliations %}
-<section class="affil eaffil" aria-labelledby="affil-h">
-  <div class="awrap">
+{# Dental affiliations & positions (reference: Artista, Dec 2026). Memberships appear only once the clinic sends them
+   with proof (content/reviews-page.yaml `affiliations`). What is already confirmed is shown now, as text, no logos:
+   the doctors' scholarships from site.yaml (Dr. Nikhil V. Jain, ITI Scholar (London)). #}
+{% set positions = [] %}{% for d in site.doctors %}{% for q in d.qualifications or [] %}{% if q.category == "scholarship" %}{% set _ = positions.append((q.full, d)) %}{% endif %}{% endfor %}{% endfor %}
+{% if x.affiliations or positions %}
+<section class="eaffil2" aria-labelledby="affil-h">
+  <div class="awrap eaffil2__grid">
     <h2 id="affil-h" class="ah2" data-reveal>{{ x.affiliations_heading }}</h2>
-    <ul class="affil__row">
-      {% for a in x.affiliations %}
-      <li class="affil__item"><img src="{{ a.logo }}" alt="{{ a.name }}" loading="lazy"><span class="affil__role">{{ a.role }}</span></li>
-      {% endfor %}
+    <ul class="eaffil2__list" data-reveal>
+      {% for a in x.affiliations %}<li><strong>{{ a.name }}</strong><span>{{ a.role }}</span></li>{% endfor %}
+      {% for q, d in positions %}<li><strong>{{ q }}</strong><span><a href="/doctors/{{ d.slug }}/">{{ d.name }}</a></span></li>{% endfor %}
     </ul>
   </div>
 </section>
-{% else %}<!-- TODO owner: dental affiliations & positions, with proof (content/reviews-page.yaml affiliations, notes/TO-CONFIRM.md). -->
 {% endif %}
+{% if not x.affiliations %}<!-- TODO owner: dental memberships & positions, with proof (content/reviews-page.yaml affiliations, notes/TO-CONFIRM.md). -->{% endif %}
 {% endblock %}
