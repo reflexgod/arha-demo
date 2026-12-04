@@ -792,8 +792,33 @@ def main():
     (DIST / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     robots = ("User-agent: *\nDisallow: /\n" if SITE["preview"] else "User-agent: *\nAllow: /\n") + f"\nSitemap: {SITE['domain']}/sitemap.xml\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    # Content-Security-Policy (Dec 2026): only what the site really loads. Inline scripts are allowed by their exact
+    # hash (computed here from the built pages); GTM + GA4, Turnstile, the Apps Script forms endpoint, Google Maps
+    # frames (map on click) and self-hosted fonts, media and the 360 viewer. style-src keeps 'unsafe-inline' for the
+    # per-image style attributes (focal point + blur-up placeholder).
+    import base64 as _b64
+    inline = set()
+    for out in rendered.values():
+        for body in re.findall(r"<script>(.*?)</script>", out, flags=re.S):
+            inline.add("'sha256-" + _b64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() + "'")
+    ga = "https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com"
+    csp = "; ".join([
+        "default-src 'self'",
+        "script-src 'self' " + " ".join(sorted(inline)) + " https://www.googletagmanager.com https://challenges.cloudflare.com",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: " + ga,
+        "font-src 'self'",
+        "media-src 'self'",
+        "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://challenges.cloudflare.com " + ga,
+        "frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com https://www.googletagmanager.com",
+        "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", "upgrade-insecure-requests",
+    ])
     headers = ["/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin",
-               "  Permissions-Policy: camera=(), microphone=(), geolocation=()"]
+               "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+               "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
+               "  X-Frame-Options: DENY",
+               "  Cross-Origin-Opener-Policy: same-origin-allow-popups",
+               "  Content-Security-Policy: " + csp]
     if SITE["preview"]:
         headers.append("  X-Robots-Tag: noindex, nofollow")
     # every /static file name carries its content hash (hash_assets), so all of it can be cached for a year

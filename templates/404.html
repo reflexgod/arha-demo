@@ -15,4 +15,18 @@
     </ul>
   </div>
 </section>
+{# Dec 2026: a search-style way into every treatment; type to narrow the list (works as a plain list without JS) #}
+<section class="e404" aria-labelledby="e404-h">
+  <div class="awrap e404__grid">
+    <h2 id="e404-h" class="ah2">Find a treatment</h2>
+    <div class="e404__ui" data-filter>
+      <label class="sr-only" for="e404-q">Type a treatment</label>
+      <input class="e404__q" id="e404-q" type="search" placeholder="Implants, whitening, root canal…" autocomplete="off" enterkeyhint="go" aria-controls="e404-list" hidden data-filter-q>
+      <ul class="e404__list" id="e404-list" data-filter-list>
+        {% for t in nav.treatments %}<li><a href="{{ t.href }}"><span>{{ t.label }}</span>{{ icon("right") }}</a></li>{% endfor %}
+      </ul>
+      <p class="e404__none" role="status" data-filter-none hidden>Nothing matches that. Call us on <a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a> and we'll point you the right way.</p>
+    </div>
+  </div>
+</section>
 {% endblock %}

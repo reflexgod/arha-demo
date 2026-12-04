@@ -4433,3 +4433,52 @@ html.ck body { padding-bottom: var(--ck-res); }
 .etrust a::before { content: "\2605\2605\2605\2605\2605"; content: "\2605\2605\2605\2605\2605" / ""; margin-right: 10px; color: var(--a-gold); letter-spacing: 2px; text-decoration: none; display: inline-block; }
 .ebook__head .etrust { margin-top: 4px; }
 .ebook__grid > #enquiry { position: absolute; }
+
+/* ---- 404 (Dec 2026): a calm "find a treatment" list with a search field above it */
+.e404 { padding: 0 0 var(--a-sec); }
+.e404__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 96px; align-items: start; }
+.e404__q { width: 100%; min-height: 56px; margin: 0 0 8px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--a-ink); border-radius: 0; background: none;
+  color: var(--a-ink); font: 400 20px/1.3 var(--a-body); -webkit-appearance: none; appearance: none; }
+.e404__q::placeholder { color: rgba(26, 26, 26, .6); }
+.e404__q:focus { outline: 0; border-bottom-color: var(--a-gold); box-shadow: 0 2px 0 var(--a-gold); }
+.e404__list { margin: 0; padding: 0; list-style: none; }
+.e404__list li { margin: 0; border-bottom: 1px solid var(--a-line); }
+.e404__list a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; color: var(--a-ink); text-decoration: none; font: 400 18px/1.3 var(--a-body);
+  transition: padding .35s cubic-bezier(.2, .7, .2, 1); }
+.e404__list a:hover { padding-left: 10px; }
+.e404__list .ico { width: 14px; height: 14px; color: var(--a-gold); }
+.e404__none { margin: 18px 0 0; font: 400 17px/1.5 var(--a-body); }
+@media (max-width: 991px) { .e404__grid { grid-template-columns: 1fr; } }
+
+/* ---- print (Dec 2026): treatment pages print as a clean, readable document: no header chrome, bars, forms, finder,
+   film or footer band; every accordion open; link addresses shown after external links; black on white */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html, body { background: #FFFFFF !important; color: #000000 !important; }
+  .ubar, .ahdr, .drawer, .cookie, .fab, .mbar, .skip, .sitefoot .loc, .tform, .actacard, .efind, .ecmp__pick, .ianim__steps,
+  .visit, .arel, .alinks, .crumbs, .ecrumbs, .etrust, video, .embed, .reviews { display: none !important; }
+  .ahero { height: auto !important; min-height: 0 !important; max-height: none !important; background: none !important; color: #000000 !important; }
+  .ahero__img, .ahero::after, .ahero::before { display: none !important; }
+  .ahero__text { position: static !important; padding: 0 !important; color: #000000 !important; }
+  .ahero__h { font-size: 24pt !important; color: #000000 !important; }
+  main section, .tbody2__grid, .ejour__list, .ianim__grid { display: block !important; padding: 0 !important; margin: 0 0 10mm !important; background: none !important; }
+  .tside2 { display: block !important; }
+  details.afaq__item > :not(summary) { display: block !important; }
+  .afaq__ico { display: none !important; }
+  .ejour__list::before, .ejour__dot { display: none !important; }
+  .ejour__step { padding: 0 0 4mm !important; break-inside: avoid; }
+  .ecmp__table, .ecmp__table tbody, .ecmp__table tr { display: table-row-group; }
+  .ecmp__table td { display: table-cell !important; background: none !important; }
+  h1, h2, h3 { break-after: avoid; color: #000000 !important; }
+  p, li { orphans: 3; widows: 3; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  .ftr { background: none !important; color: #000000 !important; padding: 6mm 0 0 !important; border-top: 1px solid #999999; }
+  .ftr a, .ftr .lab, .ftr__fine { color: #000000 !important; }
+  .ftr__cols, .ftr__top, .ftr__logo { display: none !important; }
+  img { filter: none !important; }
+  .rv, [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .ahero__h, .ahero__p { text-shadow: none !important; }
+  .aphoto { display: none !important; }
+  main *, main *::before { color: #000000 !important; opacity: 1 !important; animation: none !important; transition: none !important; }
+  details::details-content { content-visibility: visible; display: block; }
+}

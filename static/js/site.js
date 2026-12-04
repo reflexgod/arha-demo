@@ -908,6 +908,23 @@
     if (window.visualViewport) visualViewport.addEventListener("resize", kbd);
   }
 
+  /* print: every accordion prints open, then goes back to how the visitor left it */
+  var shut = [];
+  addEventListener("beforeprint", function () { shut = $$("details:not([open])"); shut.forEach(function (d) { d.open = true; }); });
+  addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
+
+  /* 404: type to narrow the treatment list (the list stays complete without JavaScript) */
+  $$("[data-filter]").forEach(function (box) {
+    var q = $("[data-filter-q]", box), items = $$("[data-filter-list] li", box), none = $("[data-filter-none]", box);
+    if (!q) return;
+    q.hidden = false;
+    q.addEventListener("input", function () {
+      var v = q.value.trim().toLowerCase(), shown = 0;
+      items.forEach(function (li) { var on = !v || li.textContent.toLowerCase().indexOf(v) > -1; li.hidden = !on; if (on) shown++; });
+      none.hidden = shown > 0;
+    });
+  });
+
   /* scroll_depth: once per page at 50 % and 90 % of the document */
   var marks = [50, 90], sent = {}, ticking = false;
   var depth = function () {
