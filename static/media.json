@@ -105,19 +105,20 @@
   },
   "hero-kids": {
    "kind": "stock",
-   "alt": "A young girl with a bob haircut and a gap-toothed smile",
+   "alt": "A young girl smiling in warm evening light",
    "widths": [
     640,
     1080,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     1440,
     770
    ],
-   "src": "src-assets/stock/euro/full/p-6182755.jpg",
-   "pos": "0% 25%"
+   "src": "src-assets/stock/r5/hero7-kids.jpg",
+   "pos": "62% 30%"
   },
   "cta-implants": {
    "kind": "stock",
@@ -233,51 +234,54 @@
   },
   "hero-missing-teeth": {
    "kind": "stock",
-   "alt": "A smiling man with a short beard in a denim shirt",
+   "alt": "An older man in glasses laughing",
    "widths": [
     640,
     1080,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     1440,
     770
    ],
-   "src": "src-assets/stock/r5/full/u-uHwT183HKSw.jpg",
-   "pos": "0% 25%"
+   "src": "src-assets/stock/r5/hero7-missing.jpg",
+   "pos": "62% 30%"
   },
   "hero-teeth-whitening": {
    "kind": "stock",
-   "alt": "A young woman with long dark hair and a bright smile",
+   "alt": "A young woman laughing outdoors in soft evening light",
    "widths": [
     640,
     1080,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     1440,
     770
    ],
-   "src": "src-assets/stock/euro/full/p-35696288.jpg",
-   "pos": "0% 25%"
+   "src": "src-assets/stock/r5/hero7-smile.jpg",
+   "pos": "62% 30%"
   },
   "hero-smile-design": {
    "kind": "stock",
-   "alt": "A young woman with long fair hair smiling",
+   "alt": "A young woman with long dark hair smiling against a grey backdrop",
    "widths": [
     640,
     1080,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     1440,
     770
    ],
-   "src": "src-assets/stock/euro/full/p-8069910.jpg",
-   "pos": "0% 25%"
+   "src": "src-assets/stock/r5/hero7-smiledesign.jpg",
+   "pos": "62% 30%"
   },
   "hero-gum-care": {
    "kind": "stock",
@@ -649,7 +653,7 @@
     1,
     1
    ],
-   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-06.jpeg"
+   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-02.jpeg"
   },
   "gallery-chair-window": {
    "kind": "real",
@@ -776,17 +780,18 @@
   },
   "blog-child-first-visit": {
    "kind": "stock",
-   "alt": "A young girl laughing, showing a gap where a baby tooth was",
+   "alt": "A mother and her young son laughing together on a sofa",
    "widths": [
     640,
     1080,
-    1312
+    1312,
+    2624
    ],
    "ratio": [
     1312,
     656
    ],
-   "src": "src-assets/stock/euro/p-4709845.jpg"
+   "src": "src-assets/stock/r5/hero7-blogkid.jpg"
   },
   "blog-implant-cost": {
    "kind": "stock",
@@ -1925,21 +1930,22 @@
   },
   "a-imp-band": {
    "kind": "stock",
-   "alt": "Ceramic crowns on a model of the jaw in low light",
+   "alt": "A couple laughing together over lunch outdoors",
    "widths": [
     960,
     1440,
-    1920
+    1920,
+    2880
    ],
    "ratio": [
     16,
     9
    ],
-   "src": "src-assets/stock/r5/full/zirconia.jpg"
+   "src": "src-assets/stock/r5/band7-implants.jpg"
   },
   "a-imp-band-m": {
    "kind": "stock",
-   "alt": "Ceramic crowns on a model of the jaw in low light",
+   "alt": "A couple laughing together over lunch outdoors",
    "widths": [
     480,
     800
@@ -1948,7 +1954,7 @@
     4,
     5
    ],
-   "src": "src-assets/stock/r5/full/zirconia.jpg"
+   "src": "src-assets/stock/r5/band7-implants.jpg"
   },
   "a-imp-step-plan": {
    "kind": "real",
@@ -2184,7 +2190,7 @@
   },
   "a-h-gallery": {
    "kind": "real",
-   "alt": "The planning desk in a treatment room at Arha Dental Care",
+   "alt": "A treatment room at Arha Dental Care, with the glass door to reception",
    "widths": [
     960,
     1440,
@@ -2195,11 +2201,11 @@
     16,
     9
    ],
-   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-04.jpeg"
+   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-06.jpeg"
   },
   "a-h-gallery-m": {
    "kind": "real",
-   "alt": "The planning desk in a treatment room at Arha Dental Care",
+   "alt": "A treatment room at Arha Dental Care, with the glass door to reception",
    "widths": [
     480,
     800,
@@ -2209,7 +2215,7 @@
     9,
     16
    ],
-   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-04.jpeg"
+   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-06.jpeg"
   },
   "a-h-work": {
    "kind": "stock",
@@ -2496,7 +2502,7 @@
   },
   "hero-kids-m": {
    "kind": "stock",
-   "alt": "A young girl with a bob haircut and a gap-toothed smile",
+   "alt": "A young girl smiling in warm evening light",
    "widths": [
     480,
     800
@@ -2505,7 +2511,7 @@
     9,
     16
    ],
-   "src": "src-assets/stock/euro/full/p-6182755.jpg"
+   "src": "src-assets/stock/r5/hero7-kids.jpg"
   },
   "hero-aligners-m": {
    "kind": "stock",
@@ -2574,7 +2580,7 @@
   },
   "hero-missing-teeth-m": {
    "kind": "stock",
-   "alt": "A smiling man with a short beard in a denim shirt",
+   "alt": "An older man in glasses laughing",
    "widths": [
     480,
     800
@@ -2583,7 +2589,7 @@
     9,
     16
    ],
-   "src": "src-assets/stock/r5/full/u-uHwT183HKSw.jpg"
+   "src": "src-assets/stock/r5/hero7-missing.jpg"
   },
   "hero-rct-m": {
    "kind": "stock",
@@ -2600,7 +2606,7 @@
   },
   "hero-smile-design-m": {
    "kind": "stock",
-   "alt": "A young woman with long fair hair smiling",
+   "alt": "A young woman with long dark hair smiling against a grey backdrop",
    "widths": [
     480,
     800
@@ -2609,11 +2615,11 @@
     9,
     16
    ],
-   "src": "src-assets/stock/euro/full/p-8069910.jpg"
+   "src": "src-assets/stock/r5/hero7-smiledesign.jpg"
   },
   "hero-teeth-whitening-m": {
    "kind": "stock",
-   "alt": "A young woman with long dark hair and a bright smile",
+   "alt": "A young woman laughing outdoors in soft evening light",
    "widths": [
     480,
     800
@@ -2622,7 +2628,7 @@
     9,
     16
    ],
-   "src": "src-assets/stock/euro/full/p-35696288.jpg"
+   "src": "src-assets/stock/r5/hero7-smile.jpg"
   },
   "a-rel-aligners": {
    "kind": "stock",
@@ -3101,7 +3107,7 @@
   },
   "blog-child-first-visit-m": {
    "kind": "stock",
-   "alt": "A young girl laughing, showing a gap where a baby tooth was",
+   "alt": "A mother and her young son laughing together on a sofa",
    "widths": [
     480,
     800
@@ -3110,7 +3116,7 @@
     3,
     2
    ],
-   "src": "src-assets/stock/euro/p-4709845.jpg"
+   "src": "src-assets/stock/r5/hero7-blogkid.jpg"
   },
   "blog-implant-cost-m": {
    "kind": "stock",
@@ -3250,6 +3256,20 @@
     3
    ],
    "src": "src-assets/stock/people/mother-daughter-laughing.jpg"
+  },
+  "practice-operatory": {
+   "kind": "real",
+   "alt": "A treatment room at Arha Dental Care",
+   "widths": [
+    480,
+    800,
+    1080
+   ],
+   "ratio": [
+    1,
+    1
+   ],
+   "src": "src-assets/dental-operatory-arha-dental-care-peddar-road-06.jpeg"
   }
  },
  "videos": {

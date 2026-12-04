@@ -88,7 +88,6 @@ related: [smile-design, gum-care, aligners]
 template: treatment-editorial.html
 editorial:
   hero: hero-teeth-whitening
-  flip: true            # mirror on desktop so the face sits right, clear of the title (stock, no lettering)
   related:
     - {slug: smile-design, image: a-rel-smile-design}
     - {slug: gum-care, image: a-rel-gum-care}

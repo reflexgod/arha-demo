@@ -185,3 +185,9 @@ in the tables here; the slots waiting for the clinic shoot are listed in PLACEHO
 | `r5/intl-clouds.jpg` | Uta Scholl | https://unsplash.com/photos/white-clouds-and-blue-sky-5sY8AiqCu2A |
 | `r5/legal-linen.jpg` | Rita K | https://unsplash.com/photos/a-close-up-of-a-bed-with-a-white-sheet-Iea-uSWWfhs |
 | `r5/reviews-dusk.jpg` | Artem Stoliar | https://unsplash.com/photos/a-large-body-of-water-with-mountains-in-the-background-kKz_-p9Fmt0 |
+| `r5/hero7-smile.jpg` | Brooke Cagle | https://unsplash.com/photos/smiling-woman-in-green-jacket-LnT_OqSf6Bs |
+| `r5/hero7-missing.jpg` | Age Cymru | https://unsplash.com/photos/happy-older-man-smiles-broadly-at-the-camera-0Xv2Paj0RQ4 |
+| `r5/hero7-kids.jpg` | Simeon Jacobson | https://unsplash.com/photos/girl-wearing-brown-and-black-long-sleeved-shirt-uQhibXkYCXM |
+| `r5/hero7-smiledesign.jpg` | amelia burk | https://unsplash.com/photos/a-person-with-long-hair-XVDeQqmHzH4 |
+| `r5/hero7-blogkid.jpg` | Helena Lopes | https://unsplash.com/photos/a-woman-and-a-child-sitting-on-a-couch-_YSbq_rFf60 |
+| `r5/band7-implants.jpg` | Anna Fothergill | https://unsplash.com/photos/a-man-and-a-woman-sitting-at-a-table-with-wine-glasses-TpAx9NCrlEA |
