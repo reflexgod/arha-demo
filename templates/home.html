@@ -4,7 +4,8 @@
    Introducing Dr. Nikhil, Common dental problems, Google reviews, the map band, the footer.
    editorial rebuild (Dec 2026): full-bleed hero with the title bottom-left, a quiet intro under it, a black-and-white
    founder band (a real clinic photo, never stock), a greyscale 3x2 grid, then the shared reviews and map bands. #}
-{% block preload %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-home-hero-m-480.avif 480w, /static/img/a-home-hero-m-800.avif 800w, /static/img/a-home-hero-m-1080.avif 1080w" imagesizes="100vw" media="(max-width: 599px)"><link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="/static/img/a-home-hero-960.avif 960w, /static/img/a-home-hero-1440.avif 1440w, /static/img/a-home-hero-1920.avif 1920w, /static/img/a-home-hero-2400.avif 2400w" imagesizes="100vw" media="(min-width: 600px)">{% endblock %}
+{% from "_ed.html" import ed_preload %}
+{% block preload %}{{ ed_preload("a-home-hero") }}{% endblock %}
 {% block body_class %}page-home ed{% endblock %}
 {% block oldfonts %}{% endblock %}
 {% block main %}
@@ -12,26 +13,27 @@
 {% set pv = pano("clinic-360") %}
 <section class="ahome-hero" aria-labelledby="hero-h">
   {# 360: the poster fills the hero; Pannellum (self-hosted, MIT) loads only when the visitor presses the 360 link. #}
-  <div class="ahero ahero--home pano" id="clinic-360" data-pano{% if pv and pv.src %} data-pano-cfg='{{ {"files": pv.files, "title": pv.title, "hfov": pv.hfov, "yaw": pv.yaw} | tojson }}'{% endif %}>
+  {# round 2 (Viraaj, Dec 2026): until Arha's own 360 photo exists the hero is an editorial still with the practice's
+     one-line positioning (the same words as The practice page) and Call / Book / See the clinic; once the panorama
+     file is set in media.yaml, the 360 panel and its Start button take over automatically. #}
+  <div class="ahero ahero--home pano{{ ' ahero--pano' if pv and pv.src }}" id="clinic-360" data-pano{% if pv and pv.src %} data-pano-cfg='{{ {"files": pv.files, "title": pv.title, "hfov": pv.hfov, "yaw": pv.yaw} | tojson }}'{% endif %}>
     <div class="ahero__img">{{ picture("a-home-hero", "100vw", eager=True, mobile="a-home-hero-m") }}</div>
     <div class="pano__viewer" hidden></div>
     <div class="ahero__text">
+      <p class="ahero__h ahero__line">A prosthodontist-led practice on Peddar Road.</p>
       <p class="alinks">
         <a class="alink" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call us now</a>
         <a class="alink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
+        {% if not (pv and pv.src) %}<a class="alink" href="/gallery/">See the clinic</a>{% endif %}
       </p>
     </div>
+    {% if pv and pv.src %}
     <div class="ahero__aside">
       <h2 class="ahero__aside-h">Visit the clinic in 360°</h2>
-      {% if pv and pv.src %}
       <p class="ahero__aside-p">Drag, swipe or use the arrow keys to look around.</p>
       <button class="alink" type="button" data-pano-start>Start the 360° tour</button>
-      {% else %}
-      <!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->
-      <p class="ahero__aside-p">Our 360° tour is on its way. Until then, take a look around in photos and a short walk-through film.</p>
-      <a class="alink" href="/gallery/">See the clinic</a>
-      {% endif %}
     </div>
+    {% else %}<!-- TODO owner: Arha's own 360° photo (equirectangular JPEG). One-line swap: content/media.yaml `panos:` -> clinic-360 src. -->{% endif %}
   </div>
   <div class="aintro aintro--home">
     <div class="awrap">
@@ -45,7 +47,7 @@
         '<path d="M12 21s-6.5-6.1-6.5-11.1a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/>',
         '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'] %}
       <ul class="awhy">
-        {% for pt in w.points %}<li data-reveal><svg class="awhy__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ why_ico[loop.index0 % 4] | safe }}</svg>{{ pt.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) }}</li>{% endfor %}
+        {% for pt in w.points %}{% set txt = pt.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string).replace("{hours}", hours_short()) %}<li data-reveal><svg class="awhy__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{ why_ico[loop.index0 % 4] | safe }}</svg>{% if "{rating}" in pt %}<a class="awhy__rated" href="/reviews/"><svg class="awhy__g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>{{ txt }}</a>{% else %}{{ txt }}{% endif %}</li>{% endfor %}
       </ul>
     </div>
   </div>

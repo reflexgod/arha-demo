@@ -1,34 +1,29 @@
-{#
-  Dark "Get ready to smile" split band (fidelity pass, 1 Dec 2026): text, hours and outlined buttons on the left, a
-  real OpenStreetMap snapshot of Peddar Road in a contained rounded card on the right (owner, Dec 2026: map_card). Earlier: compact location block (home, /getting-here/, /reviews/, children's page). Polish round, Dec 2026: the address, hours,
-  phone and buttons lead; the map is a small card beside them (about 400px wide on desktop) showing a static SVG preview
-  of Peddar Road. It stays a click-to-load facade: no Google script or iframe loads until the visitor presses "Show map".
-#}
-{% from "_macros.html" import icon, landmark, map_card, book_href %}
-<section class="loc loc--dark loc--nomap" id="location" aria-labelledby="loc-h">
-  <div class="wrap loc__grid">
-    <div class="loc__text" data-reveal>
-      <h2 id="loc-h">{{ "Find us" if page.path == "/getting-here/" else "Get ready to smile" }}</h2>
-      <address>
-        <strong>{{ site.name }}</strong><br>
-        {{ site.address.line1 }}, {{ site.address.line2 }} ({{ site.address.road }}),<br>
-        Opp. {{ site.address.landmark.removeprefix("Opposite ") }}, {{ site.address.locality }} {{ site.address.postcode }}
-      </address>
-      <dl class="loc__facts">
-        <div><dt>Hours</dt><dd>{{ hours_short() }}.{% if not site.hours[0] %} Closed on Sunday.{% endif %}</dd></div>
-        <div><dt>Phone</dt><dd><a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a></dd></div>
-      </dl>
-      <div class="btns">
-        <a class="btn btn--light" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
-        <a class="btn btn--light" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("arrow") }}<span class="sr-only"> (opens Google Maps)</span></a>
-      </div>
-      <p class="loc__links">
-        <a href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>
-        {% if page.path != "/getting-here/" %}<a href="/getting-here/">Getting here &amp; parking</a>{% endif %}
-        {% for href, label in [("/dentist-on-peddar-road/", "Peddar Road"), ("/dentist-in-cumballa-hill/", "Cumballa Hill"), ("/dentist-near-breach-candy/", "Breach Candy"), ("/dentist-near-kemps-corner/", "Kemps Corner")] %}
-        <a href="{{ href }}"{% if page.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
-      </p>
-    </div>
-    {# owner (2 Dec 2026): no map; the text block runs full width (address, hours and phone stay for local SEO) #}
+{% from "_macros.html" import book_href %}
+{# "Get ready to smile" (Viraaj, round 2, Dec 2026): a calm ivory band. Left, a real Arha photo (the Doctor House
+   entrance, graded warm; if the page already shows that photo, the next one that it does not); right, the heading on one
+   line, ADDRESS / HOURS / CONTACT, the two text links and one quiet line of area links. Phones: photo on top (16:9).
+   Getting here shows the same details inline as "Find us", text only (its own door photo sits just below). #}
+{% set gh = page.path == "/getting-here/" %}
+{% set fp = none if gh else fresh_photo("foot-door", "foot-lounge", "foot-desk") %}
+<section class="efoot{{ ' efoot--solo' if not fp }}" id="location" aria-labelledby="loc-h">
+  {% if fp %}<div class="efoot__img">{{ picture(fp, "(min-width: 900px) 50vw, 100vw", mobile=fp ~ "-m") }}</div>{% endif %}
+  <div class="efoot__text" data-reveal>
+    <h2 id="loc-h" class="efoot__h">{{ "Find us" if gh else "Get ready to smile" }}</h2>
+    <dl class="efoot__dl">
+      <div><dt>Address</dt><dd><address>{{ site.address.line1 }}<br>{{ site.address.line2 }} ({{ site.address.road }})<br>Opp. {{ site.address.landmark.removeprefix("Opposite ") }}, {{ site.address.locality }} {{ site.address.postcode }}</address></dd></div>
+      <div><dt>Hours</dt><dd>{{ hours_short() }}.{% if not site.hours[0] %} Closed on Sunday.{% endif %}</dd></div>
+      <div><dt>Contact</dt><dd><a class="efoot__tel" href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ site.phone_display }}</a></dd></div>
+    </dl>
+    <p class="efoot__ctas">
+      <a class="alink alink--ink" href="{{ book_href() }}" data-event="booking_click">Book an appointment</a>
+      <a class="alink alink--ink" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions<span class="sr-only"> (opens Google Maps)</span></a>
+    </p>
+    {% set areas = [("/dentist-on-peddar-road/", "Peddar Road"), ("/dentist-in-cumballa-hill/", "Cumballa Hill"), ("/dentist-near-breach-candy/", "Breach Candy"), ("/dentist-near-kemps-corner/", "Kemps Corner")] %}
+    {# one quiet line; each separator dot travels with the link before it, so a wrapped line never starts with a dot #}
+    <p class="efoot__areas">
+      {%- for href, label in areas %}<span class="efoot__ai"><a href="{{ href }}"{% if page.path == href %} aria-current="page"{% endif %}>{{ label }}</a><span class="efoot__dot" aria-hidden="true"> · </span></span> {% endfor -%}
+      {%- if not gh %}<span class="efoot__ai"><a href="/getting-here/">Getting here &amp; parking</a><span class="efoot__dot" aria-hidden="true"> · </span></span> {% endif -%}
+      <span class="efoot__ai"><a href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a></span>
+    </p>
   </div>
 </section>

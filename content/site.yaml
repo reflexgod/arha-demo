@@ -92,7 +92,7 @@ team_tbc:
 # schema sameAs + footer links. The Google Business Profile is the clinic's own Maps listing (cid from content/google-reviews.json).
 same_as:
   - {label: Google, url: "https://maps.google.com/?cid=14102714287196192950"}
-fab_left: true                             # PROPOSED Dec 2026: left floating buttons WhatsApp + Call (tablet/desktop). Viraaj to confirm; false removes them
+fab_left: false                            # Dec 2026: Viraaj (round 2) removed the left floating buttons; WhatsApp is in the header, top strip and phone bar
 instagram: ""                               # TODO owner: Instagram profile URL (e.g. https://www.instagram.com/<handle>/). Empty = the footer item is a TBC tag (hidden on public pages, shown with ?review=1); filled = footer link + schema sameAs.
 address_short: "14 Peddar Road, Opp. Jaslok Hospital"   # the header line (owner's change list, Dec 2026)
 google_reviews_url: "https://share.google/PzhwgJ9QJMErZnk9R"

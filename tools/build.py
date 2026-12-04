@@ -123,8 +123,37 @@ def lqip(name):
     return _LQIP[name]
 
 
+# photos already on the page being rendered (one key per source photo, whatever the crop), so a shared band such as
+# the footer can pick a photo the page does not already show (Viraaj, Dec 2026: never the same photo twice on a page)
+PAGE_PHOTOS = set()
+_PHOTO_SRC = {}
+_PHOTO_ALIAS = {"arha-dental-care-sign-board-wide": "arha-dental-care-exterior-dental-clinic-peddar-road",
+                "arha-dental-care-sign-board-phone": "arha-dental-care-exterior-dental-clinic-peddar-road",
+                "arha-dental-care-reception-south-mumbai-dental-clinic-01-lower": "arha-dental-care-reception-south-mumbai-dental-clinic-01"}
+
+
+def photo_key(name):
+    if not _PHOTO_SRC:
+        for it in yaml.safe_load((CONTENT / "media.yaml").read_text(encoding="utf-8")).get("images", []):
+            if isinstance(it, dict) and it.get("src"):
+                stem = re.sub(r"-\d{3,4}$", "", Path(it["src"]).stem)
+                _PHOTO_SRC[it["name"]] = _PHOTO_ALIAS.get(stem, stem)
+    return _PHOTO_SRC.get(name, name)
+
+
+def fresh_photo(*names):
+    """The first slot whose photo is not already on this page (None if every one is)."""
+    for n in names:
+        if n in MEDIA["images"] and photo_key(n) not in PAGE_PHOTOS:
+            return n
+    return None
+
+
 def picture(name, sizes, cls="", eager=False, alt=None, pos=None, mobile=None):
     m = MEDIA["images"][name]
+    PAGE_PHOTOS.add(photo_key(name))
+    if mobile:
+        PAGE_PHOTOS.add(photo_key(mobile))
     ws = m["widths"]
     rw, rh = m["ratio"]
     srcset = lambda ext: ", ".join(f"/static/img/{name}-{w}.{ext} {w}w" for w in ws)
@@ -731,6 +760,7 @@ def main():
     env.globals["img_widths"] = lambda name: MEDIA["images"][name]["widths"]
     env.globals["pano"] = lambda name: (MEDIA.get("panos") or {}).get(name)
     env.globals["hours_short"] = hours_short
+    env.globals["fresh_photo"] = fresh_photo
 
     @pass_context
     def wa_here(ctx, text=None):
@@ -768,6 +798,7 @@ def main():
             schema = [n for n in schema if not (isinstance(n, dict) and n.get("@id") == SITE["domain"] + "/#clinic" and n.get("@type") == "Dentist")]
         ctx = {"page": p, "schema": jsonld(*schema) if schema else "", "canonical": SITE["domain"] + (p["path"] if p["path"] != "/404.html" else "/"),
                **{k: p[k] for k in ("t", "h", "fp", "pol", "blog", "post", "posts", "i", "plans", "plan_json", "doc", "doc_posts", "home", "x", "cases", "case") if k in p}}
+        PAGE_PHOTOS.clear()
         out = mark_tbc_only(env.get_template(p["template"]).render(**ctx))
         rendered[p["path"]] = out
         target = DIST / (p["path"].lstrip("/") or "index.html")

@@ -3215,7 +3215,7 @@ body.ed { --sans: var(--a-body); --label: var(--a-body); --serif: var(--a-body);
 @media (max-width: 991px) {
   /* phones and tablets: the 360 panel sits top-left over a soft shade, the hero title keeps the bottom-left */
   .ahero--home .ahero__aside { top: 20px; bottom: auto; left: var(--a-pad); right: var(--a-pad); max-width: 420px; }
-  .ahero--home::before { content: ""; position: absolute; inset: 0 0 auto; height: 220px; z-index: 1; pointer-events: none;
+  .ahero--pano::before { content: ""; position: absolute; inset: 0 0 auto; height: 220px; z-index: 1; pointer-events: none;
     background: linear-gradient(to bottom, rgba(20, 18, 16, .55), rgba(20, 18, 16, 0)); }
   .ahero__aside-p { font-size: 14px; margin-bottom: 10px; }
 }
@@ -4493,9 +4493,9 @@ html.ck body { padding-bottom: var(--ck-res); }
    px centred on it, so nothing moves visually and nothing shifts */
 @media (pointer: coarse) {
   .alink, .tlink, .btn, .ahdr__btn, a.logo, .rspot__arrow, .rcard__more, .cookie__btns button, .visit__panel ul a, .ecrumbs a,
-  .itab, .rspot__dot, .loc a, .edrive [role=tab], .ecmp__pick button, .efind button { position: relative; }
+  .itab, .rspot__dot, .loc a, .efoot a, .edrive [role=tab], .ecmp__pick button, .efind button { position: relative; }
   .alink::before, .tlink::before, .btn::before, .ahdr__btn::before, a.logo::before, .rspot__arrow::before, .rcard__more::before,
-  .cookie__btns button::before, .visit__panel ul a::before, .ecrumbs a::before, .itab::before, .loc a::before,
+  .cookie__btns button::before, .visit__panel ul a::before, .ecrumbs a::before, .itab::before, .loc a::before, .efoot a::before,
   .edrive [role=tab]::before, .ecmp__pick button::before, .efind button::before, .rspot__dot::after {
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 }
@@ -4560,3 +4560,58 @@ html.ck body { padding-bottom: var(--ck-res); }
 .etogether__fig { margin: 0; }
 .etogether__fig figcaption { margin-top: 14px; font: 400 15px/1.5 var(--a-body); color: var(--a-ink); }
 .etogether__ph { display: grid; place-items: center; aspect-ratio: 16 / 7; background: var(--a-tone); border: 1px dashed rgba(26, 26, 26, .25); }
+
+/* ==== ROUND 2 (Viraaj, Dec 2026) ==== */
+/* header buttons: slimmer, smaller tracked caps, a 1px line, as tall as the nav text block */
+@media (min-width: 992px) {
+  .ahdr__btn { height: 34px; padding: 0 15px; gap: 8px; border-width: 1px; font-size: 11.5px; letter-spacing: 1.9px; }
+  .ahdr__btn .ico { width: 13px; height: 13px; }
+  .ahdr__right { gap: 10px; }
+}
+@media (min-width: 992px) and (max-width: 1279px) { .ahdr__btn { padding: 0 12px; letter-spacing: 1.3px; } }
+@media (min-width: 992px) and (max-width: 1099px) { .ahdr__btn { font-size: 11px; padding: 0 10px; letter-spacing: 1px; } }
+
+/* home hero: the positioning line + Call / Book / See the clinic over a soft bottom scrim, so the white links always read */
+.ahero--home::after { background: linear-gradient(to top, rgba(12, 10, 8, .72) 0%, rgba(12, 10, 8, .42) 26%, rgba(12, 10, 8, .12) 50%, rgba(12, 10, 8, 0) 66%),
+                                  linear-gradient(to right, rgba(12, 10, 8, .34) 0%, rgba(12, 10, 8, 0) 58%); }
+.ahero--home .ahero__line { max-width: 22ch; margin: 0; font-size: clamp(26px, 2.5vw, 38px); line-height: 1.15; letter-spacing: 2.4px; color: #FAFAF4; }
+.ahero--home .ahero__text .alinks { margin-top: 26px; }
+@media (max-width: 599px) { .ahero--home .ahero__line { font-size: 24px; letter-spacing: 1.6px; } }
+
+/* home facts: "Rated 5.0 on Google" carries the Google G and opens the reviews page */
+.awhy__rated { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .35s ease; }
+.awhy__rated:hover { background-size: 100% 1px; }
+.awhy__rated:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 3px; }
+.awhy__g { display: inline-block; width: 15px; height: 15px; margin: 0 7px 0 0; vertical-align: -2px; }
+
+/* footer "Get ready to smile": a 50/50 split on ivory, photo left, details right; phones stack, photo on top (16:9) */
+.efoot { display: grid; grid-template-columns: 1fr 1fr; background: var(--a-bg); color: var(--a-ink); border-top: 1px solid var(--a-line); }
+.efoot__img { position: relative; min-height: 620px; overflow: hidden; background: var(--a-tone); }
+.efoot__img picture, .efoot__img img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.efoot__img img { object-fit: cover; }
+.efoot__text { align-self: center; box-sizing: border-box; width: 100%; max-width: 680px; padding: var(--a-sec) var(--a-pad) var(--a-sec) clamp(48px, 7vw, 120px); }
+.efoot__h { margin: 0 0 48px; font: 700 clamp(26px, 2.3vw, 34px)/1.1 var(--a-head); letter-spacing: 2.6px; text-transform: uppercase; white-space: nowrap; color: var(--a-ink); }
+.efoot__dl { display: grid; gap: 30px; margin: 0; }
+.efoot__dl dt { margin: 0 0 10px; font: 600 11.5px/1 var(--a-body); letter-spacing: 2.4px; text-transform: uppercase; color: #85603D; }
+.efoot__dl dd { margin: 0; font: 400 17px/1.65 var(--a-body); color: var(--a-ink); }
+.efoot__dl address { font-style: normal; }
+.efoot__tel { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .35s ease; }
+.efoot__tel:hover { background-size: 100% 1px; }
+.efoot__ctas { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 44px 0 0; }
+.efoot__ctas .alink { font: 600 13px/1.2 var(--a-body); letter-spacing: 2px; text-transform: uppercase; }
+.efoot__areas { margin: 44px 0 0; padding-top: 22px; border-top: 1px solid var(--a-line); font: 500 11.5px/2.1 var(--a-body); letter-spacing: 1.7px; text-transform: uppercase; }
+.efoot__areas a { color: var(--a-ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .35s ease; }
+.efoot__areas a:hover, .efoot__areas a[aria-current="page"] { background-size: 100% 1px; }
+.efoot__ai { white-space: nowrap; }
+.efoot__dot { margin: 0 4px 0 9px; color: var(--a-gold); }
+.efoot a:focus-visible { outline: 2px solid var(--a-gold); outline-offset: 3px; }
+.efoot--solo { grid-template-columns: 1fr; }
+.efoot--solo .efoot__text { max-width: 1440px; margin: 0 auto; padding: var(--a-sec) var(--a-pad); }
+@media (max-width: 899px) {
+  .efoot { grid-template-columns: 1fr; }
+  .efoot__img { min-height: 0; aspect-ratio: 16 / 9; }
+  .efoot__text { max-width: none; padding: 64px var(--a-pad) var(--a-sec); }
+  .efoot__h { margin-bottom: 36px; white-space: normal; }
+}
+@media (max-width: 599px) { .efoot__h { font-size: 26px; letter-spacing: 2px; } .efoot__dl dd { font-size: 16px; } .efoot__ctas { gap: 14px 32px; } }
+@media print { .efoot__img { display: none; } .efoot { grid-template-columns: 1fr; } }
