@@ -21,7 +21,7 @@
     <details data-acc class="acc" id="{{ tr.id }}"{% if loop.first %} open{% endif %}>
       <summary><h2 id="{{ tr.id }}-h">{{ tr.heading }}</h2><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
-        <div class="three">
+        <div class="three eq eq--2">
           <div><h3 class="t3">The process</h3><ul class="dots">{% for b in tr.process %}<li>{{ b }}</li>{% endfor %}</ul></div>
           <div><h3 class="t3">Aftercare</h3><ul class="dots">{% for b in tr.aftercare %}<li>{{ b }}</li>{% endfor %}</ul></div>
           <div><h3 class="t3">Things to consider</h3><ul class="dots">{% for b in tr.consider %}<li>{{ b }}</li>{% endfor %}</ul></div>

@@ -19,7 +19,7 @@
         {% for c in blog.categories %}<li><button class="pill" type="button" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button></li>{% endfor %}
       </ul>
     </div>
-    <div class="blog__cards">
+    <div class="blog__cards eq eq--5 eq--2col">
       {% for b in posts %}
       <article class="card postcard" data-cat="{{ b.category }}">
         <a class="card__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 1200px) 420px, (min-width: 768px) 45vw, 100vw", alt="") }}</a>

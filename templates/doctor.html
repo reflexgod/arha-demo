@@ -48,7 +48,7 @@
 <section class="sec sec--navy" aria-labelledby="treat-h">
   <div class="sec__in">
     <h2 id="treat-h" class="t2 t2--gold">Treatments Dr. {{ d.name.split()[1] }} leads</h2>
-    <ul class="three">
+    <ul class="three eq eq--3">
       {% for slug in d.treatments %}{% set t = built_treatments[slug] %}{% set r = nav.treatments | selectattr("slug", "equalto", slug) | first %}
       {# text only: no stock photo next to a doctor's name #}
       <li>
@@ -74,7 +74,7 @@
 <section class="sec sec--white" aria-labelledby="posts-h">
   <div class="sec__in">
     <h2 id="posts-h" class="t2 t2--ink">Articles by {{ d.name }}</h2>
-    <ul class="cards cards--3 head">
+    <ul class="cards cards--3 head eq eq--4">
       {% for b in doc_posts[:3] %}
       <li class="card">
         <a class="card__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 992px) 440px, 100vw", alt="") }}</a>

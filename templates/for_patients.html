@@ -28,11 +28,11 @@
 </section>
 
 <section class="sec sec--navy" aria-label="Care plans and payment options">
-  <div class="sec__in cols">
+  <div class="sec__in cols eq eq--3 eq--2col">
     {% for key, block in [("care-plans", fp.care_plans), ("payment-options", fp.payment)] %}
     <div class="flow" id="{{ key }}">
       <h2 class="t2">{{ block.heading }}</h2>
-      {% for p in block.body %}<p>{{ p | tbc }}</p>{% endfor %}
+      <div class="lede--p">{% for p in block.body %}<p>{{ p | tbc }}</p>{% endfor %}</div>
       <p class="btns"><a class="btn btn--inv" href="{{ block.button.href }}">{{ block.button.label }}{{ go() }}</a></p>
     </div>
     {% endfor %}

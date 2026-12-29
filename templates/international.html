@@ -125,7 +125,7 @@
   <div class="sec__in">
     <h2 id="ia-h" class="t2 t2--gold">{{ i.area.heading }}</h2>
     <p class="after2">{{ i.area.intro }}</p>
-    <div class="three head">
+    <div class="three head eq eq--2">
       {% for a in i.area["items"] %}<div><h3 class="t3">{{ a.h }}</h3><p>{{ a.p | tbc }}</p></div>{% endfor %}
     </div>
     <a class="lk lk--inv after" href="{{ maps_dir() }}" target="_blank" rel="noopener">Directions to the clinic{{ go() }}</a>

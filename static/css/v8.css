@@ -147,7 +147,6 @@ html:not(.review) mark.tbc, html:not(.review) .tbc-only, html:not(.review) .tbc-
 .cards--3 { grid-template-columns: repeat(3, 1fr); }
 .card { position: relative; } .card__img img { width: 100%; height: var(--card); object-fit: cover; border-radius: 10px; } .cards--3 .card__img img { height: calc(var(--card) * .75); }
 .card .t3 { margin-top: var(--s2); } .card p { margin-top: var(--s15); } .card .btn { margin-top: var(--s15); } .card--link .btn::after { content: ""; position: absolute; inset: 0; }
-@media (min-width: 992px) { .cards--2 > :nth-child(4n + 1) .card__img img, .cards--2 > :nth-child(4n + 4) .card__img img { height: calc(var(--card) - 50px); } }
 @media (max-width: 991px) { .cards, .cards--3 { grid-template-columns: 1fr; } .cards--3 .card__img img { height: var(--card); } }
 
 /* ---- reviews */
@@ -205,14 +204,14 @@ dialog [data-dialog-close] { position: absolute; top: 12px; right: 12px; width: 
 .mapband__credit { position: absolute; right: 0; bottom: 0; padding: 3px 8px; background: rgba(253, 253, 253, .85); font-size: 12px; line-height: 16px; }
 
 /* ---- footer */
-.foot { position: relative; z-index: 1; padding: 48px; background: var(--midnight); color: var(--white); font: 400 var(--sm)/var(--sm-l) var(--sans); }
+.foot { position: relative; z-index: 1; padding: 48px var(--pad); background: var(--midnight); color: var(--white); font: 400 var(--sm)/var(--sm-l) var(--sans); }
 .foot .logo { --logo: 108px; } .foot .logo { display: inline-block; margin-bottom: 64px; }
 .foot__cols { display: flex; justify-content: space-between; gap: 48px; } .foot a, .foot button:not(.btn) { transition: color .3s ease; } .foot a:not(.btn):hover, .foot li button:hover { color: var(--gold); }
 .foot__main { flex: 0 1 34%; display: flex; flex-direction: column; align-items: flex-start; }
 .foot__contact { display: grid; gap: 16px; } .foot__contact .ico { display: inline-block; width: 1.05em; height: 1.05em; margin-right: 6px; color: var(--gold); vertical-align: -.16em; }
 .foot__main .btn { margin: 48px 0 64px; } .foot__fine { max-width: 454px; margin-top: auto; font-size: 12.8px; line-height: 17.6px; color: var(--cream); } @media (min-width: 1920px) { .foot__fine { font-size: 14.4px; line-height: 20px; } }
 .foot__nav { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding-top: 42px; } .foot__lists { display: flex; gap: 96px; margin-bottom: 118px; }
-.foot__lists ul { display: grid; gap: 16px; margin-top: 16px; } .foot__lists button { padding: 0; border: 0; background: none; font: inherit; } .foot__cols > .foot__top { position: absolute; right: 48px; bottom: 48px; }
+.foot__lists ul { display: grid; gap: 16px; margin-top: 16px; } .foot__lists button { padding: 0; border: 0; background: none; font: inherit; } .foot__cols > .foot__top { position: absolute; right: var(--pad); bottom: 48px; }
 .foot__strip { height: 90px; }
 @media (max-width: 1199px) { .foot__lists { gap: 56px; } }
 @media (max-width: 991px) { .foot { padding: var(--pad-y) var(--pad); } .foot__cols { flex-direction: column; } .foot__nav { align-items: flex-start; padding: 0; } .foot__lists { margin: 0; } .foot__main { display: contents; } .foot__fine { order: 3; margin: 0; } .foot__nav { order: 2; } .foot__cols > .foot__top { position: static; order: 4; } .foot__cols .btn { margin: 0; align-self: flex-start; } }
@@ -238,7 +237,6 @@ dialog [data-dialog-close] { position: absolute; top: 12px; right: 12px; width: 
 
 /* =====================================================================================================================
    INNER PAGES (Dec 2026). Same tokens; the page gutter is 72px at 1440, as measured on the reference's inner pages. */
-@media (min-width: 1440px) and (max-width: 1919px) { body:not(.page-home) main { --pad: 72px; --pad-y: 72px; } body:not(.page-home) main .visit, body:not(.page-home) main .reviews { --pad: 64px; --pad-y: 64px; } }
 .t1--ink { color: var(--midnight); } .t1 { overflow-wrap: break-word; }
 .sec--navy { background: var(--navy); color: var(--white); } .sec--stone { background: var(--stone); } .sec--teal { background: var(--teal-b); color: var(--white); } :root { --teal-b: #517485; }
 .sec--join > .sec__in { padding-top: 0; }
@@ -261,7 +259,7 @@ main p a:not([class]), main dd a:not([class]) { text-decoration: underline; text
 .hcard { position: relative; display: flex; align-items: center; min-height: clamp(560px, 53.47vw, 1026px); padding: var(--pad) var(--pad); background: var(--stone); }
 .hcard .h__img, .hcard picture, .hcard img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hcard .h__box { position: relative; width: 100%; display: flex; } .hcard--right .h__box { justify-content: flex-end; }
-.hcard .h__card { width: min(600px, 50%); margin: 0 24px; padding: 48px; background: #FFFDF8; } @media (min-width: 1920px) { .hcard .h__card { width: 800px; padding: 64px; } }
+.hcard .h__card { width: min(600px, 50%); padding: 48px; background: #FFFDF8; } @media (min-width: 1920px) { .hcard .h__card { width: 800px; padding: 64px; } }
 .hcard .btns { gap: 24px; } .hcard .btn { padding: 16px; } @media (min-width: 992px) and (max-width: 1439px) { .hcard .h__card { padding: 40px; } .hcard .t1 { font-size: 56px; line-height: 54px; } }
 .hsplit { display: flex; flex-direction: row-reverse; background: var(--stone); } .hsplit > * { flex: 0 0 50%; width: 50%; } .hsplit .h__img img { height: 100%; min-height: 740px; } .hsplit picture { height: 100%; }
 .hsplit .h__box { display: flex; align-items: center; padding: var(--pad); } .hsplit .h__card { width: 100%; padding: 48px; background: var(--linen); } @media (min-width: 992px) { .hsplit .t1 { font-size: clamp(44px, 4.6vw, 88px); line-height: .97; } }
@@ -319,7 +317,7 @@ main p a:not([class]), main dd a:not([class]) { text-decoration: underline; text
 @media (max-width: 991px) { .three, .regs, .regs--3 { grid-template-columns: 1fr 1fr; gap: 32px; } } @media (max-width: 767px) { .three, .three--two, .regs, .regs--3 { grid-template-columns: 1fr; gap: 32px; } .regs, .regs--3 { gap: 24px; } }
 
 /* ---- team and doctors */
-.team { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1214px; margin: 48px auto 0; } .team__h { text-align: center; } .team__card { text-align: center; } .team__card > * + * { margin-top: 16px; } .team__card .btns { justify-content: center; margin-top: 24px; } .member__photo img { width: 100%; height: 600px; object-fit: cover; border-radius: 20px; } .team__cred { font-size: var(--sm); line-height: var(--sm-l); }
+.team { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin: 48px 0 0; } .team__h { text-align: center; } .team__card { text-align: center; } .team__card > * + * { margin-top: 16px; } .team__card .btns { justify-content: center; margin-top: 24px; } .member__photo img { width: 100%; height: 600px; object-fit: cover; border-radius: 20px; } .team__cred { font-size: var(--sm); line-height: var(--sm-l); }
 .pill--role { color: #7A6735; } .doc__img .member__photo + .member__photo { margin-top: 24px; } .bio > * + * { margin-top: 16px; } .bio .btns { margin-top: 32px; }
 @media (max-width: 991px) { .member__photo img { height: 460px; } } @media (max-width: 767px) { .team { grid-template-columns: 1fr; } .member__photo img { height: 350px; } }
 
@@ -383,3 +381,19 @@ main .box--acc .acc summary h2, main .box--acc .acc summary h3 { font: 400 var(-
 .cards + .btns, .three + .btns { margin-top: var(--s4); } .card + .btns { margin-top: 24px; }
 /* the shade-guide photo has a white surround: fill the frame with the guide itself */
 .member__photo { overflow: hidden; border-radius: 20px; } .member__photo img[src*="vasant-jain-card"] { transform: scale(1.98); transform-origin: 50% 54%; }
+
+/* cards in a row line up (owner, 29 Dec 2026): same photo height, buttons on one line */
+@media (min-width: 768px) {
+  .cards, .blog__cards { align-items: stretch; } .cards > .card, .blog__cards > .card, .card > .card__a { display: flex; flex-direction: column; } .card > .card__a { flex: 1; }
+  .card > .btn, .card > .card__a > .btn { align-self: flex-start; margin-top: auto; } .card > p:has(+ .btn), .card__a > :has(+ .btn) { margin-bottom: var(--s15); } .card > .btns { margin-top: auto; padding-top: 24px; }
+}
+
+/* one left and right edge for header, sections and footer (--pad); inside a row, photos, headings, text and buttons share their lines */
+.lede--p > * + * { margin-top: var(--s15); }
+@media (min-width: 992px) {
+  main .eq { --rows: 3; --rg: 64px; display: grid; row-gap: 0; align-items: stretch; } main .eq--2 { --rows: 2; } main .eq--4 { --rows: 4; } main .eq--5 { --rows: 5; } main .cols.eq { grid-template-columns: 1fr 1fr; } main .regs.eq { --rg: 48px; } main .regs--3.eq { --rg: 32px; }
+  main .eq.eq > * { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; row-gap: 0; justify-items: start; align-content: start; } main .eq > [hidden] { display: none; } main .eq > * > .card__img { width: 100%; } main .eq > * > .btn, main .eq > * > .btns { align-self: end; }
+  main .eq:not(.eq--2col):not(.ejour__list) > :nth-child(n + 4), main .eq--2col > :nth-child(n + 3) { margin-top: var(--rg); }
+}
+.dots, .acc__body ul, .acc__body ol { align-content: start; } @media (min-width: 768px) { .rel__a .btn { padding: 14px 12px; letter-spacing: 1px; font-size: 15px; white-space: nowrap; } }
+main .acc__body .btn { text-decoration: none; } @media (min-width: 992px) and (max-width: 1199px) { .cards--3 .card .btn { padding: 14px 12px; letter-spacing: 1px; } }

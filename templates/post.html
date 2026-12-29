@@ -57,7 +57,7 @@
 <section class="sec sec--linen" aria-labelledby="relt-h">
   <div class="sec__in">
     <h2 id="relt-h" class="t2 t2--ink">Related treatments</h2>
-    <ul class="cards cards--3 head">
+    <ul class="cards cards--3 head eq eq--3">
       {% for r in post.related_t %}{% set t = built_treatments[r.slug] %}
       <li class="card"><a class="card__img" href="{{ r.href }}" tabindex="-1" aria-hidden="true">{{ picture(t.hero, "(min-width: 992px) 30vw, 100vw", alt="") }}</a>
       <h3 class="t3"><a href="{{ r.href }}">{{ r.label }}</a></h3>
@@ -71,7 +71,7 @@
 <section class="sec sec--white" aria-labelledby="more-h">
   <div class="sec__in">
     <h2 id="more-h" class="t2 t2--ink">More from the blog</h2>
-    <ul class="cards cards--3 head">
+    <ul class="cards cards--3 head eq eq--4">
       {% set same = posts | selectattr("category", "equalto", post.category) | rejectattr("slug", "equalto", post.slug) | list %}
       {% set other = posts | rejectattr("category", "equalto", post.category) | list %}
       {% for b in (same + other)[:3] %}

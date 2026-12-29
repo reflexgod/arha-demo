@@ -2,7 +2,7 @@
 <section class="sec sec--midnight" aria-labelledby="jour-h">
   <div class="sec__in">
     <h2 id="jour-h" class="t2 t2--gold">{{ journey.heading }}</h2>
-    <ol class="ejour__list">
+    <ol class="ejour__list eq eq--2">
       {% for s in journey.steps %}<li class="ejour__step"><span class="ejour__dot" aria-hidden="true"></span><h3 class="t3">{{ s.h }}</h3><p>{{ jt.get(s.id, s.p) }}</p></li>
       {% endfor %}
     </ol>

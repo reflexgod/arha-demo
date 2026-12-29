@@ -33,7 +33,7 @@
 
 {% macro fill(s) %}{{ s.replace("{rating}", "%.1f" | format(reviews.rating)).replace("{count}", reviews.count | string) }}{% endmacro %}
 <section class="sec sec--white" aria-label="{{ w.h1 }}">
-  <ul class="sec__in cards cards--3">
+  <ul class="sec__in cards cards--3 eq eq--4">
     {% for t in w.tiles %}
     <li class="card">
       <span class="card__img">{{ picture("c-" ~ t.image, "(min-width: 992px) 30vw, 90vw", alt="") }}</span>
@@ -73,7 +73,7 @@
   </div></div>
 </section>
 <section class="sec sec--white" aria-label="{{ home.problems.heading }}">
-  <ul class="sec__in cards cards--2">
+  <ul class="sec__in cards cards--2 eq eq--4 eq--2col">
     {% for tl in home.problems.tiles %}{% set tr = nav.treatments | selectattr("slug", "equalto", tl.slug) | first %}
     <li class="card card--link">
       <span class="card__img">{{ picture("c-" ~ tl.image, "(min-width: 992px) 45vw, 90vw", alt="") }}</span>
