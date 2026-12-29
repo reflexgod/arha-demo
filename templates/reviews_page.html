@@ -1,30 +1,29 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon %}
-{% block body_class %}page-reviews{% endblock %}
+{% from "_macros.html" import icon, go, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-h-reviews") }}{% endblock %}
+{% block body_class %}page-reviews ed{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="phead">
-  <div class="wrap">
-    <h1>{{ x.h1 }}</h1>
-    <p>{{ x.intro }}</p>
-  </div>
+{% call ed_hero("a-h-reviews", x.h1, kind="band") %}{% endcall %}
+<section class="sec sec--linen" aria-label="Introduction">
+  {{ crumbs(page.crumbs) }}
+  <div class="sec__in centre2"><p class="t4">{{ x.intro }}</p></div>
 </section>
 {% set reviews_layout = "grid" %}
 {% include "_reviews.html" %}
 
-{# Dental affiliations & positions: the whole section stays out of the page until the clinic sends real memberships and
-   roles (content/reviews-page.yaml `affiliations`). No placeholder text on the public site. #}
-{% if x.affiliations %}
-<section class="affil" aria-labelledby="affil-h">
-  <div class="wrap">
-    <h2 id="affil-h" data-reveal>{{ x.affiliations_heading }}</h2>
-    <ul class="affil__row">
-      {% for a in x.affiliations %}
-      <li class="affil__item"><img src="{{ a.logo }}" alt="{{ a.name }}" loading="lazy"><span class="affil__role">{{ a.role }}</span></li>
-      {% endfor %}
+{% set positions = [] %}{% for d in site.doctors %}{% for q in d.qualifications or [] %}{% if q.category == "scholarship" %}{% set _ = positions.append((q.full, d)) %}{% endif %}{% endfor %}{% endfor %}
+{% if x.affiliations or positions %}
+<section class="sec sec--white" aria-labelledby="affil-h">
+  <div class="sec__in cols">
+    <h2 id="affil-h" class="t2 t2--ink">{{ x.affiliations_heading }}</h2>
+    <ul class="affil">
+      {% for a in x.affiliations %}<li><strong>{{ a.name }}</strong><span>{{ a.role }}</span></li>{% endfor %}
+      {% for q, d in positions %}<li><strong>{{ q }}</strong><span><a href="/doctors/{{ d.slug }}/">{{ d.name }}</a></span></li>{% endfor %}
     </ul>
   </div>
 </section>
-{% else %}<!-- TODO owner: dental affiliations & positions, with proof (content/reviews-page.yaml affiliations, notes/TO-CONFIRM.md). -->
 {% endif %}
-{% include "_location.html" %}
+{% if not x.affiliations %}<!-- TODO owner: dental memberships & positions, with proof (content/reviews-page.yaml affiliations, notes/TO-CONFIRM.md). -->{% endif %}
 {% endblock %}

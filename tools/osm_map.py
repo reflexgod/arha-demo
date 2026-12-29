@@ -7,10 +7,11 @@ at the image centre, which is exactly the clinic. Output: static/img/map-peddar-
 Credit "© OpenStreetMap contributors" is shown on the card (ODbL / tile usage policy). Tiles are fetched only when
 missing, with an identifying User-Agent, a pause between requests, and never in bulk.
 
-Usage: .venv/Scripts/python -I tools/osm_map.py
+Usage: .venv/Scripts/python -I tools/osm_map.py [wide]
 """
 import io
 import math
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -23,7 +24,10 @@ OUT = ROOT / "static/img"
 # Doctor House, Gopalrao Deshmukh Marg (Peddar Road), 400026: the OSM building way 251084746 (its centre)
 LAT, LNG = 18.97211, 72.80920
 Z = 17
-W, H = 720, 600            # crop in native tile pixels (6:5)
+WIDE = "wide" in sys.argv[1:]  # v8: the full-width map band above the footer
+W, H = (1440, 460) if WIDE else (720, 600)  # crop in native tile pixels
+if WIDE:
+    CACHE = ROOT.parent / "arha-v8-review/map-tiles"
 UA = "arha-demo-static-map/1.0 (one-off build of a static map image)"
 
 
@@ -68,11 +72,11 @@ def main():
     styled = Image.merge("RGB", [g.point([c[i] for c in lut]) for i in range(3)])
     for scale in (1, 2):
         im = styled if scale == 1 else styled.resize((W * 2, H * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 40, 2))
-        name = OUT / f"map-peddar-{W * scale}"
+        name = OUT / f"map-peddar-{'wide-' if WIDE else ''}{W * scale}"
         im.save(f"{name}.jpg", quality=84, optimize=True, progressive=True)
         im.save(f"{name}.webp", quality=80)
         im.save(f"{name}.avif", quality=60)
-    print(f"map: {W}x{H} at z{Z}, clinic at the centre; wrote static/img/map-peddar-{{{W},{W * 2}}}.*")
+    print(f"map: {W}x{H} at z{Z}, clinic at the centre; wrote static/img/map-peddar-{"wide-" if WIDE else ""}{{{W},{W * 2}}}.*")
 
 
 if __name__ == "__main__":

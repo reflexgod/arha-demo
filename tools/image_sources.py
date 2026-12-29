@@ -34,7 +34,7 @@ def credits():
 
 def credit_for(src, v5, people):
     stem = Path(src).stem
-    for folder in ("studio", "euro", "problems", "travel"):  # problems = Dec 2026 home problem tiles (v4 picks, credits copied from notes/credits.md); 20 Nov 2026: free studio portraits (euro = the Chess House lookalike set)
+    for folder in ("studio", "euro", "problems", "travel", "editorial"):  # problems = Dec 2026 home problem tiles (v4 picks, credits copied from notes/credits.md); 20 Nov 2026: free studio portraits (euro = the Chess House lookalike set)
         f = ROOT / f"src-assets/stock/{folder}/credits.json"
         st = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         if f"/stock/{folder}/" in src and stem in st:

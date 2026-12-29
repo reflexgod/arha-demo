@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, go, book_href, form %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload(t.editorial.hero) }}{% endblock %}
+{% block body_class %}page-treatment ed{% endblock %}
+{% block crumbs %}{% endblock %}
+{% block main %}
+{% set a = t.editorial %}
+{% call ed_hero(a.hero, t.h1, t.answer | tbc, side="right" if a.get("flip") or t.slug == "maxillofacial-prosthetics" else "left") %}
+      <a class="btn" href="{{ book_href(t.slug) }}" data-event="booking_click">Book a consultation{{ go() }}</a>
+      <a class="btn" href="{{ tel(site.phone) }}">Call us now{{ go() }}</a>
+{% endcall %}
+
+<section class="sec sec--linen" aria-labelledby="intro-h">
+  {% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
+  <div class="sec__in flow">
+    <div>
+      <h2 id="intro-h" class="t2 t2--ink">{{ t.statement_h2 }}</h2>
+      <p>{{ t.statement_p | tbc }}</p>
+    </div>
+  </div>
+</section>
+
+{% if a.get("band") %}<div class="wide">{{ picture(a.band, "100vw", mobile=a.band ~ "-m", alt="") }}</div>{% endif %}
+
+<section class="sec sec--linen">
+  <div class="sec__in side">
+    <div class="side__main">
+      {% if t.get("layout") == "article" %}
+      <div class="box art">
+        {% for s in t.sections if not s.get("faqs") %}
+        <section><h2 class="t3">{{ s.heading }}</h2>{{ s.body | tbc }}</section>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="box box--acc">
+        {% for s in t.sections if t.get("layout") != "article" or s.get("faqs") %}
+        <details data-acc class="acc"{% if loop.first %} open{% endif %}>
+          <summary><h3>{{ s.heading }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
+          <div class="acc__body">
+            {% if s.get("faqs") %}
+              {% for qa in s.faqs %}<h4>{{ qa.q }}</h4><p>{{ qa.a | tbc }}</p>{% endfor %}
+            {% else %}
+              {{ s.body | tbc }}
+            {% endif %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+      {% if t.related %}
+      {% set rel_img = {} %}{% for r in a.get("related", []) %}{% set _ = rel_img.update({r.slug: r.image}) %}{% endfor %}
+      <div class="rel">
+        <h2 class="t2 t2--ink">Related treatments</h2>
+        <ul class="rel__list">
+          {% for slug in t.related %}{% for n in nav.treatments if n.slug == slug %}
+          <li><a class="rel__a" href="{{ n.href }}">{% if rel_img.get(slug) %}<span class="rel__img">{{ picture(rel_img[slug], "(min-width: 992px) 20vw, 100vw", alt="") }}</span>{% endif %}<span class="btn">{{ n.label }}{{ go() }}</span></a></li>
+          {% endfor %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+    <aside class="side__aside" aria-label="Investment and enquiries">
+      <div class="box glance">
+        <h3 class="t3">Investment</h3>
+        <dl>
+          <dt>Time</dt><dd>{{ t.glance.time | tbc }}</dd>
+          <dt>Price</dt><dd>{{ t.glance.fee | tbc }}</dd>
+          <dt>Payment options</dt><dd>{{ t.glance.payment | tbc }}</dd>
+        </dl>
+        <p class="btns"><a class="btn" href="/for-patients/#fee-guide">See the fee guide{{ go() }}</a></p>
+      </div>
+      <div class="cta">
+        <div class="cta__img">{{ picture(t.cta.image, "(min-width: 992px) 389px, 480px", alt="") }}</div>
+        <div class="cta__in">
+          <h3 class="t3">{{ t.cta.heading }}</h3>
+          <p>{{ t.cta.text }}</p>
+          <p class="btns"><a class="btn btn--inv" href="{{ book_href(t.slug) }}" data-event="booking_click">Book a consultation{{ go() }}</a></p>
+        </div>
+      </div>
+      {% if reviews %}<p class="etrust"><a href="/reviews/">Rated {{ "%.1f" | format(reviews.rating) }} by {{ reviews.count }} patients on Google</a></p>{% endif %}
+      <div class="tform" id="enquiry">
+        {{ form("f-" ~ t.slug, "enquiry", t.slug, t.form_heading) }}
+      </div>
+    </aside>
+  </div>
+</section>
+
+{# ported from v7 (Dec 2026): the implant drawing (implants), the comparison (4 pages), the five-step journey (all) #}
+{% if t.slug == "dental-implants" %}{% include "_implant_anim.html" %}{% endif %}
+{% if t.slug in compare.show_on %}{% include "_compare.html" %}{% endif %}
+{% include "_journey.html" %}
+{% include "_visit.html" %}
+{% endblock %}

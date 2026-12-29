@@ -93,3 +93,12 @@ cta:
   text: "Book a consultation and compare them with us."
 form_heading: "Ask us about replacing a tooth."
 related: [dental-implants, crowns-and-bridges, dentures]
+# editorial look (stage 2, Dec 2026, templates/treatment-editorial.html): same content and order as treatment.html;
+# this block only names the images (stock, never patients or cases).
+template: treatment-editorial.html
+editorial:
+  hero: hero-missing-teeth
+  related:
+    - {slug: dental-implants, image: a-rel-dental-implants}
+    - {slug: crowns-and-bridges, image: a-rel-crowns}
+    - {slug: dentures, image: a-rel-dentures}

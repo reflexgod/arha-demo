@@ -1,0 +1,27 @@
+{# v8 page parts shared by the inner pages (notes/CHESS-HOUSE-SPEC.md). Look only: every page keeps v5's words and order.
+   kind="card"  full-width photo with the off-white text card on one side (side="left" / "right": away from the subject)
+   kind="band"  centred title band (tone="linen"; "midnight" = the emergency page, set left), then the photo full width
+   kind="split" text card on stone at the left, photo on the right half #}
+{% macro ed_preload(slot, sizes="100vw") %}{% set mw = img_widths(slot ~ "-m") %}{% set dw = img_widths(slot) %}{% if mw %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{% for w in mw %}/static/img/{{ slot }}-m-{{ w }}.avif {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="100vw" media="(max-width: 599px)">{% endif %}<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="{% for w in dw %}/static/img/{{ slot }}-{{ w }}.avif {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="{{ sizes }}"{% if mw %} media="(min-width: 600px)"{% endif %}>{% endmacro %}
+
+{% macro ed_hero(slot, title, sub="", kind="card", side="right", tone="linen") %}
+{% set inner = caller() if caller is defined else "" %}
+{% macro txt() %}<h1 id="hero-h" class="t1 t1--ink">{{ title }}</h1>
+      {% if sub %}<p{% if kind != "card" %} class="t4"{% endif %}>{{ sub }}</p>{% endif %}
+      {% if inner | trim %}<div class="btns">{{ inner }}</div>{% endif %}{% endmacro %}
+{% if kind == "band" %}
+<section class="sec sec--{{ tone }} tband tband--{{ tone }}" aria-labelledby="hero-h">
+  <div class="tband__in">
+      {{ txt() }}
+  </div>
+</section>
+{% if slot %}<div class="wide">{{ picture(slot, "100vw", eager=True, mobile=slot ~ "-m") }}</div>{% endif %}
+{% else %}
+<section class="{{ 'hsplit' if kind == 'split' else 'hcard hcard--' ~ side }}" aria-labelledby="hero-h">
+  <div class="h__img">{{ picture(slot, "(min-width: 992px) 50vw, 100vw" if kind == "split" else "100vw", eager=True, mobile=slot ~ "-m") }}</div>
+  <div class="h__box"><div class="h__card">
+      {{ txt() }}
+  </div></div>
+</section>
+{% endif %}
+{% endmacro %}

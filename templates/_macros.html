@@ -1,5 +1,8 @@
 {% macro icon(name, cls="") %}<svg class="ico {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>{% endmacro %}
 
+{# v8: the small gold arrow after a label. go() = right arrow, go("ne") = the up-right one used in the header #}
+{% macro go(kind="r") %}<svg class="go{{ ' go--r' if kind == 'r' }}" aria-hidden="true" focusable="false"><use href="#i-{{ 'go' if kind == 'r' else 'ne' }}"></use></svg>{% endmacro %}
+
 {# Doctor photo. Real portrait first (content/media.yaml slot doctor-<id>-card / doctor-<id>-portrait); until it arrives,
    a real clinic photo: a warm clinic room photo, different per doctor (standin-<id>-*; the founder profile shows the 107 sign once), or a
    treatment room for anyone without a plate. Never a logo tile, never stock. #}
@@ -12,11 +15,12 @@
 {# reason (optional): pre-fills the booking message, e.g. the floating "free Invisalign consult" button (site.js) #}
 {% macro book_href(treatment="", reason="") %}/contact/{% if treatment or reason %}?{% endif %}{% if treatment %}treatment={{ treatment }}{% endif %}{% if treatment and reason %}&amp;{% endif %}{% if reason %}reason={{ reason }}{% endif %}#book{% endmacro %}
 
-{% macro logo(cls="logo", href="/") %}
-{# Chess House lockup (v7): the ARHA wordmark with the bronze address seal touching the final A, inline on the navy band. #}
+{% macro logo(cls="logo", href="/", tone="light", seal=False) %}
+{# Left-aligned lockup from tools/logo.py --header-only. Header only (owner, Dec 2026): a gold address seal overlapping the
+   top-right of the wordmark (tools/seal.py; decorative here, the address is in the header). Absolutely placed inside the
+   lock with fixed width/height, so it never moves anything (CLS 0); the lock scales as one in the slim header. #}
 <a class="{{ cls }}" href="{{ href }}">
-  <img class="logo__word" src="/static/brand/logo-wordmark-light.svg" width="1791" height="586" alt="{{ site.name }}">
-  <img class="logo__seal" src="/static/brand/logo-seal-bronze.svg" width="200" height="200" alt="">
+  <span class="logo__lock"><img class="logo__word" src="/static/brand/logo-header-{{ tone }}.svg" width="1791" height="586" alt="{{ site.name }}">{% if seal %}<img class="logo__seal" src="/static/brand/logo-seal-ring.svg" width="200" height="200" alt="">{% endif %}</span>
 </a>
 {% endmacro %}
 
@@ -45,15 +49,15 @@
   <div class="hp" aria-hidden="true"><label for="{{ id }}-company">Company</label><input type="text" id="{{ id }}-company" name="company" tabindex="-1" autocomplete="off"></div>
   <div>
     <label for="{{ id }}-name">Full name *</label>
-    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" required>
+    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
   </div>
   <div>
     <label for="{{ id }}-email">Email address</label>
-    <input type="email" id="{{ id }}-email" name="email" autocomplete="email">
+    <input type="email" id="{{ id }}-email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next">
   </div>
   <div>
     <label for="{{ id }}-phone">Contact number (phone or WhatsApp) *</label>
-    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="next" required>
   </div>
   {% if kind == "booking" %}
   <div>
@@ -76,6 +80,22 @@
       {% for t in nav.treatments %}<option value="{{ t.slug }}"{% if t.slug == treatment %} selected{% endif %}>{{ t.label }}</option>{% endfor %}
     </select>
   </div>
+  {# preferred day + morning / afternoon (Dec 2026): site.js lists the next open days (Sunday closed, from site.yaml);
+     both travel in the message, so the forms backend needs no change #}
+  <div class="form__when">
+    <div>
+      <label for="{{ id }}-day">Preferred day</label>
+      <select id="{{ id }}-day" name="day" data-days><option value="">Any day</option></select>
+    </div>
+    <fieldset class="form__slot">
+      <legend>Preferred time</legend>
+      <div class="form__slots">
+        <label><input type="radio" name="slot" value="Morning"><span>Morning</span></label>
+        <label><input type="radio" name="slot" value="Afternoon"><span>Afternoon</span></label>
+        <label><input type="radio" name="slot" value="" checked><span>Either</span></label>
+      </div>
+    </fieldset>
+  </div>
   {% else %}
   <input type="hidden" name="treatment" value="{{ treatment }}">
   {% endif %}
@@ -87,7 +107,7 @@
   <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Arha Dental Care may store these details and contact me about this request by phone, WhatsApp or email. Read our <a href="/policies/privacy/">privacy policy</a>. *</span></label>
   <label class="check"><input type="checkbox" name="marketing" value="yes"> <span>I'd like to hear about news and check-up reminders from Arha Dental Care. You can opt out at any time.</span></label>
   <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}"></div>
-  <button class="btn btn--solid" type="submit">{% if kind == "booking" %}Send my request{% else %}Send enquiry{% endif %} {{ icon("arrow") }}</button>
+  <button class="btn btn--solid" type="submit">{% if kind == "booking" %}Send my request{% else %}Send enquiry{% endif %}{{ go() }}</button>
   <p class="form__status" role="status" aria-live="polite"></p>
   {% if kind == "booking" %}<p class="form__note">This is a request, not a confirmed booking. We'll call or WhatsApp you to agree a time.</p>{% endif %}
 </form>
@@ -107,11 +127,11 @@
   <div class="hp" aria-hidden="true"><label for="{{ id }}-company">Company</label><input type="text" id="{{ id }}-company" name="company" tabindex="-1" autocomplete="off"></div>
   <div>
     <label for="{{ id }}-name">Your name *</label>
-    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" required>
+    <input type="text" id="{{ id }}-name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
   </div>
   <div>
     <label for="{{ id }}-phone">Phone number *</label>
-    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+    <input type="tel" id="{{ id }}-phone" name="phone" autocomplete="tel" inputmode="tel" enterkeyhint="next" required>
   </div>
   <div>
     <label for="{{ id }}-when">Preferred time</label>
@@ -124,7 +144,7 @@
   </div>
   <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>Arha Dental Care may call me about this request. <a href="/policies/privacy/">Privacy policy</a>. *</span></label>
   <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}"></div>
-  <button class="btn btn--solid" type="submit">Request a call back {{ icon("arrow") }}</button>
+  <button class="btn btn--solid" type="submit">Request a call back{{ go() }}</button>
   <p class="form__status" role="status" aria-live="polite"></p>
 </form>
 {% endmacro %}
@@ -141,10 +161,28 @@
       <source type="image/webp" srcset="/static/img/map-peddar-720.webp 720w, /static/img/map-peddar-1440.webp 1440w" sizes="(min-width: 992px) 560px, 100vw">
       <img src="/static/img/map-peddar-720.jpg" srcset="/static/img/map-peddar-720.jpg 720w, /static/img/map-peddar-1440.jpg 1440w" sizes="(min-width: 992px) 560px, 100vw" width="720" height="600" loading="lazy" decoding="async" alt="Map of Peddar Road: Arha Dental Care at 107, Doctor House, opposite Jaslok Hospital">
     </picture>
-    <span class="mapcard__pin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 31c-1-2-10-11.5-10-19a10 10 0 0 1 20 0c0 7.5-9 17-10 19Z" fill="#1E2C44" stroke="#FDFDFD" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="#C4976A"/></svg></span>
+    <span class="mapcard__pin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 31c-1-2-10-11.5-10-19a10 10 0 0 1 20 0c0 7.5-9 17-10 19Z" fill="#1C1C1C" stroke="#FAFAF4" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="#FAFAF4"/></svg></span>
     <span class="mapcard__label" aria-hidden="true">{{ site.name }}<small>107, Doctor House</small></span>
     <span class="sr-only"> (opens Google Maps)</span>
   </a>
   <small class="mapcard__credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small>
+</div>
+{% endmacro %}
+
+{# v8: the full-width map above the footer. The same static OpenStreetMap snapshot as map_card, cut 1440x460
+   (tools/osm_map.py wide), with the same pin, label, link and credit. #}
+{% macro map_band() %}
+<div class="mapband">
+  <a class="mapband__a" href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">
+    <picture>
+      <source type="image/avif" srcset="/static/img/map-peddar-wide-1440.avif 1440w, /static/img/map-peddar-wide-2880.avif 2880w" sizes="max(100vw, 1440px)">
+      <source type="image/webp" srcset="/static/img/map-peddar-wide-1440.webp 1440w, /static/img/map-peddar-wide-2880.webp 2880w" sizes="max(100vw, 1440px)">
+      <img src="/static/img/map-peddar-wide-1440.jpg" width="1440" height="460" loading="lazy" decoding="async" alt="Map of Peddar Road: Arha Dental Care at 107, Doctor House, opposite Jaslok Hospital">
+    </picture>
+    <span class="mapband__pin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 31c-1-2-10-11.5-10-19a10 10 0 0 1 20 0c0 7.5-9 17-10 19Z" fill="#0F1B27" stroke="#FDFDFD" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="#C0AD7B"/></svg></span>
+    <span class="mapband__label" aria-hidden="true">{{ site.name }}<small>107, Doctor House</small></span>
+    <span class="sr-only"> (opens Google Maps)</span>
+  </a>
+  <small class="mapband__credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</small>
 </div>
 {% endmacro %}

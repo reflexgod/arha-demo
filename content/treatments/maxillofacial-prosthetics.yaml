@@ -87,3 +87,10 @@ cta:
   text: "Book a consultation with Dr. Nikhil V. Jain."
 form_heading: "Ask us about maxillofacial prosthetics."
 related: [dental-implants, dentures, full-mouth-rehabilitation]
+template: treatment-editorial.html
+editorial:
+  hero: hero-maxfac
+  related:
+    - {slug: dental-implants, image: a-rel-dental-implants}
+    - {slug: dentures, image: a-rel-dentures}
+    - {slug: full-mouth-rehabilitation, image: a-rel-full-mouth-rehabilitation}

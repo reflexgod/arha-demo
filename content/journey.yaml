@@ -6,7 +6,7 @@ steps:
   - {id: consult, h: "Consultation", p: "You tell us what is bothering you, and your dentist examines your teeth and gums."}
   - {id: images, h: "X-rays and photographs", p: "If they are needed, X-rays are taken here in our own X-ray room and shown to you on screen."}
   - {id: plan, h: "Your plan", p: "Your options are explained in plain words, with a written estimate before anything begins."}
-  - {id: treat, h: "Treatment", p: "Your treatment is carried out in a private room, with each step explained as it happens."}
+  - {id: treat, h: "Treatment", p: "Your treatment is carried out in one of our treatment rooms, with each step explained as it happens."}
   - {id: after, h: "Aftercare", p: "You go home with clear instructions, and we see you again for a review."}
 tbc: "[[TBC: number of visits and typical time for each treatment, per treatment page]]"
 # per treatment: replace any step's text (keys = step ids)

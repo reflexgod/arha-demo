@@ -100,15 +100,70 @@ def mark_tbc_only(out):
     return TBC_ONLY_RE.sub(rep, out)
 
 
+# Blur-up placeholders (Dec 2026): content/lqip.json maps each image slot to a 20px-wide WebP data URI. A local build
+# (with Pillow) adds any missing slot and rewrites the file; the Cloudflare build (no Pillow) only reads it, so commit it.
+LQIP_FILE = ROOT / "content" / "lqip.json"
+_LQIP = json.loads(LQIP_FILE.read_text(encoding="utf-8")) if LQIP_FILE.exists() else {}
+_LQIP_DIRTY = []
+
+
+def lqip(name):
+    """The image's own soft colours as the <img> background until the real file paints over it (no request, no shift)."""
+    if name not in _LQIP:
+        try:
+            import base64, io
+            from PIL import Image
+            im = Image.open(STATIC / "img" / f"{name}-{MEDIA['images'][name]['widths'][0]}.jpg").convert("RGB")
+            im.thumbnail((20, 20))
+            buf = io.BytesIO(); im.save(buf, "WEBP", quality=30)
+            _LQIP[name] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+            _LQIP_DIRTY.append(name)
+        except (ImportError, OSError):
+            return ""
+    return _LQIP[name]
+
+
+# photos already on the page being rendered (one key per source photo, whatever the crop), so a shared band such as
+# the footer can pick a photo the page does not already show (Viraaj, Dec 2026: never the same photo twice on a page)
+PAGE_PHOTOS = set()
+_PHOTO_SRC = {}
+_PHOTO_ALIAS = {"arha-dental-care-sign-board-wide": "arha-dental-care-exterior-dental-clinic-peddar-road",
+                "arha-dental-care-sign-board-phone": "arha-dental-care-exterior-dental-clinic-peddar-road",
+                "arha-dental-care-reception-south-mumbai-dental-clinic-01-lower": "arha-dental-care-reception-south-mumbai-dental-clinic-01"}
+
+
+def photo_key(name):
+    if not _PHOTO_SRC:
+        for it in yaml.safe_load((CONTENT / "media.yaml").read_text(encoding="utf-8")).get("images", []):
+            if isinstance(it, dict) and it.get("src"):
+                stem = re.sub(r"-\d{3,4}$", "", Path(it["src"]).stem)
+                _PHOTO_SRC[it["name"]] = _PHOTO_ALIAS.get(stem, stem)
+    return _PHOTO_SRC.get(name, name)
+
+
+def fresh_photo(*names):
+    """The first slot whose photo is not already on this page (None if every one is)."""
+    for n in names:
+        if n in MEDIA["images"] and photo_key(n) not in PAGE_PHOTOS:
+            return n
+    return None
+
+
 def picture(name, sizes, cls="", eager=False, alt=None, pos=None, mobile=None):
     m = MEDIA["images"][name]
+    PAGE_PHOTOS.add(photo_key(name))
+    if mobile:
+        PAGE_PHOTOS.add(photo_key(mobile))
     ws = m["widths"]
     rw, rh = m["ratio"]
     srcset = lambda ext: ", ".join(f"/static/img/{name}-{w}.{ext} {w}w" for w in ws)
     big = ws[-1]
     h = round(big * rh / rw)
     pos = pos or m.get("pos")  # media.yaml pos: the focal point when the box crops the file
-    style = f' style="object-position:{pos}"' if pos else ""
+    css = [f"object-position:{pos}"] if pos else []
+    if not eager and lqip(name):  # heroes are preloaded and paint at once: no placeholder there
+        css.append(f"background:url({lqip(name)}) {pos or '50% 50%'}/cover no-repeat")
+    style = f' style="{";".join(css)}"' if css else ""
     load_attr = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     alt_text = html.escape(alt if alt is not None else m["alt"], quote=True)
     # art direction: `mobile` = a second slot (same ratio, tighter crop) used on phones, below 600px wide
@@ -129,7 +184,7 @@ def picture(name, sizes, cls="", eager=False, alt=None, pos=None, mobile=None):
 def preload(name, sizes="100vw", default=1440):
     """<link rel=preload> for a hero image, built from the widths the image really has (a tight crop may stop short of
     1920, so a hard-coded srcset would point at a missing file)."""
-    ws = MEDIA["images"][name]["widths"]
+    ws = MEDIA["images"].get(name, {}).get("widths", [])
     href = min(ws, key=lambda w: abs(w - default))
     ss = ", ".join(f"/static/img/{name}-{w}.avif {w}w" for w in ws)
     return Markup(f'<link rel="preload" as="image" href="/static/img/{name}-{href}.avif" type="image/avif" '
@@ -190,35 +245,6 @@ def wa(n, text=None):
     return f"https://wa.me/{digits}" + (f"?text={quote(text)}" if text else "")
 
 
-WA_TOPICS = {  # smart WhatsApp (v7): what each page's "WhatsApp us" pre-fills
-    "/": "Hi, I'd like to book an appointment at Arha Dental Care.",
-    "/international-patients/": "Hi, I'm planning dental treatment in Mumbai from abroad and would like to know more.",
-    "/childrens-dentistry/": "Hi, I'd like to book my child's dental visit at Arha Dental Care.",
-    "/technology-and-innovation/": "Hi, I'd like to know more about the technology at Arha Dental Care.",
-    "/getting-here/": "Hi, I'd like directions to Arha Dental Care, Doctor House, Peddar Road.",
-    "/emergency-dentist-south-mumbai/": "Hi, I have a dental emergency and would like to be seen at Arha Dental Care.",
-    "/first-visit/": "Hi, I'd like to book my first visit at Arha Dental Care.",
-    "/contact/": "Hi, I'd like to book an appointment at Arha Dental Care.",
-}
-
-
-def wa_text_for(p):
-    """Pre-filled WhatsApp message for a page: its own topic, a treatment, a doctor, else the clinic default."""
-    if p.get("wa_text"):
-        return p["wa_text"]
-    if p["path"] in WA_TOPICS:
-        return WA_TOPICS[p["path"]]
-    if "t" in p:
-        return f"Hi, I'd like to know about {strip_tbc(p['t']['nav_label']).lower()} at Arha Dental Care."
-    if "doc" in p:
-        return f"Hi, I'd like to book an appointment with {p['doc']['name']}."
-    if "post" in p:
-        return f"Hi, I've read your article \"{strip_tbc(p['post']['title'])}\" and have a question."
-    if p["path"].startswith("/dentist-"):
-        return "Hi, I'd like to book an appointment at Arha Dental Care on Peddar Road."
-    return SITE["whatsapp_text"]
-
-
 def fmt_time(t):
     h, m = map(int, t.split(":"))
     suffix = "am" if h < 12 else "pm"
@@ -259,9 +285,38 @@ def address_full():
 
 
 def maps_dir(origin=""):
-    """Google Maps directions to the clinic; origin (optional) pre-fills the starting point."""
+    """Google Maps directions to the clinic; origin (optional, ported from v7) pre-fills the starting point."""
     o = "&origin=" + quote(origin) if origin else ""
     return "https://www.google.com/maps/dir/?api=1" + o + "&destination=" + quote(SITE["maps_query"])
+
+
+WA_TOPICS = {  # smart WhatsApp (ported from v7, Dec 2026): what each page's "WhatsApp us" pre-fills
+    "/": "Hi, I'd like to book an appointment at Arha Dental Care.",
+    "/childrens-dentistry/": "Hi, I'd like to book my child's dental visit at Arha Dental Care.",
+    "/technology-and-innovation/": "Hi, I'd like to know more about the technology at Arha Dental Care.",
+    "/getting-here/": "Hi, I'd like directions to Arha Dental Care, Doctor House, Peddar Road.",
+    "/emergency-dentist-south-mumbai/": "Hi, I have a dental emergency and would like to be seen at Arha Dental Care.",
+    "/contact/": "Hi, I'd like to book an appointment at Arha Dental Care.",
+}
+
+
+def wa_text_for(p):
+    """Pre-filled WhatsApp message for a page: its own topic, a treatment, a doctor, an article, else the clinic default."""
+    if p.get("wa_text"):
+        return p["wa_text"]
+    if p["path"] in WA_TOPICS:
+        return WA_TOPICS[p["path"]]
+    if "i" in p and p["i"].get("whatsapp_text"):  # dental tourism keeps its own message (content/international.yaml)
+        return p["i"]["whatsapp_text"]
+    if "t" in p:
+        return f"Hi, I'd like to ask about {strip_tbc(p['t']['nav_label']).lower()} at Arha Dental Care."
+    if "doc" in p:
+        return f"Hi, I'd like to book an appointment with {p['doc']['name']}."
+    if "post" in p:
+        return f"Hi, I've read your article \"{strip_tbc(p['post']['title'])}\" and have a question."
+    if p["path"].startswith("/dentist-"):
+        return "Hi, I'd like to book an appointment at Arha Dental Care on Peddar Road."
+    return SITE["whatsapp_text"]
 
 
 def maps_embed():
@@ -322,8 +377,10 @@ def person_id(d):
 
 def person_node(d, full=False):
     """Person for a doctor. The full node (on the doctor's own page) adds credentials, description and specialties."""
-    n = {"@type": "Person", "@id": person_id(d), "name": d["name"], "jobTitle": d["role"], "honorificSuffix": d["credentials"],
-         "url": SITE["domain"] + doctor_path(d), "worksFor": {"@id": SITE["domain"] + "/#clinic"}}
+    # Dec 2026: each doctor is also an IndividualPhysician (schema.org's Physician for one practitioner) who practises at
+    # the clinic; only facts already on the site (name, role, credentials, registration when set)
+    n = {"@type": ["Person", "IndividualPhysician"], "@id": person_id(d), "name": d["name"], "jobTitle": d["role"], "honorificSuffix": d["credentials"],
+         "url": SITE["domain"] + doctor_path(d), "worksFor": {"@id": SITE["domain"] + "/#clinic"}, "practicesAt": {"@id": SITE["domain"] + "/#clinic"}}
     if d.get("registration"):
         n["identifier"] = d["registration"]
     if full:
@@ -423,7 +480,7 @@ def more_pages():
     fp = load("for-patients.yaml")
     pages = [
         {"path": "/treatments/", "template": "hub.html", "title": hub["title"], "description": hub["description"],
-         "crumbs": [("Home", "/"), ("Explore treatments", "/treatments/")], "h": hub, "og_image": "/static/img/hub-implants-1080.jpg",
+         "crumbs": [("Home", "/"), ("Explore treatments", "/treatments/")], "h": hub, "fp": fp, "home": load("home.yaml"), "og_image": "/static/img/hub-implants-1080.jpg",
          "schema_fn": lambda p: [org_node(), breadcrumb_node(p["crumbs"]), faq_node(p["h"]["faqs"])]},
         {"path": "/for-patients/", "template": "for_patients.html", "title": fp["title"], "description": fp["description"],
          "crumbs": [("Home", "/"), ("For patients", "/for-patients/")], "fp": fp, "og_image": f"/static/img/{fp['hero']}-1080.jpg",
@@ -451,7 +508,6 @@ def owner_pages():
     per consented case), Reviews & affiliations, Understanding your treatment, Getting here & parking."""
     basic = lambda p: [org_node(), breadcrumb_node(p["crumbs"])]
     tech, und, gh, rv = load("technology.yaml"), load("understanding.yaml"), load("getting-here.yaml"), load("reviews-page.yaml")
-    fv = load("first-visit.yaml")
     pages = [
         {"path": "/our-doctors/", "template": "doctors.html", "title": "Our Dentists on Peddar Road | Arha Dental Care",
          "description": "Dr. Nikhil V. Jain's practice on Peddar Road, founded and led by the prosthodontist and implantologist. Dr. Vasant P. Jain, B.D.S., also sees patients.",
@@ -469,9 +525,6 @@ def owner_pages():
         {"path": "/understanding-your-treatment/", "template": "understanding.html", "title": und["title"], "description": und["description"],
          "crumbs": [("Home", "/"), ("Understanding your treatment", "/understanding-your-treatment/")], "x": und,
          "og_image": "/static/img/hero-for-patients-1080.jpg", "schema_fn": basic},
-        {"path": "/first-visit/", "template": "first_visit.html", "title": fv["title"], "description": fv["description"],
-         "crumbs": [("Home", "/"), ("Your first visit", "/first-visit/")], "x": fv,
-         "og_image": "/static/img/tx-lounge-800.jpg", "schema_fn": basic},
         {"path": "/getting-here/", "template": "getting_here.html", "title": gh["title"], "description": gh["description"],
          "crumbs": [("Home", "/"), ("Getting here & parking", "/getting-here/")], "x": gh,
          "og_image": "/static/img/visit-door-800.jpg", "schema_fn": basic},
@@ -487,15 +540,11 @@ def owner_pages():
     # neutral "photograph to follow" frames so the owner can see the structure before the first case arrives.
     real = [c for c in cases["cases"] if c.get("consent")]
     if os.environ.get("ARHA_CASES_DEMO") == "1" and not real:
-        real = [{"slug": f"case-{n}", "title": f"Case {n}", "treatment": "", "consent": "", "story": "[[TBC: case story]]",
+        real = [{"slug": f"case-{n}", "title": f"Case {n}", "treatment": "", "consent": "", "story": "[[TBC: case story]]", "concern": "[[TBC: what the patient wanted to change]]",
+                 "approach": "[[TBC: what was planned and done, over how long]]", "result": "[[TBC: the outcome, in the clinic's words]]",
                  "face": {}, "closeups": [{"label": "Front teeth"}, {"label": "Left side"}, {"label": "Right side"}]} for n in range(1, 5)]
     for c in real:
         c["path"] = f"/our-work/{c['slug']}/"
-    # v7 (Dec 2026): "Our work" (before/after) stays OFF until the clinic confirms patient consent in writing:
-    # site.yaml show_our_work: false = no /our-work/ pages at all (menu item and home tab hidden too).
-    # ARHA_CASES_DEMO=1 builds it locally for review.
-    if not (SITE.get("show_our_work") or os.environ.get("ARHA_CASES_DEMO") == "1"):
-        return pages
     pages.append({"path": "/our-work/", "template": "our_work.html", "title": cases["title"], "description": cases["description"],
                   "crumbs": [("Home", "/"), ("Our work", "/our-work/")], "x": cases, "cases": real,
                   "og_image": "/static/img/practice-hero-800.jpg", "schema_fn": basic})
@@ -696,7 +745,7 @@ def main():
                       trim_blocks=True, lstrip_blocks=True)
     env.globals.update(review_build=REVIEW_BUILD, site=SITE, nav=NAV, reviews=REVIEWS, picture=picture, preload=preload, video=video, embed=embed, tel=tel, wa=wa, maps_dir=maps_dir,
                        maps_embed=maps_embed, address_one_line=address_one_line, address_full=address_full, hours_rows=hours_rows,
-                       client_config=client_config, css_v=asset_version("css/site.css"), js_v=asset_version("js/site.js"), planner_v=asset_version("js/planner.js"),
+                       client_config=client_config, css_v=asset_version("css/site.css"), v8_v=asset_version("css/v8.css"), js_v=asset_version("js/site.js"), planner_v=asset_version("js/planner.js"),
                        year=TODAY.year, updated=TODAY.strftime("%-d %B %Y") if sys.platform != "win32" else TODAY.strftime("%#d %B %Y"))
     env.filters["tbc"] = tbc
     env.filters["strip_tbc"] = strip_tbc
@@ -708,29 +757,48 @@ def main():
     # Doctor photos: a slot doctor-<id>-card / doctor-<id>-portrait in content/media.yaml switches the logo placeholder
     # for the photo everywhere (home team cards, the practice page, the profile hero, "Also at Arha"). See NEXT-STEPS.md.
     env.globals["has_image"] = lambda name: name in MEDIA["images"]
+    env.globals["img_widths"] = lambda name: MEDIA["images"].get(name, {}).get("widths", [])
     env.globals["pano"] = lambda name: (MEDIA.get("panos") or {}).get(name)
     env.globals["hours_short"] = hours_short
+    env.globals["fresh_photo"] = fresh_photo
 
     @pass_context
     def wa_here(ctx, text=None):
         """Smart WhatsApp link: pre-fills the current page's own message (wa_text_for) unless a text is given."""
         return wa(SITE["whatsapp"], text or wa_text_for(ctx.get("page") or {"path": "/"}))
     env.globals["wa_here"] = wa_here
-    env.globals["finder"] = load("finder.yaml")              # treatment finder (home, /treatments/)
-    env.globals["understanding"] = load("understanding.yaml")  # home teaser
-    env.globals["tr_href"] = lambda slug: next((n["href"] for n in NAV["treatments"] if n["slug"] == slug), f"/treatments/{slug}/")
-    env.globals["has_video"] = lambda n: n in MEDIA.get("videos", {})
-    env.globals["journey"] = load("journey.yaml")            # treatment journey (every treatment page)
-    env.globals["compare"] = load("compare.yaml")            # implant vs bridge vs denture
+    # ported from v7 (Dec 2026): treatment finder, five-step journey, implant / bridge / denture comparison
+    env.globals["finder"] = load("finder.yaml")
+    env.globals["journey"] = load("journey.yaml")
+    env.globals["compare"] = load("compare.yaml")
+    env.globals["tr_href"] = lambda slug: next((n.get("href") or f"/treatments/{slug}/" for n in NAV["treatments"] if n["slug"] == slug), f"/treatments/{slug}/")
 
     blog = blog_pages()
     pages = (static_pages() + treatment_pages() + more_pages() + blog
              + doctor_pages([p["post"] for p in blog if "post" in p]) + international_page() + owner_pages())
+    # Open Graph cards (Dec 2026): one per page from its title + hero photo (tools/og.py; drawn locally, committed)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import og
+    a = SITE["address"]
+    og_addr = f"{a['line1']}, {a['line2']}, {a['locality']}"
+    for p in pages:
+        src = STATIC / p.get("og_image", "").removeprefix("/static/")
+        if p.get("og_image") and src.exists():
+            url = og.card(p["path"], strip_tbc(p["title"]).split(" | ")[0], src, og_addr)
+            if url:
+                p["og_photo"], p["og_image"], p["og_card"] = p["og_image"], url, True
+                (DIST / url.lstrip("/")).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(STATIC / url.removeprefix("/static/"), DIST / url.lstrip("/"))
+    og.save()
     rendered = {}
     for p in pages:
         schema = p["schema_fn"](p) if "schema_fn" in p else p.get("schema", [])
+        # one Dentist entity, defined once (home); every other page points at it by @id (Viraaj, Dec 2026)
+        if p["path"] != "/":
+            schema = [n for n in schema if not (isinstance(n, dict) and n.get("@id") == SITE["domain"] + "/#clinic" and n.get("@type") == "Dentist")]
         ctx = {"page": p, "schema": jsonld(*schema) if schema else "", "canonical": SITE["domain"] + (p["path"] if p["path"] != "/404.html" else "/"),
                **{k: p[k] for k in ("t", "h", "fp", "pol", "blog", "post", "posts", "i", "plans", "plan_json", "doc", "doc_posts", "home", "x", "cases", "case") if k in p}}
+        PAGE_PHOTOS.clear()
         out = mark_tbc_only(env.get_template(p["template"]).render(**ctx))
         rendered[p["path"]] = out
         target = DIST / (p["path"].lstrip("/") or "index.html")
@@ -739,6 +807,8 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(out, encoding="utf-8")
 
+    if _LQIP_DIRTY:
+        LQIP_FILE.write_text(json.dumps(dict(sorted(_LQIP.items())), indent=0), encoding="utf-8", newline="\n")
     errors = check(pages, rendered)
 
     # sitemap, robots, headers, redirects
@@ -754,14 +824,41 @@ def main():
     (DIST / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     robots = ("User-agent: *\nDisallow: /\n" if SITE["preview"] else "User-agent: *\nAllow: /\n") + f"\nSitemap: {SITE['domain']}/sitemap.xml\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    # Content-Security-Policy (Dec 2026): only what the site really loads. Inline scripts are allowed by their exact
+    # hash (computed here from the built pages); GTM + GA4, Turnstile, the Apps Script forms endpoint, Google Maps
+    # frames (map on click) and self-hosted fonts, media and the 360 viewer. style-src keeps 'unsafe-inline' for the
+    # per-image style attributes (focal point + blur-up placeholder).
+    import base64 as _b64
+    inline = set()
+    for out in rendered.values():
+        for body in re.findall(r"<script>(.*?)</script>", out, flags=re.S):
+            inline.add("'sha256-" + _b64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() + "'")
+    ga = "https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com"
+    csp = "; ".join([
+        "default-src 'self'",
+        "script-src 'self' " + " ".join(sorted(inline)) + " https://www.googletagmanager.com https://challenges.cloudflare.com",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: " + ga,
+        "font-src 'self'",
+        "media-src 'self'",
+        "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://challenges.cloudflare.com " + ga,
+        "frame-src https://challenges.cloudflare.com https://www.google.com https://maps.google.com https://www.googletagmanager.com",
+        "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", "upgrade-insecure-requests",
+    ])
     headers = ["/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin",
-               "  Permissions-Policy: camera=(), microphone=(), geolocation=()"]
+               "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+               "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
+               "  X-Frame-Options: DENY",
+               "  Cross-Origin-Opener-Policy: same-origin-allow-popups",
+               "  Content-Security-Policy: " + csp]
     if SITE["preview"]:
         headers.append("  X-Robots-Tag: noindex, nofollow")
     # every /static file name carries its content hash (hash_assets), so all of it can be cached for a year
     headers += ["", "/static/*", "  Cache-Control: public, max-age=31536000, immutable", ""]
     # the Cloudflare Pages preview hosts are never indexable, even once preview is false for arhadentalcare.com
-    headers += ["https://arha-v5.pages.dev/*", "  X-Robots-Tag: noindex, nofollow", "",
+    headers += ["https://arha-v8.pages.dev/*", "  X-Robots-Tag: noindex, nofollow", "",
+                "https://:branch.arha-v8.pages.dev/*", "  X-Robots-Tag: noindex, nofollow", "",
+                "https://arha-v5.pages.dev/*", "  X-Robots-Tag: noindex, nofollow", "",
                 "https://:branch.arha-v5.pages.dev/*", "  X-Robots-Tag: noindex, nofollow", ""]
     (DIST / "_headers").write_text("\n".join(headers), encoding="utf-8")
     (DIST / "_redirects").write_text((CONTENT / "redirects.txt").read_text(encoding="utf-8"), encoding="utf-8")

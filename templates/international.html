@@ -1,52 +1,30 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block preload %}<link rel="preload" as="image" type="image/avif" media="(min-width: 600px)" href="/static/img/intl-hero-1440.avif" imagesrcset="/static/img/intl-hero-960.avif 960w, /static/img/intl-hero-1440.avif 1440w, /static/img/intl-hero-1920.avif 1920w" imagesizes="100vw"><link rel="preload" as="image" type="image/avif" media="(max-width: 599px)" href="/static/img/intl-hero-m-800.avif" imagesrcset="/static/img/intl-hero-m-480.avif 480w, /static/img/intl-hero-m-800.avif 800w" imagesizes="100vw">{% endblock %}
-{% block body_class %}page-intl page-intl2{% endblock %}
-{#
-  Dental tourism (1 Dec 2026 restyle, after the owner's own demo site's "Plan your visit" feel): cream / sand sections
-  alternating with white, large serif headings with air, big editorial photos (licensed travel stock, credited, never
-  shown as patients; Arha's own photo for the clinic), thin underlined links, slow fade-ups. The planner is the same
-  five questions (static/js/planner.js), shown one at a time with a thin progress line and a soft transition.
-#}
+{% from "_macros.html" import icon, go, book_href, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("intl-hero") }}{% endblock %}
+{% block body_class %}page-intl page-intl2 ed{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="ivhero">
-  <div class="wrap ivhero__text">
-    <h1>{{ i.h1 }}</h1>
-    <div class="ivhero__row">
-      <p class="ivhero__sub">{{ i.sub }}</p>
-      <p class="ivlinks">
-        <a class="ulink" href="#planner" data-plan-start>Plan my trip</a>
-        <a class="ulink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span></a>
-      </p>
-      <p class="ivwa">From abroad, WhatsApp or call <a href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener" data-event="whatsapp_click"><strong>{{ site.whatsapp }}</strong></a> (India, country code +91).</p>
-    </div>
-  </div>
-  <div class="ivhero__media">{{ picture("intl-hero", "100vw", eager=True, mobile="intl-hero-m") }}</div>
-</section>
+{% call ed_hero("intl-hero", i.h1, i.sub, side="right") %}<a class="btn" href="#planner" data-plan-start>Plan my trip{{ go() }}</a><a class="btn" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span>{{ go() }}</a>{% endcall %}
+<div class="sec--linen">{{ crumbs(page.crumbs) }}</div>
 
-<section class="ivhow" aria-labelledby="ihow-h">
-  <div class="wrap ivsplit">
-    <div class="ivsplit__media rv-mask" data-reveal>{{ picture("intl-call", "(min-width: 992px) 520px, 100vw", mobile="intl-call-m") }}</div>
-    <div class="ivsplit__text">
-      <h2 id="ihow-h" data-reveal>{{ i.how.heading }}</h2>
-      <ul class="ivrows">
-        {% for st in i.how.steps %}<li data-reveal><h3>{{ st.h }}</h3><p>{{ st.p | tbc }}</p></li>{% endfor %}
+<section class="split sec--linen iv" aria-labelledby="ihow-h">
+    <div class="split__img">{{ picture("intl-call", "(min-width: 992px) 50vw, 100vw", mobile="intl-call-m") }}</div>
+    <div class="split__txt">
+      <h2 id="ihow-h" class="t2">{{ i.how.heading }}</h2>
+      <ul class="rows">
+        {% for st in i.how.steps %}<li><h3>{{ st.h }}</h3><p>{{ st.p | tbc }}</p></li>{% endfor %}
       </ul>
     </div>
-  </div>
 </section>
 
-<section class="iplan ivplan" id="planner" aria-labelledby="plan-h">
-  <div class="wrap ivsplit ivsplit--plan">
-    <div class="ivsplit__media rv-mask" data-reveal>{{ picture("intl-suitcase", "(min-width: 992px) 520px, 100vw", mobile="intl-suitcase-m") }}</div>
-    <div class="ivsplit__text">
-    <h2 id="plan-h">Plan your visit</h2>
-    <p class="iplan__intro">Coming from abroad? Three quick questions, and we'll show how treatment could fit your trip. Nothing is sent to us until you choose to share it. {{ plans.note }}</p>
-    <noscript><p class="iplan__noscript">The planner needs JavaScript. You can <a href="{{ wa(site.whatsapp, i.whatsapp_text) }}">WhatsApp us your dates</a> instead.</p></noscript>
-    {# Three questions, one at a time, like the owner's demo planner (Dec 2026): a tap on a single-choice answer
-       highlights the row and moves on after about 280ms; arrow keys move between answers without advancing, Enter or
-       Space chooses and advances. The last question has a "See my plan" link. Back changes an earlier answer. #}
-    <div class="planner" data-planner data-callbar-hide hidden>
+<section class="split split--flip sec--white iv" id="planner" aria-labelledby="plan-h">
+    <div class="split__img">{{ picture("intl-suitcase", "(min-width: 992px) 50vw, 100vw", mobile="intl-suitcase-m") }}</div>
+    <div class="split__txt">
+    <h2 id="plan-h" class="t2">Plan your visit</h2>
+    <p>Coming from abroad? Three quick questions, and we'll show how treatment could fit your trip. Nothing is sent to us until you choose to share it. {{ plans.note }}</p>
+    <noscript><p>The planner needs JavaScript. You can <a href="{{ wa(site.whatsapp, i.whatsapp_text) }}">WhatsApp us your dates</a> instead.</p></noscript>
+        <div class="planner" data-planner data-callbar-hide hidden>
       <div class="planner__head">
         <p class="planner__count sr-only" aria-live="polite" data-pcount>Question 1 of 3</p>
         <div class="planner__bar" role="progressbar" aria-label="Planner progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span></span></div>
@@ -82,14 +60,13 @@
       <div class="presult" data-presult hidden tabindex="-1"></div>
     </div>
     </div>
-  </div>
 </section>
 
-<section class="iupload" id="upload" aria-labelledby="up-h">
-  <div class="wrap ivform">
-    <div class="ivform__side">
-    <h2 id="up-h" data-reveal>Send us your X-rays securely</h2>
-    <p class="iupload__intro">The dentist can look at recent X-rays, scans or photos before your consultation. Files go to a private folder that only the clinic can open. A full plan is confirmed only after an examination.</p>
+<section class="sec sec--linen" id="upload" aria-labelledby="up-h">
+  <div class="sec__in cols">
+    <div class="flow">
+    <h2 id="up-h" class="t2 t2--ink">Send us your X-rays securely</h2>
+    <p>The dentist can look at recent X-rays, scans or photos before your consultation. Files go to a private folder that only the clinic can open. A full plan is confirmed only after an examination.</p>
     </div>
     <form class="form" id="f-xray" data-form="xray" novalidate>
       <input type="hidden" name="form" value="xray">
@@ -118,25 +95,25 @@
       <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I agree that Arha Dental Care may store these files and details to plan my treatment and contact me about it, as set out in the <a href="/policies/privacy/">privacy policy</a>. *</span></label>
       <label class="check"><input type="checkbox" name="marketing" value="yes"> <span>I'd like to hear about news and check-up reminders from Arha Dental Care.</span></label>
       <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}"></div>
-      <button class="btn btn--solid" type="submit">Upload securely {{ icon("arrow") }}</button>
+      <button class="btn btn--solid" type="submit">Upload securely{{ go() }}</button>
       <p class="form__status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 
-<section class="icountry" aria-labelledby="ic-h">
-  <div class="wrap">
-    <h2 id="ic-h" data-reveal>Travelling from…</h2>
-    <div class="itabs" role="tablist" aria-label="Countries">
-      {% for c in i.countries %}<button class="itab" role="tab" id="tab-{{ c.id }}" aria-controls="panel-{{ c.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-tab>{{ c.short }}</button>{% endfor %}
+<section class="sec sec--white" aria-labelledby="ic-h">
+  <div class="sec__in">
+    <h2 id="ic-h" class="t2 t2--ink">Travelling from…</h2>
+    <div class="edrive__tabs head" role="tablist" aria-label="Countries">
+      {% for c in i.countries %}<button class="edrive__tab" role="tab" id="tab-{{ c.id }}" aria-controls="panel-{{ c.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-tab>{{ c.short }}</button>{% endfor %}
     </div>
     {% for c in i.countries %}
-    <div class="ipanel" role="tabpanel" id="panel-{{ c.id }}" aria-labelledby="tab-{{ c.id }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
-      <h3>{{ c.name }}</h3>
-      <dl>
+    <div class="box box--linen ipanel" role="tabpanel" id="panel-{{ c.id }}" aria-labelledby="tab-{{ c.id }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+      <h3 class="t3">{{ c.name }}</h3>
+      <dl class="rows">
         <div><dt>Time difference</dt><dd data-tzdiff="{{ c.zones | map(attribute='tz') | join(',') }}" data-tzlabels="{{ c.zones | map(attribute='label') | join('|') }}">Mumbai is on India Standard Time (UTC+5:30), with no daylight saving.</dd></div>
         <div><dt>Flight time</dt><dd>{{ c.flight | tbc }}</dd></div>
-        <div><dt>How to reach us</dt><dd>{{ c.reach | tbc }} Our number with the country code: {{ site.whatsapp }}. <a class="tlink" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a></dd></div>
+        <div><dt>How to reach us</dt><dd>{{ c.reach | tbc }} <a class="lk" href="{{ wa(site.whatsapp, i.whatsapp_text) }}" target="_blank" rel="noopener">WhatsApp us{{ go() }}</a></dd></div>
         <div><dt>Paying</dt><dd>{{ c.pay | tbc }}</dd></div>
       </dl>
     </div>
@@ -144,23 +121,23 @@
   </div>
 </section>
 
-<section class="iarea" aria-labelledby="ia-h">
-  <div class="wrap">
-    <h2 id="ia-h" data-reveal>{{ i.area.heading }}</h2>
-    <p class="iarea__intro">{{ i.area.intro }}</p>
-    <div class="iarea__grid">
-      {% for a in i.area["items"] %}<div class="iarea__item" data-reveal><h3 class="h4">{{ a.h }}</h3><p>{{ a.p | tbc }}</p></div>{% endfor %}
+<section class="sec sec--midnight" aria-labelledby="ia-h">
+  <div class="sec__in">
+    <h2 id="ia-h" class="t2 t2--gold">{{ i.area.heading }}</h2>
+    <p class="after2">{{ i.area.intro }}</p>
+    <div class="three head">
+      {% for a in i.area["items"] %}<div><h3 class="t3">{{ a.h }}</h3><p>{{ a.p | tbc }}</p></div>{% endfor %}
     </div>
-    <a class="tlink" href="{{ maps_dir() }}" target="_blank" rel="noopener">Directions to the clinic {{ icon("arrow") }}</a>
+    <a class="lk lk--inv after" href="{{ maps_dir() }}" target="_blank" rel="noopener">Directions to the clinic{{ go() }}</a>
   </div>
 </section>
 
-<section class="ipract" aria-labelledby="ip-h">
-  <div class="wrap">
-    <h2 id="ip-h" data-reveal>{{ i.practical.heading }}</h2>
-    <div class="ipract__list">
+<section class="sec sec--linen" aria-labelledby="ip-h">
+  <div class="sec__in">
+    <h2 id="ip-h" class="t2 t2--ink">{{ i.practical.heading }}</h2>
+    <div class="box box--acc head">
       {% for it in i.practical["items"] %}
-      <details class="acc">
+      <details data-acc class="acc">
         <summary><h3>{{ it.h }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
         <div class="acc__body"><p>{{ it.p | tbc }}</p></div>
       </details>
@@ -169,38 +146,36 @@
   </div>
 </section>
 
-<section class="itrust" aria-labelledby="it-h">
-  <div class="wrap ivsplit ivsplit--trust">
-    <div class="ivsplit__media rv-mask" data-reveal>{{ picture("intl-clinic", "(min-width: 992px) 520px, 100vw", mobile="intl-clinic-m") }}</div>
-    <div class="ivsplit__text">
-    <h2 id="it-h" data-reveal>Who will look after you</h2>
-    <div class="itrust__grid">
+<section class="split sec--white iv" aria-labelledby="it-h">
+    <div class="split__img">{{ picture("intl-clinic", "(min-width: 992px) 50vw, 100vw", mobile="intl-clinic-m") }}</div>
+    <div class="split__txt">
+    <h2 id="it-h" class="t2">Who will look after you</h2>
+    <div class="trust">
       {% for d in site.doctors %}
-      <article class="itrust__card{% if not loop.first %} itrust__card--sub{% endif %}" data-reveal>
-        <h3>{{ d.name }}</h3>
-        <p class="member__role">{{ d.role }}</p>
-        <p class="member__cred">{{ d.credentials }}</p>
+      <article class="flow">
+        <h3 class="t3">{{ d.name }}</h3>
+        <p class="pill pill--role">{{ d.role }}</p>
+        <p>{{ d.credentials }}</p>
         {% if loop.first %}<p>Arha Dental Care is Dr. Nikhil V. Jain's practice. {{ d.bio[0] }}</p>{% else %}<p>{{ d.bio[0] }}</p>{% endif %}
-        <a class="tlink" href="{{ doctor_path(d) }}">{% if loop.first %}About Dr. Nikhil{% else %}Full profile{% endif %}<span class="sr-only">: {{ d.name }}</span> {{ icon("right") }}</a>
+        <a class="lk" href="{{ doctor_path(d) }}">{% if loop.first %}About Dr. Nikhil{% else %}Full profile{% endif %}<span class="sr-only">: {{ d.name }}</span>{{ go() }}</a>
       </article>
       {% endfor %}
-      <article class="itrust__card" data-reveal>
-        <h3>A clean, safe clinic</h3>
+      <article class="flow">
+        <h3 class="t3">A clean, safe clinic</h3>
         <p>Every room is cleaned and every instrument sterilised between patients. {{ "[[TBC: sterilisation process and equipment, as the clinic describes it]]" | tbc }}</p>
-        <a class="tlink" href="/the-practice/#technology">Rooms and equipment {{ icon("right") }}</a>
+        <a class="lk" href="/the-practice/#technology">Rooms and equipment{{ go() }}</a>
       </article>
     </div>
   </div>
-  </div>
 </section>
 
-<section class="faqband" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 id="faq-h">{{ i.faq_heading }}</h2>
-    <div class="faqband__list">
+<section class="sec sec--teal" aria-labelledby="faq-h">
+  <div class="sec__in">
+    <h2 id="faq-h" class="t2 t2--ink">{{ i.faq_heading }}</h2>
+    <div class="acclist after2">
       {% for qa in i.faqs %}
-      <details class="acc">
-        <summary><h3 class="h4">{{ qa.q }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
+      <details data-acc class="acc">
+        <summary><h3>{{ qa.q }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
         <div class="acc__body"><p>{{ qa.a | tbc }}</p></div>
       </details>
       {% endfor %}

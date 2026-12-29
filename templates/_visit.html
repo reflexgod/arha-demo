@@ -1,65 +1,65 @@
-{% from "_macros.html" import icon, book_href, landmark, map_card %}
+{% from "_macros.html" import icon, go, book_href, landmark %}
 <section class="visit" id="visit" aria-labelledby="visit-h">
-  <div class="visit__panel" data-reveal>
+  <div class="visit__panel">
     <h3 id="visit-h">Visit our Peddar Road dental practice</h3>
-    <h4 class="lab">Chat with us</h4>
+    <h4 class="pill">Chat with us</h4>
     <ul>
-      <li><a href="{{ tel(site.phone) }}">{{ icon("phone") }}Phone {{ site.phone_display }} {{ icon("right", "ico--after") }}</a></li>
-      <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% else %}<a href="/contact/#enquiry">{{ icon("mail") }}Email us {{ icon("right", "ico--after") }}</a>{% endif %}</li>
-      <li><a href="/contact/#enquiry">{{ icon("chat") }}Make an enquiry {{ icon("right", "ico--after") }}</a></li>
-      <li><a href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}Start WhatsApp chat {{ icon("right", "ico--after") }}</a></li>
+      <li><a class="lk lk--inv" href="{{ tel(site.phone) }}">{{ icon("phone") }}Phone {{ site.phone_display }}{{ go() }}</a></li>
+      <li>{% if site.email %}<a class="lk lk--inv" href="mailto:{{ site.email }}">{{ icon("mail") }}Email us{{ go() }}</a>{% else %}<a class="lk lk--inv" href="/contact/#enquiry">{{ icon("mail") }}Email us{{ go() }}</a>{% endif %}</li>
+      <li><a class="lk lk--inv" href="/contact/#enquiry">{{ icon("chat") }}Make an enquiry{{ go() }}</a></li>
+      <li><a class="lk lk--inv" href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}Start WhatsApp chat{{ go() }}</a></li>
     </ul>
-    <h4 class="lab">Find us</h4>
+    <h4 class="pill">Find us</h4>
     <ul>
-      <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ site.address.line1 }}, {{ site.address.line2 }} {{ icon("right", "ico--after") }}</a></li>
+      <li><a class="lk lk--inv" href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ site.address.line1 }}, {{ site.address.line2 }}{{ go() }}</a></li>
     </ul>
-    {{ map_card("visit__map") }}
+    {# owner (2 Dec 2026): no map image #}
   </div>
-  <div class="visit__acc" data-reveal>
-    <details class="acc">
+  <div class="visit__acc">
+    <details class="acc" data-acc>
       <summary><h4>Getting here &amp; parking</h4><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
         <figure class="visit__door">{{ picture("visit-door", "(min-width: 992px) 360px, 100vw") }}<figcaption>Our door at 107, Doctor House</figcaption></figure>
         <p>We are at {{ site.address.line1 }}, {{ site.address.line2 }}, {{ landmark() }}. The clinic is on the first floor, with a lift, and parking is available for patients.</p>
         <p>Coming from nearby: <a href="/dentist-on-peddar-road/">Peddar Road</a>, <a href="/dentist-in-cumballa-hill/">Cumballa Hill</a>, <a href="/dentist-near-breach-candy/">Breach Candy</a>, <a href="/dentist-near-kemps-corner/">Kemps Corner</a>.</p>
-        <a class="tlink" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions {{ icon("right") }}</a>
+        <a class="lk" href="{{ maps_dir() }}" target="_blank" rel="noopener">Get directions{{ go() }}</a>
       </div>
     </details>
-    <details class="acc">
+    <details class="acc" data-acc>
       <summary><h4>Opening hours</h4><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
         <ul class="hours">
           {% for day, text in hours_rows() %}<li><strong>{{ day }}:</strong> {{ text }}</li>{% endfor %}
         </ul>
-        <a class="tlink" href="{{ book_href() }}" data-event="booking_click">Book an appointment {{ icon("right") }}</a>
+        <a class="lk" href="{{ book_href() }}" data-event="booking_click">Book an appointment{{ go() }}</a>
       </div>
     </details>
-    <details class="acc">
+    <details class="acc" data-acc>
       <summary><h4>Same-day emergency appointments</h4><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
         <p>If you have severe toothache, swelling or a broken tooth, call us and we will try to see you as soon as we can. {{ "[[TBC: same-day emergency policy]]" | tbc }} If you have swelling that affects your breathing or swallowing, go to a hospital emergency department straight away.</p>
-        <a class="tlink" href="/emergency-dentist-south-mumbai/">What to do in an emergency {{ icon("right") }}</a>
+        <a class="lk" href="/emergency-dentist-south-mumbai/">What to do in an emergency{{ go() }}</a>
       </div>
     </details>
-    <details class="acc">
+    <details class="acc" data-acc>
       <summary><h4>Payment options &amp; care plans</h4><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
         <p>You can pay by UPI, debit or credit card. {{ "[[TBC: payment methods, cash, and whether EMI is offered]]" | tbc }} You receive a written estimate before any course of treatment begins.</p>
-        <a class="tlink" href="/for-patients/#payment-options">Payment options {{ icon("right") }}</a>
+        <a class="lk" href="/for-patients/#payment-options">Payment options{{ go() }}</a>
       </div>
     </details>
-    <details class="acc">
+    <details class="acc" data-acc>
       <summary><h4>New patients</h4><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
         <p>Your first visit starts with a conversation about what you would like help with, then a full examination and any X-rays needed. We explain what we find and the options, with an estimate, before anything is done.</p>
-        <a class="tlink" href="{{ book_href() }}" data-event="booking_click">Book your first visit {{ icon("right") }}</a>
+        <a class="lk" href="{{ book_href() }}" data-event="booking_click">Book your first visit{{ go() }}</a>
       </div>
     </details>
-    <details class="acc">
+    <details class="acc" data-acc>
       <summary><h4>Dental referrals</h4><span class="acc__ico" aria-hidden="true"></span></summary>
       <div class="acc__body">
         <p>Dentists can refer patients to Dr. Nikhil V. Jain for implant and prosthodontic treatment. We keep you informed and send the patient back to you for their routine care.</p>
-        <a class="tlink" href="/referrals/">Refer a patient {{ icon("right") }}</a>
+        <a class="lk" href="/referrals/">Refer a patient{{ go() }}</a>
       </div>
     </details>
   </div>

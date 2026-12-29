@@ -1,11 +1,15 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon %}
-{% block body_class %}page-referrals{% endblock %}
+{% from "_macros.html" import icon, go, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-h-ref") }}{% endblock %}
+{% block body_class %}page-referrals ed{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="hubhead refhead">
-  <div class="wrap">
-    <h1>Dental referrals to a prosthodontist on Peddar Road</h1>
-    <p>Dr. Nikhil V. Jain, prosthodontist and ITI Scholar, accepts referrals for dental implants, crowns and bridges,
+{% call ed_hero("a-h-ref", "Dental referrals to a prosthodontist on Peddar Road", kind="band") %}{% endcall %}
+<section class="sec sec--linen" aria-label="About referrals">
+  {{ crumbs(page.crumbs) }}
+  <div class="sec__in centre2">
+    <p class="t4">Dr. Nikhil V. Jain, prosthodontist and ITI Scholar, accepts referrals for dental implants, crowns and bridges,
     dentures and full-mouth rehabilitation. {{ "[[TBC: full list of treatments Arha accepts referrals for]]" | tbc }}</p>
     <p>We keep you informed at each stage, send you a report when treatment is complete, and return your patient to
     you for their continuing care. {{ "[[TBC: confirm the reporting the clinic offers referring dentists]]" | tbc }}
@@ -13,9 +17,10 @@
   </div>
 </section>
 
-<section class="refform" aria-labelledby="ref-h">
-  <div class="wrap">
-    <h2 id="ref-h">Treatment referral form</h2>
+<section class="sec sec--linen sec--join" aria-labelledby="ref-h">
+  <div class="sec__in">
+    <h2 id="ref-h" class="t2 t2--ink">Treatment referral form</h2>
+    <div class="formwrap">
     <form class="form" id="f-ref" data-form="referral" novalidate>
       <input type="hidden" name="form" value="referral">
       <input type="hidden" name="page" value="">
@@ -81,10 +86,11 @@
 
       <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I confirm the patient has agreed to this referral and to their details being shared with Arha Dental Care, who will use them to arrange and provide their care, as set out in the <a href="/policies/privacy/">privacy policy</a>.</span></label>
       <div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}"></div>
-      <button class="btn btn--solid" type="submit">Send referral {{ icon("arrow") }}</button>
+      <button class="btn btn--solid" type="submit">Send referral{{ go() }}</button>
       <p class="form__status" role="status" aria-live="polite"></p>
       <p class="form__note">We'll confirm we've received the referral by email or phone. For an urgent case, please also call us on <a href="{{ tel(site.phone) }}">{{ site.phone_display }}</a>.</p>
     </form>
+    </div>
   </div>
 </section>
 

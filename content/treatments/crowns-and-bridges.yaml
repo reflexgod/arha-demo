@@ -96,3 +96,10 @@ cta:
   text: "Book a consultation with Dr. Nikhil V. Jain."
 form_heading: "Ask us about crowns and bridges."
 related: [root-canal-treatment, full-mouth-rehabilitation, dental-implants]
+template: treatment-editorial.html
+editorial:
+  hero: hero-crowns
+  related:
+    - {slug: root-canal-treatment, image: a-rel-root-canal-treatment}
+    - {slug: full-mouth-rehabilitation, image: a-rel-full-mouth-rehabilitation}
+    - {slug: dental-implants, image: a-rel-dental-implants}

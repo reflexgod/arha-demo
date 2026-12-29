@@ -1,4 +1,4 @@
-{% from "_macros.html" import icon, logo, book_href, crumbs, callback_form %}
+{% from "_macros.html" import icon, logo, go, book_href, crumbs, callback_form %}
 <!doctype html>
 <html lang="en-IN"{% if review_build %} class="review"{% endif %}>
 <head>
@@ -14,7 +14,11 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ site.domain }}{{ page.og_image }}">
+<meta property="og:image" content="{{ site.domain }}{{ page.og_image }}">{% if page.get("og_card") %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">{% endif %}
+<meta property="og:image:alt" content="{{ page.title | strip_tbc }}">
+<meta name="twitter:image" content="{{ site.domain }}{{ page.og_image }}">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E2C44">
@@ -23,8 +27,8 @@
 <link rel="preload" href="/static/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/barlow-condensed-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 {% block preload %}{% endblock %}
-<link rel="stylesheet" href="/static/css/site.css?v={{ css_v }}">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/static/css/v8.css?v={{ v8_v }}">
+<script>/* "ck": no cookie choice stored yet, so the cookie bar opens; the hero leaves room for it from the first paint */document.documentElement.classList.add("js");try{localStorage.getItem("arha-consent")||document.documentElement.classList.add("ck")}catch(e){document.documentElement.classList.add("ck")}</script>
 {{ schema }}
 </head>
 <body id="top" class="{% block body_class %}{% endblock %}">
@@ -32,73 +36,72 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-right" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-  <symbol id="i-back" viewBox="0 0 16 16"><path d="M14 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 14V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-go" viewBox="0 0 18 14"><path d="M.5 7h16M11.5 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><mask id="i-wa-m"><rect width="24" height="24" fill="#fff"/><path fill="#000" transform="translate(6.6 6.6) scale(.45)" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></mask><path fill="currentColor" mask="url(#i-wa-m)" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2zm0-4h-2V7h2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-tour" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.3"/></symbol>
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-burger" viewBox="0 0 43 38"><path d="M4 9h35M4 19h35M4 29h35" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 43 38"><path d="M4 7h35M4 19h35M4 31h35" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
   <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 14.5h2M13.5 14.5h2M8.5 17.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.6 3 3 0 0 1-3.6-3.2 3 3 0 0 1-3.6-3.6A3 3 0 0 1 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="9.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="14" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
-{# v7 chrome (Dec 2026): the Chess House header from ec38284 (navy band, ARHA wordmark with the bronze seal, light menu
-   row), carrying the owner's later content: the top bar with call back and the live open/closed line, and the six
-   grouped menu items. Nothing is repeated between the top bar and the header. #}
-<div class="ubar">
-  <div class="wrap ubar__in">
-    <ul class="ubar__links">
-      <li><a href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}<span class="ubar__long">Call us now</span><span class="ubar__short">Call</span></a></li>
-      <li><button type="button" data-callback>{{ icon("chat") }}<span class="ubar__long">Arrange a call back</span><span class="ubar__short">Call back</span></button></li>
-      <li class="ubar__opt"><a href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp chat</a></li>
-    </ul>
-    <span class="ubar__status" data-status aria-live="off"><i aria-hidden="true"></i><span data-status-text>{{ hours_short() }}</span></span>
-  </div>
-</div>
-
-<header class="hdr">
-  <div class="wrap hdr__in">
-    {{ logo() }}
-    <div class="hdr__right">
-      <ul class="hdr__links">
-        <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}<span class="sr-only">Address: </span>{{ site.address_short }}</a></li>
-        <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% else %}<!-- TODO owner: clinic email (site.yaml email). Until then Email opens the enquiry form. --><a href="/contact/#enquiry">{{ icon("mail") }}Email</a>{% endif %}</li>
-        <li><a href="/emergency-dentist-south-mumbai/">{{ icon("info") }}Emergencies</a></li>
-      </ul>
-      <div class="hdr__btns">
-        <a class="btn" href="{{ book_href() }}" data-event="booking_click">Book appointment {{ icon("arrow") }}</a>
-        <a class="btn btn--sand" href="{{ book_href('dental-implants') }}" data-event="booking_click">Implant consultation {{ icon("arrow") }}</a>
-      </div>
-    </div>
-    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>
-      <svg aria-hidden="true"><use href="#i-burger"></use></svg>
-    </button>
-  </div>
-</header>
-
 {% set here = page.path %}
 {% set emergency = "/emergency-dentist-south-mumbai/" %}
-{# Main menu: the light Chess House menu row with the six grouped items (content/nav.yaml `main`). Groups are buttons
-   that open a dropdown on hover, click, Enter/Space or tap (site.js "main menu dropdowns"); Esc closes. #}
+{# Main menu: 6 calm top-level items (content/nav.yaml `main`). Groups are buttons that open a dropdown on hover, click,
+   Enter/Space or tap (site.js "main menu dropdowns"); Esc closes. `cur(l)` marks the current page and its section. #}
 {% macro cur(l) %}{{ here == l.href or (l.get("match") and (here.startswith(l.get("match")[0]) and (l.href != "/our-doctors/" or here != "/doctors/dr-nikhil-v-jain/"))) }}{% endmacro %}
-<nav class="navstrip mnav" aria-label="Main">
-  <ul class="mnav__list">
-    <li class="mnav__item"><a class="mnav__top" href="/"{% if here == "/" %} aria-current="page"{% endif %}>Home</a></li>
-    {% for l in nav.main if not l.get("hidden") %}
+{# v8 header (29 Dec 2026), top to bottom: midnight strip (one link, India date and time, open or closed), navy band
+   (logo; Call, WhatsApp and the address with gold icons; two buttons), linen menu row. It holds exactly v5's header
+   links and buttons, same labels and targets. Email joins the gold row when site.email is set (notes/TO-CONFIRM.md). #}
+<div class="pattern" aria-hidden="true"></div>
+<header class="hdr">
+  <div class="topbar" role="region" aria-label="Contact and opening hours">
+    <div class="topbar__in">
+      <button class="lk lk--inv" type="button" data-callback>{{ icon("phone") }}Arrange a call back{{ go("ne") }}</button>
+      <div class="clock" data-clock>
+        <span><svg class="ico" aria-hidden="true"><use href="#i-sun" data-clock-ico></use></svg><span data-clock-date></span><span class="clock__sep" aria-hidden="true">|</span><span data-clock-time></span></span>
+        <span class="clock__state"><i class="clock__dot" aria-hidden="true"></i><span data-clock-state></span></span>
+      </div>
+    </div>
+  </div>
+  <div class="hband">
+    <div class="hband__in">
+      {{ logo("logo") }}
+      <div class="hband__right">
+        <div class="hband__row">
+          <a class="lk lk--inv" href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}Call</a>
+          {% if site.email %}<a class="lk lk--inv" href="mailto:{{ site.email }}">{{ icon("mail") }}Email</a>{% endif %}
+          <a class="lk lk--inv" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">{{ icon("wa") }}WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
+          <a class="lk lk--inv" href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}<span class="sr-only">Address: </span>{{ site.address_short }}</a>
+        </div>
+        <div class="btns">
+          <a class="btn btn--inv" href="{{ book_href() }}" data-event="booking_click">Book Appointment{{ go("ne") }}</a>
+          <a class="btn btn--stone" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us<span class="sr-only"> (opens WhatsApp)</span>{{ go("ne") }}</a>
+        </div>
+      </div>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open><svg aria-hidden="true"><use href="#i-burger"></use></svg></button>
+    </div>
+  </div>
+  <nav class="menubar" aria-label="Main">
+  <ul class="menubar__list">
+    {% for l in nav.main %}
     {% if l.get("children") %}{% set ns = namespace(on=false) %}{% for c in l.children %}{% if cur(c) == "True" %}{% set ns.on = true %}{% endif %}{% endfor %}
     <li class="mnav__item mnav__item--group" data-mnav>
       <button class="mnav__top{% if ns.on %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="mnav-{{ l.id }}" data-mnav-btn>{{ l.label }}<svg class="mnav__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
       <div class="mnav__panel" id="mnav-{{ l.id }}">
         <ul>
-          {% for c in l.children if not c.get("hidden") %}<li><a class="mnav__link" href="{{ c.href }}"{% if cur(c) == "True" %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}
+          {% for c in l.children %}<li><a class="mnav__link" href="{{ c.href }}"{% if cur(c) == "True" %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}
         </ul>
       </div>
     </li>
@@ -106,19 +109,19 @@
     <li class="mnav__item"><a class="mnav__top" href="{{ l.href }}"{% if cur(l) == "True" %} aria-current="page"{% endif %}>{{ l.label }}</a></li>
     {% endif %}
     {% endfor %}
-    <li class="mnav__item"><a class="mnav__top" href="/contact/"{% if here == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
   </ul>
-</nav>
+  </nav>
+</header>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="drawer__close" type="button" aria-label="Close menu" data-drawer-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
   <ul>
     <li><a class="dr__a" href="/">Home</a></li>
-    {% for l in nav.main if not l.get("hidden") %}
+    {% for l in nav.main %}
     {% if l.get("children") %}
     <li><button class="dr__a" type="button" aria-expanded="false" data-dr>{{ l.label }} {{ icon("chev") }}</button>
       <ul class="dr__sub">
-        {% for c in l.children if not c.get("hidden") %}<li><a href="{{ c.href }}"{% if cur(c) == "True" %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}
+        {% for c in l.children %}<li><a href="{{ c.href }}"{% if cur(c) == "True" %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}
       </ul></li>
     {% else %}
     <li><a class="dr__a" href="{{ l.href }}"{% if cur(l) == "True" %} aria-current="page"{% endif %}>{{ l.label }}</a></li>
@@ -136,8 +139,8 @@
   </ul>
   <p class="drawer__addr">{{ icon("pin") }}{{ address_full() }}</p>
   <div class="drawer__cta">
-    <a class="btn btn--sand" href="{{ book_href() }}" data-event="booking_click">Book Appointment {{ icon("arrow") }}</a>
-    <a class="btn" href="{{ wa_here() }}" target="_blank" rel="noopener">WhatsApp us {{ icon("arrow") }}</a>
+    <a class="btn btn--stone" href="{{ book_href() }}" data-event="booking_click">Book Appointment{{ go("ne") }}</a>
+    <a class="btn btn--inv" href="{{ wa_here() }}" target="_blank" rel="noopener">WhatsApp us{{ go("ne") }}</a>
   </div>
 </div>
 
@@ -163,28 +166,36 @@
     <button class="cookie__save" type="button" data-consent="save" hidden>Save choices</button>
   </div>
 </div>
-{# Floating menu (v7, the client's Word file): right side = Book a free Invisalign consult + Book a complimentary consult
-   (two quiet side tabs); left side = WhatsApp + call (round icons). Phones: one sticky bottom bar instead, with Call,
-   WhatsApp and Book (Book opens the three booking choices). Tap targets are 48px or more. #}
-<!-- TODO owner: the left-side floating icons (WhatsApp + call) and both consult offers are TBC for the clinic (notes/TO-CONFIRM.md). -->
-<nav class="fl fl--right" aria-label="Book a consultation">
-  <a class="fl__tab" href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click">Free Invisalign consult</a>
-  <a class="fl__tab" href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Complimentary consult</a>
-</nav>
-<div class="fl fl--left">
-  <a class="fl__round fl__round--wa" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click" aria-label="WhatsApp us (opens WhatsApp)"><svg aria-hidden="true"><use href="#i-wa"></use></svg></a>
-  <a class="fl__round" href="{{ tel(site.phone) }}" data-event="phone_call_click" aria-label="Call us on {{ site.phone_display }}"><svg aria-hidden="true"><use href="#i-phone"></use></svg></a>
-</div>
-<div class="mbar" data-mbar>
-  <a class="mbar__a" href="{{ tel(site.phone) }}" data-event="phone_call_click"><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call</a>
-  <a class="mbar__a" href="{{ wa_here() }}" target="_blank" rel="noopener" data-event="whatsapp_click"><svg aria-hidden="true"><use href="#i-wa"></use></svg>WhatsApp</a>
-  <button class="mbar__a mbar__a--book" type="button" aria-expanded="false" aria-controls="mbar-sheet" data-mbar-book><svg aria-hidden="true"><use href="#i-cal"></use></svg>Book</button>
-  <div class="mbar__sheet" id="mbar-sheet" role="group" aria-label="Booking choices" hidden>
-    <a href="{{ book_href() }}" data-event="booking_click">Book appointment {{ icon("right") }}</a>
-    <a href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click">Book a free Invisalign consult {{ icon("right") }}</a>
-    <a href="{{ book_href('', 'complimentary') }}" data-event="booking_click">Book a complimentary consult {{ icon("right") }}</a>
+{# owner (2 Dec 2026): no floating cookie icon; consent is changed from "Cookie settings" in the footer #}
+{# owner (Dec 2026): one floating call icon only, so the docked "Call us" bar is gone on every width #}
+
+{# Floating consult button (owner, Dec 2026): one round button with a gold line phone icon, bottom right, visible from the
+   moment the page loads on every page and width (a short fade-in only). It opens a small panel with the two consult
+   choices (each pre-fills the booking form's reason). It lifts above the cookie banner while that is open and above the
+   docked call bar on phones, so it never covers either (transforms only, no layout shift). #}
+<div class="fab" data-fab>
+  <div class="fab__panel" id="fab-panel" role="group" aria-label="Book a consultation" hidden>
+    <p class="fab__title">Book a consultation</p>
+    <ul class="fab__list">
+      <li><a class="fab__opt" href="{{ book_href('aligners', 'invisalign') }}" data-event="booking_click"><span>Book a free Invisalign consult</span>{{ icon("right") }}</a></li>
+      <li><a class="fab__opt" href="{{ book_href('', 'complimentary') }}" data-event="booking_click"><span>Book a complimentary consult</span>{{ icon("right") }}</a></li>
+    </ul>
+    <!-- TODO owner: confirm both offers are current (notes/TO-CONFIRM.md). -->
   </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="fab-panel" aria-label="Book a consultation" data-fab-toggle>
+    <svg class="fab__i fab__i--call" aria-hidden="true"><use href="#i-call"></use></svg>
+    <svg class="fab__i fab__i--x" aria-hidden="true"><use href="#i-close"></use></svg>
+  </button>
 </div>
+
+{# Phone contact bar (Viraaj, Dec 2026; replaces the owner's 2 Dec "no docked bar" rule on phones only): Call, WhatsApp,
+   Book. Fixed to the bottom under 768px; the page reserves its height from the first paint (body padding, shorter
+   heroes), so it never covers content. It is hidden while the cookie bar is open and while the on-screen keyboard is up. #}
+<nav class="mbar" aria-label="Contact us" data-mbar>
+  <a class="mbar__a" href="{{ tel(site.phone) }}">{{ icon("phone") }}<span>Call</span></a>
+  <a class="mbar__a" href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}<span>WhatsApp</span><span class="sr-only"> (opens WhatsApp)</span></a>
+  <a class="mbar__a mbar__a--book" href="{{ book_href(t.slug if t is defined and t.slug != 'emergency-dentistry' else '') }}" data-event="booking_click">{{ icon("cal") }}<span>Book</span></a>
+</nav>
 
 <dialog class="cbk" id="callback" aria-labelledby="callback-h">
   <button class="cbk__close" type="button" aria-label="Close" data-dialog-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>

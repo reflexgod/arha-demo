@@ -1,0 +1,10 @@
+{% if has_image("doctors-together") %}
+<section class="sec sec--white" aria-label="Our doctors at work">
+  <div class="sec__in"><figure class="photo photo--wide">{{ picture("doctors-together", "(min-width: 1200px) 1100px, 100vw") }}
+    <figcaption>{{ site.doctors[0].name }} and {{ site.doctors[1].name }} at Arha Dental Care</figcaption></figure></div>
+</section>
+{% else %}
+<section class="sec sec--white tbc-block" aria-label="Our doctors at work (photo to follow)">
+  <div class="sec__in"><div class="etogether__ph"><mark class="tbc">[[TBC: photo of Dr. Nikhil and Dr. Vasant working together (media slot doctors-together)]]</mark></div></div>
+</section>
+{% endif %}

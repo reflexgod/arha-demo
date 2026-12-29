@@ -1,30 +1,32 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon %}
-{% block body_class %}page-blog{% endblock %}
+{% from "_macros.html" import icon, go, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-h-blog") }}{% endblock %}
+{% block body_class %}page-blog ed{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="bloghead">
-  <div class="wrap">
-    <h1>{{ blog.h1 }}</h1>
-    <p>{{ blog.intro }}</p>
-  </div>
+{% call ed_hero("a-h-blog", blog.h1, kind="band") %}{% endcall %}
+<section class="sec sec--linen" aria-label="Introduction">
+  {{ crumbs(page.crumbs) }}
+  <div class="sec__in centre2"><p class="t4">{{ blog.intro }}</p></div>
 </section>
-<section class="blogidx" aria-label="Articles">
-  <div class="wrap blogidx__in">
-    <div class="blogidx__filter" role="group" aria-label="Filter articles by topic">
-      <p class="blogidx__filterlab">Filter by topic</p>
+<section class="sec sec--white" aria-label="Articles">
+  <div class="sec__in blog">
+    <div class="blog__filter" role="group" aria-label="Filter articles by topic">
+      <p class="small">Filter by topic</p>
       <ul>
-        <li><button class="chip is-on" type="button" aria-pressed="true" data-filter="">All articles</button></li>
-        {% for c in blog.categories %}<li><button class="chip" type="button" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button></li>{% endfor %}
+        <li><button class="pill is-on" type="button" aria-pressed="true" data-filter="">All articles</button></li>
+        {% for c in blog.categories %}<li><button class="pill" type="button" aria-pressed="false" data-filter="{{ c }}">{{ c }}</button></li>{% endfor %}
       </ul>
     </div>
-    <div class="blogidx__cards">
+    <div class="blog__cards">
       {% for b in posts %}
-      <article class="postcard" data-cat="{{ b.category }}" data-reveal>
-        <a class="postcard__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 1200px) 400px, (min-width: 768px) 45vw, 100vw", alt="") }}</a>
-        <h2 class="postcard__h"><a href="{{ b.path }}">{{ b.h1 }}</a></h2>
-        <p class="meta"><span>{{ b.category }}</span> <span class="meta__time">{{ b.minutes }} min read</span></p>
-        <p class="postcard__ex">{{ b.excerpt }}</p>
-        <a class="btn btn--sm" href="{{ b.path }}">Read more<span class="sr-only">: {{ b.h1 }}</span></a>
+      <article class="card postcard" data-cat="{{ b.category }}">
+        <a class="card__img" href="{{ b.path }}" tabindex="-1" aria-hidden="true">{{ picture(b.image, "(min-width: 1200px) 420px, (min-width: 768px) 45vw, 100vw", alt="") }}</a>
+        <p class="meta"><span>{{ b.category }}</span> · <span>{{ b.minutes }} min read</span></p>
+        <h2 class="t2 t2--ink"><a href="{{ b.path }}">{{ b.h1 }}</a></h2>
+        <p class="t4">{{ b.excerpt }}</p>
+        <p class="btns"><a class="btn" href="{{ b.path }}">Read more<span class="sr-only">: {{ b.h1 }}</span>{{ go() }}</a></p>
       </article>
       {% endfor %}
     </div>

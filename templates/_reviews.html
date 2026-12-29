@@ -7,14 +7,16 @@
   the full text unchanged. Names are shown as first name + last initial.
   No AggregateRating / Review schema (self-serving review markup for local businesses). Plain HTML only.
 #}
-{% from "_macros.html" import icon %}
+{% from "_macros.html" import icon, go %}
 {% if site.show_reviews and reviews and reviews.featured %}
 {% set grid = reviews_layout is defined and reviews_layout == "grid" %}
-<section class="reviews{% if grid %} reviews--grid{% endif %}" aria-labelledby="reviews-h">
-  <div class="wrap">
+<section class="sec sec--linen reviews{% if grid %} reviews--grid{% endif %}" aria-labelledby="reviews-h">
+  <div class="sec__in">
+    <div class="centre">
     <div class="reviews__head">
-      <h2 id="reviews-h" class="reviews__h" data-reveal>What our patients say</h2>
-      <p class="reviews__score" data-reveal>
+      <span class="mono mono--c" aria-hidden="true"></span>
+      <h2 id="reviews-h" class="t2 t2--ink">What our patients say</h2>
+      <p class="reviews__score">
         <svg class="reviews__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
         <span class="reviews__num">{{ "%.1f" | format(reviews.rating) }}</span>
         <span class="stars" aria-hidden="true">★★★★★</span>
@@ -31,10 +33,10 @@
     {% for nm in names %}{% for r in reviews.featured if r.name == nm %}{% set _ = spots.append(r) %}{% endfor %}{% endfor %}
     {% set spot_names = spots | map(attribute="name") | list %}
     {% if spots %}
-    <div class="rspot{% if spots | length > 1 %} rspot--multi{% endif %}" data-reveal{% if spots | length > 1 %} data-rspot role="region" aria-roledescription="carousel" aria-label="Featured Google reviews" tabindex="0"{% endif %}>
+    <div class="rspot{% if spots | length > 1 %} rspot--multi{% endif %}"{% if spots | length > 1 %} data-rspot role="region" aria-roledescription="carousel" aria-label="Featured Google reviews" tabindex="0"{% endif %}>
       <div class="rspot__stage" aria-live="off" data-rspot-stage>
         {% for r in spots %}{% set sp = r.name.split() %}
-        <figure class="rspot__slide{% if loop.first %} is-on{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ spots | length }}"{% if not loop.first %} aria-hidden="true"{% endif %} data-rspot-slide>
+        <figure class="rspot__slide{% if loop.first %} is-on{% endif %}" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ spots | length }}"{% if not loop.first %} aria-hidden="true"{% endif %} data-rspot-slide>
           <blockquote class="rspot__q"><p>{{ r.pull or r.text }}</p></blockquote>
           <figcaption class="rspot__by"><span class="stars" aria-hidden="true">{{ "★" * r.stars }}</span><span class="sr-only">{{ r.stars }} out of 5 stars. </span><cite>{{ sp[0] | capitalize }}{% if sp | length > 1 %} {{ sp[-1][0] | upper }}.{% endif %}</cite>, Google review</figcaption>
         </figure>
@@ -51,10 +53,11 @@
       {% endif %}
     </div>
     {% endif %}
+    </div>
     <div class="reviews__row"{% if not grid %} data-drift{% endif %} tabindex="0" role="region" aria-label="Google reviews{% if not grid %}, scroll sideways for more{% endif %}">
       <ul class="reviews__list">
         {% for r in reviews.featured if r.name not in spot_names %}{% set parts = r.name.split() %}{% set pull = r.pull or r.text %}
-        <li class="rcard" data-reveal>
+        <li class="rcard">
           <figure class="rcard__fig">
             <blockquote class="rcard__q"><p>{{ pull }}</p></blockquote>
             <figcaption class="rcard__by">
@@ -70,8 +73,8 @@
         {% endfor %}
       </ul>
     </div>
-    <div class="reviews__foot" data-reveal>
-      <a class="btn reviews__link" href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Read all reviews on Google<span class="sr-only"> (opens in a new tab)</span> {{ icon("arrow") }}</a>
+    <div class="reviews__foot">
+      <a class="btn reviews__link" href="{{ reviews.maps_cid_url }}" target="_blank" rel="noopener">Read all reviews on Google<span class="sr-only"> (opens in a new tab)</span>{{ go() }}</a>
     </div>
   </div>
   <dialog class="rdlg" aria-labelledby="rdlg-name">

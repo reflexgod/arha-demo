@@ -56,6 +56,7 @@
     var where = { link_text: (a.textContent || "").trim().slice(0, 60), page_path: location.pathname };
     if (href.indexOf("tel:") === 0) track("phone_call_click", where);
     else if (href.indexOf("wa.me") > -1) track("whatsapp_click", where);
+    else if (href.indexOf("google.com/maps/dir") > -1) track("directions_click", where);
     else if (a.hasAttribute("data-event") || href.indexOf("#book") > -1) track("booking_click", where);
   });
 
@@ -81,6 +82,11 @@
       if (on) { var c = readConsent() || {}; $$("[data-pref]", prefs).forEach(function (x) { x.checked = !!c[x.getAttribute("data-pref")]; }); $("[data-pref]", prefs).focus(); }
     };
     if (!consent) banner.hidden = false; else if (reopen) reopen.hidden = false;
+    // the bar's real height (it can wrap more at large zoom); CSS reserves max(its own estimate, this) under the heroes
+    var root = document.documentElement;
+    var syncCk = function () { if (!banner.hidden && prefs.hidden && root.classList.contains("ck")) root.style.setProperty("--ck-live", banner.offsetHeight + "px"); };
+    syncCk();
+    if ("ResizeObserver" in window) new ResizeObserver(syncCk).observe(banner);
     prefBtn.addEventListener("click", function () { showPrefs(true); });
     $$("[data-consent]", banner).forEach(function (b) {
       b.addEventListener("click", function () {
@@ -88,6 +94,7 @@
         CATS.forEach(function (k) { c[k] = v === "all" ? true : v === "none" ? false : !!$('[data-pref="' + k + '"]', prefs).checked; });
         store.set("arha-consent", JSON.stringify(c));
         banner.hidden = true; showPrefs(false);
+        root.classList.remove("ck"); root.style.removeProperty("--ck-live");
         if (reopen) reopen.hidden = false;
         applyConsent(c);
       });
@@ -107,27 +114,55 @@
     return { dow: DAYS.indexOf(parts.weekday), day: parts.day, month: parts.month, h: +parts.hour, m: +parts.minute, wd: parts.weekday };
   }
   function toMin(t) { var x = t.split(":"); return +x[0] * 60 + +x[1]; }
-  function fmt(t) { var x = t.split(":"), h = +x[0], m = +x[1]; return (h % 12 || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " AM" : " PM"); }
+  function fmt(t) { var x = t.split(":"), h = +x[0], m = +x[1]; return (h % 12 || 12) + (m ? ":" + (m < 10 ? "0" : "") + m : "") + (h < 12 ? " am" : " pm"); }
   function status(n) {
     var hours = cfg.hours || [], mins = n.h * 60 + n.m, today = hours[n.dow];
-    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, text: "Open now", sub: "closes " + fmt(today[1]) };
+    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, text: "Open today until " + fmt(today[1]), sub: "" };
     for (var i = 0; i < 8; i++) {
       var d = (n.dow + i) % 7, h = hours[d];
       if (!h) continue;
       if (i === 0 && mins >= toMin(h[0])) continue;
-      return { open: false, text: "Closed", sub: "opens " + (i === 0 ? "today " : i === 1 ? "tomorrow " : LONG[d] + " ") + fmt(h[0]) };
+      return { open: false, text: "Closed now, opens " + (i === 0 ? "today at " : i === 1 ? "tomorrow at " : LONG[d] + " at ") + fmt(h[0]), sub: "" };
     }
-    return { open: false, text: "Closed", sub: "" };
+    return { open: false, text: "Closed now", sub: "" };
   }
   var st = $("[data-status]");  /* top bar: open / closed status (the date-and-time clock made way for the new links) */
   function tick() {
     if (!st) return;
     var s = status(clinicNow());
     st.classList.toggle("is-closed", !s.open);
-    $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " · <small>" + s.sub + "</small>" : "");
-    $$("[data-status-copy]").forEach(function (el) { el.textContent = s.text + (s.sub ? " · " + s.sub : ""); el.classList.toggle("is-closed", !s.open); });
+    $("[data-status-text]", st).innerHTML = s.text + (s.sub ? " <small>· " + s.sub + "</small>" : "");
+    st.classList.add("is-set");  // shown once it holds the real status, so the placeholder never slides (CLS 0)
   }
   tick(); setInterval(tick, 30000);
+
+  /* v8 header strip: date | time IST, a dot and Open now / Closed now, always the clinic's time and hours */
+  var ck = $("[data-clock]");
+  function clock() {
+    if (!ck) return;
+    var n = clinicNow(), s = status(n);
+    $("[data-clock-date]", ck).textContent = n.wd + " " + n.day + " " + n.month.slice(0, 3);
+    $("[data-clock-time]", ck).textContent = (n.h % 12 || 12) + ":" + (n.m < 10 ? "0" : "") + n.m + (n.h < 12 ? " am" : " pm") + " IST";
+    $("[data-clock-state]", ck).textContent = s.open ? "Open now" : "Closed now";
+    $("[data-clock-ico]", ck).setAttribute("href", n.h >= 6 && n.h < 18 ? "#i-sun" : "#i-moon");
+    ck.classList.toggle("is-open", s.open); ck.classList.toggle("is-closed", !s.open); ck.title = s.text; ck.classList.add("is-set");
+  }
+  clock(); setInterval(clock, 30000);
+
+  /* v8 accordions: <details> that open and close over 0.7 s while the plus turns to a cross */
+  $$("[data-acc]").forEach(function (d) {
+    var sum = $("summary", d), body = sum.nextElementSibling, an = null;
+    if (d.open) d.classList.add("is-on");
+    if (!body.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { d.addEventListener("toggle", function () { d.classList.toggle("is-on", d.open); }); return; }
+    sum.addEventListener("click", function (e) {
+      e.preventDefault();
+      var opening = !d.classList.contains("is-on"), from = d.open ? body.offsetHeight : 0;
+      if (an) an.cancel();
+      d.classList.toggle("is-on", opening); d.open = true; body.style.overflow = "hidden";
+      an = body.animate({ height: [from + "px", opening ? body.scrollHeight + "px" : "0px"], paddingBottom: opening ? ["0px", getComputedStyle(body).paddingBottom] : [getComputedStyle(body).paddingBottom, "0px"] }, { duration: 700, easing: "ease" });
+      an.onfinish = function () { an = null; body.style.overflow = ""; if (!opening) d.open = false; };
+    });
+  });
 
   /* ---------------------------------------------------------- dropdowns + Discover mega menu (desktop): hover or click, fade/slide in */
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -274,7 +309,34 @@
       });
       li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) set(li, false); });
     });
-    document.addEventListener("click", function (e) { if (!e.target.closest("[data-mnav]")) closeAll(null); });
+    // Dec 2026 fix: close on any press outside (pointerdown, since iOS fires no click on plain text or images), on Esc
+    // from anywhere (a hover-opened panel holds no focus), and as soon as the page scrolls, so an open panel never rides
+    // down over the content with the sticky header
+    var outside = function (e) { if (!e.target.closest("[data-mnav]")) closeAll(null); };
+    document.addEventListener("pointerdown", outside, { passive: true });
+    document.addEventListener("click", outside);
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      groups.forEach(function (g) {
+        if (!g.classList.contains("is-open")) return;
+        var inside = g.contains(document.activeElement);
+        set(g, false); if (inside) $("[data-mnav-btn]", g).focus();
+      });
+    });
+    var y0 = window.scrollY;
+    groups.forEach(function (li) {
+      ["click", "mouseenter", "keydown"].forEach(function (ev) { li.addEventListener(ev, function () { y0 = window.scrollY; }); });
+    });
+    window.addEventListener("scroll", function () {
+      if (Math.abs(window.scrollY - y0) < 8) return;
+      y0 = window.scrollY;
+      groups.forEach(function (g) {
+        if (!g.classList.contains("is-open")) return;
+        var btn = $("[data-mnav-btn]", g);
+        if (g.contains(document.activeElement) && document.activeElement !== btn) btn.focus({ preventScroll: true });
+        set(g, false);
+      });
+    }, { passive: true });
   })();
 
   /* ---------------------------------------------------------- sticky menu bar (desktop) / navy header (phones): once the page
@@ -282,7 +344,7 @@
   (function () {
     var bar = null, mq = window.matchMedia ? matchMedia("(min-width: 992px)") : null;
     var lastY = window.scrollY, ticking = false;
-    function pick() { if (bar) bar.classList.remove("is-stuck", "is-away"); bar = $(mq && mq.matches ? ".navstrip" : ".hdr"); }
+    function pick() { if (bar) bar.classList.remove("is-stuck", "is-away"); bar = $(".ahdr"); }
     function update() {
       ticking = false; if (!bar) return;
       var prev = bar.previousElementSibling, top = prev ? prev.getBoundingClientRect().bottom + window.scrollY : 0;  // where the bar sits before it sticks
@@ -300,17 +362,19 @@
     document.addEventListener("focusin", function (e) { if (bar && bar.contains(e.target)) bar.classList.remove("is-away"); });
   })();
 
-  /* ---------------------------------------------------------- scroll-in reveals: soft fade-up, 20px, 0.75s, small stagger */
+  /* ---------------------------------------------------------- scroll-in reveals (owner, Dec 2026): start as soon as ~10% of
+     the element (or 60px of a tall one) is on screen, 0.32s, at most 12px, stagger capped at 0.08s, so nothing stays hidden
+     longer than 0.4s once it is in view. prefers-reduced-motion: no reveal at all (everything visible). */
   var rv = $$("[data-reveal]");
   if (rv.length && !reduceMotion && "IntersectionObserver" in window) {
     var rio = new IntersectionObserver(function (entries) {
       var n = 0;
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.style.setProperty("--rv-d", Math.min(n++ * 0.09, 0.45) + "s");
+        if (!en.isIntersecting || (en.intersectionRatio < 0.1 && en.intersectionRect.height < 60)) return;
+        en.target.style.setProperty("--rv-d", Math.min(n++ * 0.04, 0.08) + "s");
         en.target.classList.add("is-in"); rio.unobserve(en.target);
       });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: [0, 0.02, 0.05, 0.1] });
     rv.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.top < innerHeight && r.bottom > 0) return; // already on screen at load: never hide it
@@ -424,49 +488,86 @@
     document.head.appendChild(s);
   }
 
+  /* booking: the next twelve open days (closed days from site.yaml hours, via cfg) fill the Preferred day list */
+  $$("select[data-days]").forEach(function (sel) {
+    var d = new Date(), n = 0, guard = 0;
+    var fmt = function (x) { return x.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); };
+    while (n < 12 && guard++ < 30) {
+      d.setDate(d.getDate() + 1);
+      if (!cfg.hours || cfg.hours[d.getDay()]) { var o = document.createElement("option"); o.textContent = o.value = fmt(d); sel.appendChild(o); n++; }
+    }
+  });
+
   $$("form[data-form]").forEach(function (f) {
     var started = Date.now();
     var statusEl = $(".form__status", f);
     f.elements.page.value = location.pathname;
     f.addEventListener("focusin", loadTurnstile, { once: true });
     function say(msg, ok) { statusEl.textContent = msg; statusEl.className = "form__status " + (ok ? "is-ok" : "is-err"); }
+    /* inline validation (Dec 2026): the message sits under its own field (aria-invalid + aria-describedby), the field
+       gets focus, and nothing typed is ever cleared on an error; fields re-check as the visitor fixes them */
+    function fieldErr(el, msg) {
+      if (!el || !el.id) return;
+      var id = el.id + "-err", box = document.getElementById(id), host = el.closest(".check") || el;
+      if (!msg) { if (box) box.textContent = ""; el.removeAttribute("aria-invalid"); return; }
+      if (!box) { box = document.createElement("p"); box.className = "form__err"; box.id = id; host.insertAdjacentElement("afterend", box); }
+      box.textContent = msg; el.setAttribute("aria-invalid", "true");
+      var d = (el.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+      if (d.indexOf(id) < 0) { d.push(id); el.setAttribute("aria-describedby", d.join(" ")); }
+    }
+    function bad(el, msg) { fieldErr(el, msg); say(msg); if (el && el.focus) el.focus(); }
+    function recheck(el) {
+      if (!el || !el.getAttribute || el.getAttribute("aria-invalid") !== "true") return;
+      var v = (el.value || "").trim();
+      var ok = el.type === "checkbox" ? el.checked : el.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || (!v && !el.required) :
+        el.type === "tel" ? v.replace(/\D/g, "").length >= 8 : !!v;
+      if (ok) { fieldErr(el, ""); if (statusEl.classList.contains("is-err")) { statusEl.textContent = ""; statusEl.className = "form__status"; } }
+    }
+    f.addEventListener("input", function (e) { recheck(e.target); });
+    f.addEventListener("change", function (e) { recheck(e.target); });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       if (f.elements.company.value) return; // honeypot
       var name = f.elements.name.value.trim(), phone = f.elements.phone.value.trim();
-      if (!name) { say("Please tell us your name."); f.elements.name.focus(); return; }
-      if (phone.replace(/\D/g, "").length < 8) { say("Please enter a phone or WhatsApp number we can reach you on."); f.elements.phone.focus(); return; }
-      if (f.elements.email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value)) { say("Please check your email address."); f.elements.email.focus(); return; }
+      if (!name) { bad(f.elements.name, "Please tell us your name."); return; }
+      if (phone.replace(/\D/g, "").length < 8) { bad(f.elements.phone, "Please enter a phone or WhatsApp number we can reach you on."); return; }
+      if (f.elements.email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value)) { bad(f.elements.email, "Please check your email address."); return; }
       var kind = f.getAttribute("data-form"), files = [];
-      if (f.elements.concern && !f.elements.concern.value) { say("Please choose what your query is about."); f.elements.concern.focus(); return; }
+      if (f.elements.concern && !f.elements.concern.value) { bad(f.elements.concern, "Please choose what your query is about."); return; }
       if (kind === "referral") {
         var need = [["practice", "Please add the practice name."], ["email", "Please add your email address."], ["patient_name", "Please add the patient's name."],
           ["patient_dob", "Please add the patient's date of birth."], ["patient_phone", "Please add the patient's phone number."],
           ["treatment", "Please choose what the referral is for."], ["urgent", "Please say how urgent the treatment is."], ["history", "Please add a brief patient history."]];
         for (var n = 0; n < need.length; n++) {
           var el = f.elements[need[n][0]];
-          if (!el.value.trim()) { say(need[n][1]); el.focus(); return; }
+          if (!el.value.trim()) { bad(el, need[n][1]); return; }
         }
       }
-      if (kind === "xray" && !f.elements.email.value.trim()) { say("Please add your email address."); f.elements.email.focus(); return; }
+      if (kind === "xray" && !f.elements.email.value.trim()) { bad(f.elements.email, "Please add your email address."); return; }
       if (f.elements.files) {
         // limits come from the input: data-max (files), data-mb (MB each), data-ext (allowed extensions)
         var fin = f.elements.files, maxN = +fin.getAttribute("data-max") || 3, maxMb = +fin.getAttribute("data-mb") || 4;
         var extRe = new RegExp("\\.(" + (fin.getAttribute("data-ext") || "pdf|jpe?g|png") + ")$", "i");
         files = Array.prototype.slice.call(fin.files || []);
-        if (fin.required && !files.length) { say("Please choose at least one file to upload."); fin.focus(); return; }
-        if (files.length > maxN) { say("Please attach up to " + maxN + " files."); fin.focus(); return; }
+        if (fin.required && !files.length) { bad(fin, "Please choose at least one file to upload."); return; }
+        if (files.length > maxN) { bad(fin, "Please attach up to " + maxN + " files."); return; }
         for (var k = 0; k < files.length; k++) {
-          if (!extRe.test(files[k].name)) { say("That file type isn't accepted: " + files[k].name); fin.focus(); return; }
-          if (files[k].size > maxMb * 1024 * 1024) { say(files[k].name + " is larger than " + maxMb + " MB. Please attach a smaller file."); fin.focus(); return; }
+          if (!extRe.test(files[k].name)) { bad(fin, "That file type isn't accepted: " + files[k].name); return; }
+          if (files[k].size > maxMb * 1024 * 1024) { bad(fin, files[k].name + " is larger than " + maxMb + " MB. Please attach a smaller file."); return; }
         }
       }
-      if (!f.elements.consent.checked) { say(kind === "referral" ? "Please confirm the patient has agreed to this referral." : "Please tick the box so we can contact you about your request."); f.elements.consent.focus(); return; }
+      if (!f.elements.consent.checked) { bad(f.elements.consent, kind === "referral" ? "Please confirm the patient has agreed to this referral." : "Please tick the box so we can contact you about your request."); return; }
       if (Date.now() - started < 3000) { say("Please try again in a moment."); return; }
 
       if (kind === "callback") f.elements.message.value = "Please call me back. Preferred time: " + (f.elements.when.value || "Any time");
       var data = new URLSearchParams();
       new FormData(f).forEach(function (v, key) { if (typeof v === "string") data.append(key, v); });
+      var when = "";
+      if (kind === "booking" && f.elements.day) {
+        var dv = f.elements.day.value, sv = (f.querySelector("input[name=slot]:checked") || {}).value || "";
+        if (dv || sv) when = "Preferred day: " + (dv || "Any day") + ". Preferred time: " + (sv || "Either") + ".";
+        if (when) data.set("message", when + (f.elements.message.value.trim() ? "\n" + f.elements.message.value.trim() : ""));
+      }
       if (!cfg.formsEndpoint && kind === "xray") {
         // Preview without a forms backend: files can't travel over WhatsApp links, so ask for a secure link instead.
         track("whatsapp_click", { form_type: kind, method: "form_fallback", page_path: location.pathname });
@@ -489,7 +590,7 @@
         // Preview without a forms backend: hand the request over to WhatsApp instead of losing it.
         var t = f.elements.treatment && f.elements.treatment.value ? f.elements.treatment.options ? f.elements.treatment.options[f.elements.treatment.selectedIndex].text : f.elements.treatment.value : "";
         var msg = "Hello Arha Dental Care, I'd like to " + (kind === "booking" ? "request an appointment" : kind === "callback" ? "arrange a call back" : "ask a question") +
-          ".\nName: " + name + "\nPhone: " + phone + (f.elements.concern && f.elements.concern.value ? "\nQuery: " + f.elements.concern.value : "") + (t ? "\nAbout: " + t : "") + (f.elements.when && f.elements.when.value ? "\nPreferred time: " + f.elements.when.value : "") +
+          ".\nName: " + name + "\nPhone: " + phone + (f.elements.concern && f.elements.concern.value ? "\nQuery: " + f.elements.concern.value : "") + (t ? "\nAbout: " + t : "") + (f.elements.when && f.elements.when.value ? "\nPreferred time: " + f.elements.when.value : "") + (when ? "\n" + when : "") +
           (f.elements.message.value.trim() ? "\n" + f.elements.message.value.trim() : "");
         track("whatsapp_click", { form_type: f.getAttribute("data-form"), method: "form_fallback", page_path: location.pathname });
         say("Opening WhatsApp with your message. If it doesn't open, please call us on " + cfg.phone + ".", true);
@@ -516,11 +617,13 @@
           // the only lead event: the forms backend confirmed it received the request (j.ok)
           track("generate_lead", { form_type: f.getAttribute("data-form"), page_path: location.pathname });
           if (kind === "xray") track("xray_upload_submit", { files: files.length });
+          f.style.minHeight = f.offsetHeight + "px"; f.classList.add("is-sent");
           f.reset(); started = Date.now();
           say(kind === "referral" ? "Thank you. We've received the referral and will confirm by email or phone." :
             kind === "callback" ? "Thank you. We'll call you back during opening hours." :
             kind === "xray" ? "Thank you. Your files are with us securely; we'll be in touch on WhatsApp or by email." : "Thank you. We've received your request and will call or WhatsApp you during opening hours.", true);
           if (window.turnstile) try { turnstile.reset(); } catch (e) {}
+          statusEl.setAttribute("tabindex", "-1"); statusEl.focus();
         })
         .catch(function () { say("Sorry, that didn't go through. Please call us on " + cfg.phone + " or WhatsApp us."); })
         .then(function () { btn.disabled = false; });
@@ -549,7 +652,7 @@
   var fab = $("[data-fab]");
   if (fab) {
     var tog = $("[data-fab-toggle]", fab), panel = $(".fab__panel", fab), cookieBox = $("#cookie"), callBar = $("[data-callbar]");
-    var pastHero = false, overFooter = false, isOpen = false;
+    var isOpen = false;
     var setOpen = function (open, focusBtn) {
       isOpen = open; fab.classList.toggle("is-open", open);
       tog.setAttribute("aria-expanded", open ? "true" : "false");
@@ -562,142 +665,33 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) setOpen(false, true); });
     document.addEventListener("click", function (e) { if (isOpen && !fab.contains(e.target)) setOpen(false); });
     fab.addEventListener("focusout", function (e) { if (isOpen && e.relatedTarget && !fab.contains(e.relatedTarget)) setOpen(false); });
+    // always shown (CSS); it only lifts clear of the cookie banner and the docked call bar, with a transform
     var syncFab = function () {
-      var cookieOpen = !!(cookieBox && !cookieBox.hidden);
-      var show = pastHero && !overFooter && !cookieOpen;
-      fab.classList.toggle("is-shown", show);
-      fab.classList.toggle("is-docked", !!(callBar && callBar.classList.contains("is-shown")));
-      if (!show && isOpen) setOpen(false);
+      // lift only for a bar or banner docked at the bottom of the screen (on phones the cookie banner sits at the top)
+      var h = 0, vh = window.innerHeight;
+      var dock = function (el) {
+        if (!el || el.hidden || getComputedStyle(el).display === "none") return 0;
+        var r = el.getBoundingClientRect();
+        return r.bottom >= vh - 2 && r.top > vh / 2 ? Math.round(r.height) : 0;
+      };
+      if (callBar && callBar.classList.contains("is-shown")) h = Math.max(h, dock(callBar));
+      h = Math.max(h, dock(cookieBox));
+      fab.style.setProperty("--fab-lift", h + "px");
+      fab.classList.toggle("is-lifted", h > 0);
     };
-    var heroEl = $("[data-callbar-first]") || $("#main > section"), ftrEl = $(".ftr");
-    if ("IntersectionObserver" in window) {
-      if (heroEl) new IntersectionObserver(function (en) {
-        // past the hero = its bottom has gone above the top of the screen
-        pastHero = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; syncFab();
-      }).observe(heroEl); else pastHero = true;
-      // hidden over the footer and over the dark "Get ready to smile" map band (keeps the map label clear)
-      var covers = $$(".ftr, .loc--dark"), hits = new Map();
-      if (covers.length) {
-        var co = new IntersectionObserver(function (en) {
-          en.forEach(function (x) { hits.set(x.target, x.isIntersecting); });
-          overFooter = covers.some(function (c) { return hits.get(c); }); syncFab();
-        });
-        covers.forEach(function (c) { co.observe(c); });
-      }
-    } else pastHero = true;
     if ("MutationObserver" in window) {
       if (cookieBox) new MutationObserver(syncFab).observe(cookieBox, { attributes: true, attributeFilter: ["hidden"] });
       if (callBar) new MutationObserver(syncFab).observe(callBar, { attributes: true, attributeFilter: ["class"] });
     }
+    if ("ResizeObserver" in window && cookieBox) new ResizeObserver(syncFab).observe(cookieBox);
+    window.addEventListener("resize", syncFab);
     syncFab();
   }
-
-  /* ---------------------------------------------------------- v7: tabs (WAI-ARIA tabs: arrows, Home/End, click) */
-  $$("[data-tabs]").forEach(function (box) {
-    var tabs = $$("[role=tab]", box);
-    function pick(t, focus) {
-      tabs.forEach(function (x) {
-        var on = x === t, panel = document.getElementById(x.getAttribute("aria-controls"));
-        x.setAttribute("aria-selected", on ? "true" : "false");
-        x.tabIndex = on ? 0 : -1;
-        if (on) { panel.removeAttribute("data-hide"); panel.classList.remove("is-in"); void panel.offsetWidth; if (!reduceMotion) panel.classList.add("is-in"); }
-        else panel.setAttribute("data-hide", "");
-      });
-      if (focus) t.focus();
-      if (t.scrollIntoView && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(t); });
-      t.addEventListener("keydown", function (e) {
-        var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
-        if (j === null) return;
-        e.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true);
-      });
-    });
-  });
-
-  /* ---------------------------------------------------------- v7: treatment finder (2-3 taps, no diagnosis wording) */
-  $$("[data-finder]").forEach(function (box) {
-    var steps = $$("[data-finder-step]", box);
-    function show(el) {
-      steps.forEach(function (s) { s.hidden = s !== el; });
-      var f = $("button, a", el); if (f) f.focus({ preventScroll: true });
-      var top = box.getBoundingClientRect().top;
-      if (top < 0) window.scrollBy({ top: top - 90, behavior: reduceMotion ? "auto" : "smooth" });
-    }
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      if (b.hasAttribute("data-finder-pick")) {
-        var id = b.getAttribute("data-finder-pick");
-        var direct = $('[data-finder-direct="' + id + '"]', box);
-        show(direct || $('[data-finder-for="' + id + '"]', box));
-        track("finder_pick", { choice: id });
-      } else if (b.hasAttribute("data-finder-answer")) {
-        show($('[data-finder-res="' + b.getAttribute("data-finder-answer") + '"]', box));
-        track("finder_result", { result: b.getAttribute("data-finder-answer") });
-      } else if (b.hasAttribute("data-finder-back")) show(steps[0]);
-    });
-  });
-
-  /* ---------------------------------------------------------- v7: phone bottom bar, Book opens the three choices */
-  var mbar = $("[data-mbar]");
-  if (mbar) {
-    var mb = $("[data-mbar-book]", mbar), sheet = $("#mbar-sheet");
-    var setSheet = function (open) { mb.setAttribute("aria-expanded", open ? "true" : "false"); sheet.hidden = !open; mbar.classList.toggle("is-open", open); if (open) { var a = $("a", sheet); if (a) a.focus(); } };
-    mb.addEventListener("click", function () { setSheet(sheet.hidden); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) { setSheet(false); mb.focus(); } });
-    document.addEventListener("click", function (e) { if (!sheet.hidden && !mbar.contains(e.target)) setSheet(false); });
-  }
-
-  /* ---------------------------------------------------------- v7: implant vs bridge vs denture */
-  $$("[data-compare]").forEach(function (ui) {
-    var btns = $$("[data-compare-pick]", ui);
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        ui.setAttribute("data-pick", b.getAttribute("data-compare-pick"));
-        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        track("compare_pick", { option: b.getAttribute("data-compare-pick") });
-      });
-    });
-  });
-
-  /* ---------------------------------------------------------- v7: how an implant is built (implant -> abutment -> crown) */
-  var ia = $("[data-ianim]");
-  if (ia) {
-    var iaBtns = $$("[data-ianim-go]"), iaTimers = [];
-    var iaSet = function (n) {
-      ia.classList.toggle("is-s1", n === 1); ia.classList.toggle("is-s2", n === 2); ia.classList.toggle("is-s3", n === 3);
-      iaBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ianim-go") === String(n) ? "true" : "false"); });
-    };
-    var iaStop = function () { iaTimers.forEach(clearTimeout); iaTimers = []; };
-    iaBtns.forEach(function (b) { b.addEventListener("click", function () { iaStop(); iaSet(+b.getAttribute("data-ianim-go")); }); });
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      iaSet(0);
-      var iao = new IntersectionObserver(function (en) {
-        if (!en[0].isIntersecting) return;
-        iao.disconnect();
-        [1, 2, 3].forEach(function (n, i) { iaTimers.push(setTimeout(function () { iaSet(n); }, 250 + i * 1300)); });
-      }, { threshold: 0.4 });
-      iao.observe(ia);
-    }
-  }
-
-  /* ---------------------------------------------------------- v7: treatment-room hotspots (tap, hover or the list) */
-  $$("[data-hotspots]").forEach(function (box) {
-    var pick = function (id) {
-      $$(".hspot__pt", box).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-hs") === id ? "true" : "false"); });
-      $$(".hspot__item", box).forEach(function (li) { li.classList.toggle("is-on", li.id === "hs-" + id); });
-    };
-    $$("[data-hs]", box).forEach(function (b) {
-      b.addEventListener("click", function () { pick(b.getAttribute("data-hs")); });
-      if (b.classList.contains("hspot__pt")) b.addEventListener("mouseenter", function () { pick(b.getAttribute("data-hs")); });
-    });
-  });
 
   /* ---------------------------------------------------------- accordions opened by a link to them (#id) */
   var openHash = function () {
     var id = location.hash.slice(1), d = id && document.getElementById(id);
-    if (d && d.tagName === "DETAILS") { d.open = true; }
+    if (d && d.tagName === "DETAILS") { d.open = true; d.classList.add("is-on"); }
   };
   openHash(); window.addEventListener("hashchange", openHash);
 
@@ -842,3 +836,152 @@
   stage.addEventListener("dragstart", function (e) { e.preventDefault(); });
   restart();
 })();
+
+/* ============================================================ v5 world-class pass (Dec 2026)
+   Ported from v7 and matched to v5: treatment finder, implant / bridge / denture comparison, how an implant is built,
+   driving-route tabs. Plus analytics through the same consent-gated track(): scroll_depth (50 / 90), form_start,
+   treatment_finder_use. Nothing here moves layout after load (CLS 0). */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var track = function (n, p) { if (window.arhaTrack) window.arhaTrack(n, p || {}); };
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* treatment finder: one question, one follow-up, then the page (no diagnosis wording) */
+  $$("[data-finder]").forEach(function (box) {
+    var steps = $$("[data-finder-step]", box);
+    function show(el) {
+      steps.forEach(function (s) { s.hidden = s !== el; });
+      var f = $("button, a", el); if (f) f.focus({ preventScroll: true });
+      var top = box.getBoundingClientRect().top;
+      if (top < 80) window.scrollBy({ top: top - 120, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-finder-pick")) {
+        var id = b.getAttribute("data-finder-pick");
+        show($('[data-finder-direct="' + id + '"]', box) || $('[data-finder-for="' + id + '"]', box));
+        track("treatment_finder_use", { step: "pick", choice: id, page_path: location.pathname });
+      } else if (b.hasAttribute("data-finder-answer")) {
+        var r = b.getAttribute("data-finder-answer");
+        show($('[data-finder-res="' + r + '"]', box));
+        track("treatment_finder_use", { step: "result", choice: r, page_path: location.pathname });
+      } else if (b.hasAttribute("data-finder-back")) show(steps[0]);
+    });
+  });
+
+  /* implant vs bridge vs denture: highlight one column (desktop) or show only it (phones) */
+  $$("[data-compare]").forEach(function (ui) {
+    var btns = $$("[data-compare-pick]", ui);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        ui.setAttribute("data-pick", b.getAttribute("data-compare-pick"));
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      });
+    });
+  });
+
+  /* how an implant is built: plays implant -> abutment -> crown once in view; the three buttons show one stage */
+  var ia = $("[data-ianim]");
+  if (ia) {
+    var iaBtns = $$("[data-ianim-go]"), iaTimers = [];
+    var iaSet = function (n) {
+      ia.classList.toggle("is-s1", n === 1); ia.classList.toggle("is-s2", n === 2); ia.classList.toggle("is-s3", n === 3);
+      iaBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ianim-go") === String(n) ? "true" : "false"); });
+    };
+    var iaStop = function () { iaTimers.forEach(clearTimeout); iaTimers = []; };
+    var iao = null;
+    iaBtns.forEach(function (b) { b.addEventListener("click", function () { if (iao) iao.disconnect(); iaStop(); iaSet(+b.getAttribute("data-ianim-go")); }); });
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      iaSet(0);
+      iao = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        iao.disconnect();
+        [1, 2, 3].forEach(function (n, i) { iaTimers.push(setTimeout(function () { iaSet(n); }, 250 + i * 1300)); });
+      }, { threshold: 0.4 });
+      iao.observe(ia);
+    }
+  }
+
+  /* tabs (driving routes): WAI-ARIA tabs with arrows, Home / End; without JavaScript every panel shows */
+  $$("[data-tabs]").forEach(function (ui) {
+    var list = $("[role=tablist]", ui), tabs = $$("[role=tab]", ui), panels = $$("[data-tabpanel]", ui);
+    if (!list || !tabs.length) return;
+    list.hidden = false;
+    panels.forEach(function (p, i) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", tabs[i].id); p.tabIndex = 0; });
+    var pick = function (i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute("aria-selected", i === j ? "true" : "false"); t.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { pick(i); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = tabs.length, j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i - 1 + n) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+        if (j > -1) { e.preventDefault(); pick(j, true); }
+      });
+    });
+    pick(0);
+  });
+
+  /* phone contact bar: out of the way while the on-screen keyboard is up (a text field has focus, or the visual
+     viewport is much shorter than the window) */
+  var mbar = $("[data-mbar]");
+  if (mbar) {
+    var typing = function (el) { return el && (el.tagName === "TEXTAREA" || el.tagName === "SELECT" || (el.tagName === "INPUT" && !/^(checkbox|radio|submit|button|hidden|range|file)$/.test(el.type))); };
+    var kbd = function () {
+      var vv = window.visualViewport, small = vv ? vv.height < window.innerHeight * 0.78 : false;
+      mbar.classList.toggle("is-kbd", typing(document.activeElement) || small);
+    };
+    document.addEventListener("focusin", kbd);
+    document.addEventListener("focusout", function () { setTimeout(kbd, 60); });
+    if (window.visualViewport) visualViewport.addEventListener("resize", kbd);
+  }
+
+  /* print: every accordion prints open, then goes back to how the visitor left it */
+  var shut = [];
+  addEventListener("beforeprint", function () { shut = $$("details:not([open])"); shut.forEach(function (d) { d.open = true; }); });
+  addEventListener("afterprint", function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
+
+  /* B&W tiles on touch screens (no hover): colour a tile while it is mostly in view (round 5) */
+  if ("IntersectionObserver" in window && window.matchMedia && matchMedia("(hover: none)").matches) {
+    var czio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var seen = e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, window.innerHeight));
+        e.target.classList.toggle("is-colour", e.isIntersecting && seen >= 0.6);
+      });
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    $$(".xtile, .atile, .acard, .ework__card, .postcard, .epost, .edoc, .eperson, .eteam__card, .egal__grid figure").forEach(function (t) {
+      if (t.querySelector("img")) czio.observe(t);
+    });
+  }
+
+  /* 404: type to narrow the treatment list (the list stays complete without JavaScript) */
+  $$("[data-filter]").forEach(function (box) {
+    var q = $("[data-filter-q]", box), items = $$("[data-filter-list] li", box), none = $("[data-filter-none]", box);
+    if (!q) return;
+    q.hidden = false;
+    q.addEventListener("input", function () {
+      var v = q.value.trim().toLowerCase(), shown = 0;
+      items.forEach(function (li) { var on = !v || li.textContent.toLowerCase().indexOf(v) > -1; li.hidden = !on; if (on) shown++; });
+      none.hidden = shown > 0;
+    });
+  });
+
+  /* scroll_depth: once per page at 50 % and 90 % of the document */
+  var marks = [50, 90], sent = {}, ticking = false;
+  var depth = function () {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - innerHeight; if (h <= 0) return;
+    var pct = (scrollY / h) * 100;
+    marks.forEach(function (m) { if (!sent[m] && pct >= m) { sent[m] = 1; track("scroll_depth", { percent: m, page_path: location.pathname }); } });
+  };
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(depth); } }, { passive: true });
+
+  /* form_start: the first time a visitor types into or changes a field of each form */
+  $$("form[data-form]").forEach(function (f) {
+    var done = false;
+    var go = function () { if (done) return; done = true; track("form_start", { form_type: f.getAttribute("data-form"), page_path: location.pathname }); };
+    f.addEventListener("input", go); f.addEventListener("change", go);
+  });
+})();
+

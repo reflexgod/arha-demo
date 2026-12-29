@@ -116,3 +116,13 @@ cta:
   text: "Book your implant consultation."
 form_heading: "Ask us about dental implants."
 related: [full-mouth-rehabilitation, dentures, missing-teeth]
+# editorial look (Dec 2026, templates/treatment-editorial.html): same content and order as treatment.html; this block
+# only names the images (stock, never patients or cases).
+template: treatment-editorial.html
+editorial:
+  hero: a-imp-hero
+  band: a-imp-band
+  related:
+    - {slug: full-mouth-rehabilitation, image: a-rel-full-mouth-rehabilitation}
+    - {slug: dentures, image: a-rel-dentures}
+    - {slug: missing-teeth, image: a-rel-missing}

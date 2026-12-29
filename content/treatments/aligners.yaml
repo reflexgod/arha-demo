@@ -82,3 +82,13 @@ cta:
   text: "Book an aligner consultation."
 form_heading: "Ask us about clear aligners."
 related: [smile-design, teeth-whitening, kids-dentistry]
+# editorial look (stage 2, Dec 2026, templates/treatment-editorial.html): same content and order as treatment.html;
+# this block only names the images (stock, never patients or cases).
+template: treatment-editorial.html
+editorial:
+  hero: hero-aligners
+  flip: true            # mirror on desktop so the face sits right, clear of the title (stock, no lettering)
+  related:
+    - {slug: smile-design, image: a-rel-smile-design}
+    - {slug: teeth-whitening, image: a-rel-teeth-whitening}
+    - {slug: kids-dentistry, image: a-rel-kids-dentistry}

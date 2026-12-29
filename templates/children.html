@@ -1,76 +1,74 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block preload %}{{ preload(t.hero) }}{% endblock %}
-{% block body_class %}page-treatment page-children{% endblock %}
+{% from "_macros.html" import icon, go, book_href, crumbs %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload(t.hero) }}{% endblock %}
+{% block body_class %}page-treatment page-children ed{% endblock %}
 {% block crumbs %}{% endblock %}
-{# Children's dentistry (owner's change list, Dec 2026): first visit, orthodontic check age, home care, FAQ. Warm family
-   tone; no emergencies section on this page (the emergency page is in the menu and footer). #}
 {% block main %}
 {% set ch = t.children %}
-<section class="thero">
-  <div class="thero__img">{{ picture(t.hero, "100vw", eager=True) }}</div>
-  <div class="thero__card">
-    <h1>{{ t.h1 }}</h1>
-    <div class="btns">
-      <a class="btn btn--solid" href="{{ book_href(t.slug) }}" data-event="booking_click">Book your child's visit {{ icon("right") }}</a>
-      <a class="btn" href="{{ tel(site.phone) }}">Call us now {{ icon("right") }}</a>
-    </div>
-  </div>
-</section>
-{% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
+{% call ed_hero(t.hero, t.h1, side="left") %}<a class="btn" href="{{ book_href(t.slug) }}" data-event="booking_click">Book your child's visit{{ go() }}</a><a class="btn" href="{{ tel(site.phone) }}">Call us now{{ go() }}</a>{% endcall %}
 
-<section class="kstate" aria-label="Introduction">
-  <div class="wrap"><p data-reveal>{{ ch.intro }}</p></div>
+<section class="sec sec--linen" aria-label="Introduction">
+  {{ crumbs(page.crumbs) }}
+  <div class="sec__in"><p class="t4">{{ ch.intro }}</p></div>
 </section>
 
-{# Fidelity pass (1 Dec 2026): warm alternating rows, each an H2, its text and a button beside a large rounded photo.
-   The photos are licensed stock of models (credited in notes/IMAGE-SOURCES.md), never presented as Arha's patients. #}
-<section class="krow" aria-labelledby="first-h">
-  <div class="wrap krow__grid">
-    <div class="krow__media rv-mask" data-reveal>{{ picture("kids-row-first", "(min-width: 992px) 560px, 100vw") }}</div>
-    <div class="krow__text">
-      <h2 id="first-h" data-reveal>{{ ch.first_visit.heading }}</h2>
-      <p data-reveal>{{ ch.first_visit.text }}</p>
-      <ul class="ticks" data-reveal>{% for pt in ch.first_visit.points %}<li>{{ pt }}</li>{% endfor %}</ul>
-      <p class="kids__tip" data-reveal>{{ ch.first_visit.tip }}</p>
-      <a class="btn btn--solid" href="{{ book_href(t.slug) }}" data-event="booking_click" data-reveal>Book your child's visit {{ icon("right") }}</a>
-    </div>
+<section class="split split--band sec--white" aria-labelledby="first-h">
+  <div class="split__img">{{ picture("kids-row-first", "(min-width: 768px) 50vw, 100vw") }}</div>
+  <div class="split__txt">
+    <h2 id="first-h" class="t2 t2--ink">{{ ch.first_visit.heading }}</h2>
+    <p>{{ ch.first_visit.text }}</p>
+    <ul class="dots">{% for pt in ch.first_visit.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+    <p class="ekids__tip">{{ ch.first_visit.tip }}</p>
+    <p class="btns"><a class="btn" href="{{ book_href(t.slug) }}" data-event="booking_click">Book your child's visit{{ go() }}</a></p>
   </div>
 </section>
 
-<section class="krow krow--flip" aria-labelledby="ortho-h">
-  <div class="wrap krow__grid">
-    <div class="krow__media rv-mask" data-reveal>{{ picture("kids-row-ortho", "(min-width: 992px) 560px, 100vw") }}</div>
-    <div class="krow__text">
-      <h2 id="ortho-h" data-reveal>{{ ch.ortho.heading }}</h2>
-      <p data-reveal>{{ ch.ortho.text }}</p>
-      <h3 class="h4" data-reveal>Signs worth a check</h3>
-      <ul class="ticks" data-reveal>{% for pt in ch.ortho.points %}<li>{{ pt }}</li>{% endfor %}</ul>
-      <a class="btn" href="/treatments/childrens-orthodontics/" data-reveal>Children's orthodontics {{ icon("right") }}</a>
-    </div>
+<section class="split split--band split--flip sec--linen" aria-labelledby="ortho-h">
+  <div class="split__img">{{ picture("kids-row-ortho", "(min-width: 768px) 50vw, 100vw") }}</div>
+  <div class="split__txt">
+    <h2 id="ortho-h" class="t2 t2--ink">{{ ch.ortho.heading }}</h2>
+    <p>{{ ch.ortho.text }}</p>
+    <h3 class="t3">Signs worth a check</h3>
+    <ul class="dots">{% for pt in ch.ortho.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+    <p class="btns"><a class="btn" href="/treatments/childrens-orthodontics/">Children's orthodontics{{ go() }}</a></p>
   </div>
 </section>
 
-<section class="krow" aria-labelledby="tips-h">
-  <div class="wrap krow__grid">
-    <div class="krow__media rv-mask" data-reveal>{{ picture("kids-row-tips", "(min-width: 992px) 560px, 100vw") }}</div>
-    <div class="krow__text">
-      <h2 id="tips-h" data-reveal>{{ ch.tips.heading }}</h2>
-      <dl class="krow__tips">
-        {% for tp in ch.tips["items"] %}<div data-reveal><dt>{{ tp.h }}</dt><dd>{{ tp.p }}</dd></div>{% endfor %}
-      </dl>
-      <a class="btn" href="{{ tel(site.phone) }}" data-event="phone_call_click" data-reveal>Ask us a question {{ icon("right") }}</a>
-    </div>
+<section class="split split--band sec--white" aria-labelledby="tips-h">
+  <div class="split__img">{{ picture("kids-row-tips", "(min-width: 768px) 50vw, 100vw") }}</div>
+  <div class="split__txt">
+    <h2 id="tips-h" class="t2 t2--ink">{{ ch.tips.heading }}</h2>
+    <dl class="rows">
+      {% for tp in ch.tips["items"] %}<div><dt>{{ tp.h }}</dt><dd>{{ tp.p }}</dd></div>{% endfor %}
+    </dl>
+    <p class="btns"><a class="btn" href="{{ tel(site.phone) }}" data-event="phone_call_click">Ask us a question{{ go() }}</a></p>
   </div>
 </section>
 
-<section class="faqband" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 id="faq-h">{{ ch.faq_heading }}</h2>
-    <div class="faqband__list">
+{% if ch.emergencies %}{% set em = ch.emergencies %}
+<section class="ekidsem{% if not em.reviewed %} tbc-block{% endif %}" aria-labelledby="em-h">
+  <div class="sec__in ekidsem__grid">
+    <div>
+      {% if not em.reviewed %}<p><mark class="tbc">[[TBC: for Dr. Nikhil's review before publishing]]</mark></p>{% endif %}
+      <h2 id="em-h" class="t2 t2--ink">{{ em.heading }}</h2>
+      <p class="ekidsem__p">{{ em.text }}</p>
+      <p class="btns"><a class="btn" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone_display }}{{ go() }}</a></p>
+    </div>
+    <dl class="rows">
+      {% for it in em["items"] %}<div><dt>{{ it.h }}</dt><dd>{{ it.p }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+</section>
+{% endif %}
+
+<section class="sec sec--teal" aria-labelledby="faq-h">
+  <div class="sec__in flow">
+    <h2 id="faq-h" class="t2 t2--ink">{{ ch.faq_heading }}</h2>
+    <div class="acclist">
       {% for s in t.sections if s.get("faqs") %}{% for qa in s.faqs %}
-      <details class="acc">
-        <summary><h3 class="h4">{{ qa.q }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
+      <details data-acc class="acc">
+        <summary><h3>{{ qa.q }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
         <div class="acc__body"><p>{{ qa.a | tbc }}</p></div>
       </details>
       {% endfor %}{% endfor %}
@@ -78,5 +76,16 @@
   </div>
 </section>
 
-{% include "_location.html" %}
+{% include "_journey.html" %}
+
+{# booking close (Dec 2026): the page's own CTA lines (t.cta), quiet, ink band #}
+{% if t.cta %}
+<section class="sec sec--linen" aria-labelledby="kbook-h">
+  <div class="sec__in centre2">
+    <h2 id="kbook-h" class="t2 t2--ink">{{ t.cta.heading }}</h2>
+    <p>{{ t.cta.text }}</p>
+    <p class="btns"><a class="btn" href="{{ book_href(t.slug) }}" data-event="booking_click">Book your child's visit{{ go() }}</a><a class="btn" href="{{ tel(site.phone) }}" data-event="phone_call_click">Call {{ site.phone_display }}{{ go() }}</a></p>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

@@ -92,3 +92,12 @@ cta:
   text: "Book a smile consultation."
 form_heading: "Ask us about smile design."
 related: [teeth-whitening, aligners, crowns-and-bridges]
+# editorial look (stage 2, Dec 2026, templates/treatment-editorial.html): same content and order as treatment.html;
+# this block only names the images (stock, never patients or cases).
+template: treatment-editorial.html
+editorial:
+  hero: hero-smile-design
+  related:
+    - {slug: teeth-whitening, image: a-rel-teeth-whitening}
+    - {slug: aligners, image: a-rel-aligners}
+    - {slug: crowns-and-bridges, image: a-rel-crowns}

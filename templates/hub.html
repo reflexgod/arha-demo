@@ -1,45 +1,50 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, book_href %}
-{% block body_class %}page-hub{% endblock %}
+{% from "_macros.html" import icon, go, book_href %}
+{% from "_ed.html" import ed_preload, ed_hero %}
+{% block preload %}{{ ed_preload("a-tx-hero") }}{% endblock %}
+{% block body_class %}page-hub ed{% endblock %}
+{% block crumbs %}{% endblock %}
 {% block main %}
-<section class="hubhead hubhead--dark phead">
-  <div class="wrap">
-    <h1>{{ h.h1 }}</h1>
-    {% for p in h.intro %}<p>{{ p | tbc }}</p>{% endfor %}
-    <div class="btns">
-      <a class="btn btn--light" href="{{ book_href() }}" data-event="booking_click">Book a consultation {{ icon("right") }}</a>
-      <a class="btn btn--light" href="{{ tel(site.phone) }}">Call us now {{ icon("right") }}</a>
+{% set grp_img = {"general-dentistry": "c-grp-general", "cosmetic-dentistry": "c-grp-cosmetic", "dental-implants": "c-grp-implants"} %}
+{% call ed_hero("a-tx-hero", h.h1, kind="band") %}<a class="btn" href="{{ book_href() }}" data-event="booking_click">Book a consultation{{ go() }}</a><a class="btn" href="{{ tel(site.phone) }}">Call us now{{ go() }}</a>{% endcall %}
+
+<section class="sec sec--linen" aria-label="About our treatments">
+  {% from "_macros.html" import crumbs %}{{ crumbs(page.crumbs) }}
+  <div class="sec__in flow">
+    <div class="lede">
+      {% for p in h.intro %}<p>{{ p | tbc }}</p>{% endfor %}
     </div>
   </div>
 </section>
 
-<section class="tgroups" aria-label="All treatments">
-  <div class="wrap tgroups__grid">
-    {% for g in nav.treatment_groups %}
-    <div class="tgroup" id="{{ g.id }}" data-reveal>
-      <h2 class="h4">{{ g.heading }}</h2>
-      <ul>
-        {% for slug in g.slugs %}{% set tr = nav.treatments | selectattr("slug", "equalto", slug) | first %}
-        <li><a href="{{ tr.href }}">{{ tr.label }} {{ icon("right") }}</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-    {% endfor %}
+{% include "_finder.html" %}
+
+<section class="sec sec--white" aria-label="All treatments">
+  <div class="sec__in">
+    <ul class="groups">
+      {% for g in nav.treatment_groups %}
+      <li id="{{ g.id }}">
+        <h2 class="t2 t2--ink">{{ g.heading }}</h2>
+        <div class="photo photo--wide">{{ picture(grp_img[g.id], "(min-width: 1312px) 1296px, 100vw", alt="") }}</div>
+        <ul class="box box--linen linklist">
+          {% for slug in g.slugs %}{% set tr = nav.treatments | selectattr("slug", "equalto", slug) | first %}
+          <li><a href="{{ tr.href }}">{{ tr.label }}{{ go() }}</a></li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="after"><a class="lk lk--wrap" href="/understanding-your-treatment/">Understanding your treatment: process, aftercare and things to consider{{ go() }}</a></p>
   </div>
-  <div class="wrap tgroups__more"><a class="tlink" href="/understanding-your-treatment/">Understanding your treatment: process, aftercare and things to consider {{ icon("right") }}</a></div>
 </section>
 
-<section class="hubfinder" aria-labelledby="finder-h">
-  <div class="wrap" data-reveal>{% include "_finder.html" %}</div>
-</section>
-
-<section class="faqband" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 id="faq-h">{{ h.faq_heading }}</h2>
-    <div class="faqband__list">
+<section class="sec sec--teal" aria-labelledby="faq-h">
+  <div class="sec__in flow">
+    <h2 id="faq-h" class="t2 t2--ink">{{ h.faq_heading }}</h2>
+    <div class="acclist">
       {% for qa in h.faqs %}
-      <details class="acc">
-        <summary><h3 class="h4">{{ qa.q }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
+      <details data-acc class="acc">
+        <summary><h3>{{ qa.q }}</h3><span class="acc__ico" aria-hidden="true"></span></summary>
         <div class="acc__body"><p>{{ qa.a | tbc }}</p></div>
       </details>
       {% endfor %}

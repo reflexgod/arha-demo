@@ -9,6 +9,11 @@ intro: >-
   after your teeth afterwards, and a few things to think about before you decide. Your dentist will explain your own
   plan in detail at your consultation.
 
+# risks / limits (reference: Smile Solutions, Dec 2026): written from standard dental information, NOT yet
+# reviewed. clinical_reviewed: false keeps them visible only in ?review=1 mode, marked for Dr. Nikhil. When he has
+# read and corrected them, set clinical_reviewed: true and they appear for everyone.
+clinical_reviewed: false
+
 treatments:
   - id: dental-implants
     heading: "Dental implants"
@@ -27,6 +32,14 @@ treatments:
       - "Implants need healthy gums and enough bone; some people need bone grafting first."
       - "Smoking and uncontrolled diabetes can affect healing."
       - "Treatment takes several months from start to finish."
+    risks:      # NEW Dec 2026, standard dental information: for Dr. Nikhil's review (shown only with ?review=1 until reviewed)
+      - "Some swelling, bruising and discomfort for a few days after the implant is placed is common."
+      - "As with any minor surgery, there is a small risk of infection, bleeding or irritation of a nearby nerve; X-rays at the planning stage help avoid these."
+      - "Occasionally an implant does not join with the bone and is removed; another can often be placed once the area has healed."
+    limits:
+      - "Gum disease needs treating before an implant can be placed."
+      - "The gum and bone around an implant can still become inflamed if it is not cleaned well, so daily cleaning and check-ups matter."
+      - "Bone and gum shape differ from person to person, so an implant tooth can look slightly different at the gum line from a natural one."
   - id: crowns-bridges
     heading: "Crowns, bridges and full-mouth rehabilitation"
     href: /treatments/crowns-and-bridges/
@@ -44,6 +57,14 @@ treatments:
       - "A crowned tooth can still decay at the edges, so cleaning matters."
       - "Full-mouth treatment is done in stages over several visits."
       - "If you grind your teeth, a night guard may be advised."
+    risks:      # NEW Dec 2026, standard dental information: for Dr. Nikhil's review (shown only with ?review=1 until reviewed)
+      - "Teeth can feel sensitive to hot and cold for a few days after they are shaped."
+      - "A tooth prepared for a crown occasionally needs root canal treatment later."
+      - "Crowns can chip or come loose, more often in people who grind or clench."
+    limits:
+      - "Shaping a tooth for a crown removes enamel that cannot be replaced."
+      - "A bridge depends on the teeth either side, which must be healthy enough to support it."
+      - "Decay and gum disease can still start at the edge of a crown, so cleaning there remains important."
   - id: root-canal-treatment
     heading: "Root canal treatment"
     href: /treatments/root-canal-treatment/
@@ -61,6 +82,13 @@ treatments:
       - "Treatment may take more than one visit."
       - "Saving your own tooth is usually the first choice when it can be done."
       - "A back tooth is usually crowned afterwards so it does not crack."
+    risks:      # NEW Dec 2026, standard dental information: for Dr. Nikhil's review (shown only with ?review=1 until reviewed)
+      - "The tooth is often tender to bite on for a few days afterwards."
+      - "Narrow or curved canals can make treatment longer or more complex."
+      - "Occasionally infection remains and the tooth needs the treatment repeated, or another option."
+    limits:
+      - "A root-filled back tooth is more brittle and usually needs a crown to protect it."
+      - "A tooth with a deep crack or too little healthy structure left may not be possible to save."
   - id: aligners
     heading: "Clear aligners (Invisalign)"
     href: /treatments/aligners/
@@ -78,6 +106,13 @@ treatments:
       - "Results depend on wearing the aligners as advised."
       - "Some bites are better treated with fixed braces."
       - "Teeth can move back without retainers."
+    risks:      # NEW Dec 2026, standard dental information: for Dr. Nikhil's review (shown only with ?review=1 until reviewed)
+      - "Teeth often feel sore or under pressure for a day or two with each new set of aligners."
+      - "Speech can sound slightly different for the first few days."
+    limits:
+      - "Aligners only work when worn for most of the day, usually 20 to 22 hours."
+      - "Some tooth movements and bite problems are better treated with fixed braces."
+      - "Teeth can move back after treatment, so retainers are needed long term."
   - id: teeth-whitening
     heading: "Teeth whitening"
     href: /treatments/teeth-whitening/
@@ -94,6 +129,12 @@ treatments:
       - "Whitening does not change the colour of crowns, veneers or fillings."
       - "Results vary from person to person."
       - "Whitening is not advised during pregnancy."
+    risks:      # NEW Dec 2026, standard dental information: for Dr. Nikhil's review (shown only with ?review=1 until reviewed)
+      - "Short-lived sensitivity and gum irritation are common during and just after whitening."
+    limits:
+      - "Whitening lightens natural teeth only; crowns, veneers and fillings stay the same colour."
+      - "Some stains, such as those from certain medicines or an injury, lighten less."
+      - "Results fade over time, faster with tea, coffee, red wine and smoking."
   - id: veneers
     heading: "Veneers"
     href: /treatments/smile-design/
@@ -111,3 +152,10 @@ treatments:
       - "Once teeth are prepared for veneers, the change is usually permanent."
       - "Veneers can chip and may need replacing in time."
       - "Whitening, if wanted, is done before the veneer shade is chosen."
+    risks:      # NEW Dec 2026, standard dental information: for Dr. Nikhil's review (shown only with ?review=1 until reviewed)
+      - "Teeth can feel sensitive for a few days after they are prepared."
+      - "Porcelain veneers can chip; composite veneers can stain or wear over time."
+    limits:
+      - "Most veneers need a thin layer of enamel removed, which cannot be put back."
+      - "Decay, gum disease or heavy grinding need treating first."
+      - "Veneers may need repairing or replacing after some years."

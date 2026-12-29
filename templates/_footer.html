@@ -1,49 +1,34 @@
-{% from "_macros.html" import icon, logo, book_href %}
-<footer class="ftr">
-  <div class="wrap">
-    <div class="ftr__main">
-      {{ logo("logo ftr__logo") }}
-      <ul class="ftr__contact">
-        <li><a href="{{ tel(site.phone) }}">{{ icon("phone") }}{{ site.phone_display }}</a></li>
-        <li>{% if site.email %}<a href="mailto:{{ site.email }}">{{ icon("mail") }}{{ site.email }}</a>{% else %}<a href="/contact/#enquiry">{{ icon("mail") }}Send us an enquiry</a>{% endif %}</li>
-        <li><a href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}WhatsApp us</a></li>
-        <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}{{ address_full() }}</a></li>
-        {% if site.instagram %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener">{{ icon("insta") }}Instagram</a></li>
-        {% else %}<!-- TODO owner: Instagram profile URL in content/site.yaml (instagram). Hidden on public pages until then. --><li class="tbc-only">{{ "[[TBC: Instagram handle]]" | tbc }}</li>{% endif %}
+{% from "_macros.html" import icon, go, logo, map_band, book_href %}
+{# Footer (v8): the map across the page, then the midnight footer: logo, contact, stone button, three link columns under
+   gold pills (content/nav.yaml: the first four treatments, explore, legal), v5's copyright line, back to top, and the
+   gold pattern strip. #}
+<footer class="sitefoot">
+{{ map_band() }}
+<div class="foot">
+  {{ logo("logo") }}
+  <div class="foot__cols">
+    <div class="foot__main">
+      <ul class="foot__contact">
+        <li><a href="{{ tel(site.phone) }}" data-event="phone_call_click">{{ icon("phone") }}{{ site.phone_display }}</a></li>
+        {% if site.email %}<li><a href="mailto:{{ site.email }}">{{ icon("mail") }}{{ site.email }}</a></li>{% endif %}
+        <li><a href="{{ wa_here() }}" target="_blank" rel="noopener">{{ icon("wa") }}Start WhatsApp chat</a></li>
+        <li><a href="{{ maps_dir() }}" target="_blank" rel="noopener">{{ icon("pin") }}Get directions<span class="sr-only"> (opens Google Maps)</span></a></li>
       </ul>
-      <a class="btn btn--sand" href="{{ book_href() }}" data-event="booking_click">Book appointment {{ icon("arrow") }}</a>
-      {# Riya placeholder: the AI receptionist widget is not part of v5 yet. When it is approved, include it here. #}
+      <a class="btn btn--stone" href="{{ book_href() }}" data-event="booking_click">Book an appointment{{ go() }}</a>
+      <p class="foot__fine">© {{ year }} {{ site.legal_name }}. Information on this website is general and does not replace an examination. Photos of people, other than our dentists, are licensed stock images of models, not our patients or staff.</p>
     </div>
-    <div class="ftr__cols">
-      <div>
-        <h2 class="lab">Treatments</h2>
-        <ul>
-          {% for t in nav.treatments[:4] %}<li><a href="{{ t.href }}">{{ t.get("short") or t.label }}</a></li>{% endfor %}
-          <li><a href="/treatments/">All treatments</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="lab">Explore</h2>
-        <ul>
-          {% for l in nav.explore %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}
-          <li><a href="/understanding-your-treatment/">Understanding your treatment</a></li>
-          <li><a href="/reviews/">Patient reviews</a></li>
-          <li><a href="/getting-here/">Getting here &amp; parking</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="lab">Legal</h2>
-        <ul>
-          {% for l in nav.legal %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}
-          <li><button class="ftr__cookie" type="button" data-cookie-open>Cookie settings</button></li>
-        </ul>
+    <div class="foot__nav">
+      <div class="foot__lists">
+        <nav aria-labelledby="ft-t"><span class="pill" id="ft-t">Treatments</span>
+          <ul>{% for l in nav.treatments[:4] %}<li><a href="{{ tr_href(l.slug) }}">{{ l.label }}</a></li>{% endfor %}<li><a href="/treatments/">All treatments</a></li></ul></nav>
+        <nav aria-labelledby="ft-e"><span class="pill" id="ft-e">Explore</span>
+          <ul>{% for l in nav.explore %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}</ul></nav>
+        <nav aria-labelledby="ft-l"><span class="pill" id="ft-l">Legal</span>
+          <ul>{% for l in nav.legal %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}<li><button type="button" data-cookie-open>Cookie settings</button></li></ul></nav>
       </div>
     </div>
-    <div class="ftr__legal">
-      <p class="ftr__small">Caring for families in Peddar Road, Kemps Corner, Breach Candy, Malabar Hill, Cumballa Hill and Tardeo.</p>
-      <p class="ftr__small">© {{ year }} {{ site.legal_name }}. Information on this website is general and does not replace an examination. Photos of people, other than our dentists, are licensed stock images of models, not our patients or staff. Site last updated {{ updated }}.</p>
-    </div>
-    <a class="btn ftr__top" href="#top">Back to top {{ icon("up") }}</a>
+    <a class="btn btn--inv foot__top" href="#top">Back to top{{ go() }}</a>
   </div>
+</div>
+<div class="foot__strip" aria-hidden="true"></div>
 </footer>
