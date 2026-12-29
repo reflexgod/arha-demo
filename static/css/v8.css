@@ -50,7 +50,7 @@ html:not(.review) mark.tbc, html:not(.review) .tbc-only, html:not(.review) .tbc-
 /* the hero title is set a hair under H1 so "A prosthodontist-led" (never broken) holds one line */
 .hero__t { font-size: calc(var(--h1) * .955); line-height: calc(var(--h1-l) * .97); text-wrap: balance; }
 @media (min-width: 992px) and (max-width: 1279px) { .hero__t { font-size: clamp(44px, 5vw, 64px); line-height: 1; } }
-@media (max-width: 359px) { .hband .logo__word { height: 58px; } .hband__in { gap: 16px; } }
+@media (max-width: 359px) { .hband .logo { --logo: 62px; } .hband__in { gap: 16px; } }
 @media (max-width: 479px) { .hero__t { font-size: clamp(36px, 10.7vw, 50px); line-height: 1; } }
 .t2 { font: 300 var(--h2)/var(--h2-l) var(--sans); color: var(--teal); }
 .t2--gold { color: var(--gold); } .t2--ink { color: var(--midnight); }
@@ -90,7 +90,8 @@ html:not(.review) mark.tbc, html:not(.review) .tbc-only, html:not(.review) .tbc-
 .clock:not(.is-set) { visibility: hidden; }
 .hband { background: var(--navy); }
 .hband__in { display: flex; justify-content: space-between; align-items: center; gap: 32px 64px; padding: 40px var(--pad); }
-.logo { display: block; flex: none; } .logo__lock { display: block; } .logo__word { display: block; width: auto; height: var(--logo); }
+/* the lockup is --logo high: the seal (64%) starts at the top, the wordmark sits below and in front of it, as on the reference */
+.logo { display: block; flex: none; } .logo__lock { position: relative; display: block; height: var(--logo); padding: calc(var(--logo) * .24) calc(var(--logo) * .41) 0 0; } .logo__word { position: relative; z-index: 1; display: block; width: auto; height: calc(var(--logo) * .76); } .logo__seal { position: absolute; top: 0; right: 0; width: calc(var(--logo) * .64); height: calc(var(--logo) * .64); }
 .hband__right { display: flex; flex-direction: column; align-items: flex-end; gap: 32px; }
 .hband__row { display: flex; align-items: center; justify-content: flex-end; gap: 32px; }
 .menubar { position: relative; z-index: 1; background: var(--linen); border-bottom: 2px solid var(--stone); }
@@ -205,7 +206,7 @@ dialog [data-dialog-close] { position: absolute; top: 12px; right: 12px; width: 
 
 /* ---- footer */
 .foot { position: relative; z-index: 1; padding: 48px; background: var(--midnight); color: var(--white); font: 400 var(--sm)/var(--sm-l) var(--sans); }
-.foot .logo__word { height: 108px; } .foot .logo { display: inline-block; margin-bottom: 64px; }
+.foot .logo { --logo: 108px; } .foot .logo { display: inline-block; margin-bottom: 64px; }
 .foot__cols { display: flex; justify-content: space-between; gap: 48px; } .foot a, .foot button:not(.btn) { transition: color .3s ease; } .foot a:not(.btn):hover, .foot li button:hover { color: var(--gold); }
 .foot__main { flex: 0 1 34%; display: flex; flex-direction: column; align-items: flex-start; }
 .foot__contact { display: grid; gap: 16px; } .foot__contact .ico { display: inline-block; width: 1.05em; height: 1.05em; margin-right: 6px; color: var(--gold); vertical-align: -.16em; }
@@ -215,7 +216,7 @@ dialog [data-dialog-close] { position: absolute; top: 12px; right: 12px; width: 
 .foot__strip { height: 90px; }
 @media (max-width: 1199px) { .foot__lists { gap: 56px; } }
 @media (max-width: 991px) { .foot { padding: var(--pad-y) var(--pad); } .foot__cols { flex-direction: column; } .foot__nav { align-items: flex-start; padding: 0; } .foot__lists { margin: 0; } .foot__main { display: contents; } .foot__fine { order: 3; margin: 0; } .foot__nav { order: 2; } .foot__cols > .foot__top { position: static; order: 4; } .foot__cols .btn { margin: 0; align-self: flex-start; } }
-@media (max-width: 767px) { .foot { padding-bottom: 40px; } .foot .logo { margin-bottom: 48px; } .foot .logo__word { height: 104px; } .foot__lists { flex-direction: column; gap: 40px; } .foot__strip { height: calc(84px + var(--mbar-h)); } }
+@media (max-width: 767px) { .foot { padding-bottom: 40px; } .foot .logo { margin-bottom: 48px; } .foot .logo { --logo: 104px; } .foot__lists { flex-direction: column; gap: 40px; } .foot__strip { height: calc(84px + var(--mbar-h)); } }
 
 /* ---- floating consult button, phone bar, cookies */
 .fab { position: fixed; right: 24px; bottom: 24px; z-index: 70; transform: translateY(calc(-1 * var(--fab-lift, 0px))); }
